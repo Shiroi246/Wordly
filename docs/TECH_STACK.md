@@ -1,0 +1,141 @@
+# Wordly — Technical Specification
+
+## Development Principle
+
+Keep V1 simple.
+
+Do not introduce infrastructure that Wordly does not yet need.
+
+---
+
+## Core Stack
+
+Framework:
+Next.js
+
+Language:
+TypeScript
+
+Styling:
+Tailwind CSS
+
+Base UI:
+shadcn/ui
+
+Database:
+Supabase (later in development)
+
+Authentication:
+Supabase Auth (later in development)
+
+Hosting:
+Vercel
+
+Version control:
+Git + GitHub
+
+Repository:
+Private during early development
+
+---
+
+## AI Coding
+
+Primary coding agent during initial development:
+
+Google Antigravity / available agent environment.
+
+The agent implements Wordly according to the specification.
+
+It must not redefine product requirements without approval.
+
+---
+
+## Agent Context
+
+Project specifications live in:
+
+/docs
+
+Agents should read relevant documentation before making major product or architecture changes.
+
+---
+
+## Agent Skills
+
+Use selected open-source Agent Skills when they improve development quality.
+
+Potential categories:
+
+- frontend development
+- Next.js / React
+- accessibility
+- testing
+- debugging
+- Git
+- documentation
+
+Do not install large numbers of irrelevant skills.
+
+---
+
+## UI Tools
+
+shadcn/ui:
+Primary component foundation.
+
+Impeccable:
+Use where compatible for frontend audit and UI polishing.
+
+M3E Canvas:
+Use selectively as a source of suitable components or interaction ideas.
+
+Do not convert Wordly into a Material 3 design system.
+
+Wordly's DESIGN.md remains the source of truth.
+
+---
+
+## Open-source Rules
+
+Before integrating a GitHub repository:
+
+1. Check license.
+2. Confirm commercial use is allowed.
+3. Check compatibility with the Wordly stack.
+4. Assess dependencies and complexity.
+5. Prefer individual useful components/skills over cloning entire repositories.
+6. Do not allow external tools to override Wordly product specifications.
+
+---
+
+## AI Product Architecture
+
+Do not tightly couple Wordly to one AI provider.
+
+Future application functions should use abstractions such as:
+
+evaluateMeaning()
+evaluateExample()
+evaluateWriting()
+
+The underlying provider should be replaceable.
+
+Writing is not implemented in V1.
+
+---
+
+## V1 Development Order
+
+1. Project foundation
+2. Dictionary UI with mock data
+3. EN / VI toggle
+4. Add specific meanings
+5. Guest My Words
+6. My Words UI
+7. Learning UI
+8. Authentication / Supabase
+9. AI evaluation
+10. Production dictionary data
+
+Do not build later stages before earlier product flows have been reviewed.
