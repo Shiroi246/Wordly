@@ -1,18 +1,20 @@
 import { Plus, Check } from "lucide-react";
-import { WordConnection, LanguageMode } from "@/types/dictionary";
+import { WordConnection, LanguageMode, SavedWordItem } from "@/types/dictionary";
 
 interface WordConnectionsProps {
   connections: WordConnection[];
+  sourceWord: string;
   language: LanguageMode;
   savedItemIds: Set<string>;
-  onToggleAdd: (id: string) => void;
+  onAdd: (item: SavedWordItem) => void;
 }
 
 export function WordConnections({
   connections,
+  sourceWord,
   language,
   savedItemIds,
-  onToggleAdd,
+  onAdd,
 }: WordConnectionsProps) {
   return (
     <section className="pt-6 pb-4 border-t border-border space-y-4">
@@ -28,6 +30,20 @@ export function WordConnections({
       <div className="divide-y divide-border/60">
         {connections.map((item) => {
           const isAdded = savedItemIds.has(item.id);
+
+          const handleAddClick = () => {
+            if (isAdded) return;
+            onAdd({
+              id: item.id,
+              word: item.word,
+              partOfSpeech: item.partOfSpeech,
+              definition: item.definition,
+              definitionVi: item.definitionVi,
+              sourceWord,
+              dateAdded: new Date().toISOString(),
+            });
+          };
+
           return (
             <div
               key={item.id}
@@ -35,7 +51,7 @@ export function WordConnections({
             >
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
-                  <span className="font-medium text-foreground text-sm">
+                  <span className="font-semibold text-foreground text-sm">
                     {item.word}
                   </span>
                   <span className="text-xs text-muted-foreground italic">
@@ -52,32 +68,26 @@ export function WordConnections({
                 )}
               </div>
 
-              <button
-                type="button"
-                onClick={() => onToggleAdd(item.id)}
-                aria-label={
-                  isAdded
-                    ? `Added ${item.word} (${item.partOfSpeech}) to My Words`
-                    : `Add ${item.word} (${item.partOfSpeech}) to My Words`
-                }
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors border ${
-                  isAdded
-                    ? "border-emerald-600/30 bg-emerald-50 text-emerald-800"
-                    : "border-border text-foreground hover:bg-muted"
-                }`}
-              >
-                {isAdded ? (
-                  <>
-                    <Check className="h-3 w-3 text-emerald-600" />
-                    <span>✓ Added</span>
-                  </>
-                ) : (
-                  <>
-                    <Plus className="h-3 w-3" />
-                    <span>+ Add</span>
-                  </>
-                )}
-              </button>
+              {isAdded ? (
+                <span
+                  aria-label={`${item.word} (${item.partOfSpeech}) is saved to My Words`}
+                  title="Saved to My Words. Can be removed in My Words."
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium border border-emerald-600/30 bg-emerald-50 text-emerald-800 select-none cursor-default"
+                >
+                  <Check className="h-3 w-3 text-emerald-600" aria-hidden="true" />
+                  <span>Added</span>
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleAddClick}
+                  aria-label={`Add ${item.word} (${item.partOfSpeech}) to My Words`}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors border border-border text-foreground hover:bg-muted cursor-pointer"
+                >
+                  <Plus className="h-3 w-3" aria-hidden="true" />
+                  <span>Add</span>
+                </button>
+              )}
             </div>
           );
         })}
@@ -85,4 +95,3 @@ export function WordConnections({
     </section>
   );
 }
-

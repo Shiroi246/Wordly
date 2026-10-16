@@ -7,9 +7,10 @@ export const MOCK_WORD_ENTRY: WordEntry = {
   meanings: [
     {
       id: "substantial-adj-1",
+      frequencyLabel: "Common meaning",
+      tags: ["Academic", "IELTS"],
       definition: "Large in amount, value, or importance.",
       definitionVi: "Đáng kể, lớn về số lượng, giá trị hoặc tầm quan trọng.",
-      labels: ["Common", "Academic", "IELTS"],
       example: "The company made a substantial investment in renewable energy.",
       exampleVi: "Công ty đã đầu tư một khoản đáng kể vào năng lượng tái tạo.",
       collocations: [
@@ -20,9 +21,10 @@ export const MOCK_WORD_ENTRY: WordEntry = {
     },
     {
       id: "substantial-adj-2",
+      frequencyLabel: "Less common meaning",
+      tags: [],
       definition: "Large and strongly built.",
       definitionVi: "To lớn và chắc chắn.",
-      labels: ["Less common"],
       example: "They lived in a substantial stone building.",
       exampleVi: "Họ sống trong một tòa nhà bằng đá to lớn và kiên cố.",
     },
@@ -45,4 +47,3 @@ export const MOCK_WORD_ENTRY: WordEntry = {
   ],
   synonyms: ["significant", "considerable", "major"],
 };
-

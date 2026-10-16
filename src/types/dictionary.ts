@@ -1,11 +1,11 @@
 export type LanguageMode = "EN" | "VI";
-export type PronunciationAccent = "US" | "UK";
 
 export interface Meaning {
   id: string;
   definition: string;
   definitionVi: string;
-  labels: string[];
+  frequencyLabel: "Common meaning" | "Less common meaning";
+  tags?: string[];
   example: string;
   exampleVi: string;
   collocations?: string[];
@@ -28,3 +28,15 @@ export interface WordEntry {
   synonyms: string[];
 }
 
+export interface SavedWordItem {
+  id: string;
+  word: string;
+  partOfSpeech: string;
+  definition: string;
+  definitionVi?: string;
+  example?: string;
+  exampleVi?: string;
+  dateAdded: string;
+  sourceWord?: string;
+  listIds?: string[]; // Reserved for future lists/collections
+}

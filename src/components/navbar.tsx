@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { LanguageMode } from "@/types/dictionary";
 
 interface NavbarProps {
@@ -9,6 +10,11 @@ interface NavbarProps {
 }
 
 export function Navbar({ language, onLanguageChange }: NavbarProps) {
+  const pathname = usePathname();
+
+  const isDictionaryActive = pathname === "/";
+  const isMyWordsActive = pathname === "/my-words";
+
   return (
     <header className="sticky top-0 z-10 w-full border-b border-border bg-white">
       <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4 sm:px-6">
@@ -19,20 +25,32 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
           >
             Wordly
           </Link>
-          <nav className="flex items-center gap-4 sm:gap-6 text-sm">
-            <span
-              className="font-semibold text-foreground border-b-2 border-foreground py-4 -mb-[1px]"
-              aria-current="page"
+          <nav className="flex items-center gap-4 sm:gap-6 text-sm" aria-label="Main Navigation">
+            <Link
+              href="/"
+              className={`py-4 -mb-[1px] transition-colors ${
+                isDictionaryActive
+                  ? "font-semibold text-foreground border-b-2 border-foreground"
+                  : "font-medium text-muted-foreground hover:text-foreground"
+              }`}
+              aria-current={isDictionaryActive ? "page" : undefined}
             >
               Dictionary
-            </span>
-            <span
-              className="font-medium text-muted-foreground/90 transition-colors hover:text-foreground cursor-pointer"
+            </Link>
+            <Link
+              href="/my-words"
+              className={`py-4 -mb-[1px] transition-colors ${
+                isMyWordsActive
+                  ? "font-semibold text-foreground border-b-2 border-foreground"
+                  : "font-medium text-muted-foreground hover:text-foreground"
+              }`}
+              aria-current={isMyWordsActive ? "page" : undefined}
             >
               My Words
-            </span>
+            </Link>
             <span
-              className="font-medium text-muted-foreground/90 transition-colors hover:text-foreground cursor-pointer"
+              className="py-4 font-medium text-muted-foreground/60 cursor-default select-none"
+              title="Learn will be available in a future phase"
             >
               Learn
             </span>
@@ -40,17 +58,18 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
         </div>
 
         <div className="flex items-center gap-3 sm:gap-4">
+          {/* Simple, lightweight EN / VI control */}
           <div
-            className="inline-flex items-center rounded-md border border-border p-0.5 text-xs font-medium"
+            className="inline-flex items-center rounded border border-border/80 p-0.5 text-xs"
             role="group"
             aria-label="Language selection"
           >
             <button
               type="button"
               onClick={() => onLanguageChange("EN")}
-              className={`rounded px-2 py-1 transition-colors ${
+              className={`rounded px-2 py-0.5 transition-colors ${
                 language === "EN"
-                  ? "bg-foreground text-background font-semibold"
+                  ? "bg-foreground text-background font-medium"
                   : "text-muted-foreground hover:text-foreground"
               }`}
               aria-pressed={language === "EN"}
@@ -60,9 +79,9 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
             <button
               type="button"
               onClick={() => onLanguageChange("VI")}
-              className={`rounded px-2 py-1 transition-colors ${
+              className={`rounded px-2 py-0.5 transition-colors ${
                 language === "VI"
-                  ? "bg-foreground text-background font-semibold"
+                  ? "bg-foreground text-background font-medium"
                   : "text-muted-foreground hover:text-foreground"
               }`}
               aria-pressed={language === "VI"}
@@ -82,4 +101,3 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
     </header>
   );
 }
-
