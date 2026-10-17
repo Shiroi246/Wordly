@@ -14,6 +14,7 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
 
   const isDictionaryActive = pathname === "/";
   const isMyWordsActive = pathname === "/my-words";
+  const isLearnActive = pathname === "/learn";
 
   return (
     <header className="sticky top-0 z-10 w-full border-b border-border bg-white">
@@ -48,12 +49,17 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
             >
               My Words
             </Link>
-            <span
-              className="py-4 font-medium text-muted-foreground/60 cursor-default select-none"
-              title="Learn will be available in a future phase"
+            <Link
+              href="/learn"
+              className={`py-4 -mb-[1px] transition-colors ${
+                isLearnActive
+                  ? "font-semibold text-foreground border-b-2 border-foreground"
+                  : "font-medium text-muted-foreground hover:text-foreground"
+              }`}
+              aria-current={isLearnActive ? "page" : undefined}
             >
               Learn
-            </span>
+            </Link>
           </nav>
         </div>
 

@@ -18,109 +18,167 @@ The user controls which vocabulary enters their learning system.
 
 Initial market: Vietnam.
 
-Wordly should not be built only for IELTS learners.
+Wordly should not be built only for IELTS learners. It supports differentiated learning paths:
 
-Initial learning paths may include:
+- **Beginner:**
+  - More Vietnamese explanations and bilingual support
+  - Simpler English definitions and explanations
+  - Concrete everyday examples and clear situational contexts
+  - Less early emphasis on complex nuance, formal register, or academic collocations
 
-- Beginner
-- IELTS
+- **IELTS / Advanced:**
+  - English-first learning experience
+  - Focus on academic vocabulary, formal register, and precision
+  - Strong emphasis on collocations, natural usage, and semantic nuance
 
-More paths may be added later.
-
-Do not force CEFR levels such as A1–C2 in V1.
+Do not force rigid CEFR levels (such as A1–C2) in V1. Additional learning paths may be added later.
 
 ---
 
 ## Core Product Structure
 
-V1 contains:
+Wordly is structured around four primary areas:
 
-1. Dictionary
-2. My Words
-3. Learn
-4. Authentication / guest saving
+1. **Dictionary**  
+   *Purpose:* Fast search, understanding, and exploration of vocabulary.
+2. **My Words**  
+   *Purpose:* Personal vocabulary library and organization.
+3. **Learn**  
+   *Purpose:* Create initial understanding and memory for newly saved meanings.
+4. **Review**  
+   *Purpose:* Return to vocabulary after time has passed to test retention through delayed retrieval.
 
-Writing is NOT part of V1.
+**Practice** is an internal learning activity/mode that builds evidence across saved meanings; it is NOT a fifth primary navigation item.
 
-Do not display unfinished Writing features or "Coming Soon" links.
+**Writing** is strictly NOT part of V1. Do not display unfinished Writing features or "Coming Soon" links.
+
+---
+
+## Core Loop
+
+Dictionary
+→ save exact meaning
+→ My Words
+→ Learn
+→ Practice
+→ time passes
+→ Review
+→ updated learning evidence
 
 ---
 
 ## Dictionary-first Model
 
-Dictionary is the main entry point.
+Dictionary is the primary entry point.
 
 Typical flow:
 
-Search / Explore
-→ View a word
-→ Understand its meanings
-→ User chooses a specific meaning
-→ Add that meaning to My Words
-→ Practice saved meanings later
+Search / Explore  
+→ View a word  
+→ Understand its meanings in context  
+→ Learner chooses a specific meaning  
+→ Add that exact meaning to My Words  
+→ Learn, practice, and review saved meanings over time  
 
-Never automatically add a displayed word to My Words.
+Never automatically add a displayed word to My Words. The learner must explicitly choose which specific meaning to save.
 
 ---
 
-## User Control
+## Sense-Level Vocabulary
 
 A user saves:
 
-word + part of speech + specific meaning
+word + part of speech + specific meaning (sense)
 
-NOT merely the word itself.
+Never save merely the word itself.
 
 Example:
 
-issue · noun
-= a problem or subject being discussed
+`issue` · noun = a problem or subject being discussed  
+and  
+`issue` · verb = to officially provide something  
 
-and
-
-issue · verb
-= to officially provide something
-
-are separate learning items.
+are completely separate learning items with distinct learning states, evidence profiles, and review schedules.
 
 ---
 
-## Language
+## Language Support (EN / VI)
 
-Provide an EN / VI toggle.
+The EN / VI toggle provides bilingual learning support, NOT a full interface translation.
 
-The user decides whether Vietnamese support is visible.
-
-Do not automatically determine language support from the learner's level.
+- **Reload Behavior:** EN is the default after a full browser page load or hard reload.
+- **Client Route Persistence:** When the learner switches to VI, client-side navigation between primary areas (Dictionary, My Words, Learn, Review) preserves VI.
+- **No Durable Storage:** Do not persist language selection in `localStorage` across hard reloads for now.
+- **Bilingual Display:** In VI mode, English remains visible and primary; Vietnamese support appears underneath the English content.
+- **Content Priority:** Prioritize Vietnamese support for core learning content:
+  - Definitions
+  - Contextual examples
+  - Alternative teaching explanations
+  - Nuance and feedback guidance
+  - Complex learning instructions
+- **UI Chrome:** Simple UI controls and navigation elements (e.g., *Continue*, *Exit session*, progress numbers, nav links) do not require Vietnamese translation.
 
 ---
 
 ## Guest Users
 
-Visitors can use the dictionary without an account.
+Visitors can explore the dictionary and save vocabulary without an account.
 
-Guest learners can save approximately 5–10 meanings locally before Wordly encourages account creation.
+- **Local Storage:** Guest learners can save approximately 5–10 meanings locally before Wordly encourages account creation.
+- **Sign-in Prompt:** The prompt explains:
+  > **"Keep your words"**  
+  > Sign in to keep your saved words and access them on other devices.
+- **Data Warning:** Words saved without an account are stored only on this device and may be lost if browser data is cleared.
+- Do not immediately block or interrupt the learner aggressively.
 
-The login prompt should explain:
+---
 
-"Keep your words"
+## AI vs. Deterministic Architecture
 
-Sign in to keep your saved words and access them on other devices.
+Wordly uses AI purposefully where subjective judgment or adaptive generation adds genuine value, avoiding unnecessary AI calls for routine operations.
 
-Warning:
+- **Deterministic Systems Handle:**
+  - Storing and retrieving saved vocabulary
+  - Folder creation, assignment, and management
+  - Word selection and multi-item bulk actions
+  - Client-side navigation and route state
+  - Status updates and review scheduling timestamps
+  - Scoring, metrics, and progress calculations
+  - Fixed test questions and distractor shuffling
 
-Words saved without an account are stored only on this device and may be lost if browser data is cleared.
+- **AI Systems Handle:**
+  - Generating alternative teaching analogies and simplified explanations
+  - Evaluating free-form explanations in the learner's own words
+  - Evaluating original learner sentences across multiple linguistic dimensions
+  - Nuanced comparison of easily confused words or near-synonyms
+  - Context question generation and plausibility validation
+  - Recognizing valid alternative phrasing and dialect variations
+  - Long-term learner profile synthesis
 
-Do not block the user immediately.
+---
+
+## Learner Profile
+
+Over time, Wordly synthesizes a comprehensive learner profile from cumulative interaction signals:
+- Search patterns (weak signal)
+- Viewed dictionary senses (interest)
+- Saved meanings (explicit learning intent)
+- Learn activity and completion patterns
+- Practice performance and error distributions
+- Delayed retrieval accuracy in Review
+- Active, independent sentence production
+- Topics, tags, and register engagement
+- Approximate difficulty fit
+
+Proficiency is never inferred from an isolated interaction. Saved words show intent; active explanation, production, and successful delayed retrieval provide durable evidence of mastery.
 
 ---
 
 ## Product Principles
 
-- User choice over forced learning paths.
-- Active vocabulary over definition memorization.
-- AI should help users think, not do the work for them.
-- Clear and calm feedback.
-- Do not use judgmental language.
-- Keep the product focused and simple.
-- Do not add features without a clear learning purpose.
+- **Content First, Controls Second, Metadata Last:** Prioritize what the learner came to read and learn.
+- **User Choice Over Forced Paths:** The learner controls their vocabulary and pace.
+- **Active Vocabulary Over Passive Recognition:** Deep comprehension and natural production over rote memorization.
+- **AI to Stimulate Thinking:** AI assists and guides; it does not replace learner effort.
+- **Calm, Constructive Feedback:** Never use judgmental or disparaging language.
+- **Simplicity and Purpose:** Keep interactions lightweight; do not add features without a clear learning purpose.
