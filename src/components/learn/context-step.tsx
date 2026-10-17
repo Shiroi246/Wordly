@@ -21,7 +21,7 @@ export function ContextStep({
       {/* Step Header */}
       <div>
         <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Step 3 of 4 · Context
+          Context
         </span>
         <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground mt-1">
           {item.word}{" "}
@@ -38,7 +38,7 @@ export function ContextStep({
       <div className="rounded-lg border border-border bg-white p-5 space-y-4">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block mb-2">
-            Example Context
+            Example
           </span>
           <p className="text-base sm:text-lg text-foreground font-medium leading-relaxed italic">
             &ldquo;{support.contextSentence}&rdquo;
@@ -71,4 +71,3 @@ export function ContextStep({
     </div>
   );
 }
-

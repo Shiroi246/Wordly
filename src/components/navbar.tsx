@@ -18,15 +18,28 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-10 w-full border-b border-border bg-white">
-      <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4 sm:px-6">
-        <div className="flex items-center gap-6 sm:gap-8">
+      <div className="mx-auto flex max-w-4xl flex-col gap-2 px-4 py-2 sm:h-14 sm:flex-row sm:items-center sm:justify-between sm:gap-0 sm:py-0 sm:px-6">
+        <div className="flex items-center justify-between">
           <Link
             href="/"
             className="text-xl font-semibold tracking-tight text-foreground"
           >
             Wordly
           </Link>
-          <nav className="flex items-center gap-4 sm:gap-6 text-sm" aria-label="Main Navigation">
+          <div className="flex items-center gap-2 sm:hidden">
+            <LanguageToggle
+              language={language}
+              onLanguageChange={onLanguageChange}
+            />
+            <SignInButton />
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between sm:gap-8">
+          <nav
+            className="flex items-center gap-4 text-sm sm:gap-6"
+            aria-label="Main Navigation"
+          >
             <Link
               href="/"
               className={`py-4 -mb-[1px] transition-colors ${
@@ -63,47 +76,54 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
           </nav>
         </div>
 
-        <div className="flex items-center gap-3 sm:gap-4">
-          {/* Simple, lightweight EN / VI control */}
-          <div
-            className="inline-flex items-center rounded border border-border/80 p-0.5 text-xs"
-            role="group"
-            aria-label="Language selection"
-          >
-            <button
-              type="button"
-              onClick={() => onLanguageChange("EN")}
-              className={`rounded px-2 py-0.5 transition-colors ${
-                language === "EN"
-                  ? "bg-foreground text-background font-medium"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-              aria-pressed={language === "EN"}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => onLanguageChange("VI")}
-              className={`rounded px-2 py-0.5 transition-colors ${
-                language === "VI"
-                  ? "bg-foreground text-background font-medium"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-              aria-pressed={language === "VI"}
-            >
-              VI
-            </button>
-          </div>
-
-          <button
-            type="button"
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors px-2 py-1"
-          >
-            Sign in
-          </button>
+        <div className="hidden items-center gap-3 sm:flex sm:gap-4">
+          <LanguageToggle
+            language={language}
+            onLanguageChange={onLanguageChange}
+          />
+          <SignInButton />
         </div>
       </div>
     </header>
+  );
+}
+
+function LanguageToggle({
+  language,
+  onLanguageChange,
+}: NavbarProps) {
+  return (
+    <div
+      className="inline-flex items-center rounded border border-border/80 p-0.5 text-xs"
+      role="group"
+      aria-label="Language selection"
+    >
+      {(["EN", "VI"] as const).map((option) => (
+        <button
+          key={option}
+          type="button"
+          onClick={() => onLanguageChange(option)}
+          className={`rounded px-2 py-0.5 transition-colors ${
+            language === option
+              ? "bg-foreground text-background font-medium"
+              : "text-muted-foreground hover:text-foreground"
+          }`}
+          aria-pressed={language === option}
+        >
+          {option}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function SignInButton() {
+  return (
+    <button
+      type="button"
+      className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors px-2 py-1"
+    >
+      Sign in
+    </button>
   );
 }

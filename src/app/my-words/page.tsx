@@ -1,14 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { Trash2, ArrowLeft } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { useSavedWords } from "@/lib/guest-storage";
-import { LanguageMode } from "@/types/dictionary";
+import { useLanguage } from "@/components/language-provider";
 
 export default function MyWordsPage() {
-  const [language, setLanguage] = useState<LanguageMode>("EN");
+  const { language, setLanguage } = useLanguage();
   const { savedWords, removeWord, count } = useSavedWords();
 
   return (
@@ -68,7 +67,15 @@ export default function MyWordsPage() {
                     <div className="space-y-0.5">
                       <div className="flex items-baseline gap-2">
                         <h2 className="text-lg font-semibold text-foreground">
-                          {item.word}
+                          <Link
+                            href={{
+                              pathname: "/",
+                              query: { word: item.word, meaning: item.id },
+                            }}
+                            className="underline decoration-border underline-offset-4 hover:decoration-current focus-visible:decoration-current focus-visible:outline-none"
+                          >
+                            {item.word}
+                          </Link>
                         </h2>
                         <span className="text-xs text-muted-foreground italic">
                           · {item.partOfSpeech}

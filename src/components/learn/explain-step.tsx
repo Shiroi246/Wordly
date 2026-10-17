@@ -49,7 +49,7 @@ export function ExplainStep({
       {/* Step Header */}
       <div>
         <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Step 2 of 4 · Explain
+          Explain
         </span>
         <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground mt-1">
           {item.word}{" "}
@@ -58,7 +58,7 @@ export function ExplainStep({
           </span>
         </h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Target meaning: <span className="text-foreground">{item.definition}</span>
+          Meaning: <span className="text-foreground">{item.definition}</span>
         </p>
       </div>
 
@@ -112,7 +112,7 @@ export function ExplainStep({
         <div className="rounded-lg border border-border bg-muted/30 p-5 space-y-3">
           <div className="flex items-center gap-1.5 text-foreground font-medium text-sm">
             <HelpCircle className="h-4 w-4 text-muted-foreground" />
-            <span>Alternative Explanation</span>
+            <span>Another way to think about it</span>
           </div>
           <p className="text-sm text-foreground/90 leading-relaxed">
             {support.alternativeExplanation}
@@ -138,4 +138,3 @@ export function ExplainStep({
     </div>
   );
 }
-

@@ -9,14 +9,15 @@ import { ExplainStep } from "@/components/learn/explain-step";
 import { ContextStep } from "@/components/learn/context-step";
 import { TryItStep } from "@/components/learn/try-it-step";
 import { useSavedWords } from "@/lib/guest-storage";
-import { SavedWordItem, LanguageMode, LearnAttempt } from "@/types/dictionary";
+import { SavedWordItem, LearnAttempt } from "@/types/dictionary";
 import { getMeaningSupport } from "@/data/mock-support";
+import { useLanguage } from "@/components/language-provider";
 
 type SessionState = "hub" | "active" | "complete";
 type LearnPhase = "understand" | "explain" | "context" | "try_it";
 
 export default function LearnPage() {
-  const [language, setLanguage] = useState<LanguageMode>("EN");
+  const { language, setLanguage } = useLanguage();
   const { savedWords, updateWordStatus } = useSavedWords();
 
   // Session state
@@ -30,10 +31,6 @@ export default function LearnPage() {
   // Filter unlearned new meanings
   const newMeanings = useMemo(() => {
     return savedWords.filter((w) => !w.status || w.status === "NEW");
-  }, [savedWords]);
-
-  const learningMeanings = useMemo(() => {
-    return savedWords.filter((w) => w.status === "LEARNING");
   }, [savedWords]);
 
   // Start learning session
@@ -124,7 +121,7 @@ export default function LearnPage() {
               item={currentItem}
               support={support}
               language={language}
-              onUnderstand={() => setCurrentPhase("explain")}
+              onContinue={() => setCurrentPhase("explain")}
             />
           )}
 
@@ -176,34 +173,25 @@ export default function LearnPage() {
 
         <main className="flex-1 mx-auto w-full max-w-2xl px-4 sm:px-6 py-10 sm:py-16 space-y-8">
           <div className="space-y-2 border-b border-border pb-6">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Session Finished
-            </span>
             <h1 className="text-3xl font-semibold tracking-tight text-foreground">
-              Learning complete
+              Practice complete
             </h1>
             <p className="text-sm text-muted-foreground">
-              {completedItems.length}{" "}
-              {completedItems.length === 1 ? "meaning" : "meanings"} completed initial learning.
+              You practiced {completedItems.length}{" "}
+              {completedItems.length === 1 ? "meaning" : "meanings"} with support.
             </p>
           </div>
 
           {/* List of learned items with status changes */}
-          <section aria-label="Learned meanings" className="divide-y divide-border/70">
+          <section aria-label="Meanings in this practice session" className="divide-y divide-border/70">
             {completedItems.map((item) => (
-              <div key={item.id} className="py-4 flex items-start justify-between gap-4 first:pt-0 last:pb-0">
+              <div key={item.id} className="py-4 first:pt-0 last:pb-0">
                 <div className="space-y-0.5">
                   <div className="flex items-baseline gap-2">
                     <span className="font-semibold text-foreground">{item.word}</span>
                     <span className="text-xs text-muted-foreground italic">· {item.partOfSpeech}</span>
                   </div>
                   <p className="text-sm text-muted-foreground line-clamp-1">{item.definition}</p>
-                </div>
-
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-xs font-medium text-foreground bg-muted/30 shrink-0">
-                  <span className="text-muted-foreground">NEW</span>
-                  <span aria-hidden="true">→</span>
-                  <span className="font-semibold text-foreground">LEARNING</span>
                 </div>
               </div>
             ))}
@@ -267,15 +255,15 @@ export default function LearnPage() {
           </p>
         </header>
 
-        {/* SECTION 1: NEW WORDS (FUNCTIONAL) */}
+        {/* SECTION 1: READY TO LEARN */}
         <section aria-labelledby="new-words-heading" className="space-y-4">
           <div className="flex items-baseline justify-between gap-2">
             <div>
               <h2 id="new-words-heading" className="text-lg font-semibold text-foreground">
-                New words
+                Ready to learn
               </h2>
               <p className="text-xs sm:text-sm text-muted-foreground">
-                Meanings saved to My Words that have not yet been learned.
+                Saved meanings you haven&apos;t started learning yet.
               </p>
             </div>
 
@@ -308,7 +296,7 @@ export default function LearnPage() {
             /* All saved words have completed initial learn */
             <div className="rounded-lg border border-border p-6 text-center space-y-2">
               <p className="text-sm font-medium text-foreground">
-                All saved meanings have completed initial learning.
+                You&apos;ve started Learn for all your saved meanings.
               </p>
               <p className="text-xs text-muted-foreground">
                 Practice and Review modules will be available in future phases to strengthen recall and retention.
@@ -340,9 +328,6 @@ export default function LearnPage() {
                       </span>
                       <span className="text-xs text-muted-foreground italic">
                         · {item.partOfSpeech}
-                      </span>
-                      <span className="ml-auto inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-medium border border-border bg-muted/40 text-muted-foreground">
-                        NEW
                       </span>
                     </div>
                     <p className="text-xs sm:text-sm text-foreground/90 line-clamp-2 leading-relaxed">
@@ -408,30 +393,7 @@ export default function LearnPage() {
           </p>
         </section>
 
-        {/* IN-PROGRESS SUMMARY (IF WORDS ARE IN LEARNING STATUS) */}
-        {learningMeanings.length > 0 && (
-          <section aria-label="Meanings currently being learned" className="pt-6 border-t border-border space-y-3">
-            <div className="flex items-baseline justify-between text-xs text-muted-foreground">
-              <span className="font-medium uppercase tracking-wider">
-                Currently Learning ({learningMeanings.length})
-              </span>
-              <span>Ready for future practice</span>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {learningMeanings.map((item) => (
-                <span
-                  key={item.id}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-2.5 py-1 text-xs text-foreground"
-                >
-                  <span className="font-medium">{item.word}</span>
-                  <span className="text-muted-foreground italic text-[11px]">· {item.partOfSpeech}</span>
-                </span>
-              ))}
-            </div>
-          </section>
-        )}
       </main>
     </div>
   );
 }
-

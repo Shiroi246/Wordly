@@ -2,14 +2,21 @@
 
 import { useState } from "react";
 import { Volume2 } from "lucide-react";
+import { MeaningTag } from "./meaning-tag";
 
 interface WordHeaderProps {
   word: string;
   ipa: string;
   partOfSpeech: string;
+  tags?: string[];
 }
 
-export function WordHeader({ word, ipa, partOfSpeech }: WordHeaderProps) {
+export function WordHeader({
+  word,
+  ipa,
+  partOfSpeech,
+  tags = [],
+}: WordHeaderProps) {
   const [audioNotice, setAudioNotice] = useState<string | null>(null);
 
   const handleSpeakerClick = () => {
@@ -42,6 +49,16 @@ export function WordHeader({ word, ipa, partOfSpeech }: WordHeaderProps) {
         <span aria-hidden="true">·</span>
         <span className="italic">{partOfSpeech}</span>
       </div>
+
+      {tags.length > 0 && (
+        <ul aria-label="Word tags" className="flex flex-wrap gap-1.5 pt-1">
+          {tags.map((tag) => (
+            <li key={tag}>
+              <MeaningTag label={tag} />
+            </li>
+          ))}
+        </ul>
+      )}
 
       {audioNotice && (
         <p className="text-xs text-muted-foreground pt-1" role="status">

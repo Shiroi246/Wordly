@@ -50,7 +50,7 @@ export function TryItStep({
       {/* Step Header */}
       <div>
         <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Step 4 of 4 · Try it
+          Use it
         </span>
         <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground mt-1">
           {item.word}{" "}
@@ -59,7 +59,7 @@ export function TryItStep({
           </span>
         </h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Target meaning: <span className="text-foreground">{item.definition}</span>
+          Meaning: <span className="text-foreground">{item.definition}</span>
         </p>
       </div>
 
@@ -137,4 +137,3 @@ export function TryItStep({
     </div>
   );
 }
-
