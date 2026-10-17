@@ -2,11 +2,11 @@
 
 ## Purpose
 
-My Words is the learner's personal vocabulary library and organization center.
+My Words is the learner's personal library of saved vocabulary meanings.
 
 - Contains only vocabulary meanings the learner explicitly chose to save.
 - Wordly never automatically populates My Words from search queries or viewed entries.
-- Designed to remain clean, fast, and effortless whether a learner has 10, 100, or 500+ saved items.
+- Keep the library clean and scannable as it grows.
 - Avoids dashboard noise, vanity analytics, or distracting gamification widgets.
 
 ---
@@ -19,39 +19,40 @@ A saved item represents an exact, disambiguated meaning:
 
 Never save merely the headword.
 
-Each item possesses a stable unique identifier and stores:
+Conceptually, each saved item needs a stable identity and enough information to preserve the selected sense. A minimal record includes:
 - `id`: Stable unique identifier
 - `word`: English headword
 - `partOfSpeech`: Grammatical category (noun, verb, adjective, etc.)
 - `meaning`: English definition of that exact sense
 - `vietnameseDefinition`: Vietnamese explanation when available
 - `dateAdded`: Timestamp when the meaning was saved
-- `folderIds`: Array of associated folder IDs (many-to-many relationship)
-- `learningState`: Internal evidence and retention metadata
+
+Additional learning evidence or organization metadata may be added when supported by product needs; these fields do not prescribe an MVP implementation schema.
 
 **Example:**
 - `issue` · noun = a problem or topic being discussed
 - `issue` · verb = to officially make something available
 
-These represent two independent records with separate learning evidence and review schedules.
+These are separate saved items. Any future learning or review state must distinguish the specific senses.
 
 ---
 
-## Folders
+## Folders — Future / Optional
 
-Wordly organizes vocabulary using **Folders** (not "Lists" or "Files").
+Search, folders, and other organization features are not required for MVP. If folders are introduced later, Wordly may use folders rather than "Lists" or "Files".
 
 - **Folder Concepts:**
   - Topic-based (e.g., `Economics`, `Environment`, `Psychology`)
   - Goal-based (e.g., `IELTS Writing Task 2`, `Colloquial Expressions`)
   - Time-based (e.g., `Midterm Prep`, `Week 4`)
 - **Relationship:** Many-to-many. A single saved meaning can belong to multiple folders simultaneously without duplicating the underlying vocabulary record.
-- **Placement:** Folder controls are placed near the top of My Words:
+- **Possible placement:** Folder controls may be placed near the top of My Words:
   - `All Words`
   - `Folders` list / selector
   - `+ New folder`
-- **Rule:** Never bury folder management controls at the bottom of a long list of words.
-- **Learning Integration:** Folders can serve as filtered sources to launch focused Learn or Practice sessions.
+- **Possible learning integration:** Folders may serve as filtered sources for focused Learn or Practice sessions.
+
+These folder concepts and relationships are future design ideas, not MVP data-model or UI requirements.
 
 ---
 
@@ -59,26 +60,25 @@ Wordly organizes vocabulary using **Folders** (not "Lists" or "Files").
 
 Rows prioritize fast scanning and direct, one-click actions:
 
-- **Standard Checkbox:** Toggles item selection for bulk operations.
+- **Direct headword action:** Clicking the saved headword opens that word/meaning in Dictionary. Do not hide this common action inside a three-dot menu.
 - **Optional Unlearned Marker (`★`):** A subtle design hypothesis for marking items that have never entered Learn (see below).
-- **Clickable Headword:** Clicking the word (e.g., `substantial`) immediately opens the Dictionary on that word and highlights the saved sense.
-  - **Rule:** Never require a nested menu or extra click (`••• → View in Dictionary`) when clicking the word can accomplish it directly.
 - **Part of Speech:** Clearly labeled alongside the headword (e.g., `substantial · adjective`).
 - **Sense Definition:** Concise English definition (with Vietnamese support when VI mode is active).
-- **Secondary Actions:** Direct `Remove` action.
+- **Secondary actions:** Actions such as Remove are less frequent; they may be placed in an overflow menu rather than competing with the headword.
 
 ---
 
 ## Bulk Selection
 
-Standard checkboxes provide efficient multi-item management:
+Bulk selection is not required for MVP. If My Words supports bulk selection, use familiar checkboxes/tick selection. Do not use multi-state circles or a custom status control for selection.
 
-- Checking items reveals a floating or top contextual action bar:
-  - `3 selected`
-  - `Learn` (starts a session with selected words)
-  - `Add to folder` (assigns selected items to a target folder)
-  - `Remove` (deletes selected items after confirmation)
-- Operates reliably whether managing 5 words or 50 words at once.
+Possible future bulk actions may include:
+- `3 selected`
+- `Learn` (starts a session with selected meanings)
+- `Add to folder` (assigns selected items to a target folder)
+- `Remove` (deletes selected items after confirmation)
+
+These actions and toolbar placement are optional future behavior, not MVP requirements.
 
 ---
 
@@ -92,28 +92,28 @@ Avoid making vocabulary lists visually heavy or intimidating:
   - A simple star (`★`) may be explored as a quiet marker for newly saved items that have not yet been learned.
   - Because stars frequently imply "Favorite" in other web apps, the architecture must not depend on this symbol.
   - Treat it as an interface hypothesis to be validated through usability testing.
-- **Internal Status Storage:** Detailed retention state and learning evidence are preserved internally and surfaced in item details or active learning sessions, not as visual clutter on every row.
+- **Internal Status Storage:** If detailed retention state and learning evidence are introduced, keep them from becoming visual clutter on every row.
 
 ---
 
 ## Guest Storage
 
-Visitors can save vocabulary locally in the browser before creating an account.
+Guests should be able to save meanings locally before creating an account. Exact capacity and prompt behavior are future decisions, not MVP acceptance criteria.
 
-- **Capacity:** Supports local guest storage of approximately 5–10 saved meanings.
-- **Sign-in Prompt:** Triggers after approximately 5 saved items, offering:
+- **Possible capacity:** Roughly 5–10 saved meanings may be supported before login is encouraged.
+- **Possible sign-in prompt:** A future prompt may use copy such as:
   > **"Keep your words"**  
   > Sign in to keep your saved words and access them on other devices.
 - **Persistence Warning:** Clear notification that guest words are stored locally on the current device and browser, and may be lost if browser cache or data is cleared.
-- **Restraint:** If dismissed, allow a quiet reminder around 10 saved items. Never interrupt the learner repeatedly.
+- **Restraint:** Do not force login immediately or interrupt the learner repeatedly. Thresholds, exact copy, and reminder behavior remain open.
 
----
+## Account Storage & Security — Future / Optional
 
-## Account Storage & Security
-
-When cloud authentication and persistence are integrated:
+Authentication and cloud persistence are not current priorities. When they are considered later, possible requirements include:
 
 - **Infrastructure:** Supabase Auth and Supabase Database.
 - **Authentication Providers:** Google authentication, with email/password support where practical.
 - **Seamless Migration:** Local guest saved meanings automatically sync to the user's account upon their first sign-in.
-- **Security:** Strict Supabase Row Level Security (RLS) ensures that every learner has exclusive, private access to their own vocabulary, folders, and learning records.
+- **Security:** Protect each learner's vocabulary, folders, and learning records from access by other users.
+
+These are future infrastructure considerations, not MVP implementation requirements.

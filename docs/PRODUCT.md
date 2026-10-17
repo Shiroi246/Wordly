@@ -2,15 +2,13 @@
 
 ## Product
 
-Wordly is a dictionary-first English vocabulary learning platform.
+Wordly is a dictionary-first vocabulary-learning product built around understanding and actively using meanings, rather than memorizing word-definition pairs.
 
-The core goal is not simply to help users recognize definitions. Wordly helps users understand a word, choose the exact meaning they want to learn, explain that meaning in their own words, and use it correctly.
+The core loop is:
 
-Core principle:
+Discover/Search → Understand a meaning → Save that meaning → Learn/Practice → Reuse/Review
 
-Understand → Choose → Learn → Explain → Use → Remember
-
-The user controls which vocabulary enters their learning system.
+The user controls which specific meanings enter their learning system. Users can search and explore without being forced into a learning session.
 
 ---
 
@@ -18,52 +16,38 @@ The user controls which vocabulary enters their learning system.
 
 Initial market: Vietnam.
 
-Wordly should not be built only for IELTS learners. It supports differentiated learning paths:
+Do not build Wordly only for IELTS learners or force CEFR levels as the primary structure.
 
-- **Beginner:**
-  - More Vietnamese explanations and bilingual support
-  - Simpler English definitions and explanations
-  - Concrete everyday examples and clear situational contexts
-  - Less early emphasis on complex nuance, formal register, or academic collocations
-
-- **IELTS / Advanced:**
-  - English-first learning experience
-  - Focus on academic vocabulary, formal register, and precision
-  - Strong emphasis on collocations, natural usage, and semantic nuance
-
-Do not force rigid CEFR levels (such as A1–C2) in V1. Additional learning paths may be added later.
+Learners may eventually choose dimensions such as Beginner, IELTS, topic, or difficulty. These are future possibilities, not required MVP paths. Topic alone must not be treated as a measure of difficulty.
 
 ---
 
 ## Core Product Structure
 
-Wordly is structured around four primary areas:
+The current MVP centers on:
 
 1. **Dictionary**  
-   *Purpose:* Fast search, understanding, and exploration of vocabulary.
+   *Purpose:* Search, understanding, and exploration of vocabulary.
 2. **My Words**  
-   *Purpose:* Personal vocabulary library and organization.
+   *Purpose:* Personal library of meanings the learner explicitly saved.
 3. **Learn**  
-   *Purpose:* Create initial understanding and memory for newly saved meanings.
-4. **Review**  
-   *Purpose:* Return to vocabulary after time has passed to test retention through delayed retrieval.
+   *Purpose:* Help learners understand and actively use saved meanings.
 
-**Practice** is an internal learning activity/mode that builds evidence across saved meanings; it is NOT a fifth primary navigation item.
+Practice may be an activity within the learning experience. A dedicated Practice navigation area is not required for MVP.
 
-**Writing** is strictly NOT part of V1. Do not display unfinished Writing features or "Coming Soon" links.
+Writing explanations and example sentences as part of Learn/Use is valid and expected. A dedicated Writing product area, large writing workflow, and advanced AI writing assistant are deferred; they are not MVP requirements.
+
+Review and reuse remain part of the long-term learning loop. A dedicated `/review` route or primary navigation item is not required for MVP.
 
 ---
 
 ## Core Loop
 
-Dictionary
-→ save exact meaning
-→ My Words
-→ Learn
-→ Practice
-→ time passes
-→ Review
-→ updated learning evidence
+Discover/Search
+→ understand a meaning
+→ save that meaning
+→ Learn/Practice
+→ reuse/review over time
 
 ---
 
@@ -73,12 +57,11 @@ Dictionary is the primary entry point.
 
 Typical flow:
 
-Search / Explore  
-→ View a word  
-→ Understand its meanings in context  
-→ Learner chooses a specific meaning  
-→ Add that exact meaning to My Words  
-→ Learn, practice, and review saved meanings over time  
+Search / Explore
+→ View a word and its meanings in context
+→ Learner chooses a specific meaning
+→ Save that exact meaning to My Words
+→ Learn/use it, then return to reuse or review it over time
 
 Never automatically add a displayed word to My Words. The learner must explicitly choose which specific meaning to save.
 
@@ -98,7 +81,7 @@ Example:
 and  
 `issue` · verb = to officially provide something  
 
-are completely separate learning items with distinct learning states, evidence profiles, and review schedules.
+are completely separate saved learning items. Any learning state or future review evidence belongs to the specific meaning, not to the headword as a whole.
 
 ---
 
@@ -107,7 +90,7 @@ are completely separate learning items with distinct learning states, evidence p
 The EN / VI toggle provides bilingual learning support, NOT a full interface translation.
 
 - **Reload Behavior:** EN is the default after a full browser page load or hard reload.
-- **Client Route Persistence:** When the learner switches to VI, client-side navigation between primary areas (Dictionary, My Words, Learn, Review) preserves VI.
+- **Client Route Persistence:** When the learner switches to VI, client-side navigation between Wordly routes preserves VI during that client session.
 - **No Durable Storage:** Do not persist language selection in `localStorage` across hard reloads for now.
 - **Bilingual Display:** In VI mode, English remains visible and primary; Vietnamese support appears underneath the English content.
 - **Content Priority:** Prioritize Vietnamese support for core learning content:
@@ -122,22 +105,25 @@ The EN / VI toggle provides bilingual learning support, NOT a full interface tra
 
 ## Guest Users
 
-Visitors can explore the dictionary and save vocabulary without an account.
+Visitors should receive useful value before being asked to create an account. Guests may save roughly 5–10 meanings locally; Wordly may warn that locally saved meanings can be lost and may later encourage login to protect progress. Exact thresholds, prompt copy, and reminder behavior are not fixed MVP requirements.
 
-- **Local Storage:** Guest learners can save approximately 5–10 meanings locally before Wordly encourages account creation.
-- **Sign-in Prompt:** The prompt explains:
-  > **"Keep your words"**  
-  > Sign in to keep your saved words and access them on other devices.
-- **Data Warning:** Words saved without an account are stored only on this device and may be lost if browser data is cleared.
-- Do not immediately block or interrupt the learner aggressively.
+Do not force login immediately or interrupt the learner aggressively.
+
+## MVP Scope and Priorities
+
+The MVP priority is a sound end-to-end vocabulary loop:
+
+Search a word → inspect multiple meanings → choose and save one meaning → see it in My Words → start Learn with even one saved meaning → understand, explain, and use it → receive useful feedback as that capability becomes available → finish a short session → return later to continue learning or review.
+
+Mock data is acceptable while validating the interaction model. Production dictionary APIs, authentication, database infrastructure, and advanced AI personalization are not prerequisites for validating the core experience.
 
 ---
 
 ## AI vs. Deterministic Architecture
 
-Wordly uses AI purposefully where subjective judgment or adaptive generation adds genuine value, avoiding unnecessary AI calls for routine operations.
+Future architecture may use deterministic systems for routine operations and AI where subjective judgment or adaptive generation adds value. This is a direction, not a requirement to build AI or infrastructure before the MVP core loop works.
 
-- **Deterministic Systems Handle:**
+- **Deterministic systems may handle:**
   - Storing and retrieving saved vocabulary
   - Folder creation, assignment, and management
   - Word selection and multi-item bulk actions
@@ -146,7 +132,7 @@ Wordly uses AI purposefully where subjective judgment or adaptive generation add
   - Scoring, metrics, and progress calculations
   - Fixed test questions and distractor shuffling
 
-- **AI Systems Handle:**
+- **AI may eventually help with:**
   - Generating alternative teaching analogies and simplified explanations
   - Evaluating free-form explanations in the learner's own words
   - Evaluating original learner sentences across multiple linguistic dimensions
@@ -159,7 +145,7 @@ Wordly uses AI purposefully where subjective judgment or adaptive generation add
 
 ## Learner Profile
 
-Over time, Wordly synthesizes a comprehensive learner profile from cumulative interaction signals:
+Future personalization may use accumulated signals such as:
 - Search patterns (weak signal)
 - Viewed dictionary senses (interest)
 - Saved meanings (explicit learning intent)
@@ -170,7 +156,7 @@ Over time, Wordly synthesizes a comprehensive learner profile from cumulative in
 - Topics, tags, and register engagement
 - Approximate difficulty fit
 
-Proficiency is never inferred from an isolated interaction. Saved words show intent; active explanation, production, and successful delayed retrieval provide durable evidence of mastery.
+These signals may help estimate interests, approximate difficulty fit, and passive versus active vocabulary patterns. Do not treat one action as proof of proficiency, interest, or mastery. Personalization should emerge from accumulated evidence and must not introduce premature architecture complexity.
 
 ---
 
@@ -178,7 +164,14 @@ Proficiency is never inferred from an isolated interaction. Saved words show int
 
 - **Content First, Controls Second, Metadata Last:** Prioritize what the learner came to read and learn.
 - **User Choice Over Forced Paths:** The learner controls their vocabulary and pace.
-- **Active Vocabulary Over Passive Recognition:** Deep comprehension and natural production over rote memorization.
-- **AI to Stimulate Thinking:** AI assists and guides; it does not replace learner effort.
+- **Active Vocabulary Over Passive Recognition:** Support comprehension and natural production, not only recognition.
+- **AI to Stimulate Thinking:** When introduced, AI should assist and guide rather than replace learner effort.
 - **Calm, Constructive Feedback:** Never use judgmental or disparaging language.
 - **Simplicity and Purpose:** Keep interactions lightweight; do not add features without a clear learning purpose.
+
+## Documentation Authority
+
+- `PRODUCT.md` is authoritative for product intent, MVP priorities, and current versus future scope.
+- `DICTIONARY.md`, `MY_WORDS.md`, and `LEARNING.md` are authoritative for feature-specific behavior within the scope set by this document. They should label undecided or future behavior as optional rather than making it an MVP requirement.
+- `DESIGN.md` is authoritative for visual and interaction principles only. It must not silently introduce product areas, routes, data models, or feature requirements.
+- When documents conflict, this document governs product scope; feature documents govern details within that scope; design guidance governs presentation and interaction.

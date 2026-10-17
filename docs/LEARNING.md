@@ -2,68 +2,44 @@
 
 ## Core Model
 
-Wordly separates three distinct, interconnected learning activities:
+Wordly's learning direction is to help learners understand and actively use saved meanings, then return to them over time:
 
-1. **LEARN**  
-   *Purpose:* Acquire and understand a newly saved meaning.
-2. **PRACTICE**  
-   *Purpose:* Build evidence that the learner can recognize, recall, understand, and naturally use saved meanings.
-3. **REVIEW**  
-   *Purpose:* Return to vocabulary after time has passed to test retention through delayed retrieval and schedule future reviews.
+Meaning understanding
+→ context/collocation
+→ explain in the learner's own words
+→ use
+→ later review
 
-These are progressive, connected stages, not isolated or competing features.
+This is a conceptual progression, not a mandatory five-screen flow. Different exercises may combine or reorder support when doing so improves learning. Learners work with saved meanings, not ambiguous headwords.
 
-**Core Principle:**
-> **Learn teaches. Practice builds evidence. Review tests retention.**
-
-**Product Structure:**
-- **Learn (`/learn`)** and **Review (`/review`)** are primary product areas and dedicated navigation links.
-- **Practice** is an internal activity mode that builds evidence across saved meanings; it is NOT a separate top-level navigation item.
-- **Writing** is strictly NOT part of V1.
+Review and reuse are part of the long-term learning loop. A dedicated Review route or primary navigation item is not required for MVP. Writing explanations and original example sentences are valid and expected parts of Learn/Use. A dedicated Writing product area, large writing workflow, and advanced AI writing assistant are deferred, not required for MVP.
 
 ---
 
 ## Learn Experience
 
-Learn is designed for newly saved vocabulary meanings or meanings that have not yet been learned.
+Learn works with meanings the learner explicitly saved. The learner may start with only one saved meaning; do not impose a minimum saved-word count.
 
-- **Atmosphere:** An exploratory, quiet learning environment; Learn is never an exam or high-stakes quiz.
-- **Four-Stage Sequence:**
-  1. **UNDERSTAND**
-  2. **RECALL**
-  3. **REBUILD**
-  4. **USE**
+- **Atmosphere:** An exploratory, quiet learning environment; Learn is not an exam or high-stakes quiz.
 
----
+### Optional support pattern: Meaning and context
 
-### 1. Understand
+Meaning and context may be presented together when that helps create an initial mental anchor.
 
-Understand creates the initial mental anchor by presenting the core meaning in context on a single unified screen.
-
-- **Unified Presentation:** Combines:
-  - Headword
-  - Pronunciation audio button (when available)
-  - Fixed dictionary definition
-  - One clear, contextual example sentence
-- **No Fragmented Screens:** Do NOT force the definition and the example context onto separate screens when both serve the same initial teaching goal.
-- **Alternative Teaching Prompt:** If the learner needs additional clarification, provide a natural prompt:
+- **Possible presentation:** Combine the headword, pronunciation (when available), selected dictionary meaning, and a clear contextual example when that is useful; do not force them onto separate screens.
+- **Alternative teaching support:** When learners request clarification, a natural prompt may be:
   > **"Not clear yet?"**  
   > *(Do NOT use system-sounding phrases like "Help me understand".)*
-- **Adaptive Clarifications:** When requested, provide the single most suitable teaching angle:
-  - Simpler English explanation
-  - Concrete, real-world everyday situation
-  - Vietnamese explanation (when VI support is active)
-  - Nuanced comparison to a familiar concept
-  - Common, natural collocation
-- **Definition Stability:** The core dictionary definition remains the stable benchmark. Alternative explanations supplement understanding without modifying or overwriting the original sense.
+- **Possible clarification angles:** Simpler English, a concrete everyday situation, Vietnamese support when enabled, a comparison to a familiar concept, or a useful collocation.
+- **Definition stability:** Alternative explanations supplement the selected dictionary meaning; they do not overwrite it.
 
 ---
 
-### 2. Recall
+### Optional exercise idea: Recall
 
-Recall tests immediate memory retrieval without visual prompting.
+Recall can invite immediate retrieval without showing the definition.
 
-- **Mechanism:** The definition is hidden from view.
+- **Possible mechanism:** Hide the definition while asking what the meaning is.
 - **Prompt:**
   ```text
   substantial
@@ -72,14 +48,14 @@ Recall tests immediate memory retrieval without visual prompting.
   "I don't remember"
   ```
 - **Language Flexibility:** The learner may explain the meaning in their own words in English, or in Vietnamese when the objective is conceptual comprehension rather than English writing.
-- **Input Validation:** Whitespace-only input is treated as empty and cannot be submitted as an attempt.
-- **AI Evaluation:** Conceptual understanding is evaluated without requiring artificial exact-match phrasing. Do not fake AI evaluation.
+- **Input Validation:** When a response is requested, whitespace-only input is empty and cannot be submitted as an attempt.
+- **Evaluation:** If evaluation is not implemented, do not imply that a response was evaluated. Conceptual feedback should not require artificial exact-match phrasing.
 
 ---
 
-### 3. Rebuild
+### Optional exercise idea: Rebuild
 
-Rebuild tests reverse retrieval from concept to English form.
+Rebuild can prompt reverse retrieval from concept to English form.
 
 - **Mechanism:** The definition or context is shown; the target word is withheld.
 - **Prompt:**
@@ -92,9 +68,9 @@ Rebuild tests reverse retrieval from concept to English form.
 
 ---
 
-### 4. Use
+### Optional exercise idea: Use
 
-Use challenges the learner to generate an original sentence demonstrating natural application.
+Use may invite the learner to generate an original sentence showing the selected meaning in context.
 
 - **Prompt:**
   ```text
@@ -103,7 +79,7 @@ Use challenges the learner to generate an original sentence demonstrating natura
   "I need an example"
   ```
 - **Assisted Paths:** If the learner selects "I need an example", provide a fresh contextual model and encourage an original attempt.
-- **Multi-Dimensional Evaluation:** Evaluation assesses distinct dimensions:
+- **Possible feedback dimensions:** When feedback is available, it may consider:
   1. Meaning comprehension
   2. Vocabulary fit and register
   3. Naturalness
@@ -119,76 +95,67 @@ Every interaction must directly advance learning or navigation:
 
 - **No Reading Confirmations:** Never require clicking an *"I understand"* button merely to acknowledge that text was displayed.
 - **No Dead-End Intermediates:** Never show a blank screen stating *"Response recorded"* or requiring an unnecessary click to proceed.
-- **Single Progress Indicator:** Use one clear, unified progress indicator (e.g., `Word 1 of 3 · Understand`). Never duplicate progress with redundant secondary labels like `STEP 1 OF 4 · UNDERSTAND`.
+- **Progress:** If progress is shown, use one coherent indicator suited to the activity. Do not imply a fixed number of screens or duplicate progress labels.
 - **Learner Language:** Use natural, human headings:
   - `Meaning` (never `FIXED DICTIONARY MEANING`)
   - `Another way to think about it` (never `ADDITIONAL EXPLANATION`)
   - `What does it mean?`
   - `Use it`
 - **Exit Session Control:**
-  - Default: Quiet, neutral text button.
-  - Hover / Focus: Subtle, restrained red/destructive styling.
-  - Never make the Exit button permanently red.
+  - Keep exit messaging neutral by default; wording may adapt to context.
+  - Avoid making an exit control permanently alarming or destructive in appearance.
 
 ---
 
-## Learn Again & Revisit
+## Returning to Learn — Future / Optional
 
-Wordly supports iterative learning rather than single-pass completion:
+The product should allow learners to return to saved meanings rather than treating a first session as permanent completion. Specific state labels and hub organization are not required for MVP.
 
-- **Word State in Learn:**
+- **Possible meaning states:**
   - `NEW`: The learner has never initiated Learn for this saved meaning.
   - `LEARNING`: The learner has completed or started an initial Learn session.
-- **Learn Hub Organization:**
+- **Possible hub organization:**
   - **Ready to learn:** Senses marked `NEW`.
   - **In progress:** Senses marked `LEARNING`.
-- **Revisit:** Senses in progress prominently support **"Revisit"**. A learner is never forced into Practice or Review simply because they completed one initial Learn pass.
+- **Revisit:** A future interface may make it easy to revisit meanings. Do not force the learner into Practice or Review after one introductory session.
 
 ---
 
 ## Session Completion Philosophy
 
-Wordly strictly distinguishes completing session screens from mastering vocabulary:
+Distinguish finishing a short session from mastering a meaning:
 
-- **Neutral Terminology:** The end of a session displays:
-  > **"Session finished"**  
-  > *(Never display "Learning complete" or imply full mastery.)*
-- **Objective Summary:** Summarize what occurred accurately:
+- **Completion language:** Describe progress or practice accurately. Do not imply permanent mastery; exact wording may adapt to the interaction.
+- **Objective summary:** For example:
   - *"You explained the meaning and tried using it yourself."*
   - *"You worked through this meaning with support."*
-- **Status Progression:** The saved meaning moves from `NEW` to `LEARNING`. It does not become `STRONG` or `MASTERED` from an introductory session.
+- **Future state models:** A short introductory session must not by itself imply that a meaning is permanently mastered.
 
 ---
 
 ## One-Word Edge Case
 
-Learning must never be blocked by an arbitrary word count:
+Learning must not be blocked by an arbitrary minimum number of saved meanings:
 
-- **1 Word Saved:** Provide a short, focused single-word learning flow. Upon completion, optionally suggest exploring related vocabulary without forcing saves.
-- **2–4 Words Saved:** Provide a focused mini-session.
-- **5+ Words Saved:** Assemble a balanced session drawn from the learner's queue or active folder.
+- **1–2 meanings saved:** Allow a short, useful session. Afterward, Wordly may suggest adding meanings or exploring related vocabulary without requiring it.
+- Larger batches, queue selection, or folder-based sessions are future options, not MVP requirements.
 
----
+## Practice — Future / Optional
 
-## Practice
+Practice may later build evidence across saved meanings, strengthen recall, distinguish nuances, and support natural use. It is not a separate top-level navigation requirement.
 
-Practice is an internal evidence-building mode designed to strengthen recall, distinguish nuances, and verify natural usage across saved vocabulary.
-
-- **Pedagogical Phases:**
+- **Possible exercise types:**
   1. **Meaning / Recall**
   2. **Explain**
   3. **Context**
   4. **Collocation / Natural Use**
   5. **Independent Use**
   6. **Compare** *(when relevant)*
-- **Phase Interleaving:** Multiple saved words may be interleaved within the same phase. Sessions do not randomly scramble question types into a confusing mix.
-- **Selective Coverage:** Not every word must appear in every phase during every session; Practice adapts dynamically based on accumulated evidence.
+- Phase order, interleaving, and coverage are open design choices, not MVP requirements.
 
----
+## Context Quality — Future Exercise Guidance
 
-## Context Quality in Practice
-
-Context questions must provide sufficient linguistic context to clarify the intended meaning:
+If contextual exercises are introduced, provide enough context to clarify the intended meaning:
 
 - Distractors must be grammatically plausible so that part of speech alone cannot reveal the answer.
 - If multiple choices could be considered valid in everyday English:
@@ -198,9 +165,9 @@ Context questions must provide sufficient linguistic context to clarify the inte
 
 ---
 
-## Compare
+## Compare — Future / Optional
 
-Compare is an advanced activity introduced selectively:
+Comparison may be useful as an optional advanced activity:
 
 - Introduced when:
   - Two saved meanings share overlapping semantic territory (e.g., *substantial* vs. *significant*, *particular* vs. *specific*).
@@ -211,9 +178,9 @@ Compare is an advanced activity introduced selectively:
 
 ---
 
-## Review
+## Review — Future / Optional
 
-Review is a dedicated primary product area (`/review`) dedicated to delayed retrieval over time.
+Review and reuse are part of the long-term learning loop. A dedicated `/review` route or primary navigation item is not required for the current MVP.
 
 - **Delayed Retrieval:** Review tests whether knowledge has survived after time has passed. It is never an immediate re-run of Learn.
 - **Review Queues:**
@@ -229,9 +196,9 @@ Review is a dedicated primary product area (`/review`) dedicated to delayed retr
 
 ---
 
-## Spacing & Adaptive Scheduling
+## Spacing & Adaptive Scheduling — Future / Optional
 
-Wordly rejects rigid, one-size-fits-all intervals (e.g., strict 1 → 3 → 7 → 14 → 30 day formulas).
+If spaced review is developed later, avoid assuming that one fixed interval schedule fits every learner.
 
 - Each saved meaning maintains an independent `nextReviewAt` timestamp.
 - **Adaptive Signals:**
@@ -244,9 +211,9 @@ Wordly rejects rigid, one-size-fits-all intervals (e.g., strict 1 → 3 → 7 �
 
 ---
 
-## Internal Learning State & Status
+## Internal Learning State & Status — Future / Optional
 
-Detailed learning metrics are tracked internally, while user-facing states remain clean and simple.
+Detailed learning metrics and state labels are not required for MVP. If introduced later, keep internal evidence separate from clean, restrained user-facing presentation.
 
 - **User-Facing Conceptual Statuses:**
   - `NEW`: Saved, but Learn has not yet been initiated.
@@ -259,15 +226,15 @@ Detailed learning metrics are tracked internally, while user-facing states remai
 
 ---
 
-## AI vs. Deterministic Architecture
+## AI and Deterministic Work — Future / Optional
 
-- **Deterministic Systems Handle:**
+Future architecture may use deterministic systems for:
   - Storing and updating saved meanings and folders
   - Navigation, route transitions, and UI state
   - Review queue computation and `nextReviewAt` scheduling
   - Scoring, accuracy calculation, and progress tracking
   - Question template selection and distractor shuffling
-- **AI Systems Handle:**
+AI may eventually help with:
   - Generating alternative teaching analogies and simplified explanations
   - Evaluating free-form explanations in the learner's own words
   - Evaluating original sentences across multiple linguistic criteria
@@ -277,15 +244,15 @@ Detailed learning metrics are tracked internally, while user-facing states remai
 
 ---
 
-## Learner Profile
+## Learner Profile — Future / Optional
 
-The learner profile synthesizes evidence across activities to personalize future learning:
+Personalization may eventually use accumulated signals across activities:
 
 - **Signal Weighting:**
   - *Search queries:* Weak signal of interest.
   - *Saving a specific meaning:* Strong signal of learning intent.
   - *Recall, independent production, and delayed retrieval:* Strongest evidence of retention and mastery.
-- Insights inform vocabulary suggestions, review timing, and difficulty pacing.
+- Such signals may inform vocabulary suggestions, review timing, and difficulty pacing. These systems are not required before the core learning loop is validated.
 
 ---
 
@@ -293,4 +260,7 @@ The learner profile synthesizes evidence across activities to personalize future
 
 - Always calm, encouraging, and constructive.
 - **Never use judgmental or discouraging labels** (avoid phrases such as *"poor sentence"*, *"bad vocabulary"*, or *"incorrect learner"*).
-- State what was understood correctly, pinpoint the exact linguistic mismatch, and provide clear paths to retry.
+- Feedback may consider whether the intended meaning is understood, usage, naturalness, collocations, and grammar.
+- When feedback is available, explain what worked and what could improve; offer an alternative as an option and preserve learner agency.
+- Do not treat a minor grammar issue as proof that the vocabulary meaning was misunderstood. Do not imply that one answer permanently determines mastery.
+- Actual AI evaluation is not required to validate the MVP core loop. Mock examples or guidance must not be presented as evaluated feedback.

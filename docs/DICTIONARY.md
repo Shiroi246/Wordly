@@ -6,6 +6,8 @@ Dictionary is the center of Wordly.
 
 It should help learners understand how a word is actually used, not simply provide a translation.
 
+Dictionary search and exploration should not force the learner into a learning session.
+
 ---
 
 ## Search
@@ -27,6 +29,8 @@ Display:
 - IPA when available
 - part of speech
 
+Keep pronunciation simple: provide an audio control near the headword and IPA when available. Do not add US/UK pronunciation complexity unless it becomes useful later.
+
 Example:
 
 substantial [speaker]
@@ -39,31 +43,29 @@ adjective
 
 ## Meanings
 
-Each meaning is treated as a separate learning item.
+Each meaning is a separate potential learning item, and the learner chooses whether to save it.
 
 For every meaning, display when available:
 
 1. English definition
 2. Vietnamese explanation when VI is enabled
-3. usage/register labels
+3. relevant discovery tags or usage/register information
 4. example
 5. context explanation when useful
 6. collocations
-7. + Add
+7. an action to intentionally save this specific meaning
 
-Possible labels include:
+Discovery tags may include:
 
-- Common
 - IELTS
 - Academic
 - Formal
 - Informal
-- Less common
-- Rare
+- future topic or difficulty tags, if introduced
 
-Do not hide useful less-common meanings.
+Frequency headings such as **Common meaning** and **Less common meaning** describe meanings; they are not discovery tags and should not be treated as clickable tag filters.
 
-Clearly label them instead.
+Do not hide useful less-common meanings. Label them clearly when frequency information is available.
 
 ---
 
@@ -80,6 +82,8 @@ word
 + exact meaning/sense
 
 Do not save all meanings of the word at once.
+
+Saving must always be an explicit learner action. Saving one meaning does not save or mark other meanings of the same headword as learned.
 
 ---
 
@@ -142,11 +146,7 @@ predict ≈ say beforehand
 
 ## Adding Word Connections
 
-Each useful connected word may have its own:
-
-+ Add
-
-Saving a connected word must still save:
+When Wordly can present a specific meaning/sense for a related word, the learner may intentionally save that meaning. Saving must preserve:
 
 word
 + part of speech
@@ -154,46 +154,32 @@ word
 
 Never save an ambiguous word without identifying the intended meaning.
 
+Do not make every related word require or display an Add action when its meaning is not available.
+
 ---
 
 ## Synonyms
 
 Synonyms should appear near the bottom of the dictionary entry.
 
-Use the heading:
+Use the current UI label:
 
-Synonyms
+**Synonym**
 
-Do NOT use:
-
-Similar Words
-
-Synonyms should not imply that words are interchangeable in every context.
-
-Where useful, allow the learner to inspect the synonym's meaning before adding it.
+Do not imply that synonyms are interchangeable in every context. Where useful, allow the learner to inspect a synonym's meaning. Only offer a direct save action when Wordly can show a specific meaning/sense for the learner to choose; not every synonym needs an Add action.
 
 ---
 
-## Dictionary Data Quality
+## Data Quality and MVP
 
-Do not rely on generative AI alone as the source of dictionary facts.
+Do not rely on generative AI alone as the source of dictionary facts. AI must not invent dictionary senses.
 
-Use reliable dictionary/lexical data as the foundation.
+During MVP validation, mock dictionary data is acceptable. A production dictionary API is not required before the core interaction model is sound.
 
-AI may later help with:
+Future / Optional: AI may help with:
 
 - simpler explanations
 - Vietnamese support
 - context explanations
 - selecting the closest meaning
 - learning suggestions
-
-AI must not invent dictionary senses.
-
----
-
-## V1 Development
-
-During initial UI development, use mock dictionary data.
-
-Do not connect a production dictionary API until the interface and data structure are approved.

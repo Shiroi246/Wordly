@@ -26,27 +26,26 @@ Avoid making Wordly look like:
 
 ## Reading Surface & Palette
 
-Wordly adopts a softer, paper-like reading surface to minimize eye fatigue during extended study sessions.
+Wordly uses a clean, calm, white/light reading surface suited to extended study sessions.
 
-- **Background:** Warm or neutral off-white surface.
+- **Background:** White or neutral off-white surface.
 - **Primary Text:** Dark, near-black for high legibility without harsh high-contrast glare.
 - **Secondary Text:** Softer neutral gray for supporting text and context.
 - **Borders & Dividers:** Subtle, low-contrast neutral lines used sparingly.
 - **Restrained Differences:** Minimal layer separation; avoid heavy drop shadows or abrupt card elevations.
 
 **Constraints:**
-- Do NOT use harsh pure `#FFFFFF` background as a strict rule.
 - Do NOT make the background strongly yellow or sepia.
 - Do NOT use decorative gradients or patterned backgrounds.
 - Do NOT lower contrast to the point of hurting accessibility.
 
-**Appearance Mode Readiness:**
-Design tokens should cleanly support future appearance themes:
+**Future / Optional — Appearance Modes:**
+If appearance modes are explored later, design tokens may support:
 - `Light`
 - `Soft` (default comfortable reading surface)
 - `Dark`
 
-Do not implement user-facing Appearance settings in V1.
+User-facing appearance settings are not required for MVP.
 
 ---
 
@@ -109,8 +108,8 @@ Typography establishes primary structure. Avoid numerous subtle, arbitrary font 
 | Role | Size Range | Purpose |
 | :--- | :--- | :--- |
 | **Headword / Major Display** | 32–36px | Main dictionary entry word |
-| **Page Title** | 28–32px | Primary view titles (My Words, Learn, Review) |
-| **Major Section Heading** | 20–24px | Distinct page sections (Word Connections, Synonyms) |
+| **Page Title** | 28–32px | Primary view titles (My Words, Learn, or future views) |
+| **Major Section Heading** | 20–24px | Distinct page sections (Word Connections, Synonym) |
 | **Sense Heading** | 18–20px | Numbered sense headings (`1. Common meaning`, `2. Less common meaning`) |
 | **Primary Definition / Body** | 16–18px | English definitions, main instructional prompts |
 | **Supporting Body** | 14–16px | Contextual examples, Vietnamese support, explanations |
@@ -130,134 +129,95 @@ Motion must be minimal, functional, and non-distracting.
 
 ---
 
-## Primary Navigation
+## Navigation and Controls
 
-**Desktop Navigation Layout:**
+Use clear, familiar navigation and control patterns. This document does not define which product areas or routes must exist; refer to `PRODUCT.md` for product scope.
 
-`Wordly | Dictionary | My Words | Learn | Review | EN / VI | Sign In`
-
-- **Wordly:** Product brand identifier.
-- **Dictionary (`/`):** Primary search and exploration.
-- **My Words (`/my-words`):** Saved vocabulary library and folder organization.
-- **Learn (`/learn`):** Active acquisition and initial memory formation.
-- **Review (`/review`):** Delayed retrieval retention queue.
-- **EN / VI:** Bilingual support toggle.
-- **Sign In:** Account authentication entry point.
-
-**Rules:**
-- **Practice** is an internal activity/mode, NOT a top-level nav link.
-- **Writing** must NOT appear anywhere in V1 navigation.
+- Keep navigation visually distinct from page content without making it dominant.
+- Use recognizable controls and clear labels.
+- Do not add product areas, routes, or actions solely to satisfy a visual layout.
+- Writing explanations and sentences within vocabulary learning are compatible with this design. A separate Writing area is outside the current MVP scope.
 
 ---
 
 ## Bilingual Support Toggle (EN / VI)
 
-Positioned prominently in the main navigation.
+When present, the EN / VI control should be easy to find without competing with the learning content.
 
 - **EN Mode:** English definitions, examples, and prompts are primary.
 - **VI Mode:** Vietnamese support appears directly underneath corresponding English content. English remains visible.
-- **Behavior:**
-  - Fresh load / browser reload defaults to **EN**.
-  - Switching to **VI** persists across client-side route transitions (Dictionary ↔ My Words ↔ Learn ↔ Review).
-  - Language selection is not durably persisted across hard reloads for now.
 - **Scope:** Prioritize Vietnamese for definitions, examples, feedback, and complex instructions. Standard UI chrome (*Continue*, *Exit session*, nav labels) does not require Vietnamese translation.
+
+Language behavior and persistence are defined in `PRODUCT.md`, not here.
 
 ---
 
 ## Dictionary Reading Hierarchy
 
-Dictionary entries present information in a clean, top-to-bottom reading flow:
+When dictionary information is displayed, use a clean, top-to-bottom reading hierarchy:
 
 1. **Header:**
    - Headword (prominent, 32–36px)
    - Pronunciation speaker icon (audio playback; use an audio speaker icon, never a video play arrow)
    - Part of speech + IPA
-   - Word-level tags (e.g., `Academic`, `IELTS`) positioned adjacent to header metadata
+   - Any relevant discovery tags positioned near header metadata
 
 2. **Meanings (Senses):**
    - Sense 1 heading: `1. Common meaning` (18–20px heading)
    - English definition (16–18px)
    - Vietnamese translation/support (when VI is active)
    - Contextual example sentence
-   - `+ Add` action button
+   - A clear action for intentionally saving that exact meaning
 
    - Sense 2 heading: `2. Less common meaning` (18–20px heading)
    - English definition
    - Vietnamese support
    - Contextual example sentence
-   - `+ Add` action button
+   - A clear action for intentionally saving that exact meaning
 
 3. **Subsequent Sections:**
    - Word Connections (roots, prefixes, suffixes, word family)
    - Collocations
-   - Synonyms
+   - Synonym
 
-**Collocation Placement:**
-Collocations must be positioned so they do not disrupt the reading flow between primary senses. Data relationships between senses and collocations remain intact internally even when collocations are displayed grouped later.
+Keep collocations visually associated with the relevant meaning without disrupting the reading flow between senses. Specific content and meaning/tag behavior are defined in `DICTIONARY.md`.
 
 ---
 
 ## Tag Rules
 
-- **Word-Level Tags:** Pertain to the entire entry (e.g., `Academic`, `IELTS`, topic categories). Display near the headword metadata.
-- **Sense-Specific Tags:** Pertain only to a particular meaning (e.g., `Formal`, `Medical`). Display directly with that sense.
-- **Frequency Headings:** `1. Common meaning` and `2. Less common meaning` are typographic section headings, NOT tags, and are NOT clickable.
+Follow the distinction between discovery tags and frequency headings defined in `DICTIONARY.md`. Do not invent additional tag categories or behavior in the design layer.
 
 ---
 
-## My Words Layout & Interaction
+## My Words Visual Principles
 
-My Words is the learner's vocabulary library. It must stay lightweight, scannable, and efficient for collections of 10 to 500+ items.
+Keep saved meanings lightweight and scannable. Make the headword an obvious, direct navigation target when that interaction is present; do not hide the common Dictionary action in a secondary menu.
 
-- **Top Controls:**
-  - Search input for saved vocabulary
-  - Folder navigation (`All Words`, `Folders`, `+ New folder`)
-  - Bulk action toolbar (appears when items are checked: `X selected`, `Learn`, `Add to folder`, `Remove`)
-- **Row Anatomy:**
-  - Standard checkbox (for selection)
-  - Optional simple unlearned marker (`★`)
-  - **Clickable Headword:** Clicking the word navigates directly to the Dictionary entry for that word and highlights the saved sense. Do NOT hide dictionary access behind a secondary menu (`••• → View in Dictionary`).
-  - Part of speech
-  - Concise meaning summary
-  - Secondary actions (e.g., direct remove)
-- **Status Cleanliness:**
-  - Do NOT display prominent text status labels (`Learning`, `Strong`, `Mastered`) under every row by default.
-  - Do NOT implement a complex palette of colored status icons.
-  - The star (`★`) is a design hypothesis for marking unlearned items, not a rigid architectural requirement.
+- Avoid prominent learning labels or complex colorful status icon systems.
+- Search, folders, organization, and bulk actions are future/optional capabilities, not MVP requirements.
+- If bulk selection is supported, use familiar checkboxes/tick selection. Do not use multi-state circles or custom status controls as selection controls.
+- Treat a star (`★`) for newly saved meanings as an optional visual hypothesis, not a required interaction or data model.
+- Keep secondary actions visually secondary. The exact action placement is feature behavior and should follow `MY_WORDS.md`.
 
 ---
 
 ## Learn UI & Interaction
 
-The Learn interface creates initial understanding and memory in a calm, focused environment.
+Learning surfaces should create understanding and support active use in a calm, focused environment.
 
-- **Atmosphere:** Feels like an open workspace, not an exam or test form.
-- **Single Progress Indicator:** Use one clear progress indicator (e.g., `Word 1 of 3 · Understand`). Never duplicate progress with redundant labels like `STEP 1 OF 4 · UNDERSTAND`.
-- **Learner Language:** Use clear, human headings:
-  - `Meaning` (not `FIXED DICTIONARY MEANING`)
-  - `Another way to think about it` (not `ADDITIONAL EXPLANATION`)
-  - `What does it mean?` (for recall prompt)
-  - `Use it` (for sentence creation)
-- **Support Prompt:** Use the natural question **"Not clear yet?"** when offering alternative explanations (never *"Help me understand"*).
-- **Exit Session:**
-  - Default state: Quiet, neutral text button.
-  - Hover / Focus state: Subtle, restrained red/destructive styling.
-  - Never make the Exit button permanently red.
-- **Zero Dead-End Friction:**
-  - No *"I understand"* button to acknowledge reading.
-  - No *"Response recorded"* interim screen.
-  - Provide direct, continuous progression between steps.
+- Prefer open, focused reading layouts over exam-like forms.
+- Use clear, human labels and one coherent progress treatment when progress is shown.
+- Avoid redundant confirmation steps, dead ends, and repeated information.
+- Keep exit controls neutral by default; any destructive styling should be restrained and contextual.
+- Learning sequence and instructional wording are defined in `LEARNING.md`, not here.
 
----
+## Interaction Principles
 
-## Interaction Consistency: "+ Add"
-
-- `+ Add` always saves the exact combination of:
-  `word + part of speech + specific meaning`
-- Upon saving, the control transitions immediately to:
-  `+ Add → ✓ Added`
-- `✓ Added` indicates confirmed saved state. It does not act as an accidental remove toggle in the dictionary view. Removal is handled in My Words.
-- Apply this pattern consistently across Dictionary senses, Word Connections, and Synonyms.
+- Prefer mainstream, familiar controls over custom interaction systems.
+- Make primary actions easy to discover and secondary actions visually quieter.
+- Do not require hover to discover or operate essential actions.
+- Product actions and their semantics are defined in the relevant feature document; visual styling must not create new product requirements.
 
 ---
 
@@ -265,4 +225,8 @@ The Learn interface creates initial understanding and memory in a calm, focused 
 
 - Mobile-first architecture with generous desktop reading comfort.
 - Essential actions must never depend on hover states.
-- Touch targets must measure at least 44×44px on mobile devices.
+- Ensure touch targets are comfortable and usable on mobile; do not rely on hover states for essential actions.
+
+## Scope and Document Authority
+
+This document is authoritative for visual and interaction principles only. It must not introduce product areas, routes, data models, or feature requirements. `PRODUCT.md` defines product intent, MVP priorities, and current/future scope; feature behavior is defined in `DICTIONARY.md`, `MY_WORDS.md`, and `LEARNING.md`.
