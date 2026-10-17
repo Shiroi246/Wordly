@@ -89,4 +89,27 @@ After editing:
 4. Report anything that remains incomplete.
 5. Do not commit unless explicitly asked.
 
-Do not modify any other files in this task.
+## Skills and external guidance
+
+Installed skills are supporting tools, not product authorities.
+
+Priority order:
+1. Explicit instructions from the current task/user
+2. Wordly product decisions and approved UI behavior
+3. docs/PRODUCT.md
+4. Feature docs: DICTIONARY.md, MY_WORDS.md, LEARNING.md
+5. docs/DESIGN.md
+6. Project skills and external best-practice guidance
+7. Generic conventions
+
+Rules:
+- Skills may audit, verify, diagnose, or recommend.
+- A skill must not override an established Wordly product or UI decision.
+- Do not redesign existing approved UI solely because a generic design skill recommends another pattern.
+- When skill guidance conflicts with Wordly documentation or an approved UI decision, follow Wordly.
+- If the conflict is meaningful, report it instead of silently changing the product.
+- Do not install additional skills, packages, dependencies, or tools without explicit approval.
+- Do not automatically apply every audit finding.
+- Separate actual bugs/regressions from preferences and optional improvements.
+- Use browser/rendered evidence when making visual claims whenever practical.
+- Preserve approved behavior while fixing implementation issues.
