@@ -2,14 +2,12 @@
 
 ## Purpose
 
-My Words is the learner's personal library of saved vocabulary meanings.
+My Words is the learner's personal vocabulary bank of specific meanings they explicitly chose to save.
 
-- Contains only vocabulary meanings the learner explicitly chose to save.
-- Wordly never automatically populates My Words from search queries or viewed entries.
+- Save and display exact meanings, not generic headwords.
 - Keep the library clean and scannable as it grows.
-- Avoids dashboard noise, vanity analytics, or distracting gamification widgets.
-
----
+- Connect Dictionary discoveries to short Practice sessions.
+- Avoid dashboard noise, vanity analytics, and distracting gamification.
 
 ## Saved Item Model
 
@@ -17,103 +15,55 @@ A saved item represents an exact, disambiguated meaning:
 
 **word + part of speech + specific meaning (sense)**
 
-Never save merely the headword.
+Never save merely the headword. Meanings that share a headword remain separate saved items with stable identities.
 
-Conceptually, each saved item needs a stable identity and enough information to preserve the selected sense. A minimal record includes:
-- `id`: Stable unique identifier
+A conceptual minimal record includes:
+
+- `id`: Stable unique identifier for the saved sense
 - `word`: English headword
-- `partOfSpeech`: Grammatical category (noun, verb, adjective, etc.)
-- `meaning`: English definition of that exact sense
-- `vietnameseDefinition`: Vietnamese explanation when available
+- `partOfSpeech`: Grammatical category
+- `meaning`: English definition of the exact sense
+- `vietnameseDefinition`: Vietnamese support when available
 - `dateAdded`: Timestamp when the meaning was saved
 
-Additional learning evidence or organization metadata may be added when supported by product needs; these fields do not prescribe an MVP implementation schema.
+Learning evidence, topic/difficulty metadata, or lightweight organization may be added when supported by product needs. This description does not prescribe an MVP implementation schema.
 
-**Example:**
-- `issue` · noun = a problem or topic being discussed
-- `issue` · verb = to officially make something available
+## Core Interactions
 
-These are separate saved items. Any future learning or review state must distinguish the specific senses.
+- **Dictionary continuity:** Clicking a saved headword opens the corresponding Dictionary word and exact meaning. Do not hide this primary navigation action in an overflow menu.
+- **Quick Practice:** The learner can start a short Practice session from their saved meanings without manually selecting words.
+- **Practice selected:** When meaning selection is available, offer **Practice selected** as a clear primary action for the selection. Also allow quick practice without manual selection.
+- **Selection pattern:** If bulk selection is offered, use familiar checkboxes/tick selection. Do not use multi-state circles or custom status controls as selection controls.
+- **Sense clarity:** Show the part of speech and concise definition so the learner can distinguish meanings under the same headword.
+- **Secondary actions:** Actions such as Remove must not obscure direct Dictionary navigation.
 
----
+## Practice Connection
 
-## Folders — Future / Optional
+Practice uses saved meanings as its vocabulary source. It should be possible to start without selecting items and, when selection is available, to practice selected meanings.
 
-Search, folders, and other organization features are not required for MVP. If folders are introduced later, Wordly may use folders rather than "Lists" or "Files".
+A session may mix several saved meanings and short exercise types. One saved meaning must still support a useful session; more meanings can make the session richer. My Words does not need to prescribe exercise order or require every saved meaning to complete every exercise.
 
-- **Folder Concepts:**
-  - Topic-based (e.g., `Economics`, `Environment`, `Psychology`)
-  - Goal-based (e.g., `IELTS Writing Task 2`, `Colloquial Expressions`)
-  - Time-based (e.g., `Midterm Prep`, `Week 4`)
-- **Relationship:** Many-to-many. A single saved meaning can belong to multiple folders simultaneously without duplicating the underlying vocabulary record.
-- **Possible placement:** Folder controls may be placed near the top of My Words:
-  - `All Words`
-  - `Folders` list / selector
-  - `+ New folder`
-- **Possible learning integration:** Folders may serve as filtered sources for focused Learn or Practice sessions.
+## Topic, Difficulty, and Organization — Future / Optional
 
-These folder concepts and relationships are future design ideas, not MVP data-model or UI requirements.
+Over time, My Words may help learners see useful topic and difficulty relationships across saved meanings. Topic and difficulty are distinct dimensions; a topic such as Environment may contain meanings at Foundation, Intermediate, and Advanced levels. Learners should not have to complete lower difficulty levels before accessing higher ones.
 
----
+Search within saved vocabulary, lightweight organization, and filters may be added when useful. Avoid complex folder systems or organizational work that does not directly help learners practice or use vocabulary.
 
-## Row Anatomy & Familiar Interactions
+If folders or collections are introduced later, they should organize saved meanings rather than create a disconnected vocabulary source. Their data model and interface are future decisions, not MVP requirements.
 
-Rows prioritize fast scanning and direct, one-click actions:
+## Learning Evidence and Status
 
-- **Direct headword action:** Clicking the saved headword opens that word/meaning in Dictionary. Do not hide this common action inside a three-dot menu.
-- **Optional Unlearned Marker (`★`):** A subtle design hypothesis for marking items that have never entered Learn (see below).
-- **Part of Speech:** Clearly labeled alongside the headword (e.g., `substantial · adjective`).
-- **Sense Definition:** Concise English definition (with Vietnamese support when VI mode is active).
-- **Secondary actions:** Actions such as Remove are less frequent; they may be placed in an overflow menu rather than competing with the headword.
+Evidence such as recognition, recall, word recall from meaning, contextual use, exercise outcomes, and repeated difficulty may gradually inform what Practice presents again.
 
----
+- Keep detailed learning evidence mostly behind the scenes.
+- Do not add complex mastery labels under every saved meaning.
+- Do not imply mastery from a single action or short session.
+- Avoid elaborate status icons or badges that learners must memorize.
 
-## Bulk Selection
+Detailed evidence storage, scheduling, and spaced repetition are future capabilities; they are not prerequisites for a useful MVP vocabulary bank.
 
-Bulk selection is not required for MVP. If My Words supports bulk selection, use familiar checkboxes/tick selection. Do not use multi-state circles or a custom status control for selection.
+## Guest Storage and Accounts
 
-Possible future bulk actions may include:
-- `3 selected`
-- `Learn` (starts a session with selected meanings)
-- `Add to folder` (assigns selected items to a target folder)
-- `Remove` (deletes selected items after confirmation)
+Learners should be able to save meanings locally and get value from My Words without an account. Exact guest capacity and sign-in prompt behavior remain open.
 
-These actions and toolbar placement are optional future behavior, not MVP requirements.
-
----
-
-## Status Cleanliness & Markers
-
-Avoid making vocabulary lists visually heavy or intimidating:
-
-- **No Status Label Clutter:** Do NOT place prominent text labels (`Learning`, `Strong`, `Mastered`) under every row by default.
-- **No Complex Icon Systems:** Do NOT construct an elaborate set of colored learning-status badges that require user memorization.
-- **Unlearned Marker Hypothesis (`★`):**
-  - A simple star (`★`) may be explored as a quiet marker for newly saved items that have not yet been learned.
-  - Because stars frequently imply "Favorite" in other web apps, the architecture must not depend on this symbol.
-  - Treat it as an interface hypothesis to be validated through usability testing.
-- **Internal Status Storage:** If detailed retention state and learning evidence are introduced, keep them from becoming visual clutter on every row.
-
----
-
-## Guest Storage
-
-Guests should be able to save meanings locally before creating an account. Exact capacity and prompt behavior are future decisions, not MVP acceptance criteria.
-
-- **Possible capacity:** Roughly 5–10 saved meanings may be supported before login is encouraged.
-- **Possible sign-in prompt:** A future prompt may use copy such as:
-  > **"Keep your words"**  
-  > Sign in to keep your saved words and access them on other devices.
-- **Persistence Warning:** Clear notification that guest words are stored locally on the current device and browser, and may be lost if browser cache or data is cleared.
-- **Restraint:** Do not force login immediately or interrupt the learner repeatedly. Thresholds, exact copy, and reminder behavior remain open.
-
-## Account Storage & Security — Future / Optional
-
-Authentication and cloud persistence are not current priorities. When they are considered later, possible requirements include:
-
-- **Infrastructure:** Supabase Auth and Supabase Database.
-- **Authentication Providers:** Google authentication, with email/password support where practical.
-- **Seamless Migration:** Local guest saved meanings automatically sync to the user's account upon their first sign-in.
-- **Security:** Protect each learner's vocabulary, folders, and learning records from access by other users.
-
-These are future infrastructure considerations, not MVP implementation requirements.
+Authentication, cloud storage, cross-device sync, and guest-data migration are future infrastructure considerations, not MVP requirements.

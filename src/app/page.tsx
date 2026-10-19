@@ -71,7 +71,7 @@ export default function Home() {
   }, [selectedMeaning]);
 
   return (
-    <div className="min-h-screen bg-white text-foreground flex flex-col">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
       <Navbar language={language} onLanguageChange={setLanguage} />
 
       <main className="flex-1 mx-auto w-full max-w-3xl px-4 sm:px-6 py-6 sm:py-10 space-y-8">

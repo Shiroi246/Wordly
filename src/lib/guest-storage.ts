@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore, useMemo } from "react";
-import { SavedWordItem, LearningStatus } from "@/types/dictionary";
+import { SavedWordItem } from "@/types/dictionary";
 
 export const SAVED_WORDS_STORAGE_KEY = "wordly_saved_words";
 
@@ -37,11 +37,7 @@ function getSavedWordsSnapshot(): SavedWordItem[] {
     }
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) {
-      // Ensure each item has status defaulting to "NEW"
-      cachedSavedWords = parsed.map((item) => ({
-        ...item,
-        status: item.status || "NEW",
-      }));
+      cachedSavedWords = parsed;
     } else {
       cachedSavedWords = [];
     }
@@ -63,33 +59,13 @@ export function saveWord(item: SavedWordItem): void {
     if (current.some((w) => w.id === item.id)) {
       return; // Already saved
     }
-    const itemWithStatus: SavedWordItem = {
-      ...item,
-      status: item.status || "NEW",
-    };
-    const updated = [itemWithStatus, ...current];
+    const updated = [item, ...current];
     cachedSavedWordsRaw = JSON.stringify(updated);
     cachedSavedWords = updated;
     localStorage.setItem(SAVED_WORDS_STORAGE_KEY, cachedSavedWordsRaw);
     window.dispatchEvent(new Event("wordly_saved_words_changed"));
   } catch {
     // Storage error / full
-  }
-}
-
-export function updateWordStatus(id: string, newStatus: LearningStatus): void {
-  if (typeof window === "undefined") return;
-  try {
-    const current = getSavedWordsSnapshot();
-    const updated = current.map((w) =>
-      w.id === id ? { ...w, status: newStatus } : w
-    );
-    cachedSavedWordsRaw = JSON.stringify(updated);
-    cachedSavedWords = updated;
-    localStorage.setItem(SAVED_WORDS_STORAGE_KEY, cachedSavedWordsRaw);
-    window.dispatchEvent(new Event("wordly_saved_words_changed"));
-  } catch {
-    // Storage error
   }
 }
 
@@ -123,7 +99,6 @@ export function useSavedWords() {
   return {
     savedWords,
     saveWord,
-    updateWordStatus,
     removeWord,
     isSaved,
     count: savedWords.length,

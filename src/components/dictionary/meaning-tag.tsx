@@ -27,15 +27,17 @@ export function MeaningTag({ label, category = "general" }: MeaningTagProps) {
         title={`Explore words tagged with ${label}`}
         aria-label={`Tag: ${label}`}
         data-category={category}
-        className="inline-flex items-center rounded border border-border px-2 py-0.5 text-xs font-medium text-muted-foreground bg-muted/40 hover:text-foreground hover:bg-muted transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-foreground"
+        className="group inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       >
-        {label}
+        <span className="inline-flex min-h-7 items-center rounded-md border border-primary/30 bg-primary-subtle px-2.5 py-1 text-control font-medium text-primary transition-colors group-hover:border-primary/50 group-hover:bg-surface-control group-focus-visible:border-primary group-focus-visible:bg-primary-subtle group-focus-visible:text-primary">
+          {label}
+        </span>
       </button>
 
       {notice && (
         <span
           role="status"
-          className="absolute left-0 top-full mt-1 z-20 whitespace-nowrap rounded border border-border bg-white px-2 py-1 text-[11px] text-foreground shadow-sm"
+          className="absolute left-0 top-full z-20 mt-1 block w-max max-w-80 whitespace-normal rounded border border-border bg-surface px-2 py-1 text-metadata text-foreground shadow-sm"
         >
           {notice}
         </span>
@@ -43,4 +45,3 @@ export function MeaningTag({ label, category = "general" }: MeaningTagProps) {
     </div>
   );
 }
-

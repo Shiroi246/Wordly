@@ -17,7 +17,7 @@ export function WordConnections({
   return (
     <section className="pt-6 pb-4 border-t border-border space-y-4">
       <div>
-        <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
+        <h2 className="text-section-heading font-semibold tracking-tight text-foreground">
           Word family
         </h2>
       </div>
@@ -38,17 +38,17 @@ export function WordConnections({
                     )
                   }
                   aria-label={`Look up word family item ${item.word} in Dictionary`}
-                  className="inline-flex cursor-pointer items-center rounded-sm px-1 py-0.5 -mx-1 text-sm font-semibold text-foreground transition-colors hover:bg-muted/70 focus-visible:bg-muted/70 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground"
+                  className="inline-flex min-h-11 cursor-pointer items-center rounded-md px-1 py-0.5 -mx-1 text-control font-semibold text-foreground transition-colors hover:bg-primary-subtle hover:text-primary focus-visible:bg-primary-subtle focus-visible:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   {item.word}
                 </button>
-                <span className="text-xs text-muted-foreground italic">
+                <span className="text-metadata text-muted-foreground italic">
                   · {item.partOfSpeech}
                 </span>
               </div>
-              <p className="text-sm text-foreground">{item.definition}</p>
+              <p className="text-support text-foreground">{item.definition}</p>
               {language === "VI" && (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-support text-muted-foreground">
                   {item.definitionVi}
                 </p>
               )}
@@ -57,7 +57,7 @@ export function WordConnections({
         ))}
       </div>
       {notice && (
-        <p className="text-xs text-muted-foreground" role="status">
+        <p className="text-support text-muted-foreground" role="status">
           {notice}
         </p>
       )}

@@ -1,13 +1,5 @@
 export type LanguageMode = "EN" | "VI";
 
-export type LearningStatus =
-  | "NEW"
-  | "LEARNING"
-  | "PRACTICING"
-  | "STRONG"
-  | "MASTERED"
-  | "NEEDS_REVIEW";
-
 export interface Meaning {
   id: string;
   definition: string;
@@ -47,16 +39,4 @@ export interface SavedWordItem {
   dateAdded: string;
   sourceWord?: string;
   listIds?: string[]; // Reserved for future lists/collections
-  status?: LearningStatus;
-}
-
-export interface LearnAttempt {
-  explanation?: {
-    provided: boolean;
-    text?: string;
-  };
-  sentence?: {
-    provided: boolean;
-    text?: string;
-  };
 }

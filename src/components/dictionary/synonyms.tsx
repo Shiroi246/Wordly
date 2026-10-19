@@ -12,12 +12,12 @@ export function Synonyms({ synonyms }: SynonymsProps) {
   return (
     <section className="pt-6 pb-2 border-t border-border space-y-3">
       <div>
-        <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
+        <h2 className="text-section-heading font-semibold tracking-tight text-foreground">
           Synonym
         </h2>
       </div>
 
-      <ul className="flex flex-wrap gap-x-3 gap-y-1 pt-1 text-sm text-foreground/80">
+      <ul className="flex flex-wrap gap-x-3 gap-y-1 pt-1 text-support text-foreground/80">
         {synonyms.map((synonym) => (
           <li key={synonym}>
             <button
@@ -27,7 +27,7 @@ export function Synonyms({ synonyms }: SynonymsProps) {
                   `Dictionary lookup for "${synonym}" is unavailable in this preview.`
                 )
               }
-              className="inline-flex cursor-pointer items-center rounded-md border border-border bg-white px-2 py-0.5 text-foreground/80 transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:bg-muted/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground"
+              className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-border/70 bg-surface-control px-3 py-1 text-control text-foreground/80 transition-colors hover:border-primary/40 hover:bg-primary-subtle hover:text-primary focus-visible:border-primary focus-visible:bg-primary-subtle focus-visible:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               aria-label={`Look up synonym ${synonym} in Dictionary`}
             >
               {synonym}
@@ -36,7 +36,7 @@ export function Synonyms({ synonyms }: SynonymsProps) {
         ))}
       </ul>
       {notice && (
-        <p className="text-xs text-muted-foreground" role="status">
+        <p className="text-support text-muted-foreground" role="status">
           {notice}
         </p>
       )}

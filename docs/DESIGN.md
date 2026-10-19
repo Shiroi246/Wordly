@@ -26,16 +26,17 @@ Avoid making Wordly look like:
 
 ## Reading Surface & Palette
 
-Wordly uses a clean, calm, white/light reading surface suited to extended study sessions.
+Wordly uses a clean, calm, modern warm-ivory paper foundation suited to extended study sessions. Keep it near-white and neutral; it should not read as yellow, beige, sepia, parchment, or vintage paper.
 
-- **Background:** White or neutral off-white surface.
-- **Primary Text:** Dark, near-black for high legibility without harsh high-contrast glare.
-- **Secondary Text:** Softer neutral gray for supporting text and context.
-- **Borders & Dividers:** Subtle, low-contrast neutral lines used sparingly.
+- **Background:** Soft warm-ivory near-white.
+- **Surfaces:** Normal surfaces sit slightly lighter than the page; interactive surfaces may approach white.
+- **Primary Text:** Warm charcoal for high legibility without harsh high-contrast glare.
+- **Secondary Text:** Warm-neutral gray for supporting text and context.
+- **Borders & Dividers:** Subtle warm-neutral lines used sparingly.
 - **Restrained Differences:** Minimal layer separation; avoid heavy drop shadows or abrupt card elevations.
 
 **Constraints:**
-- Do NOT make the background strongly yellow or sepia.
+- Do NOT make the background visibly yellow, beige, sepia, or parchment-like.
 - Do NOT use decorative gradients or patterned backgrounds.
 - Do NOT lower contrast to the point of hurting accessibility.
 
@@ -80,7 +81,7 @@ Do not solve visual hierarchy by wrapping every piece of information in a contai
 - Consistent baseline alignment
 - Subtle hairline horizontal rules
 
-The Learn experience in particular must feel like an open, focused reading space, not a multi-field administrative form.
+The Practice experience in particular must feel like an open, focused reading space, not a multi-field administrative form.
 
 ---
 
@@ -107,17 +108,23 @@ Typography establishes primary structure. Avoid numerous subtle, arbitrary font 
 
 | Role | Size Range | Purpose |
 | :--- | :--- | :--- |
+| **Learning Target** | 34–36px | Strongest learning element in an exercise |
 | **Headword / Major Display** | 32–36px | Main dictionary entry word |
-| **Page Title** | 28–32px | Primary view titles (My Words, Learn, or future views) |
+| **Page Title** | 28–32px | Primary view titles (My Words, Practice, or future views) |
 | **Major Section Heading** | 20–24px | Distinct page sections (Word Connections, Synonym) |
 | **Sense Heading** | 18–20px | Numbered sense headings (`1. Common meaning`, `2. Less common meaning`) |
+| **Question / Prompt** | 20–22px | Exercise prompt and feedback heading |
 | **Primary Definition / Body** | 16–18px | English definitions, main instructional prompts |
+| **Answer Text** | 18px | Exercise choices and primary answer text |
 | **Supporting Body** | 14–16px | Contextual examples, Vietnamese support, explanations |
+| **Control** | 13–14px | Compact interactive labels |
 | **Metadata / Tags** | 12–14px | Parts of speech, IPA, domain tags (`Academic`, `IELTS`) |
 
-*Exact responsive sizes adjust smoothly for mobile viewports.*
+Use the same visual scale for a role across Dictionary, My Words, and Practice; if a role changes responsively, apply that adjustment consistently.
 
 `1. Common meaning` and `2. Less common meaning` are real typographic sense headings, not tiny metadata pills.
+
+Use a shared role-based type scale across Dictionary, My Words, and Practice. The same role should use the same visual scale; use content hierarchy to choose roles rather than assigning sizes independently by component.
 
 ---
 
@@ -135,6 +142,8 @@ Use clear, familiar navigation and control patterns. This document does not defi
 
 - Keep navigation visually distinct from page content without making it dominant.
 - Use recognizable controls and clear labels.
+- A compact visual control may use a larger accessible hit target; keep hit regions comfortable and avoid overlap.
+- State changes should normally change color, surface, border, icon, or label without unnecessary geometry or layout shifts.
 - Do not add product areas, routes, or actions solely to satisfy a visual layout.
 - Writing explanations and sentences within vocabulary learning are compatible with this design. A separate Writing area is outside the current MVP scope.
 
@@ -202,7 +211,7 @@ Keep saved meanings lightweight and scannable. Make the headword an obvious, dir
 
 ---
 
-## Learn UI & Interaction
+## Practice UI & Interaction
 
 Learning surfaces should create understanding and support active use in a calm, focused environment.
 

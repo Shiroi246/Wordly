@@ -2,10 +2,45 @@
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
+  --color-surface: var(--surface);
+  --color-surface-control: var(--surface-control);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-foreground: var(--text-primary);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-muted: var(--surface-subtle);
+  --color-muted-foreground: var(--text-muted);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --text-learning-target: 2.25rem;
+  --text-learning-target--line-height: 1.2;
+  --text-page-title: 1.875rem;
+  --text-page-title--line-height: 1.2;
+  --text-dictionary-headword: 2rem;
+  --text-dictionary-headword--line-height: 1.2;
+  --text-section-heading: 1.25rem;
+  --text-section-heading--line-height: 1.4;
+  --text-question: 1.375rem;
+  --text-question--line-height: 1.4;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-answer: 1.125rem;
+  --text-answer--line-height: 1.6;
+  --text-support: 0.9375rem;
+  --text-support--line-height: 1.5;
+  --text-control: 0.875rem;
+  --text-control--line-height: 1.4;
+  --text-metadata: 0.8125rem;
+  --text-metadata--line-height: 1.4;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -13,11 +48,26 @@
 
 @layer base {
   :root {
-    --background: #ffffff;
-    --foreground: #09090b;
-    --muted: #f4f4f5;
-    --muted-foreground: #71717a;
-    --border: #e4e4e7;
+    --background: #f6f3eb;
+    --surface: #fcfaf5;
+    --surface-control: #fffefa;
+    --surface-subtle: #efede6;
+    --text-primary: #292925;
+    --text-secondary: #4e4d47;
+    --text-muted: #67665e;
+    --border: #dedbd1;
+    --border-strong: #a9a497;
+    --primary: #2458c6;
+    --primary-subtle: #edf1f8;
+    --success: #176b3a;
+    --success-subtle: #edf4ed;
+    --danger: #a43b35;
+    --danger-subtle: #f8edeb;
+    --warning: #815500;
+    --warning-subtle: #fff3df;
+    --foreground: var(--text-primary);
+    --muted: var(--surface-subtle);
+    --muted-foreground: var(--text-muted);
     --radius: 0.5rem;
   }
 
@@ -27,7 +77,29 @@
 
   body {
     background-color: var(--background);
-    color: var(--foreground);
+    color: var(--text-primary);
     font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  }
+
+  .practice-state-enter {
+    animation: practice-state-in 180ms ease-out both;
+  }
+
+  @keyframes practice-state-in {
+    from {
+      opacity: 0.75;
+      transform: translateY(4px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .practice-state-enter {
+      animation: none;
+    }
   }
 }

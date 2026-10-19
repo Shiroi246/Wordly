@@ -11,22 +11,22 @@ export default function MyWordsPage() {
   const { savedWords, removeWord, count } = useSavedWords();
 
   return (
-    <div className="min-h-screen bg-white text-foreground flex flex-col">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
       <Navbar language={language} onLanguageChange={setLanguage} />
 
       <main className="flex-1 mx-auto w-full max-w-3xl px-4 sm:px-6 py-8 sm:py-12 space-y-8">
         {/* Page Header */}
         <header className="space-y-2 pb-6 border-b border-border">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h1 className="text-3xl font-semibold tracking-tight text-foreground">
+            <h1 className="text-page-title font-semibold tracking-tight text-foreground">
               My Words
             </h1>
-            <span className="text-xs sm:text-sm font-medium text-muted-foreground">
+            <span className="text-metadata font-medium text-muted-foreground">
               {count === 1 ? "1 meaning saved" : `${count} meanings saved`}
             </span>
           </div>
-          <p className="text-sm text-muted-foreground">
-            Words and meanings you chose to learn.
+          <p className="text-support text-muted-foreground">
+            Words and meanings you chose to save.
           </p>
         </header>
 
@@ -40,15 +40,15 @@ export default function MyWordsPage() {
               <h2 className="text-lg font-semibold text-foreground">
                 No saved words yet
               </h2>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Explore the dictionary, understand how words are used, and choose the specific meanings you want to learn.
+              <p className="text-support text-muted-foreground leading-relaxed">
+                Explore the dictionary and choose the specific meanings you want to save.
               </p>
             </div>
 
             <div className="pt-2">
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 rounded-md border border-border bg-white px-4 py-2 text-sm font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-surface-control px-4 py-2 text-control font-medium text-foreground hover:bg-surface-subtle transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>Go to Dictionary</span>
@@ -66,28 +66,28 @@ export default function MyWordsPage() {
                   <div className="flex items-start justify-between gap-4">
                     <div className="space-y-0.5">
                       <div className="flex items-baseline gap-2">
-                        <h2 className="text-lg font-semibold text-foreground">
+                        <h2 className="text-section-heading font-semibold text-foreground">
                           <Link
                             href={{
                               pathname: "/",
                               query: { word: item.word, meaning: item.id },
                             }}
-                            className="underline decoration-border underline-offset-4 hover:decoration-current focus-visible:decoration-current focus-visible:outline-none"
+                            className="underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary focus-visible:text-primary focus-visible:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                           >
                             {item.word}
                           </Link>
                         </h2>
-                        <span className="text-xs text-muted-foreground italic">
+                        <span className="text-metadata text-muted-foreground italic">
                           · {item.partOfSpeech}
                         </span>
                       </div>
 
-                      <p className="text-sm text-foreground leading-relaxed">
+                      <p className="text-body text-foreground leading-relaxed">
                         {item.definition}
                       </p>
 
                       {language === "VI" && item.definitionVi && (
-                        <p className="text-sm text-muted-foreground leading-relaxed">
+                        <p className="text-support text-muted-foreground leading-relaxed">
                           {item.definitionVi}
                         </p>
                       )}
@@ -100,7 +100,7 @@ export default function MyWordsPage() {
                         onClick={() => removeWord(item.id)}
                         aria-label={`Remove ${item.word} (${item.partOfSpeech}) meaning from My Words`}
                         title="Remove from My Words"
-                        className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground border border-border bg-transparent hover:text-red-600 hover:border-red-300 hover:bg-red-50/50 focus:outline-none focus:ring-1 focus:ring-red-400 focus:border-red-400 focus:text-red-600 cursor-pointer transition-colors"
+                        className="inline-flex min-h-11 min-w-11 items-center gap-1 rounded-md border border-transparent bg-transparent px-2 py-1 text-metadata font-medium text-muted-foreground hover:text-danger hover:border-danger/30 hover:bg-danger-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger focus-visible:ring-offset-2 cursor-pointer transition-colors"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Remove</span>

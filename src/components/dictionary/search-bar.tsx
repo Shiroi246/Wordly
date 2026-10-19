@@ -33,16 +33,15 @@ export function SearchBar() {
               if (notice) setNotice(null);
             }}
             placeholder="Search any English word..."
-            className="w-full rounded-md border border-border bg-white py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none transition-colors"
+            className="min-h-12 w-full rounded-md border border-border bg-surface-control py-2.5 pl-10 pr-4 text-body text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 transition-colors"
           />
         </div>
       </form>
       {notice && (
-        <p className="mt-2 text-xs text-muted-foreground" role="status">
+        <p className="mt-2 text-support text-muted-foreground" role="status">
           {notice}
         </p>
       )}
     </div>
   );
 }
-

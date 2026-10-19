@@ -2,176 +2,122 @@
 
 ## Product
 
-Wordly is a dictionary-first vocabulary-learning product built around understanding and actively using meanings, rather than memorizing word-definition pairs.
+Wordly helps IELTS learners turn vocabulary they encounter or explore into vocabulary they can remember and use naturally in IELTS Writing and Speaking.
 
-The core loop is:
+The goal is not simply to recognize more words. Wordly encourages active vocabulary growth while prioritizing correct meaning, natural usage, collocation, register, and context. Using more vocabulary is valuable only when it fits naturally.
 
-Discover/Search → Understand a meaning → Save that meaning → Learn/Practice → Reuse/Review
+## Primary Audience
 
-The user controls which specific meanings enter their learning system. Users can search and explore without being forced into a learning session.
+Wordly is primarily designed for IELTS learners. Product decisions should support vocabulary development for IELTS Writing and Speaking without reducing learning to memorizing translations, maximizing word counts, or forcing vocabulary into responses.
 
----
+## Core Product Loop
 
-## Target Market
-
-Initial market: Vietnam.
-
-Do not build Wordly only for IELTS learners or force CEFR levels as the primary structure.
-
-Learners may eventually choose dimensions such as Beginner, IELTS, topic, or difficulty. These are future possibilities, not required MVP paths. Topic alone must not be treated as a measure of difficulty.
-
----
-
-## Core Product Structure
-
-The current MVP centers on:
-
-1. **Dictionary**  
-   *Purpose:* Search, understanding, and exploration of vocabulary.
-2. **My Words**  
-   *Purpose:* Personal library of meanings the learner explicitly saved.
-3. **Learn**  
-   *Purpose:* Help learners understand and actively use saved meanings.
-
-Practice may be an activity within the learning experience. A dedicated Practice navigation area is not required for MVP.
-
-Writing explanations and example sentences as part of Learn/Use is valid and expected. A dedicated Writing product area, large writing workflow, and advanced AI writing assistant are deferred; they are not MVP requirements.
-
-Review and reuse remain part of the long-term learning loop. A dedicated `/review` route or primary navigation item is not required for MVP.
-
----
-
-## Core Loop
-
-Discover/Search
-→ understand a meaning
+Discover
+→ understand a specific meaning
 → save that meaning
-→ Learn/Practice
-→ reuse/review over time
+→ collect it in My Words
+→ practice it through short exercises
+→ use it in IELTS-like contexts
+→ revisit it based on learning evidence
 
----
+Do not force a long lesson immediately after saving a word. Dictionary, My Words, and Practice form one connected system.
 
-## Dictionary-first Model
+## Primary Product Areas
 
-Dictionary is the primary entry point.
+1. **Dictionary** — Search and explore vocabulary, understand exact meanings in context, and intentionally save a specific meaning.
+2. **My Words** — The learner's personal bank of saved meanings.
+3. **Practice** — Short vocabulary retrieval and usage sessions built from saved meanings. Practice is not a course or a rigid lesson sequence.
 
-Typical flow:
+A dedicated Review route is not required. Longer-term review and reuse are part of the learning loop and may be integrated into Practice.
 
-Search / Explore
-→ View a word and its meanings in context
-→ Learner chooses a specific meaning
-→ Save that exact meaning to My Words
-→ Learn/use it, then return to reuse or review it over time
+## Dictionary-First, Meaning-Level Model
 
-Never automatically add a displayed word to My Words. The learner must explicitly choose which specific meaning to save.
+Dictionary remains the entry point for looking up and exploring words. A learner may inspect multiple meanings without starting Practice. Saving is always an explicit choice and applies to one specific meaning:
 
----
+**word + part of speech + exact meaning/sense**
 
-## Sense-Level Vocabulary
+Never automatically save a searched or displayed word, and never treat all meanings of the same headword as interchangeable. Dictionary feeds My Words and Practice. Preserve the approved Dictionary behavior and UI; this product direction does not require a Dictionary redesign.
 
-A user saves:
+## My Words
 
-word + part of speech + specific meaning (sense)
+My Words is the learner's personal vocabulary bank of explicitly saved meanings. Saved items retain their sense identity. The library should support quick Practice without requiring manual selection; selecting meanings and choosing **Practice selected** are useful capabilities as selection tools become available.
 
-Never save merely the word itself.
+Over time, My Words may support searching saved vocabulary, selecting meanings for practice, useful topic/difficulty relationships, and lightweight organization where it helps. Do not make complex organization or status labels a prerequisite for a useful library. If bulk selection is offered, use familiar checkboxes/tick selection.
 
-Example:
+## Practice
 
-`issue` · noun = a problem or subject being discussed  
-and  
-`issue` · verb = to officially provide something  
+Practice replaces the old Learn mental model. It is a short, low-friction vocabulary retrieval and usage session, not a course or mandatory sequence. Sessions should mix several saved meanings and exercise types when available; no meaning must complete every exercise type.
 
-are completely separate saved learning items. Any learning state or future review evidence belongs to the specific meaning, not to the headword as a whole.
+Initial exercise primitives are:
 
----
+- **Recall meaning:** Show the word and ask the learner to recall its saved meaning without displaying the definition first.
+- **Reverse recall:** Show a saved meaning or context and ask the learner to recall or type the word.
+- **Fill in the blank:** Use a natural or IELTS-relevant context and target the intended saved meaning.
+- **Active use — later/selective:** Invite an original sentence or short response when suitable; it is not required for every word or session.
+
+A learner may practice with one saved meaning. More saved meanings can support a richer mixed session. A useful session should take only a few minutes for a small collection, such as ten meanings, and should not maximize interactions per word.
+
+## IELTS Vocabulary Exploration — Future / Optional
+
+Longer-term exploration may connect:
+
+**Topic → Difficulty → Vocabulary**
+
+Topic and difficulty are separate dimensions. For example, Environment can include Foundation, Intermediate, and Advanced vocabulary, as can Education, Technology, and Urban Development. Do not require learners to complete Foundation before accessing higher levels.
+
+Difficulty should reflect more than rarity or word length. It may consider meaning complexity, usage difficulty, collocation, register, precision, and how difficult it is to use a word naturally in IELTS. CEFR may be supporting metadata later, but should not be the primary user-facing structure.
+
+Explore should connect to the same Dictionary meanings and My Words system, not to a disconnected word-list system. Whether Explore becomes a separate navigation item is an open question; this direction does not add a new primary navigation requirement.
+
+## Learning Evidence and Personalization
+
+Wordly may gradually collect evidence such as meaning recognition, meaning recall, word recall from a meaning, successful contextual use, fill-in-the-blank performance, active use, repeated difficulty, and collocation difficulty.
+
+Keep learning evidence mostly behind the scenes rather than displaying prominent mastery or status labels under each saved item. A single action must never prove mastery. Accumulated evidence may later help decide what Practice should show again.
+
+Advanced scheduling and spaced repetition are future work, not MVP requirements. Any future personalization should rely on accumulated evidence and avoid interpreting one search, save, or answer as proof of proficiency or interest.
 
 ## Language Support (EN / VI)
 
-The EN / VI toggle provides bilingual learning support, NOT a full interface translation.
+EN / VI provides bilingual learning support, not a full interface translation.
 
-- **Reload Behavior:** EN is the default after a full browser page load or hard reload.
-- **Client Route Persistence:** When the learner switches to VI, client-side navigation between Wordly routes preserves VI during that client session.
-- **No Durable Storage:** Do not persist language selection in `localStorage` across hard reloads for now.
-- **Bilingual Display:** In VI mode, English remains visible and primary; Vietnamese support appears underneath the English content.
-- **Content Priority:** Prioritize Vietnamese support for core learning content:
-  - Definitions
-  - Contextual examples
-  - Alternative teaching explanations
-  - Nuance and feedback guidance
-  - Complex learning instructions
-- **UI Chrome:** Simple UI controls and navigation elements (e.g., *Continue*, *Exit session*, progress numbers, nav links) do not require Vietnamese translation.
+- English remains visible and is the primary learning language.
+- Vietnamese support may appear where it helps learning: definitions, useful instructions, hints, context explanation, and feedback.
+- Do not translate low-value interface chrome solely for completeness.
+- VI persists across client-side navigation during the current session and resets to EN on a full browser reload.
+- Do not durably persist the language preference.
 
----
+## Guests and MVP Infrastructure
 
-## Guest Users
+Learners should receive useful value before login is required. No account is required for the MVP. Mock dictionary and exercise data are acceptable while validating the core product loop; production dictionary APIs, authentication, database infrastructure, and real AI evaluation are not prerequisites.
 
-Visitors should receive useful value before being asked to create an account. Guests may save roughly 5–10 meanings locally; Wordly may warn that locally saved meanings can be lost and may later encourage login to protect progress. Exact thresholds, prompt copy, and reminder behavior are not fixed MVP requirements.
+## MVP Validation
 
-Do not force login immediately or interrupt the learner aggressively.
+The immediate MVP should validate that IELTS learners want to return and practice vocabulary they personally saved:
 
-## MVP Scope and Priorities
+1. Discover or search vocabulary.
+2. Inspect meanings and save an exact meaning.
+3. See the saved meaning in My Words.
+4. Start Practice without manually selecting words.
+5. Practice mixes several saved meanings through short recall, reverse-recall, and fill-in-the-blank exercises.
+6. Practice remains useful with only one saved meaning, while larger collections allow richer sessions.
+7. No account is required; mock data is acceptable.
+8. Do not present simulated feedback as real AI evaluation.
 
-The MVP priority is a sound end-to-end vocabulary loop:
-
-Search a word → inspect multiple meanings → choose and save one meaning → see it in My Words → start Learn with even one saved meaning → understand, explain, and use it → receive useful feedback as that capability becomes available → finish a short session → return later to continue learning or review.
-
-Mock data is acceptable while validating the interaction model. Production dictionary APIs, authentication, database infrastructure, and advanced AI personalization are not prerequisites for validating the core experience.
-
----
-
-## AI vs. Deterministic Architecture
-
-Future architecture may use deterministic systems for routine operations and AI where subjective judgment or adaptive generation adds value. This is a direction, not a requirement to build AI or infrastructure before the MVP core loop works.
-
-- **Deterministic systems may handle:**
-  - Storing and retrieving saved vocabulary
-  - Folder creation, assignment, and management
-  - Word selection and multi-item bulk actions
-  - Client-side navigation and route state
-  - Status updates and review scheduling timestamps
-  - Scoring, metrics, and progress calculations
-  - Fixed test questions and distractor shuffling
-
-- **AI may eventually help with:**
-  - Generating alternative teaching analogies and simplified explanations
-  - Evaluating free-form explanations in the learner's own words
-  - Evaluating original learner sentences across multiple linguistic dimensions
-  - Nuanced comparison of easily confused words or near-synonyms
-  - Context question generation and plausibility validation
-  - Recognizing valid alternative phrasing and dialect variations
-  - Long-term learner profile synthesis
-
----
-
-## Learner Profile
-
-Future personalization may use accumulated signals such as:
-- Search patterns (weak signal)
-- Viewed dictionary senses (interest)
-- Saved meanings (explicit learning intent)
-- Learn activity and completion patterns
-- Practice performance and error distributions
-- Delayed retrieval accuracy in Review
-- Active, independent sentence production
-- Topics, tags, and register engagement
-- Approximate difficulty fit
-
-These signals may help estimate interests, approximate difficulty fit, and passive versus active vocabulary patterns. Do not treat one action as proof of proficiency, interest, or mastery. Personalization should emerge from accumulated evidence and must not introduce premature architecture complexity.
-
----
+Active-use writing, multi-word IELTS tasks, evidence-driven scheduling, and topic/difficulty exploration are future or selective directions unless separately included in an MVP milestone. Writing vocabulary explanations and example sentences can be used when they directly support Practice; a large writing workflow or advanced AI writing assistant is not required.
 
 ## Product Principles
 
-- **Content First, Controls Second, Metadata Last:** Prioritize what the learner came to read and learn.
-- **User Choice Over Forced Paths:** The learner controls their vocabulary and pace.
-- **Active Vocabulary Over Passive Recognition:** Support comprehension and natural production, not only recognition.
-- **AI to Stimulate Thinking:** When introduced, AI should assist and guide rather than replace learner effort.
-- **Calm, Constructive Feedback:** Never use judgmental or disparaging language.
-- **Simplicity and Purpose:** Keep interactions lightweight; do not add features without a clear learning purpose.
+- **Natural active vocabulary:** Support correct and natural use, not vocabulary count for its own sake.
+- **Meaning before use:** Preserve sense-level understanding and context.
+- **Learner choice:** Learners choose what to save and can explore without entering a long session.
+- **Low friction:** Optimize learning effectiveness × willingness to continue; do not maximize interactions per word.
+- **Evidence over assumptions:** Build understanding of learning from accumulated evidence; never infer mastery from a single action.
+- **Calm and purposeful:** Keep interactions lightweight and avoid features without a clear learning purpose.
 
 ## Documentation Authority
 
 - `PRODUCT.md` is authoritative for product intent, MVP priorities, and current versus future scope.
-- `DICTIONARY.md`, `MY_WORDS.md`, and `LEARNING.md` are authoritative for feature-specific behavior within the scope set by this document. They should label undecided or future behavior as optional rather than making it an MVP requirement.
-- `DESIGN.md` is authoritative for visual and interaction principles only. It must not silently introduce product areas, routes, data models, or feature requirements.
-- When documents conflict, this document governs product scope; feature documents govern details within that scope; design guidance governs presentation and interaction.
+- `DICTIONARY.md`, `MY_WORDS.md`, and `LEARNING.md` are authoritative for feature-specific behavior within this scope.
+- `DESIGN.md` is authoritative for visual and interaction principles only; it must not silently introduce product requirements.
+- When documents conflict, PRODUCT governs scope; feature docs govern behavior within that scope; DESIGN governs presentation and interaction.
