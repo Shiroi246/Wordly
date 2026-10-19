@@ -11,9 +11,10 @@ export const MAX_SESSION_PASSES = 100;
 export type PracticeExerciseType =
   | "recall-meaning"
   | "recall-word"
-  | "fill-blank";
+  | "fill-blank"
+  | "explain-meaning";
 
-export type PracticeOutcome = "correct" | "incorrect" | "revealed";
+export type PracticeOutcome = "correct" | "incorrect" | "revealed" | "self-confirmed";
 
 export interface PracticePrompt {
   id: string;
@@ -63,6 +64,7 @@ export interface MeaningChoice extends MeaningDistractor {
 
 const EXERCISE_TYPES: PracticeExerciseType[] = [
   "recall-meaning",
+  "explain-meaning",
   "fill-blank",
   "recall-word",
 ];
@@ -239,11 +241,11 @@ export function recordPracticeAttempt(
     },
   ];
   const unresolvedMeaningIds =
-    outcome === "correct"
+    outcome === "correct" || outcome === "self-confirmed"
       ? session.unresolvedMeaningIds
       : [...session.unresolvedMeaningIds, prompt.meaningId];
   const clearedMeaningIds =
-    outcome === "correct"
+    outcome === "correct" || outcome === "self-confirmed"
       ? [...session.clearedMeaningIds, prompt.meaningId]
       : session.clearedMeaningIds;
 

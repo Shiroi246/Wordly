@@ -18,7 +18,7 @@ export function WordConnections({
     <section className="pt-6 pb-4 border-t border-border space-y-4">
       <div>
         <h2 className="text-section-heading font-semibold tracking-tight text-foreground">
-          Word family
+           Word form
         </h2>
       </div>
 
@@ -38,7 +38,7 @@ export function WordConnections({
                     )
                   }
                   aria-label={`Look up word family item ${item.word} in Dictionary`}
-                  className="inline-flex min-h-11 cursor-pointer items-center rounded-md px-1 py-0.5 -mx-1 text-control font-semibold text-foreground transition-colors hover:bg-primary-subtle hover:text-primary focus-visible:bg-primary-subtle focus-visible:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  className="inline-flex min-h-11 cursor-pointer items-center rounded-md px-1 py-0.5 -mx-1 text-control font-semibold text-foreground transition-colors hover:bg-surface-subtle focus-visible:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   {item.word}
                 </button>
@@ -46,7 +46,7 @@ export function WordConnections({
                   · {item.partOfSpeech}
                 </span>
               </div>
-              <p className="text-support text-foreground">{item.definition}</p>
+              <p className="text-support text-foreground font-medium">{item.definition}</p>
               {language === "VI" && (
                 <p className="text-support text-muted-foreground">
                   {item.definitionVi}

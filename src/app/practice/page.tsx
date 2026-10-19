@@ -8,6 +8,7 @@ import { PracticeHome } from "@/components/practice/practice-home";
 import { PracticeShell } from "@/components/practice/practice-shell";
 import { QuickReview } from "@/components/practice/quick-review";
 import { ChooseMeaningExercise } from "@/components/practice/choose-meaning-exercise";
+import { ExplainMeaningExercise } from "@/components/practice/explain-meaning-exercise";
 import { RecallWordExercise } from "@/components/practice/recall-word-exercise";
 import {
   advancePracticePass,
@@ -112,6 +113,13 @@ export default function PracticePage() {
           />
         ) : currentPrompt.exerciseType === "recall-word" ? (
           <RecallWordExercise
+            key={currentPrompt.id}
+            item={currentPrompt.meaning}
+            language={language}
+            onComplete={completePrompt}
+          />
+        ) : currentPrompt.exerciseType === "explain-meaning" ? (
+          <ExplainMeaningExercise
             key={currentPrompt.id}
             item={currentPrompt.meaning}
             language={language}

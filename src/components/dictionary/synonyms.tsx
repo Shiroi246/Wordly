@@ -27,7 +27,7 @@ export function Synonyms({ synonyms }: SynonymsProps) {
                   `Dictionary lookup for "${synonym}" is unavailable in this preview.`
                 )
               }
-              className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-border/70 bg-surface-control px-3 py-1 text-control text-foreground/80 transition-colors hover:border-primary/40 hover:bg-primary-subtle hover:text-primary focus-visible:border-primary focus-visible:bg-primary-subtle focus-visible:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-border/70 bg-surface-control px-3 py-1 text-control text-foreground/80 transition-colors hover:border-border-strong hover:bg-surface-subtle hover:text-foreground focus-visible:border-border-strong focus-visible:bg-surface-subtle focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               aria-label={`Look up synonym ${synonym} in Dictionary`}
             >
               {synonym}

@@ -116,12 +116,12 @@ export function ExerciseFeedback({
     <div
       className={`practice-state-enter space-y-5 rounded-xl border px-5 py-5 sm:px-7 sm:py-6 ${
         outcome === "correct"
-          ? "border-success/25 bg-success-subtle"
+          ? "border-success/20 bg-surface"
           : outcome === "revealed"
-            ? "border-warning/25 bg-warning-subtle"
+            ? "border-warning/20 bg-surface"
             : isAlmost
-              ? "border-warning/25 bg-warning-subtle"
-              : "border-danger/25 bg-danger-subtle"
+              ? "border-warning/20 bg-surface"
+              : "border-danger/20 bg-surface"
       }`}
       role="status"
       aria-live="polite"

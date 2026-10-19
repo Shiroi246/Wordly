@@ -79,7 +79,7 @@ export function MeaningItem({
 
       {/* English & Vietnamese definitions */}
       <div className="mt-3 space-y-1">
-        <p className="text-body text-foreground leading-relaxed">
+        <p className="text-body text-foreground leading-relaxed font-medium">
           {meaning.definition}
         </p>
         {language === "VI" && (
