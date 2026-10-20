@@ -116,10 +116,7 @@ export default function Home() {
             </section>
 
             {collocations.length > 0 && (
-              <Collocations
-                headword={wordData.word}
-                collocations={collocations}
-              />
+              <Collocations collocations={collocations} />
             )}
 
             <WordConnections
