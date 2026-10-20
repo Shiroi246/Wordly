@@ -5,6 +5,7 @@ import { Navbar } from "@/components/navbar";
 import { SearchBar } from "@/components/dictionary/search-bar";
 import { WordHeader } from "@/components/dictionary/word-header";
 import { MeaningItem } from "@/components/dictionary/meaning-item";
+import { Collocations } from "@/components/dictionary/collocations";
 import { WordConnections } from "@/components/dictionary/word-connections";
 import { Synonyms } from "@/components/dictionary/synonyms";
 import { MOCK_WORD_ENTRY } from "@/data/mock-word";
@@ -61,6 +62,10 @@ export default function Home() {
       : undefined;
   const requestedMeaningUnavailable =
     requestedMeaning !== null && selectedMeaning === undefined;
+  // Presentation only: collocations stay stored per meaning in the data model.
+  const collocations = Array.from(
+    new Set(wordData.meanings.flatMap((meaning) => meaning.collocations ?? []))
+  );
 
   useEffect(() => {
     if (selectedMeaning) {
@@ -109,6 +114,13 @@ export default function Home() {
                 />
               ))}
             </section>
+
+            {collocations.length > 0 && (
+              <Collocations
+                headword={wordData.word}
+                collocations={collocations}
+              />
+            )}
 
             <WordConnections
               connections={wordData.connections}

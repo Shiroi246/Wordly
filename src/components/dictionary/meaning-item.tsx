@@ -45,7 +45,7 @@ export function MeaningItem({
     >
       <div className="flex items-center justify-between gap-4">
         <h2 className="text-section-heading font-semibold tracking-tight text-foreground">
-          {meaning.frequencyLabel.replace(" meaning", "")}
+          {meaning.frequencyLabel}
         </h2>
 
         <button
@@ -64,8 +64,8 @@ export function MeaningItem({
           }
           className={`inline-flex min-h-11 min-w-24 items-center justify-center gap-1.5 rounded-md border px-3 py-1.5 text-control font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
             isAdded
-              ? "cursor-default border-success/30 bg-success-subtle text-success"
-              : "cursor-pointer border-primary/30 bg-primary-subtle/50 text-primary hover:border-primary/60 hover:bg-primary-subtle"
+              ? "cursor-default border-transparent bg-success/15 text-success"
+              : "cursor-pointer border-primary bg-surface-control text-primary hover:bg-primary-subtle"
           }`}
         >
           {isAdded ? (
@@ -100,20 +100,6 @@ export function MeaningItem({
           </p>
         )}
       </div>
-
-      {/* Collocations */}
-      {meaning.collocations && meaning.collocations.length > 0 && (
-        <div className="mt-3">
-          <span className="text-support font-medium text-muted-foreground block mb-1">
-            Collocations
-          </span>
-          <ul className="flex flex-wrap gap-x-3 gap-y-1 text-support text-foreground/80">
-            {meaning.collocations.map((collocation) => (
-              <li key={collocation}>{collocation}</li>
-            ))}
-          </ul>
-        </div>
-      )}
     </article>
   );
 }
