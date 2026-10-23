@@ -2,7 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
 import { LanguageMode } from "@/types/dictionary";
+
+export const LAST_DICTIONARY_KEY = "wordly:last-dictionary";
+
+const subscribeNoop = () => () => {};
+const readLastDictionary = () => {
+  try {
+    return window.sessionStorage.getItem(LAST_DICTIONARY_KEY) ?? "";
+  } catch {
+    return "";
+  }
+};
 
 interface NavbarProps {
   language: LanguageMode;
@@ -13,6 +25,16 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
   const pathname = usePathname();
 
   const isDictionaryActive = pathname === "/";
+  // Session-scoped: return to the most recently viewed Dictionary URL.
+  const lastDictionary = useSyncExternalStore(
+    subscribeNoop,
+    readLastDictionary,
+    () => "",
+  );
+  const dictionaryHref =
+    isDictionaryActive || !lastDictionary.startsWith("?")
+      ? "/"
+      : `/${lastDictionary}`;
   const isMyWordsActive = pathname === "/my-words";
   const isPracticeActive = pathname === "/practice";
 
@@ -41,7 +63,7 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
             aria-label="Main Navigation"
           >
             <Link
-              href="/"
+              href={dictionaryHref}
               className={`py-4 -mb-[1px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                 isDictionaryActive
                   ? "font-semibold text-primary border-b-2 border-primary"

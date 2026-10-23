@@ -1,0 +1,173 @@
+"use client";
+
+import { Fragment } from "react";
+import { WordHeader } from "./word-header";
+import { AddMeaningButton } from "./add-meaning-button";
+import { Collocations } from "./collocations";
+import type { DictionaryEntry, DictionaryMeaning } from "@/lib/dictionary/mw";
+import type { SavedWordItem } from "@/types/dictionary";
+
+interface ApiEntryProps {
+  entries: DictionaryEntry[];
+  collocations: string[];
+  savedIds: Set<string>;
+  selectedMeaningId?: string | null;
+  onAdd: (item: SavedWordItem) => void;
+}
+
+function capitalizeFirst(text: string) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** A meaning with its stable position inside its part-of-speech group. */
+interface GroupedMeaning {
+  meaning: DictionaryMeaning;
+  /** 1-based position across the whole group; drives the stable saved id. */
+  position: number;
+  /** 1-based number shown to the reader (restarts inside a phrasal verb). */
+  displayNumber: number;
+}
+
+/** One shared header for the searched word, then meanings grouped by part of speech. */
+export function ApiEntry({
+  entries,
+  collocations,
+  savedIds,
+  selectedMeaningId,
+  onAdd,
+}: ApiEntryProps) {
+  const word = entries[0].word;
+  const groups = new Map<string, GroupedMeaning[]>();
+
+  for (const entry of entries) {
+    const items = groups.get(entry.partOfSpeech) ?? [];
+
+    for (const meaning of entry.meanings) {
+      const previous = items[items.length - 1];
+      const samePhrase =
+        previous !== undefined && previous.meaning.phrase === meaning.phrase;
+
+      items.push({
+        meaning,
+        position: items.length + 1,
+        displayNumber: samePhrase && previous ? previous.displayNumber + 1 : 1,
+      });
+    }
+
+    groups.set(entry.partOfSpeech, items);
+  }
+
+  const ipa = entries.find((entry) => entry.pronunciation)?.pronunciation;
+  const audio = entries.find((entry) => entry.audio)?.audio ?? null;
+
+  // A single part of speech sits in the WordHeader like Substantial; several
+  // are labelled per group.
+  const singlePartOfSpeech =
+    groups.size === 1 ? Array.from(groups.keys())[0] : undefined;
+
+  return (
+    <div className="space-y-6">
+      <WordHeader
+        word={word}
+        ipa={ipa ? `/${ipa}/` : null}
+        partOfSpeech={singlePartOfSpeech}
+        audioUrl={audio}
+      />
+
+      <section aria-label="Definitions and meanings">
+        <h2 className="sr-only">Meanings</h2>
+
+        {Array.from(groups, ([partOfSpeech, items]) => (
+          <div key={partOfSpeech}>
+            {singlePartOfSpeech === undefined && (
+              <p className="pt-2 text-metadata italic text-muted-foreground">
+                {partOfSpeech}
+              </p>
+            )}
+
+            {items.map(({ meaning, position, displayNumber }, index) => {
+              // Stable per word + part of speech + position; the definition
+              // text itself is stored on the saved item.
+              const id = `mw:${word.toLowerCase()}:${partOfSpeech}:${position}`;
+              const definition = capitalizeFirst(meaning.definition);
+              const example = meaning.examples[0];
+
+              const startsPhrase =
+                meaning.phrase !== undefined &&
+                meaning.phrase !== items[index - 1]?.meaning.phrase;
+
+              return (
+                <Fragment key={id}>
+                  {startsPhrase && (
+                    <h3 className="pt-4 text-support font-medium text-foreground/80">
+                      {meaning.phrase}
+                    </h3>
+                  )}
+
+                  <article
+                    id={`meaning-${id}`}
+                    className={`scroll-mt-20 border-b border-border/70 py-5 last:border-b-0 ${
+                      selectedMeaningId === id
+                        ? "border-l-2 border-l-foreground/40 pl-3"
+                        : ""
+                    }`}
+                  >
+                    <div className="grid grid-cols-[1.25rem_minmax(0,1fr)_6rem] items-start gap-x-4">
+                      <span className="pt-px text-body font-semibold text-muted-foreground">
+                        {displayNumber}
+                      </span>
+
+                      <div className="min-w-0">
+                        <p className="text-body font-medium leading-relaxed text-foreground">
+                          {definition}
+                        </p>
+
+                        {example && (
+                          <div className="mt-3 border-l-2 border-border pl-3 text-support">
+                            <p className="italic text-foreground/90">
+                              &ldquo;{example}&rdquo;
+                            </p>
+                          </div>
+                        )}
+
+                        {meaning.usageNotes &&
+                          meaning.usageNotes.length > 0 && (
+                            <div className="mt-3 space-y-1 text-metadata leading-relaxed text-muted-foreground/80">
+                              {meaning.usageNotes.map((note) => (
+                                <p key={note}>{note}</p>
+                              ))}
+                            </div>
+                          )}
+                      </div>
+
+                      <div className="flex justify-end">
+                        <AddMeaningButton
+                          word={word}
+                          partOfSpeech={partOfSpeech}
+                          number={displayNumber}
+                          isAdded={savedIds.has(id)}
+                          onAdd={() =>
+                            onAdd({
+                              id,
+                              word,
+                              partOfSpeech,
+                              definition,
+                              ...(example ? { example } : {}),
+                              dateAdded: new Date().toISOString(),
+                            })
+                          }
+                        />
+                      </div>
+                    </div>
+                  </article>
+                </Fragment>
+              );
+            })}
+          </div>
+        ))}
+      </section>
+
+      {collocations.length > 0 && <Collocations collocations={collocations} />}
+    </div>
+  );
+}

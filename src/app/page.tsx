@@ -1,49 +1,51 @@
 "use client";
 
-import { useEffect, useMemo, useSyncExternalStore } from "react";
-import { Navbar } from "@/components/navbar";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Navbar, LAST_DICTIONARY_KEY } from "@/components/navbar";
 import { SearchBar } from "@/components/dictionary/search-bar";
 import { WordHeader } from "@/components/dictionary/word-header";
 import { MeaningItem } from "@/components/dictionary/meaning-item";
+import { ApiEntry } from "@/components/dictionary/api-entry";
 import { Collocations } from "@/components/dictionary/collocations";
 import { WordConnections } from "@/components/dictionary/word-connections";
 import { Synonyms } from "@/components/dictionary/synonyms";
 import { MOCK_WORD_ENTRY } from "@/data/mock-word";
 import { useSavedWords } from "@/lib/guest-storage";
 import { useLanguage } from "@/components/language-provider";
+import type {
+  DictionaryFound,
+  DictionaryLookupResult,
+} from "@/lib/dictionary/mw";
 
-interface RequestedMeaning {
-  word: string;
-  meaningId: string;
-}
+// Session-only cache of successful API lookups, keyed by lowercase word.
+const entryCache = new Map<string, DictionaryFound>();
 
-function subscribeToLocationChanges(callback: () => void) {
-  window.addEventListener("popstate", callback);
-  return () => window.removeEventListener("popstate", callback);
-}
-
-function getLocationSearch() {
-  return window.location.search;
-}
-
-function getServerLocationSearch() {
-  return "";
-}
+// Only async API outcomes live in React state. Idle, fixture, loading and
+// cache hits are derived during render.
+type LookupState =
+  | { key: string; attempt: number; status: "ok" }
+  | { key: string; attempt: number; status: "notFound"; suggestions: string[] }
+  | { key: string; attempt: number; status: "error" };
 
 export default function Home() {
-  const { language, setLanguage } = useLanguage();
-  const search = useSyncExternalStore(
-    subscribeToLocationChanges,
-    getLocationSearch,
-    getServerLocationSearch
+  return (
+    <Suspense>
+      <Dictionary />
+    </Suspense>
   );
-  const params = new URLSearchParams(search);
-  const word = params.get("word");
-  const meaningId = params.get("meaning");
-  const requestedMeaning: RequestedMeaning | null =
-    word !== null || meaningId !== null
-      ? { word: word ?? "", meaningId: meaningId ?? "" }
-      : null;
+}
+
+function Dictionary() {
+  const { language, setLanguage } = useLanguage();
+  const searchParams = useSearchParams();
+  const word = searchParams.get("word")?.trim() ?? "";
+  const meaningId = searchParams.get("meaning");
+  const key = word.toLowerCase();
+  const isFixture = key === MOCK_WORD_ENTRY.word.toLowerCase();
+  const [lookup, setLookup] = useState<LookupState | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const { savedWords, saveWord } = useSavedWords();
 
   const savedIdsSet = useMemo(() => {
@@ -55,17 +57,43 @@ export default function Home() {
     new Set(wordData.meanings.flatMap((meaning) => meaning.tags ?? []))
   );
   const selectedMeaning =
-    requestedMeaning?.word.toLowerCase() === wordData.word.toLowerCase()
-      ? wordData.meanings.find(
-          (meaning) => meaning.id === requestedMeaning.meaningId
-        )
+    isFixture && meaningId !== null
+      ? wordData.meanings.find((meaning) => meaning.id === meaningId)
       : undefined;
   const requestedMeaningUnavailable =
-    requestedMeaning !== null && selectedMeaning === undefined;
+    isFixture && meaningId !== null && selectedMeaning === undefined;
   // Presentation only: collocations stay stored per meaning in the data model.
   const collocations = Array.from(
     new Set(wordData.meanings.flatMap((meaning) => meaning.collocations ?? []))
   );
+
+  const cachedEntries = key && !isFixture ? entryCache.get(key) : undefined;
+  const currentLookup =
+    lookup?.key === key && lookup.attempt === attempt ? lookup : undefined;
+  const isLoading = key !== "" && !isFixture && !cachedEntries && !currentLookup;
+
+  const apiMeaningSelected =
+    !isFixture && meaningId !== null && cachedEntries !== undefined;
+
+  const search = searchParams.toString();
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem(
+        LAST_DICTIONARY_KEY,
+        search ? `?${search}` : "",
+      );
+    } catch {
+      // Storage unavailable: Dictionary simply opens at the root.
+    }
+  }, [search]);
+
+  useEffect(() => {
+    if (apiMeaningSelected) {
+      document
+        .getElementById(`meaning-${meaningId}`)
+        ?.scrollIntoView({ block: "center" });
+    }
+  }, [apiMeaningSelected, meaningId]);
 
   useEffect(() => {
     if (selectedMeaning) {
@@ -75,6 +103,39 @@ export default function Home() {
     }
   }, [selectedMeaning]);
 
+  useEffect(() => {
+    if (!key || isFixture || entryCache.has(key)) return;
+
+    const controller = new AbortController();
+    fetch(`/api/dictionary/${encodeURIComponent(key)}`, {
+      signal: controller.signal,
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
+        return response.json() as Promise<DictionaryLookupResult>;
+      })
+      .then((result) => {
+        if (controller.signal.aborted) return;
+        if ("entries" in result && result.entries.length > 0) {
+          entryCache.set(key, result);
+          setLookup({ key, attempt, status: "ok" });
+        } else {
+          setLookup({
+            key,
+            attempt,
+            status: "notFound",
+            suggestions: "notFound" in result ? result.suggestions : [],
+          });
+        }
+      })
+      .catch(() => {
+        if (controller.signal.aborted) return;
+        setLookup({ key, attempt, status: "error" });
+      });
+
+    return () => controller.abort();
+  }, [key, isFixture, attempt]);
+
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       <Navbar language={language} onLanguageChange={setLanguage} />
@@ -82,52 +143,126 @@ export default function Home() {
       <main className="flex-1 mx-auto w-full max-w-3xl px-4 sm:px-6 py-6 sm:py-10 space-y-8">
         {/* Search */}
         <section aria-label="Search dictionary">
-          <SearchBar />
+          <SearchBar key={word} initialWord={word} />
         </section>
 
-        {requestedMeaningUnavailable ? (
-          <p className="text-sm text-muted-foreground" role="status">
-            This saved meaning isn&apos;t available in the current dictionary
-            preview. Only &apos;{wordData.word}&apos; is loaded right now.
+        {key === "" ? (
+          <p className="text-sm text-muted-foreground">
+            Search for an English word to see its meanings.
           </p>
-        ) : (
-          <div className="space-y-6">
-            <WordHeader
-              word={wordData.word}
-              ipa={wordData.ipa}
-              partOfSpeech={wordData.partOfSpeech}
-              tags={wordTags}
-            />
+        ) : isFixture ? (
+          requestedMeaningUnavailable ? (
+            <p className="text-sm text-muted-foreground" role="status">
+              This saved meaning isn&apos;t available in the current dictionary
+              preview.
+            </p>
+          ) : (
+            <div className="space-y-6">
+              <WordHeader
+                word={wordData.word}
+                ipa={wordData.ipa}
+                partOfSpeech={wordData.partOfSpeech}
+                tags={wordTags}
+              />
 
-            <section aria-label="Definitions and meanings" className="space-y-1">
-              <h2 className="sr-only">Meanings</h2>
-              {wordData.meanings.map((meaning) => (
-                <MeaningItem
-                  key={meaning.id}
-                  meaning={meaning}
-                  word={wordData.word}
-                  partOfSpeech={wordData.partOfSpeech}
-                  language={language}
-                  isAdded={savedIdsSet.has(meaning.id)}
-                  isSelected={selectedMeaning?.id === meaning.id}
-                  onAdd={saveWord}
-                />
-              ))}
-            </section>
+              <section
+                aria-label="Definitions and meanings"
+                className="space-y-1"
+              >
+                <h2 className="sr-only">Meanings</h2>
+                {wordData.meanings.map((meaning, index) => (
+                  <MeaningItem
+                    key={meaning.id}
+                    meaning={meaning}
+                    number={index + 1}
+                    word={wordData.word}
+                    partOfSpeech={wordData.partOfSpeech}
+                    language={language}
+                    isAdded={savedIdsSet.has(meaning.id)}
+                    isSelected={selectedMeaning?.id === meaning.id}
+                    onAdd={saveWord}
+                  />
+                ))}
+              </section>
 
-            {collocations.length > 0 && (
-              <Collocations collocations={collocations} />
+              {collocations.length > 0 && (
+                <Collocations collocations={collocations} />
+              )}
+
+              <WordConnections
+                connections={wordData.connections}
+                language={language}
+              />
+
+              <Synonyms synonyms={wordData.synonyms} />
+            </div>
+          )
+        ) : cachedEntries ? (
+          <ApiEntry
+            entries={cachedEntries.entries}
+            collocations={cachedEntries.collocations}
+            savedIds={savedIdsSet}
+            selectedMeaningId={meaningId}
+            onAdd={saveWord}
+          />
+        ) : isLoading ? (
+          <LookupSkeleton word={word} />
+        ) : currentLookup?.status === "error" ? (
+          <p className="text-sm text-muted-foreground" role="status">
+            Couldn&apos;t load this word right now.{" "}
+            <button
+              type="button"
+              onClick={() => setAttempt((count) => count + 1)}
+              className="underline underline-offset-2 hover:text-foreground"
+            >
+              Try again
+            </button>
+          </p>
+        ) : currentLookup?.status === "notFound" ? (
+          <div className="space-y-2" role="status">
+            <p className="text-sm text-muted-foreground">
+              No dictionary entry found for &lsquo;{word}&rsquo;.
+            </p>
+            {currentLookup.suggestions.length > 0 && (
+              <p className="text-sm text-muted-foreground">
+                Did you mean:{" "}
+                {currentLookup.suggestions.map((suggestion, index) => (
+                  <span key={suggestion}>
+                    {index > 0 && ", "}
+                    <Link
+                      href={`/?word=${encodeURIComponent(suggestion)}`}
+                      className="text-primary underline underline-offset-2"
+                    >
+                      {suggestion}
+                    </Link>
+                  </span>
+                ))}
+              </p>
             )}
-
-            <WordConnections
-              connections={wordData.connections}
-              language={language}
-            />
-
-            <Synonyms synonyms={wordData.synonyms} />
           </div>
-        )}
+        ) : null}
       </main>
+    </div>
+  );
+}
+
+/** Layout-stable placeholder shaped like a Dictionary entry; no fake content. */
+function LookupSkeleton({ word }: { word: string }) {
+  const bar = "rounded bg-border/60";
+  return (
+    <div role="status" aria-label={`Looking up ${word}`} className="space-y-6">
+      <div className="space-y-2 border-b border-border pb-4">
+        <div className={`h-8 w-40 ${bar}`} />
+        <div className={`h-4 w-24 ${bar}`} />
+      </div>
+      <div className="space-y-1">
+        <div className={`h-4 w-12 ${bar}`} />
+        <div className="space-y-3 py-3">
+          <div className={`h-5 w-full ${bar}`} />
+          <div className={`h-5 w-5/6 ${bar}`} />
+          <div className={`h-5 w-2/3 ${bar}`} />
+        </div>
+      </div>
     </div>
   );
 }
