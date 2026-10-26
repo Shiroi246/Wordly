@@ -60,17 +60,11 @@ export function ApiEntry({
   const ipa = entries.find((entry) => entry.pronunciation)?.pronunciation;
   const audio = entries.find((entry) => entry.audio)?.audio ?? null;
 
-  // A single part of speech sits in the WordHeader like Substantial; several
-  // are labelled per group.
-  const singlePartOfSpeech =
-    groups.size === 1 ? Array.from(groups.keys())[0] : undefined;
-
   return (
     <div className="space-y-6">
       <WordHeader
         word={word}
         ipa={ipa ? `/${ipa}/` : null}
-        partOfSpeech={singlePartOfSpeech}
         audioUrl={audio}
       />
 
@@ -79,11 +73,9 @@ export function ApiEntry({
 
         {Array.from(groups, ([partOfSpeech, items]) => (
           <div key={partOfSpeech}>
-            {singlePartOfSpeech === undefined && (
-              <p className="pt-2 text-metadata italic text-muted-foreground">
-                {partOfSpeech}
-              </p>
-            )}
+            <h2 className="pt-2 pb-1 text-lg font-semibold text-foreground">
+  {capitalizeFirst(partOfSpeech)}
+</h2>
 
             {items.map(({ meaning, position, displayNumber }, index) => {
               // Stable per word + part of speech + position; the definition
@@ -99,10 +91,15 @@ export function ApiEntry({
               return (
                 <Fragment key={id}>
                   {startsPhrase && (
-                    <h3 className="pt-4 text-support font-medium text-foreground/80">
-                      {meaning.phrase}
-                    </h3>
-                  )}
+  <div className="pt-4">
+    <h3 className="text-body font-semibold text-foreground">
+      {meaning.phrase}
+    </h3>
+    <p className="mt-0.5 text-metadata text-muted-foreground">
+      Phrasal verb
+    </p>
+  </div>
+)}
 
                   <article
                     id={`meaning-${id}`}

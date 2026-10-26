@@ -85,7 +85,11 @@ export function WordHeader({
 
       {(ipa || partOfSpeech) && (
         <div className="flex items-center gap-2.5 text-metadata text-muted-foreground">
-          {ipa && <span className="font-mono tracking-wide">{ipa}</span>}
+          {ipa && (
+  <span className="font-mono text-support tracking-wide text-foreground/70">
+    {ipa}
+  </span>
+)}
           {ipa && partOfSpeech && <span aria-hidden="true">·</span>}
           {partOfSpeech && <span className="italic">{partOfSpeech}</span>}
         </div>
