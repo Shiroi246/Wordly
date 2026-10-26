@@ -50,6 +50,10 @@ export interface DictionaryMeaning {
   /** Phrasal verb this sense belongs to, e.g. "amount to". */
   phrase?: string;
   phraseType?: string;
+  /** Vietnamese explanation of this sense; optional until enrichment exists. */
+  definitionVi?: string;
+  /** Sense-specific synonyms; empty or missing means none are offered. */
+  synonyms?: string[];
 }
 
 export interface DictionaryEntry {

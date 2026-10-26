@@ -203,6 +203,7 @@ function Dictionary() {
             collocations={cachedEntries.collocations}
             savedIds={savedIdsSet}
             selectedMeaningId={meaningId}
+            language={language}
             onAdd={saveWord}
           />
         ) : isLoading ? (

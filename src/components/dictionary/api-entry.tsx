@@ -5,13 +5,14 @@ import { WordHeader } from "./word-header";
 import { AddMeaningButton } from "./add-meaning-button";
 import { Collocations } from "./collocations";
 import type { DictionaryEntry, DictionaryMeaning } from "@/lib/dictionary/mw";
-import type { SavedWordItem } from "@/types/dictionary";
+import type { LanguageMode, SavedWordItem } from "@/types/dictionary";
 
 interface ApiEntryProps {
   entries: DictionaryEntry[];
   collocations: string[];
   savedIds: Set<string>;
   selectedMeaningId?: string | null;
+  language: LanguageMode;
   onAdd: (item: SavedWordItem) => void;
 }
 
@@ -34,6 +35,7 @@ export function ApiEntry({
   collocations,
   savedIds,
   selectedMeaningId,
+  language,
   onAdd,
 }: ApiEntryProps) {
   const word = entries[0].word;
@@ -119,6 +121,12 @@ export function ApiEntry({
                           {definition}
                         </p>
 
+                        {language === "VI" && meaning.definitionVi && (
+                          <p className="mt-1 text-support leading-relaxed text-muted-foreground">
+                            {meaning.definitionVi}
+                          </p>
+                        )}
+
                         {example && (
                           <div className="mt-3 border-l-2 border-border pl-3 text-support">
                             <p className="italic text-foreground/90">
@@ -135,6 +143,13 @@ export function ApiEntry({
                               ))}
                             </div>
                           )}
+
+                        {meaning.synonyms && meaning.synonyms.length > 0 && (
+                          <p className="mt-3 text-metadata text-muted-foreground">
+                            <span className="font-medium">Synonyms:</span>{" "}
+                            {meaning.synonyms.join(", ")}
+                          </p>
+                        )}
                       </div>
 
                       <div className="flex justify-end">
@@ -149,6 +164,9 @@ export function ApiEntry({
                               word,
                               partOfSpeech,
                               definition,
+                              ...(meaning.definitionVi
+                                ? { definitionVi: meaning.definitionVi }
+                                : {}),
                               ...(example ? { example } : {}),
                               dateAdded: new Date().toISOString(),
                             })
