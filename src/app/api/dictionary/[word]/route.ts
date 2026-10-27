@@ -11,6 +11,8 @@ import { NextResponse } from "next/server";
 
 import { lookupDictionaryWord } from "@/lib/dictionary/mw";
 
+import { getWordFamily } from "@/lib/dictionary/word-family";
+
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ word: string }> }
@@ -23,8 +25,16 @@ export async function GET(
   }
 
   try {
-    const result = await lookupDictionaryWord(word);
-    return NextResponse.json(result);
+const result = await lookupDictionaryWord(word);
+
+if ("entries" in result && result.entries.length > 0) {
+  return NextResponse.json({
+    ...result,
+    wordFamily: getWordFamily(word).slice(0, 4),
+  });
+}
+
+return NextResponse.json(result);
   } catch {
     return NextResponse.json(
       { error: "Dictionary service is unavailable." },

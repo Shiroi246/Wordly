@@ -14,14 +14,24 @@ import { Synonyms } from "@/components/dictionary/synonyms";
 import { MOCK_WORD_ENTRY } from "@/data/mock-word";
 import { useSavedWords } from "@/lib/guest-storage";
 import { useLanguage } from "@/components/language-provider";
+import type { WordFamilyItem } from "@/lib/dictionary/word-family";
 import type {
   DictionaryFound,
   DictionaryLookupResult,
+  DictionaryNotFound,
 } from "@/lib/dictionary/mw";
+type ApiDictionaryFound = DictionaryFound & {
+  wordFamily: WordFamilyItem[];
+};
 
+type ApiDictionaryLookupResult =
+  | ApiDictionaryFound
+  | DictionaryNotFound;
 // Session-only cache of successful API lookups, keyed by lowercase word.
-const entryCache = new Map<string, DictionaryFound>();
-
+const entryCache = new Map<
+  string,
+  ApiDictionaryFound
+>();
 // Only async API outcomes live in React state. Idle, fixture, loading and
 // cache hits are derived during render.
 type LookupState =
@@ -112,8 +122,7 @@ function Dictionary() {
     })
       .then((response) => {
         if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
-        return response.json() as Promise<DictionaryLookupResult>;
-      })
+return response.json() as Promise<ApiDictionaryLookupResult>;      })
       .then((result) => {
         if (controller.signal.aborted) return;
         if ("entries" in result && result.entries.length > 0) {
@@ -201,6 +210,7 @@ function Dictionary() {
           <ApiEntry
             entries={cachedEntries.entries}
             collocations={cachedEntries.collocations}
+            wordFamily={cachedEntries.wordFamily}
             savedIds={savedIdsSet}
             selectedMeaningId={meaningId}
             language={language}

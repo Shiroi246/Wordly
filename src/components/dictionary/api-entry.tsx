@@ -1,15 +1,18 @@
 "use client";
 
 import { Fragment } from "react";
+import Link from "next/link";
 import { WordHeader } from "./word-header";
 import { AddMeaningButton } from "./add-meaning-button";
 import { Collocations } from "./collocations";
 import type { DictionaryEntry, DictionaryMeaning } from "@/lib/dictionary/mw";
 import type { LanguageMode, SavedWordItem } from "@/types/dictionary";
+import type { WordFamilyItem } from "@/lib/dictionary/word-family";
 
 interface ApiEntryProps {
   entries: DictionaryEntry[];
   collocations: string[];
+  wordFamily: WordFamilyItem[];
   savedIds: Set<string>;
   selectedMeaningId?: string | null;
   language: LanguageMode;
@@ -33,6 +36,7 @@ interface GroupedMeaning {
 export function ApiEntry({
   entries,
   collocations,
+  wordFamily,
   savedIds,
   selectedMeaningId,
   language,
@@ -145,9 +149,28 @@ export function ApiEntry({
                           )}
 
                         {meaning.synonyms && meaning.synonyms.length > 0 && (
-                          <p className="mt-3 text-metadata text-muted-foreground">
-                            <span className="font-medium">Synonyms:</span>{" "}
-                            {meaning.synonyms.join(", ")}
+                          <p className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-support">
+                            <span className="text-metadata text-muted-foreground">
+                              Synonyms
+                            </span>
+                            {meaning.synonyms.map((synonym, index) => (
+                              <Fragment key={synonym}>
+                                {index > 0 && (
+                                  <span
+                                    aria-hidden="true"
+                                    className="text-muted-foreground"
+                                  >
+                                    ·
+                                  </span>
+                                )}
+                                <Link
+                                  href={`/?word=${encodeURIComponent(synonym)}`}
+                                  className="font-medium text-foreground underline-offset-4 hover:underline"
+                                >
+                                  {synonym}
+                                </Link>
+                              </Fragment>
+                            ))}
                           </p>
                         )}
                       </div>
@@ -183,6 +206,32 @@ export function ApiEntry({
       </section>
 
       {collocations.length > 0 && <Collocations collocations={collocations} />}
+      {wordFamily.length > 0 && (
+  <section className="border-t border-border pt-6 pb-4">
+    <h2 className="text-section-heading font-semibold tracking-tight text-foreground">
+      Word family
+    </h2>
+
+    <ul className="mt-4 grid grid-cols-1">
+      {wordFamily.map((item) => (
+        <li
+          key={item.word}
+          className="flex items-baseline justify-between gap-4 border-b border-border py-2"
+        >
+          <Link
+            href={`/?word=${encodeURIComponent(item.word)}`}
+            className="text-support font-medium text-foreground hover:underline underline-offset-4"
+          >
+            {item.word}
+          </Link>
+          <span className="text-metadata italic text-muted-foreground">
+            {item.partOfSpeech}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
     </div>
   );
 }
