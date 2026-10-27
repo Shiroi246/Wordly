@@ -9,6 +9,7 @@
  */
 
 import { prefetchCollocations } from "./datamuse";
+import { enrichDictionaryEntries } from "./enrichment";
 
 interface MerriamHeadword {
   hw: string;
@@ -349,9 +350,11 @@ export async function lookupDictionaryWord(
     return { notFound: true, word, suggestions: [] };
   }
 
-  const collocations = await collocationsFor(
-    exactEntries.map((entry) => entry.partOfSpeech)
-  );
+  // Enrichment never rejects; it falls back to the MW entries on any failure.
+  const [collocations, enrichedEntries] = await Promise.all([
+    collocationsFor(exactEntries.map((entry) => entry.partOfSpeech)),
+    enrichDictionaryEntries(exactEntries),
+  ]);
 
-  return { entries: exactEntries, collocations };
+  return { entries: enrichedEntries, collocations };
 }

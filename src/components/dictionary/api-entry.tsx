@@ -122,7 +122,7 @@ export function ApiEntry({
                         </p>
 
                         {language === "VI" && meaning.definitionVi && (
-                          <p className="mt-1 text-support leading-relaxed text-muted-foreground">
+                          <p className="mt-1 text-support leading-relaxed text-emerald-500">
                             {meaning.definitionVi}
                           </p>
                         )}
