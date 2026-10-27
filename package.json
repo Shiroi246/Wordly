@@ -10,7 +10,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "build:word-families": "node scripts/build-word-families.mjs"
   },
   "keywords": [],
   "author": "",
