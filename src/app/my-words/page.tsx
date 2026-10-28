@@ -1,14 +1,53 @@
 "use client";
 
+import { useMemo } from "react";
 import Link from "next/link";
-import { Trash2, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { useSavedWords } from "@/lib/guest-storage";
 import { useLanguage } from "@/components/language-provider";
+import type { SavedWordItem } from "@/types/dictionary";
+
+interface MeaningGroup {
+  key: string;
+  word: string;
+  partOfSpeech: string;
+  meanings: SavedWordItem[];
+}
+
+function capitalizeFirst(word: string): string {
+  return word.charAt(0).toLocaleUpperCase() + word.slice(1);
+}
+
+// Presentation only: every saved meaning stays its own item with its own ID.
+function groupSavedMeanings(items: SavedWordItem[]): MeaningGroup[] {
+  const groups = new Map<string, MeaningGroup>();
+
+  for (const item of items) {
+    const key = `${item.word.trim().toLocaleLowerCase()}|${item.partOfSpeech
+      .trim()
+      .toLocaleLowerCase()}`;
+    const existing = groups.get(key);
+    if (existing) {
+      existing.meanings.push(item);
+    } else {
+      groups.set(key, {
+        key,
+        word: item.word,
+        partOfSpeech: item.partOfSpeech,
+        meanings: [item],
+      });
+    }
+  }
+
+  return Array.from(groups.values());
+}
 
 export default function MyWordsPage() {
   const { language, setLanguage } = useLanguage();
   const { savedWords, removeWord, count } = useSavedWords();
+  const groups = useMemo(() => groupSavedMeanings(savedWords), [savedWords]);
+  const countLabel = count === 1 ? "1 meaning" : `${count} meanings`;
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
@@ -16,18 +55,27 @@ export default function MyWordsPage() {
 
       <main className="flex-1 mx-auto w-full max-w-3xl px-4 sm:px-6 py-8 sm:py-12 space-y-8">
         {/* Page Header */}
-        <header className="space-y-2 pb-6 border-b border-border">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h1 className="text-page-title font-semibold tracking-tight text-foreground">
-              My Words
-            </h1>
-            <span className="text-metadata font-medium text-muted-foreground">
-              {count === 1 ? "1 meaning saved" : `${count} meanings saved`}
-            </span>
+        <header className="space-y-3 pb-6 border-b border-border">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+            <div className="space-y-1">
+              <h1 className="text-page-title font-semibold tracking-tight text-foreground">
+                My Words
+              </h1>
+              <p className="text-support text-muted-foreground">
+                {count === 0
+                  ? "Words and meanings you chose to save."
+                  : `${countLabel} saved`}
+              </p>
+            </div>
+            {count > 0 && (
+              <Link
+                href="/practice"
+                className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-control font-semibold text-white transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              >
+                Practice {countLabel}
+              </Link>
+            )}
           </div>
-          <p className="text-support text-muted-foreground">
-            Words and meanings you chose to save.
-          </p>
         </header>
 
         {/* Saved List or Empty State */}
@@ -56,60 +104,59 @@ export default function MyWordsPage() {
             </div>
           </section>
         ) : (
-          <section aria-label="Saved meanings list" className="divide-y divide-border/70">
-            {savedWords.map((item) => {
-              return (
-                <article
-                  key={item.id}
-                  className="py-5 space-y-2 first:pt-0 last:pb-0"
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="space-y-0.5">
-                      <div className="flex items-baseline gap-2">
-                        <h2 className="text-section-heading font-semibold text-foreground">
-                          <Link
-                            href={{
-                              pathname: "/",
-                              query: { word: item.word, meaning: item.id },
-                            }}
-                            className="underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary focus-visible:text-primary focus-visible:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          <section aria-label="Saved meanings list" className="space-y-9">
+            {groups.map((group) => (
+              <article key={group.key} className="space-y-2">
+                <div className="flex items-baseline gap-2">
+                  <h2 className="text-section-heading font-semibold text-foreground">
+                    <Link
+                      href={{
+                        pathname: "/",
+                        query: { word: group.word },
+                      }}
+                      className="underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary focus-visible:text-primary focus-visible:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                    >
+                      {capitalizeFirst(group.word)}
+                    </Link>
+                  </h2>
+                  <span className="text-metadata text-muted-foreground italic">
+                    · {group.partOfSpeech}
+                  </span>
+                </div>
+
+                <ul className="space-y-5 pt-1">
+                  {group.meanings.map((item) => (
+                    <li
+                      key={item.id}
+                      className="group flex items-start justify-between gap-4"
+                    >
+                      <div className="min-w-0 space-y-0.5">
+                        <p className="text-body text-foreground leading-relaxed">
+                          {item.definition}
+                        </p>
+                        {language === "VI" && item.definitionVi && (
+                          <p
+                            lang="vi"
+                            className="text-support text-muted-foreground leading-relaxed"
                           >
-                            {item.word}
-                          </Link>
-                        </h2>
-                        <span className="text-metadata text-muted-foreground italic">
-                          · {item.partOfSpeech}
-                        </span>
+                            {item.definitionVi}
+                          </p>
+                        )}
                       </div>
 
-                      <p className="text-body text-foreground leading-relaxed">
-                        {item.definition}
-                      </p>
-
-                      {language === "VI" && item.definitionVi && (
-                        <p className="text-support text-muted-foreground leading-relaxed">
-                          {item.definitionVi}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* Actions: Destructive Remove button with restrained hover/focus styling */}
-                    <div className="flex items-center gap-2 shrink-0">
                       <button
                         type="button"
                         onClick={() => removeWord(item.id)}
-                        aria-label={`Remove ${item.word} (${item.partOfSpeech}) meaning from My Words`}
-                        title="Remove from My Words"
-                        className="inline-flex min-h-11 min-w-11 items-center gap-1 rounded-md border border-transparent bg-transparent px-2 py-1 text-metadata font-medium text-muted-foreground hover:text-danger hover:border-danger/30 hover:bg-danger-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger focus-visible:ring-offset-2 cursor-pointer transition-colors"
+                        aria-label={`Remove ${item.word} (${item.partOfSpeech}) meaning: ${item.definition}`}
+                        className="inline-flex min-h-8 shrink-0 items-center rounded-md border border-border bg-transparent px-2.5 text-metadata font-medium text-muted-foreground transition-colors hover:border-danger/40 hover:bg-danger-subtle hover:text-danger focus-visible:border-danger/40 focus-visible:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger focus-visible:ring-offset-2 cursor-pointer"
                       >
-                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Remove</span>
+                        Remove
                       </button>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </section>
         )}
       </main>
