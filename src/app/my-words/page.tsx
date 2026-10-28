@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Trash2 } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { useSavedWords } from "@/lib/guest-storage";
 import { useLanguage } from "@/components/language-provider";
@@ -66,6 +66,22 @@ export default function MyWordsPage() {
                   ? "Words and meanings you chose to save."
                   : `${countLabel} saved`}
               </p>
+              {count > 0 && (
+                <p className="flex gap-4 pt-1 text-metadata text-muted-foreground">
+                  <span>
+                    <span aria-hidden="true" className="mr-1 text-primary">
+                      ★
+                    </span>
+                    New
+                  </span>
+                  <span>
+                    <span aria-hidden="true" className="mr-1 text-warning">
+                      ↻
+                    </span>
+                    Review
+                  </span>
+                </p>
+              )}
             </div>
             {count > 0 && (
               <Link
@@ -119,18 +135,37 @@ export default function MyWordsPage() {
                       {capitalizeFirst(group.word)}
                     </Link>
                   </h2>
-                  <span className="text-metadata text-muted-foreground italic">
+                  <span className="text-metadata font-medium text-text-secondary italic">
                     · {group.partOfSpeech}
                   </span>
                 </div>
 
-                <ul className="space-y-5 pt-1">
+                <ul className="space-y-6 pl-6 pt-1">
                   {group.meanings.map((item) => (
                     <li
                       key={item.id}
-                      className="group flex items-start justify-between gap-4"
+                      className="group relative flex items-start justify-between gap-4"
                     >
-                      <div className="min-w-0 space-y-0.5">
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        {item.hasPracticed !== true ? (
+                          <span
+                            role="img"
+                            aria-label="New"
+                            title="New"
+                            className="absolute -left-9 top-0 w-4 text-center text-body leading-relaxed text-primary"
+                          >
+                            ★
+                          </span>
+                        ) : item.needsAnotherLook === true ? (
+                          <span
+                            role="img"
+                            aria-label="Review"
+                            title="Review"
+                            className="absolute -left-9 top-0 w-4 text-center text-body leading-relaxed text-warning"
+                          >
+                            ↻
+                          </span>
+                        ) : null}
                         <p className="text-body text-foreground leading-relaxed">
                           {item.definition}
                         </p>
@@ -148,8 +183,9 @@ export default function MyWordsPage() {
                         type="button"
                         onClick={() => removeWord(item.id)}
                         aria-label={`Remove ${item.word} (${item.partOfSpeech}) meaning: ${item.definition}`}
-                        className="inline-flex min-h-8 shrink-0 items-center rounded-md border border-border bg-transparent px-2.5 text-metadata font-medium text-muted-foreground transition-colors hover:border-danger/40 hover:bg-danger-subtle hover:text-danger focus-visible:border-danger/40 focus-visible:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger focus-visible:ring-offset-2 cursor-pointer"
+                        className="inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-md border border-border bg-transparent px-2.5 text-metadata font-medium text-muted-foreground transition-colors hover:border-danger/40 hover:bg-danger-subtle hover:text-danger focus-visible:border-danger/40 focus-visible:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger focus-visible:ring-offset-2 cursor-pointer"
                       >
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         Remove
                       </button>
                     </li>

@@ -14,6 +14,7 @@ import {
   advancePracticePass,
   createPracticeSession,
   continuePracticeAfterReview,
+  getMeaningContext,
   getNextPracticePrompt,
   getSessionMeanings,
   getSessionOutstandingCount,
@@ -22,7 +23,7 @@ import {
   PracticeSession,
   recordPracticeAttempt,
 } from "@/data/practice-session";
-import { useSavedWords } from "@/lib/guest-storage";
+import { updateSavedWordLearning, useSavedWords } from "@/lib/guest-storage";
 
 type PracticeState = "home" | "question" | "quick-review" | "complete";
 
@@ -53,6 +54,25 @@ export default function PracticePage() {
 
   const completePrompt = (outcome: PracticeOutcome) => {
     if (!session || !currentPrompt) return;
+
+    // Meaning-completion point: correct / self-confirmed clears the meaning
+    // from the session (see recordPracticeAttempt). Anything else asks for
+    // another look. Exiting mid-exercise never reaches this function.
+    const succeeded = outcome === "correct" || outcome === "self-confirmed";
+    // The no-context Choose fallback is not meaningful practice evidence, so a
+    // correct answer there leaves the learning fields untouched.
+    const isContextlessChoose =
+      currentPrompt.exerciseType === "recall-meaning" &&
+      getMeaningContext(currentPrompt.meaning) === null;
+
+    if (!(succeeded && isContextlessChoose)) {
+      updateSavedWordLearning(
+        currentPrompt.meaningId,
+        succeeded
+          ? { hasPracticed: true, needsAnotherLook: false }
+          : { needsAnotherLook: true }
+      );
+    }
 
     const nextSession = advancePracticePass(
       recordPracticeAttempt(

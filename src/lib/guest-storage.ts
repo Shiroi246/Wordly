@@ -83,6 +83,38 @@ export function removeWord(id: string): void {
   }
 }
 
+export type SavedWordLearningPatch = Pick<
+  SavedWordItem,
+  "hasPracticed" | "needsAnotherLook"
+>;
+
+// Patches only the learning fields of one exact saved meaning. A missing id or
+// an unchanged value writes nothing, so legacy data is never rewritten needlessly.
+export function updateSavedWordLearning(
+  id: string,
+  patch: SavedWordLearningPatch
+): void {
+  if (typeof window === "undefined") return;
+  try {
+    const current = getSavedWordsSnapshot();
+    const target = current.find((w) => w.id === id);
+    if (!target) return;
+
+    const changed = (
+      Object.keys(patch) as (keyof SavedWordLearningPatch)[]
+    ).some((key) => (target[key] === true) !== (patch[key] === true));
+    if (!changed) return;
+
+    const updated = current.map((w) => (w.id === id ? { ...w, ...patch } : w));
+    cachedSavedWordsRaw = JSON.stringify(updated);
+    cachedSavedWords = updated;
+    localStorage.setItem(SAVED_WORDS_STORAGE_KEY, cachedSavedWordsRaw);
+    window.dispatchEvent(new Event("wordly_saved_words_changed"));
+  } catch {
+    // Storage error
+  }
+}
+
 export function useSavedWords() {
   const savedWords = useSyncExternalStore(
     subscribeSavedWords,

@@ -39,4 +39,7 @@ export interface SavedWordItem {
   dateAdded: string;
   sourceWord?: string;
   listIds?: string[]; // Reserved for future lists/collections
+  // Learning state. Absent is treated as false; never required.
+  hasPracticed?: boolean;
+  needsAnotherLook?: boolean;
 }
