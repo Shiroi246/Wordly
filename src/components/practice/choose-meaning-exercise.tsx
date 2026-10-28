@@ -2,10 +2,10 @@ import { useState } from "react";
 import { LanguageMode, SavedWordItem } from "@/types/dictionary";
 import {
   getMeaningChoices,
+  getMeaningContext,
   PracticeOutcome,
 } from "@/data/practice-session";
 import { ExerciseFeedback } from "@/components/practice/exercise-feedback";
-
 interface ChooseMeaningExerciseProps {
   item: SavedWordItem;
   savedMeanings: SavedWordItem[];
@@ -23,8 +23,9 @@ export function ChooseMeaningExercise({
 }: ChooseMeaningExerciseProps) {
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
   const [outcome, setOutcome] = useState<PracticeOutcome | null>(null);
+  const context = getMeaningContext(item);
   const [choices] = useState(() =>
-    getMeaningChoices(item, savedMeanings, wordingIndex)
+    getMeaningChoices(item, savedMeanings, wordingIndex, Boolean(context))
   );
 
   const handleCheck = () => {
@@ -46,6 +47,21 @@ export function ChooseMeaningExercise({
 
       {outcome ? (
         <div className="space-y-6">
+          {context && (
+            <div className="space-y-3">
+              <blockquote className="border-l-2 border-border-strong pl-4 text-body italic leading-relaxed text-foreground">
+                {context}
+              </blockquote>
+              {language === "VI" && item.exampleVi && (
+                <p
+                  lang="vi"
+                  className="text-support leading-relaxed text-muted-foreground"
+                >
+                  {item.exampleVi}
+                </p>
+              )}
+            </div>
+          )}
           <ExerciseFeedback outcome={outcome}>
             <div className="space-y-3">
               {choices.map((choice) => {
@@ -114,12 +130,29 @@ export function ChooseMeaningExercise({
         </div>
       ) : (
         <div className="space-y-6">
-          <h2
-            id="practice-prompt"
-            className="text-question font-semibold text-foreground"
-          >
-            Which meaning fits?
-          </h2>
+          <div className="space-y-3">
+            {context && (
+              <blockquote className="border-l-2 border-border-strong pl-4 text-body italic leading-relaxed text-foreground">
+                {context}
+              </blockquote>
+            )}
+            <h2
+              id="practice-prompt"
+              className="text-question font-semibold text-foreground"
+            >
+              {context
+                ? `Which meaning does “${item.word}” have in this sentence?`
+                : `Which of these is the saved meaning of “${item.word}”?`}
+            </h2>
+            {context && language === "VI" && item.exampleVi && (
+              <p
+                lang="vi"
+                className="text-support leading-relaxed text-muted-foreground"
+              >
+                {item.exampleVi}
+              </p>
+            )}
+          </div>
           <fieldset className="space-y-3">
             <legend className="sr-only">Choose the saved meaning</legend>
             {choices.map((choice) => (

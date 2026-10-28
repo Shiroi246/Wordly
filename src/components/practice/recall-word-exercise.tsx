@@ -10,7 +10,6 @@ import {
   ExerciseFeedback,
   SavedMeaningContext,
 } from "@/components/practice/exercise-feedback";
-
 interface RecallWordExerciseProps {
   item: SavedWordItem;
   language: LanguageMode;

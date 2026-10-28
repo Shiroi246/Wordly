@@ -91,6 +91,18 @@ function hasUsableExample(meaning: SavedWordItem): boolean {
   return new RegExp(`\\b${escapedWord}\\b`, "i").test(meaning.example);
 }
 
+/**
+ * The saved meaning's real example sentence, used as sense-defining context.
+ * Explanatory glosses such as "[=made, caused]" are stripped for display only.
+ */
+export function getMeaningContext(meaning: SavedWordItem): string | null {
+  const context = meaning.example
+    ?.replace(/\s*\[=[^\]]*\]/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return context || null;
+}
+
 export function getBlankedExample(meaning: SavedWordItem): string | null {
   if (!hasUsableExample(meaning)) return null;
 
@@ -142,8 +154,14 @@ function getEligibleExerciseTypes(
   meaning: SavedWordItem
 ): PracticeExerciseType[] {
   return EXERCISE_TYPES.filter(
-    (exerciseType) =>
-      exerciseType !== "fill-blank" || hasUsableExample(meaning)
+    (exerciseType) => {
+      if (exerciseType === "fill-blank") return hasUsableExample(meaning);
+      // Explain without context would show only an ambiguous headword.
+      if (exerciseType === "explain-meaning") {
+        return getMeaningContext(meaning) !== null;
+      }
+      return true;
+    }
   );
 }
 
@@ -383,9 +401,12 @@ export function getSessionMeanings(
 export function getMeaningChoices(
   meaning: SavedWordItem,
   savedMeanings: readonly SavedWordItem[] = [],
-  wordingIndex = 0
+  wordingIndex = 0,
+  // Without a context sentence, other real senses of the same word would be
+  // equally valid answers, so they are left out of the choices.
+  includeSameWordSenses = true
 ): MeaningChoice[] {
-  const sameWordMeanings = savedMeanings
+  const sameWordMeanings = (includeSameWordSenses ? savedMeanings : [])
     .filter(
       (candidate) =>
         candidate.id !== meaning.id &&
@@ -400,8 +421,9 @@ export function getMeaningChoices(
       source: "saved-meaning" as const,
     }));
   const dictionaryMeanings =
+    includeSameWordSenses &&
     MOCK_WORD_ENTRY.word.toLocaleLowerCase() ===
-    meaning.word.toLocaleLowerCase()
+      meaning.word.toLocaleLowerCase()
       ? MOCK_WORD_ENTRY.meanings
           .filter((candidate) => candidate.id !== meaning.id)
           .map((candidate) => ({

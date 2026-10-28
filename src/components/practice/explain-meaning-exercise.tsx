@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import { LanguageMode, SavedWordItem } from "@/types/dictionary";
-import { getBlankedExample } from "@/data/practice-session";
-
+import { getBlankedExample, getMeaningContext } from "@/data/practice-session";
 interface ExplainMeaningExerciseProps {
   item: SavedWordItem;
   language: LanguageMode;
@@ -18,6 +17,7 @@ export function ExplainMeaningExercise({
   const [response, setResponse] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const trimmed = response.trim();
+  const context = getMeaningContext(item);
 
   if (!submitted) {
     return (
@@ -30,9 +30,24 @@ export function ExplainMeaningExercise({
             {item.partOfSpeech}
           </p>
         </div>
+        {context && (
+          <blockquote className="border-l-2 border-border-strong pl-4 text-body italic leading-relaxed text-foreground">
+            {context}
+          </blockquote>
+        )}
         <h2 className="text-question font-semibold text-foreground">
-          Explain this meaning in your own words.
+          {context
+            ? `What does “${item.word}” mean in this sentence? Explain it in your own words.`
+            : "Explain this meaning in your own words."}
         </h2>
+        {context && language === "VI" && item.exampleVi && (
+          <p
+            lang="vi"
+            className="text-support leading-relaxed text-muted-foreground"
+          >
+            {item.exampleVi}
+          </p>
+        )}
         <textarea
           value={response}
           onChange={(e) => setResponse(e.target.value)}
