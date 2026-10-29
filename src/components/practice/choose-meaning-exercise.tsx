@@ -25,7 +25,7 @@ export function ChooseMeaningExercise({
   const [outcome, setOutcome] = useState<PracticeOutcome | null>(null);
   const context = getMeaningContext(item);
   const [choices] = useState(() =>
-    getMeaningChoices(item, savedMeanings, wordingIndex, Boolean(context))
+    getMeaningChoices(item, savedMeanings, wordingIndex)
   );
 
   const handleCheck = () => {

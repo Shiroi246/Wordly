@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import {
   getBlankedExample,
+  getMeaningContext,
   PracticeOutcome,
 } from "@/data/practice-session";
 import { LanguageMode, SavedWordItem } from "@/types/dictionary";
@@ -25,7 +26,7 @@ export function SavedMeaningContext({
   const blankedExample = getBlankedExample(item);
   const escapedWord = item.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const exampleParts =
-    item.example?.split(new RegExp(`(${escapedWord})`, "i")) ?? [];
+    getMeaningContext(item)?.split(new RegExp(`(${escapedWord})`, "i")) ?? [];
 
   return (
     <div className="space-y-2.5">

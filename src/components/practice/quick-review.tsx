@@ -1,4 +1,5 @@
 import { LanguageMode, SavedWordItem } from "@/types/dictionary";
+import { getMeaningContext } from "@/data/practice-session";
 
 interface QuickReviewProps {
   meanings: SavedWordItem[];
@@ -43,10 +44,10 @@ export function QuickReview({
                   {meaning.definitionVi}
                 </p>
               )}
-              {meaning.example?.trim() && (
+              {getMeaningContext(meaning) && (
                 <div className="space-y-1 border-l-2 border-warning/60 pl-4 pt-1">
                   <p className="text-answer leading-relaxed text-foreground/90">
-                    {meaning.example}
+                    {getMeaningContext(meaning)}
                   </p>
                   {language === "VI" && meaning.exampleVi?.trim() && (
                   <p

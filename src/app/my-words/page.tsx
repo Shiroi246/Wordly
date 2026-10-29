@@ -85,7 +85,7 @@ export default function MyWordsPage() {
             </div>
             {count > 0 && (
               <Link
-                href="/practice"
+                href="/practice?start=1"
                 className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-control font-semibold text-white transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Practice {countLabel}

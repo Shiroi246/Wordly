@@ -1,12 +1,11 @@
 import { SavedWordItem } from "@/types/dictionary";
-import { MOCK_WORD_ENTRY } from "@/data/mock-word";
-import {
-  getPracticeParaphrase,
-  PRACTICE_CONTENT_BY_MEANING_ID,
-} from "@/data/practice-content";
+import { getPracticeParaphrase } from "@/data/practice-content";
 
 export const ACTIVE_POOL_SIZE = 5;
 export const MAX_SESSION_PASSES = 100;
+// In-memory only: after this many misses of one meaning in a single run it is
+// not retried again in that run. Its needsAnotherLook flag stays true.
+export const MAX_MISSES_PER_MEANING = 3;
 
 export type PracticeExerciseType =
   | "recall-meaning"
@@ -48,18 +47,11 @@ export interface PracticeSession {
   stage: "question" | "quick-review" | "complete";
 }
 
-export interface MeaningDistractor {
+export interface MeaningChoice {
   id: string;
   definition: string;
-}
-
-export interface MeaningChoice extends MeaningDistractor {
   isCorrect: boolean;
-  source:
-    | "saved-meaning"
-    | "dictionary-meaning"
-    | "practice-distractor"
-    | "prototype-distractor";
+  source: "saved-meaning";
 }
 
 const EXERCISE_TYPES: PracticeExerciseType[] = [
@@ -69,68 +61,109 @@ const EXERCISE_TYPES: PracticeExerciseType[] = [
   "recall-word",
 ];
 
-const PROTOTYPE_DISTRACTORS: MeaningDistractor[] = [
-  {
-    id: "prototype-instructor",
-    definition: "A person who teaches a class of students.",
-  },
-  {
-    id: "prototype-temperature",
-    definition: "A tool used to measure temperature.",
-  },
-  {
-    id: "prototype-singing",
-    definition: "The act of singing together as a group.",
-  },
-];
+/** Choose Meaning shows the correct meaning plus 2 to 3 real distractors. */
+export const MIN_CHOICE_DISTRACTORS = 2;
+export const MAX_CHOICE_DISTRACTORS = 3;
 
-function hasUsableExample(meaning: SavedWordItem): boolean {
-  if (!meaning.example?.trim() || !meaning.word.trim()) return false;
+// Merriam-Webster explanatory gloss, e.g. "[=made, caused]". Only the "[="
+// form is removed (one level of nested brackets tolerated); other bracketed
+// text is left alone.
+const DICTIONARY_GLOSS = /\s*\[\s*=(?:[^[\]]|\[[^\]]*\])*\]/g;
 
-  const escapedWord = meaning.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`\\b${escapedWord}\\b`, "i").test(meaning.example);
+/**
+ * Practice-only cleanup of a dictionary example: removes "[=...]" glosses and
+ * the whitespace around them. The stored example is never modified.
+ */
+export function cleanPracticeExample(example: string): string {
+  return example
+    .replace(DICTIONARY_GLOSS, "")
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .replace(/\s{2,}/g, " ")
+    .trim();
 }
 
 /**
- * The saved meaning's real example sentence, used as sense-defining context.
- * Explanatory glosses such as "[=made, caused]" are stripped for display only.
+ * The single source of example/context text for every Practice surface:
+ * the saved meaning's real example, cleaned. Null when nothing meaningful
+ * remains, so callers fall back to their no-context behavior.
  */
 export function getMeaningContext(meaning: SavedWordItem): string | null {
-  const context = meaning.example
-    ?.replace(/\s*\[=[^\]]*\]/g, "")
-    .replace(/\s{2,}/g, " ")
-    .trim();
-  return context || null;
+  const cleaned = meaning.example ? cleanPracticeExample(meaning.example) : "";
+  return cleaned || null;
+}
+
+function hasUsableExample(meaning: SavedWordItem): boolean {
+  const context = getMeaningContext(meaning);
+  if (!context || !meaning.word.trim()) return false;
+
+  const escapedWord = meaning.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`\\b${escapedWord}\\b`, "i").test(context);
 }
 
 export function getBlankedExample(meaning: SavedWordItem): string | null {
-  if (!hasUsableExample(meaning)) return null;
+  const context = getMeaningContext(meaning);
+  if (!context || !hasUsableExample(meaning)) return null;
 
   const escapedWord = meaning.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return meaning.example!.replace(
-    new RegExp(`\\b${escapedWord}\\b`, "i"),
-    "______"
+  return context.replace(new RegExp(`\\b${escapedWord}\\b`, "i"), "______");
+}
+
+function shuffled<T>(items: readonly T[], random: () => number): T[] {
+  const result = [...items];
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const randomIndex = Math.floor(random() * (index + 1));
+    [result[index], result[randomIndex]] = [result[randomIndex], result[index]];
+  }
+  return result;
+}
+
+/**
+ * The total Practice queue: every exact saved meaning, in priority order.
+ *
+ * Tiers, from learning state already stored on each saved meaning:
+ *   Review: hasPracticed === true && needsAnotherLook === true
+ *   New:    hasPracticed !== true
+ *   Normal: hasPracticed === true && needsAnotherLook !== true
+ *
+ * The queue is Review, then New, then Normal, shuffled inside each tier.
+ * Nothing is dropped: the queue is worked through in batches of
+ * ACTIVE_POOL_SIZE. Meanings are never merged by headword, and the input
+ * array is not mutated.
+ */
+export function buildPracticeQueue(
+  meanings: readonly SavedWordItem[],
+  random: () => number = Math.random
+): SavedWordItem[] {
+  const unique = Array.from(
+    new Map(meanings.map((meaning) => [meaning.id, meaning])).values()
   );
+  const review = unique.filter(
+    (meaning) => meaning.hasPracticed === true && meaning.needsAnotherLook === true
+  );
+  const fresh = unique.filter((meaning) => meaning.hasPracticed !== true);
+  const normal = unique.filter(
+    (meaning) => meaning.hasPracticed === true && meaning.needsAnotherLook !== true
+  );
+
+  return [
+    ...shuffled(review, random),
+    ...shuffled(fresh, random),
+    ...shuffled(normal, random),
+  ];
 }
 
 export function createPracticeSession(
   meanings: SavedWordItem[],
   random: () => number = Math.random
 ): PracticeSession {
+  // session.meanings holds every saved meaning (Choose uses them all as
+  // distractor candidates); allMeaningIds is the ordered total queue.
   const uniqueMeanings = Array.from(
     new Map(meanings.map((meaning) => [meaning.id, meaning])).values()
   );
-  const shuffledMeanings = [...uniqueMeanings];
-
-  for (let index = shuffledMeanings.length - 1; index > 0; index -= 1) {
-    const randomIndex = Math.floor(random() * (index + 1));
-    [shuffledMeanings[index], shuffledMeanings[randomIndex]] = [
-      shuffledMeanings[randomIndex],
-      shuffledMeanings[index],
-    ];
-  }
-
-  const allMeaningIds = shuffledMeanings.map((meaning) => meaning.id);
+  const allMeaningIds = buildPracticeQueue(uniqueMeanings, random).map(
+    (meaning) => meaning.id
+  );
 
   return {
     meanings: uniqueMeanings,
@@ -151,10 +184,15 @@ export function createPracticeSession(
 }
 
 function getEligibleExerciseTypes(
-  meaning: SavedWordItem
+  meaning: SavedWordItem,
+  savedMeanings: readonly SavedWordItem[]
 ): PracticeExerciseType[] {
   return EXERCISE_TYPES.filter(
     (exerciseType) => {
+      // Choose needs context and real distractors from saved vocabulary.
+      if (exerciseType === "recall-meaning") {
+        return canChooseMeaning(meaning, savedMeanings);
+      }
       if (exerciseType === "fill-blank") return hasUsableExample(meaning);
       // Explain without context would show only an ambiguous headword.
       if (exerciseType === "explain-meaning") {
@@ -169,7 +207,7 @@ function chooseExerciseType(
   session: PracticeSession,
   meaning: SavedWordItem
 ): PracticeExerciseType {
-  const eligibleTypes = getEligibleExerciseTypes(meaning);
+  const eligibleTypes = getEligibleExerciseTypes(meaning, session.meanings);
   const previousType = session.lastExerciseByMeaning.get(meaning.id);
 
   if (previousType) {
@@ -189,7 +227,8 @@ function chooseExerciseType(
     if (eligibleTypes.includes(candidate)) return candidate;
   }
 
-  return "recall-meaning";
+  // Recall is always eligible; Choose may not be.
+  return "recall-word";
 }
 
 export function getNextPracticePrompt(
@@ -351,6 +390,16 @@ export function advancePracticePass(
   );
 }
 
+/** Misses of one meaning in this run, from the in-memory attempt log. */
+function getMissCount(session: PracticeSession, meaningId: string): number {
+  return session.attempts.filter(
+    (attempt) =>
+      attempt.meaningId === meaningId &&
+      attempt.outcome !== "correct" &&
+      attempt.outcome !== "self-confirmed"
+  ).length;
+}
+
 export function continuePracticeAfterReview(
   session: PracticeSession
 ): PracticeSession {
@@ -361,12 +410,22 @@ export function continuePracticeAfterReview(
     throw new Error("Practice can continue only after a non-empty Quick Review.");
   }
 
+  // Missed meanings lead the next batch, unless they have used up their
+  // in-run retries; those stay unresolved (and flagged) for a later run.
+  const retryMeaningIds = session.quickReviewMeaningIds.filter(
+    (meaningId) => getMissCount(session, meaningId) < MAX_MISSES_PER_MEANING
+  );
   const nextPassMeaningIds = [
-    ...session.quickReviewMeaningIds,
+    ...retryMeaningIds,
     ...session.waitingMeaningIds,
   ].slice(0, ACTIVE_POOL_SIZE);
+
+  if (nextPassMeaningIds.length === 0) {
+    return { ...session, stage: "complete" };
+  }
+
   const waitingMeaningIds = session.waitingMeaningIds.slice(
-    Math.max(0, ACTIVE_POOL_SIZE - session.quickReviewMeaningIds.length)
+    Math.max(0, ACTIVE_POOL_SIZE - retryMeaningIds.length)
   );
 
   return startPass(
@@ -398,121 +457,144 @@ export function getSessionMeanings(
   });
 }
 
+function normalizeDefinition(definition: string): string {
+  return definition
+    .toLocaleLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+function choiceDefinition(
+  meaning: SavedWordItem,
+  wordingIndex: number
+): string {
+  return (
+    getPracticeParaphrase(meaning.id, wordingIndex)?.text ?? meaning.definition
+  );
+}
+
+// Deterministic spread, so different questions see different distractors
+// without any randomness at render time.
+function distractorRank(
+  targetId: string,
+  candidateId: string,
+  wordingIndex: number
+): number {
+  let hash = wordingIndex;
+  for (const character of `${targetId}|${candidateId}`) {
+    hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
+  }
+  return hash;
+}
+
+/**
+ * Real distractors for a Choose Meaning question, from saved meanings only.
+ *
+ * Candidate tiers, best first:
+ *   0. other saved senses of the same headword (sense discrimination)
+ *   1. other words with the same part of speech
+ *   2. other words with a different part of speech
+ * Within a tier the order is a deterministic hash of target and candidate.
+ * Candidates whose normalized definition matches the target's or an already
+ * chosen one are skipped. At most MAX_CHOICE_DISTRACTORS are returned.
+ */
+export function getChoiceDistractors(
+  meaning: SavedWordItem,
+  savedMeanings: readonly SavedWordItem[],
+  wordingIndex = 0
+): SavedWordItem[] {
+  const targetWord = meaning.word.trim().toLocaleLowerCase();
+  const targetPartOfSpeech = meaning.partOfSpeech.trim().toLocaleLowerCase();
+  const seenIds = new Set([meaning.id]);
+  const seenDefinitions = new Set([
+    normalizeDefinition(choiceDefinition(meaning, wordingIndex)),
+  ]);
+
+  const tierOf = (candidate: SavedWordItem) =>
+    candidate.word.trim().toLocaleLowerCase() === targetWord
+      ? 0
+      : candidate.partOfSpeech.trim().toLocaleLowerCase() ===
+          targetPartOfSpeech
+        ? 1
+        : 2;
+
+  const ranked = savedMeanings
+    .filter((candidate) => candidate.id !== meaning.id)
+    .map((candidate) => ({
+      candidate,
+      tier: tierOf(candidate),
+      rank: distractorRank(meaning.id, candidate.id, wordingIndex),
+    }))
+    .sort(
+      (a, b) =>
+        a.tier - b.tier ||
+        a.rank - b.rank ||
+        a.candidate.id.localeCompare(b.candidate.id)
+    );
+
+  const distractors: SavedWordItem[] = [];
+  for (const { candidate } of ranked) {
+    if (distractors.length >= MAX_CHOICE_DISTRACTORS) break;
+    if (seenIds.has(candidate.id)) continue;
+    const normalized = normalizeDefinition(
+      choiceDefinition(candidate, wordingIndex)
+    );
+    if (!normalized || seenDefinitions.has(normalized)) continue;
+    seenIds.add(candidate.id);
+    seenDefinitions.add(normalized);
+    distractors.push(candidate);
+  }
+  return distractors;
+}
+
+/**
+ * Choose Meaning needs context for the target and at least
+ * MIN_CHOICE_DISTRACTORS real distractors. The count does not depend on the
+ * wording index, so eligibility and the question built later always agree.
+ */
+export function canChooseMeaning(
+  meaning: SavedWordItem,
+  savedMeanings: readonly SavedWordItem[]
+): boolean {
+  return (
+    getMeaningContext(meaning) !== null &&
+    getChoiceDistractors(meaning, savedMeanings).length >=
+      MIN_CHOICE_DISTRACTORS
+  );
+}
+
 export function getMeaningChoices(
   meaning: SavedWordItem,
   savedMeanings: readonly SavedWordItem[] = [],
-  wordingIndex = 0,
-  // Without a context sentence, other real senses of the same word would be
-  // equally valid answers, so they are left out of the choices.
-  includeSameWordSenses = true
+  wordingIndex = 0
 ): MeaningChoice[] {
-  const sameWordMeanings = (includeSameWordSenses ? savedMeanings : [])
-    .filter(
-      (candidate) =>
-        candidate.id !== meaning.id &&
-        candidate.word.toLocaleLowerCase() === meaning.word.toLocaleLowerCase()
-    )
-    .map((candidate) => ({
-      id: candidate.id,
-      definition:
-        getPracticeParaphrase(candidate.id, wordingIndex)?.text ??
-        candidate.definition,
-      isCorrect: false,
-      source: "saved-meaning" as const,
-    }));
-  const dictionaryMeanings =
-    includeSameWordSenses &&
-    MOCK_WORD_ENTRY.word.toLocaleLowerCase() ===
-      meaning.word.toLocaleLowerCase()
-      ? MOCK_WORD_ENTRY.meanings
-          .filter((candidate) => candidate.id !== meaning.id)
-          .map((candidate) => ({
-            id: candidate.id,
-            definition:
-              getPracticeParaphrase(candidate.id, wordingIndex)?.text ??
-              candidate.definition,
-            isCorrect: false,
-            source: "dictionary-meaning" as const,
-          }))
-      : [];
+  const distractors: MeaningChoice[] = getChoiceDistractors(
+    meaning,
+    savedMeanings,
+    wordingIndex
+  ).map((candidate) => ({
+    id: candidate.id,
+    definition: choiceDefinition(candidate, wordingIndex),
+    isCorrect: false,
+    source: "saved-meaning",
+  }));
   const correctChoice: MeaningChoice = {
     id: meaning.id,
-    definition:
-      getPracticeParaphrase(meaning.id, wordingIndex)?.text ??
-      meaning.definition,
+    definition: choiceDefinition(meaning, wordingIndex),
     isCorrect: true,
     source: "saved-meaning",
   };
-  const realSenseChoices: MeaningChoice[] = [
-    ...sameWordMeanings,
-    ...dictionaryMeanings,
-  ].filter(
-    (choice, index, all) =>
-      all.findIndex(
-        (candidate) =>
-          candidate.id === choice.id ||
-          candidate.definition.trim().toLocaleLowerCase() ===
-            choice.definition.trim().toLocaleLowerCase()
-      ) === index
-  );
-  const curatedDistractors: MeaningChoice[] = (
-    PRACTICE_CONTENT_BY_MEANING_ID[meaning.id]?.distractors ?? []
-  ).map((distractor) => ({
-    id: `practice-distractor:${distractor.id}`,
-    definition: distractor.definition,
-    isCorrect: false,
-    source: "practice-distractor",
-  }));
 
-  const choices: MeaningChoice[] = [
-    correctChoice,
-    ...realSenseChoices,
-    ...curatedDistractors,
-  ]
-    .filter(
-      (choice, index, all) =>
-        all.findIndex(
-          (candidate) =>
-            candidate.id === choice.id ||
-            candidate.definition.trim().toLocaleLowerCase() ===
-              choice.definition.trim().toLocaleLowerCase()
-        ) === index
-    )
-    .slice(0, 4);
-
-  if (choices.length < 2) {
-    for (const distractor of PROTOTYPE_DISTRACTORS) {
-      if (choices.length >= 2) break;
-      if (
-        !choices.some(
-          (candidate) =>
-            candidate.definition.trim().toLocaleLowerCase() ===
-            distractor.definition.trim().toLocaleLowerCase()
-        )
-      ) {
-        choices.push({
-          ...distractor,
-          isCorrect: false,
-          source: "prototype-distractor",
-        });
-      }
-    }
-  }
-
-  const correctIndex = choices.findIndex((choice) => choice.isCorrect);
-  if (correctIndex < 0) {
-    throw new Error(`Saved meaning "${meaning.id}" is missing from its choices.`);
-  }
-
-  const correctChoiceAtIndex = choices[correctIndex];
-  const otherChoices = choices.filter((choice) => !choice.isCorrect);
+  // Correct answer position is stable per meaning and wording index.
   const stablePosition =
     [...meaning.id].reduce(
       (total, character) => total + character.charCodeAt(0),
       wordingIndex
-    ) % choices.length;
-  otherChoices.splice(stablePosition, 0, correctChoiceAtIndex);
-  return otherChoices;
+    ) %
+    (distractors.length + 1);
+  const choices = [...distractors];
+  choices.splice(stablePosition, 0, correctChoice);
+  return choices;
 }
 
 export function normalizeAnswer(answer: string): string {

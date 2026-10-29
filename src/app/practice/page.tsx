@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useLanguage } from "@/components/language-provider";
 import { FillBlankExercise } from "@/components/practice/fill-blank-exercise";
 import { PracticeComplete } from "@/components/practice/practice-complete";
@@ -27,16 +28,31 @@ import { updateSavedWordLearning, useSavedWords } from "@/lib/guest-storage";
 
 type PracticeState = "home" | "question" | "quick-review" | "complete";
 
+// Entry intent from My Words: /practice?start=1 starts a session immediately.
+// Opening /practice from the navbar has no param and shows the landing page.
+const START_PARAM = "start";
+
 export default function PracticePage() {
+  return (
+    <Suspense>
+      <PracticeFlow />
+    </Suspense>
+  );
+}
+
+function PracticeFlow() {
   const { language, setLanguage } = useLanguage();
   const { savedWords } = useSavedWords();
+  const router = useRouter();
+  const wantsImmediateStart = useSearchParams().get(START_PARAM) === "1";
+  const [autoStarted, setAutoStarted] = useState(false);
   const [practiceState, setPracticeState] = useState<PracticeState>("home");
   const [session, setSession] = useState<PracticeSession | null>(null);
   const [currentPrompt, setCurrentPrompt] = useState<PracticePrompt | null>(
     null
   );
 
-  const startPractice = () => {
+  const startPractice = useCallback(() => {
     const initialSession = createPracticeSession(savedWords);
     const next = getNextPracticePrompt(initialSession);
     if (!next) return;
@@ -44,7 +60,19 @@ export default function PracticePage() {
     setSession(next.session);
     setCurrentPrompt(next.prompt);
     setPracticeState("question");
-  };
+  }, [savedWords]);
+
+  // Consume the intent once saved meanings have loaded (one guarded
+  // render-phase update, not an effect), then drop it from the URL so a
+  // refresh or Exit lands on the normal Practice landing page.
+  if (wantsImmediateStart && !autoStarted && savedWords.length > 0) {
+    setAutoStarted(true);
+    startPractice();
+  }
+
+  useEffect(() => {
+    if (wantsImmediateStart && autoStarted) router.replace("/practice");
+  }, [wantsImmediateStart, autoStarted, router]);
 
   const exitPractice = () => {
     setCurrentPrompt(null);
@@ -101,6 +129,13 @@ export default function PracticePage() {
   const continueAfterReview = () => {
     if (!session) return;
     const nextSession = continuePracticeAfterReview(session);
+    // Nothing left to retry or introduce (misses at their in-run limit).
+    if (nextSession.stage !== "question") {
+      setSession(nextSession);
+      setCurrentPrompt(null);
+      setPracticeState(nextSession.stage);
+      return;
+    }
     const next = getNextPracticePrompt(nextSession);
     if (!next) {
       throw new Error("The next Practice pass has no first question.");
