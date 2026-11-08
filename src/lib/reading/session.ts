@@ -1,0 +1,125 @@
+import { PRACTICE_GLOSSES } from "@/data/practice-glosses";
+import { WIKTIONARY_SHORT_GLOSSES } from "@/data/lexical-sources/wiktionary-short-glosses";
+import type { SavedWordItem, SenseSource } from "@/types/dictionary";
+import type { ReadingSense } from "./context-sense";
+import type { WordSpan } from "./sentence";
+import { splitAtSpan } from "./sentence";
+
+/**
+ * One exact meaning the learner saved from this Reading, kept with the sentence
+ * and the words they clicked. This is the unit Understand and Practice work on.
+ */
+export interface SessionMeaning {
+  /** Stable dictionary sense id: mw:{lemma}:{pos}:{n}, or a prototype id for curated words and phrases. */
+  id: string;
+  word: string;
+  partOfSpeech: string;
+  /** Full dictionary definition; this is what My Words stores. */
+  definition: string;
+  definitionVi?: string;
+  /** Reading sentence the meaning was met in, and the clicked word/phrase within it. */
+  sentence: string;
+  span: WordSpan;
+  /** Optional usage pattern, e.g. "reluctant to + verb"; never required. */
+  usage?: string;
+  /** Set for a sense not from Merriam-Webster; kept with the definition for attribution. */
+  source?: SenseSource;
+  /** This word's other senses (with their own ids), used as fair wrong answers. */
+  otherSenses: { id: string; definition: string; partOfSpeech: string }[];
+}
+
+/** The part of a dictionary definition before any ": " gloss, for quick reading. */
+export function shortDefinition(definition: string): string {
+  const head = definition.split(": ")[0].trim();
+  return head.length >= 12 ? head : definition;
+}
+
+export const GLOSS_MAX_LENGTH = 70;
+
+/**
+ * Short learner-facing meaning for Practice. Presentation only: the sense id and
+ * the full definition are untouched. A curated gloss wins; otherwise the
+ * dictionary definition is shortened only by dropping its ": " gloss and
+ * "(such as …)" asides, and only if the result stays short and clear. If it
+ * doesn't, the dictionary wording is used as is.
+ */
+export function learnerGloss(senseId: string, definition: string): string {
+  const curated = PRACTICE_GLOSSES[senseId]?.gloss ?? WIKTIONARY_SHORT_GLOSSES[senseId];
+  if (curated) return curated;
+  const trimmed = shortDefinition(definition)
+    .replace(/\s*\(such as[^)]*\)/gi, "")
+    .replace(/\((something or someone|someone or something|something|someone)\)/gi, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (trimmed.length === 0 || trimmed.length > GLOSS_MAX_LENGTH) return shortDefinition(definition);
+  return /^[A-Z][a-z]/.test(trimmed) ? trimmed.charAt(0).toLowerCase() + trimmed.slice(1) : trimmed;
+}
+
+/**
+ * The meaning Reading shows for an exact sense: the shortest accurate wording that is already controlled.
+ * Presentation only; the sense id and the source definition are never changed.
+ *
+ * 1. a controlled short gloss for this EXACT sense (the sense's own `shortGloss`, or Practice's curated gloss);
+ * 2. otherwise the dictionary definition as Reading has always shown it: MW trimmed at its first ": " gloss,
+ *    and a source definition from another dictionary exactly as written (never trimmed or rewritten).
+ *
+ * `controlled` is true for 1: such a gloss is already clear, so no example is needed to explain it.
+ */
+export function readingGloss(sense: { id: string; definition: string; shortGloss?: string; source?: unknown }): { text: string; controlled: boolean } {
+  const curated = sense.shortGloss ?? PRACTICE_GLOSSES[sense.id]?.gloss ?? WIKTIONARY_SHORT_GLOSSES[sense.id];
+  if (curated) return { text: curated.charAt(0).toUpperCase() + curated.slice(1), controlled: true };
+  return { text: sense.source ? sense.definition : shortDefinition(sense.definition), controlled: false };
+}
+
+/**
+ * Whether an example is worth showing next to this meaning. A controlled short gloss, or any gloss that is
+ * already one short line, is clear on its own, so an example would only add reading. An example is for a
+ * long gloss that needs one. (It must also fit the form met: see `exampleForEncounter`.)
+ */
+export function exampleHelps(gloss: { text: string; controlled: boolean }): boolean {
+  return !gloss.controlled && gloss.text.length > GLOSS_MAX_LENGTH;
+}
+
+/** A short sentence reinforcing the sense after an answer, when one is curated. */
+export function reinforcingExample(senseId: string): string | undefined {
+  return PRACTICE_GLOSSES[senseId]?.example;
+}
+
+export function clickedForm(meaning: SessionMeaning): string {
+  return splitAtSpan(meaning.sentence, meaning.span).hit;
+}
+
+/**
+ * The exact learning target Save persists: the resolved sense (its id, canonical word, POS, source
+ * definition and provenance) together with the encountered sentence and span. Understand and Practice in
+ * the Reading consume this; nothing downstream re-interprets the clicked surface.
+ */
+export function sessionMeaningFor(target: { sentence: string; span: WordSpan }, sense: ReadingSense, alternatives: readonly ReadingSense[], usage?: string): SessionMeaning {
+  return {
+    id: sense.id,
+    word: sense.lemma,
+    partOfSpeech: sense.partOfSpeech,
+    definition: sense.definition,
+    definitionVi: sense.definitionVi,
+    sentence: target.sentence,
+    span: target.span,
+    usage,
+    ...(sense.source ? { source: sense.source } : {}),
+    otherSenses: alternatives.map((other) => ({ id: other.id, definition: other.definition, partOfSpeech: other.partOfSpeech })),
+  };
+}
+
+/** The My Words / main Practice item for a session meaning: `word` is the canonical form, `sourceWord` the encountered one. */
+export function savedItemFor(meaning: SessionMeaning, dateAdded: string): SavedWordItem {
+  return {
+    id: meaning.id,
+    word: meaning.word,
+    partOfSpeech: meaning.partOfSpeech,
+    definition: meaning.definition,
+    ...(meaning.definitionVi ? { definitionVi: meaning.definitionVi } : {}),
+    example: meaning.sentence,
+    dateAdded,
+    sourceWord: clickedForm(meaning),
+    ...(meaning.source ? { source: meaning.source } : {}),
+  };
+}

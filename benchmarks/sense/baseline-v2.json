@@ -1,0 +1,593 @@
+{
+ "generatedAt": "2026-11-04T13:57:08.332Z",
+ "resolver": "v2",
+ "mode": "snapshot",
+ "total": 49,
+ "passed": 6,
+ "autoCorrect": 6,
+ "uncertain": 43,
+ "autoWrong": 0,
+ "cases": {
+  "resident-city": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:resident:noun:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:resident:noun:1",
+    "mw:resident:noun:2"
+   ]
+  },
+  "revenue-company": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:revenue:noun:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:revenue:noun:1",
+    "mw:revenue:noun:2"
+   ]
+  },
+  "planners-urban": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:planner:noun:2",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:planner:noun:2",
+    "mw:planner:noun:1"
+   ]
+  },
+  "critics-charges": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:critic:noun:2",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:critic:noun:2",
+    "mw:critic:noun:1"
+   ]
+  },
+  "supporters-argue": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:supporter:noun:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:supporter:noun:1",
+    "mw:supporter:noun:2"
+   ]
+  },
+  "drivers-pay": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:driver:noun:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:driver:noun:1",
+    "mw:driver:noun:2",
+    "mw:driver:noun:3"
+   ]
+  },
+  "reduce-traffic": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:reduce:verb:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:reduce:verb:1",
+    "mw:reduce:verb:2",
+    "mw:reduce:verb:3"
+   ]
+  },
+  "introduced-measures": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:introduce:verb:2",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:introduce:verb:2",
+    "mw:introduce:verb:1",
+    "mw:introduce:verb:3"
+   ]
+  },
+  "measures-noun-action": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:measure:noun:4",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:measure:noun:4",
+    "mw:measure:noun:1",
+    "mw:measure:noun:2"
+   ]
+  },
+  "remain-reluctant": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:remain:verb:4",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:remain:verb:4",
+    "mw:remain:verb:1",
+    "mw:remain:verb:2"
+   ]
+  },
+  "remain-tickets": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:remain:verb:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:remain:verb:1",
+    "mw:remain:verb:2",
+    "mw:remain:verb:3"
+   ]
+  },
+  "remain-seated": {
+   "pass": true,
+   "outcome": "AUTO_CORRECT",
+   "selected": "mw:remain:verb:4",
+   "expected": "mw:remain:verb:4",
+   "stage": null,
+   "shortlist": [
+    "mw:remain:verb:4",
+    "mw:remain:verb:1",
+    "mw:remain:verb:2"
+   ]
+  },
+  "remain-london": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:remain:verb:3",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:remain:verb:1",
+    "mw:remain:verb:3",
+    "mw:remain:verb:2"
+   ]
+  },
+  "leave-cars-home": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:leave:verb:8",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:leave:verb:1",
+    "mw:leave:verb:2",
+    "mw:leave:verb:3"
+   ]
+  },
+  "leave-umbrella": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:leave:verb:9",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:leave:verb:1",
+    "mw:leave:verb:2",
+    "mw:leave:verb:3"
+   ]
+  },
+  "leave-train": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:leave:verb:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:leave:verb:1",
+    "mw:leave:verb:2",
+    "mw:leave:verb:3"
+   ]
+  },
+  "leave-job": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:leave:verb:5",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:leave:verb:5",
+    "mw:leave:verb:6",
+    "mw:leave:verb:13"
+   ]
+  },
+  "leave-noun-maternity": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:leave:noun:1",
+   "stage": "lemma-or-pos-ambiguous",
+   "shortlist": [
+    "mw:leave:verb:1",
+    "mw:leave:verb:2",
+    "mw:leave:verb:3"
+   ]
+  },
+  "charge-noun-fee": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:charge:noun:4",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:charge:noun:4",
+    "mw:charge:noun:6",
+    "mw:charge:noun:1"
+   ]
+  },
+  "charge-verb-accuse": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:charge:verb:3",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:charge:verb:9",
+    "mw:charge:verb:3",
+    "mw:charge:verb:1"
+   ]
+  },
+  "charge-verb-battery": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:charge:verb:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:charge:verb:9",
+    "mw:charge:verb:1",
+    "mw:charge:verb:2"
+   ]
+  },
+  "charge-in-charge-of": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:charge:noun:3",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:charge:noun:4",
+    "mw:charge:noun:1",
+    "mw:charge:noun:2"
+   ]
+  },
+  "transport-verb": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:transport:verb:1",
+   "stage": "lemma-or-pos-ambiguous",
+   "shortlist": [
+    "mw:transport:noun:1",
+    "mw:transport:verb:1",
+    "mw:transport:noun:3"
+   ]
+  },
+  "transport-noun-act": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:transport:noun:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:transport:noun:1",
+    "mw:transport:noun:3",
+    "mw:transport:noun:2"
+   ]
+  },
+  "support-noun-emotional": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:support:noun:2",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:support:noun:2",
+    "mw:support:noun:1",
+    "mw:support:noun:3"
+   ]
+  },
+  "support-verb-evidence": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:support:verb:7",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:support:verb:7",
+    "mw:support:verb:1",
+    "mw:support:verb:2"
+   ]
+  },
+  "support-verb-hold-up": {
+   "pass": true,
+   "outcome": "AUTO_CORRECT",
+   "selected": "mw:support:verb:6",
+   "expected": "mw:support:verb:6",
+   "stage": null,
+   "shortlist": [
+    "mw:support:verb:6",
+    "mw:support:verb:1",
+    "mw:support:verb:2"
+   ]
+  },
+  "point-noun-main": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:point:noun:3",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:point:noun:4",
+    "mw:point:noun:14",
+    "mw:point:noun:3"
+   ]
+  },
+  "point-noun-time": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:point:noun:7",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:point:noun:1",
+    "mw:point:noun:2",
+    "mw:point:noun:3"
+   ]
+  },
+  "point-noun-score": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:point:noun:9",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:point:noun:9",
+    "mw:point:noun:10",
+    "mw:point:noun:1"
+   ]
+  },
+  "point-verb-finger": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:point:verb:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:point:verb:1",
+    "mw:point:verb:2",
+    "mw:point:verb:5"
+   ]
+  },
+  "issue-noun-topic": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:issue:noun:1",
+   "stage": "lemma-or-pos-ambiguous",
+   "shortlist": [
+    "mw:issue:noun:1",
+    "mw:issue:noun:2",
+    "mw:issue:noun:3"
+   ]
+  },
+  "issue-noun-magazine": {
+   "pass": true,
+   "outcome": "AUTO_CORRECT",
+   "selected": "mw:issue:noun:2",
+   "expected": "mw:issue:noun:2",
+   "stage": null,
+   "shortlist": [
+    "mw:issue:noun:2",
+    "mw:issue:noun:1",
+    "mw:issue:noun:3"
+   ]
+  },
+  "issue-verb-announce": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:issue:verb:3",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:issue:verb:3",
+    "mw:issue:verb:1",
+    "mw:issue:verb:2"
+   ]
+  },
+  "measure-verb-size": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:measure:verb:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:measure:verb:1",
+    "mw:measure:verb:2",
+    "mw:measure:verb:3"
+   ]
+  },
+  "revenue-government": {
+   "pass": true,
+   "outcome": "AUTO_CORRECT",
+   "selected": "mw:revenue:noun:2",
+   "expected": "mw:revenue:noun:2",
+   "stage": null,
+   "shortlist": [
+    "mw:revenue:noun:2",
+    "mw:revenue:noun:1"
+   ]
+  },
+  "increases-verb": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:increase:verb:2",
+   "stage": "lemma-or-pos-ambiguous",
+   "shortlist": [
+    "mw:increase:verb:1",
+    "mw:increase:verb:2",
+    "mw:increase:noun:1"
+   ]
+  },
+  "expanding-public-transport": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:expand:verb:2",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:expand:verb:1",
+    "mw:expand:verb:2",
+    "mw:expand:verb:3"
+   ]
+  },
+  "alternatives-provide": {
+   "pass": true,
+   "outcome": "AUTO_CORRECT",
+   "selected": "mw:alternative:noun:1",
+   "expected": "mw:alternative:noun:1",
+   "stage": null,
+   "shortlist": [
+    "mw:alternative:noun:1",
+    "mw:alternative:adjective:1",
+    "mw:alternative:adjective:2"
+   ]
+  },
+  "contribute-pollution": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:contribute:verb:2",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:contribute:verb:2",
+    "mw:contribute:verb:1",
+    "mw:contribute:verb:3"
+   ]
+  },
+  "contribute-money": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:contribute:verb:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:contribute:verb:1",
+    "mw:contribute:verb:2",
+    "mw:contribute:verb:3"
+   ]
+  },
+  "contribute-to-fund": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:contribute:verb:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:contribute:verb:1",
+    "mw:contribute:verb:2",
+    "mw:contribute:verb:3"
+   ]
+  },
+  "generate-revenue": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:generate:verb:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:generate:verb:1",
+    "mw:generate:verb:2"
+   ]
+  },
+  "provide-alternatives": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:provide:verb:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:provide:verb:1",
+    "mw:provide:verb:2",
+    "mw:provide:verb:3"
+   ]
+  },
+  "encourage-commuters": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:encourage:verb:3",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:encourage:verb:1",
+    "mw:encourage:verb:2",
+    "mw:encourage:verb:3"
+   ]
+  },
+  "discourage-car-use": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:discourage:verb:3",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:discourage:verb:3",
+    "mw:discourage:verb:1",
+    "mw:discourage:verb:2"
+   ]
+  },
+  "adopted-solution": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:adopt:verb:2",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:adopt:verb:2",
+    "mw:adopt:verb:1",
+    "mw:adopt:verb:3"
+   ]
+  },
+  "result-in-delays": {
+   "pass": true,
+   "outcome": "AUTO_CORRECT",
+   "selected": "mw:result:verb:2",
+   "expected": "mw:result:verb:2",
+   "stage": null,
+   "shortlist": [
+    "mw:result:verb:2",
+    "mw:result:verb:1",
+    "mw:result:noun:1"
+   ]
+  },
+  "result-from-tiredness": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:result:verb:1",
+   "stage": "lemma-or-pos-ambiguous",
+   "shortlist": [
+    "mw:result:noun:1",
+    "mw:result:verb:1",
+    "mw:result:noun:2"
+   ]
+  }
+ }
+}

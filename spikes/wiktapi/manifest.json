@@ -1,0 +1,488 @@
+{
+ "description": "Frozen MW-gap coverage benchmark. MW status was verified against the current Wordly lexical pipeline when frozen. expectedConcept is internal benchmark language, not any provider's wording. No provider text is stored here.",
+ "frozenAt": "2026-11-06",
+ "excluded": [
+  {
+   "surface": "pay attention",
+   "reason": "in the passage this is the discontinuous span 'paying greater attention'; no exact-surface lookup exists, and the span is not shortened or lemmatised to force a match"
+  },
+  {
+   "surface": "judgement / student's / neighbourhoods",
+   "reason": "variants that current MW normalisation resolves; judgement is kept only as a control"
+  }
+ ],
+ "cases": [
+  {
+   "id": "availability",
+   "surface": "availability",
+   "failureClass": "A-uro",
+   "mwStatus": "uro",
+   "source": "urban-heat",
+   "context": "Cities must consider local climate, water availability, maintenance costs, and where cooling is needed most.",
+   "expectedLexicalItem": "availability",
+   "expectedPos": "noun",
+   "expectedConcept": "the state or degree of being available or obtainable",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "environmental",
+   "surface": "environmental",
+   "failureClass": "A-uro",
+   "mwStatus": "uro",
+   "source": "urban-heat",
+   "context": "Green roofs may also help cool buildings and provide additional environmental benefits where ground-level space is limited.",
+   "expectedLexicalItem": "environmental",
+   "expectedPos": "adjective",
+   "expectedConcept": "relating to the natural environment",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "commuters",
+   "surface": "commuters",
+   "failureClass": "A-uro",
+   "mwStatus": "uro",
+   "source": "urban-transport",
+   "context": "Reliable bus and rail networks can encourage commuters to leave their cars at home.",
+   "expectedLexicalItem": "commuter",
+   "expectedPos": "noun",
+   "expectedConcept": "people who regularly travel between home and work or study",
+   "curatedInReading": true,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "congestion",
+   "surface": "congestion",
+   "failureClass": "A-uro",
+   "mwStatus": "uro",
+   "source": "urban-transport",
+   "context": "Congestion charges, for example, require drivers to pay when entering busy parts of a city.",
+   "expectedLexicalItem": "congestion",
+   "expectedPos": "noun",
+   "expectedConcept": "the state of being overcrowded or blocked, especially roads with too much traffic",
+   "curatedInReading": true,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "disproportionately",
+   "surface": "disproportionately",
+   "failureClass": "A-uro",
+   "mwStatus": "uro",
+   "source": "urban-transport",
+   "context": "Critics, however, point out that such charges may disproportionately affect lower-income workers who have few alternatives.",
+   "expectedLexicalItem": "disproportionately",
+   "expectedPos": "adverb",
+   "expectedConcept": "to a degree that is too large or too small compared with something else",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "affordable",
+   "surface": "affordable",
+   "failureClass": "A-uro",
+   "mwStatus": "uro",
+   "source": "urban-transport",
+   "context": "Dedicated cycle lanes and pedestrian-friendly streets can provide affordable alternatives for short journeys.",
+   "expectedLexicalItem": "affordable",
+   "expectedPos": "adjective",
+   "expectedConcept": "not too expensive for ordinary people to pay",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "efficiently",
+   "surface": "efficiently",
+   "failureClass": "A-uro",
+   "mwStatus": "uro",
+   "source": "urban-transport",
+   "context": "The long-term challenge is therefore not simply to build more roads, but to create an integrated transport system that allows people to move around cities efficiently.",
+   "expectedLexicalItem": "efficiently",
+   "expectedPos": "adverb",
+   "expectedConcept": "in a way that gets results without wasting time, money or effort",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "densely",
+   "surface": "densely",
+   "failureClass": "A-uro",
+   "mwStatus": "uro",
+   "source": "urban-heat",
+   "context": "Buildings, roads, and pavements absorb heat from the sun, while densely developed areas often contain fewer trees and other natural surfaces.",
+   "expectedLexicalItem": "densely",
+   "expectedPos": "adverb",
+   "expectedConcept": "in a way that is closely packed, with many people or things in a small area",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "commonly",
+   "surface": "commonly",
+   "failureClass": "A-uro",
+   "mwStatus": "uro",
+   "source": "urban-heat",
+   "context": "As a result, cities can become warmer than the surrounding countryside, an effect commonly known as the urban heat island.",
+   "expectedLexicalItem": "commonly",
+   "expectedPos": "adverb",
+   "expectedConcept": "usually, or by many people",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "generative",
+   "surface": "generative",
+   "failureClass": "A-uro",
+   "mwStatus": "uro",
+   "source": "ai-and-learning",
+   "context": "Generative artificial intelligence has quickly become part of student life.",
+   "expectedLexicalItem": "generative",
+   "expectedPos": "adjective",
+   "expectedConcept": "able to produce or create something, such as new content",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "independently",
+   "surface": "independently",
+   "failureClass": "A-uro",
+   "mwStatus": "uro",
+   "source": "ai-and-learning",
+   "context": "These tools can provide support within seconds, which makes them attractive to students who are studying independently.",
+   "expectedLexicalItem": "independently",
+   "expectedPos": "adverb",
+   "expectedConcept": "without relying on help or control from other people",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "reliability",
+   "surface": "reliability",
+   "failureClass": "A-uro",
+   "mwStatus": "uro",
+   "source": "ai-and-learning",
+   "context": "Reliability is another concern.",
+   "expectedLexicalItem": "reliability",
+   "expectedPos": "noun",
+   "expectedConcept": "the quality of being dependable and consistently trustworthy",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "chatbot",
+   "surface": "chatbot",
+   "failureClass": "B-not-found",
+   "mwStatus": "not-found",
+   "source": "ai-and-learning",
+   "context": "A learner can now ask a chatbot to explain a difficult idea, generate examples, summarize a text, or suggest improvements to a piece of writing.",
+   "expectedLexicalItem": "chatbot",
+   "expectedPos": "noun",
+   "expectedConcept": "a computer program that holds a conversation with a user",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "green-space",
+   "surface": "green space",
+   "failureClass": "C-compound",
+   "mwStatus": "not-found",
+   "source": "urban-heat",
+   "context": "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.",
+   "expectedLexicalItem": "green space",
+   "expectedPos": "noun",
+   "expectedConcept": "an area of grass, trees or parkland, especially in a city",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "heat-island",
+   "surface": "heat island",
+   "failureClass": "C-compound",
+   "mwStatus": "not-found",
+   "source": "urban-heat",
+   "context": "As a result, cities can become warmer than the surrounding countryside, an effect commonly known as the urban heat island.",
+   "expectedLexicalItem": "heat island",
+   "expectedPos": "noun",
+   "expectedConcept": "an area, especially a city, that is warmer than its surroundings",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "urban-heat-island",
+   "surface": "urban heat island",
+   "failureClass": "C-compound",
+   "mwStatus": "not-found",
+   "source": "urban-heat",
+   "context": "As a result, cities can become warmer than the surrounding countryside, an effect commonly known as the urban heat island.",
+   "expectedLexicalItem": "urban heat island",
+   "expectedPos": "noun",
+   "expectedConcept": "a city area that is warmer than the surrounding countryside",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "quality-of-life",
+   "surface": "quality of life",
+   "failureClass": "C-compound",
+   "mwStatus": "not-found",
+   "source": "urban-transport",
+   "context": "Heavy traffic not only increases journey times but also contributes to air pollution and reduces the quality of life in urban areas.",
+   "expectedLexicalItem": "quality of life",
+   "expectedPos": "noun",
+   "expectedConcept": "how good and comfortable people's everyday lives are",
+   "curatedInReading": true,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "public-transport",
+   "surface": "public transport",
+   "failureClass": "C-compound",
+   "mwStatus": "not-found",
+   "source": "urban-transport",
+   "context": "One solution adopted by many cities is to improve public transport.",
+   "expectedLexicalItem": "public transport",
+   "expectedPos": "noun",
+   "expectedConcept": "buses, trains and similar services that anyone can use",
+   "curatedInReading": true,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "congestion-charges",
+   "surface": "congestion charges",
+   "failureClass": "C-compound",
+   "mwStatus": "not-found",
+   "source": "urban-transport",
+   "context": "Congestion charges, for example, require drivers to pay when entering busy parts of a city.",
+   "expectedLexicalItem": "congestion charge",
+   "expectedPos": "noun",
+   "expectedConcept": "a fee for driving into a busy area, meant to reduce traffic",
+   "curatedInReading": true,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "travel-habits",
+   "surface": "travel habits",
+   "failureClass": "C-compound",
+   "mwStatus": "not-found",
+   "source": "urban-transport",
+   "context": "If services are expensive, inconvenient, or poorly connected, residents may remain reluctant to change their travel habits.",
+   "expectedLexicalItem": "travel habits",
+   "expectedPos": "noun",
+   "expectedConcept": "the usual ways in which a person travels",
+   "curatedInReading": true,
+   "wiktapi": {
+    "queried": true,
+    "rawLocal": true,
+    "capturedAt": "2026-11-06",
+    "provider": "WiktAPI.dev (Wiktionary; CC BY-SA 4.0 / GFDL)"
+   }
+  },
+  {
+   "id": "revenue",
+   "surface": "revenue",
+   "failureClass": "control",
+   "mwStatus": "usable",
+   "source": "urban-transport",
+   "context": "Supporters argue that these policies can reduce traffic and generate revenue for public transport.",
+   "expectedLexicalItem": "revenue",
+   "expectedPos": "noun",
+   "expectedConcept": "money a business or government receives",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": false,
+    "note": "MW usable: routing must never request WiktApi"
+   }
+  },
+  {
+   "id": "rather-than",
+   "surface": "rather than",
+   "failureClass": "control",
+   "mwStatus": "usable",
+   "source": "ai-and-learning",
+   "context": "One approach is to use AI as a guide rather than a replacement for the learner.",
+   "expectedLexicalItem": "rather than",
+   "expectedPos": "phrase",
+   "expectedConcept": "used to say one thing is chosen or done instead of another",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": false,
+    "note": "MW usable: routing must never request WiktApi"
+   }
+  },
+  {
+   "id": "limited",
+   "surface": "limited",
+   "failureClass": "control",
+   "mwStatus": "usable",
+   "source": "urban-heat",
+   "context": "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.",
+   "expectedLexicalItem": "limited",
+   "expectedPos": "adjective",
+   "expectedConcept": "small in amount or number",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": false,
+    "note": "MW usable: routing must never request WiktApi"
+   }
+  },
+  {
+   "id": "reluctant",
+   "surface": "reluctant",
+   "failureClass": "control",
+   "mwStatus": "usable",
+   "source": "urban-transport",
+   "context": "If services are expensive, inconvenient, or poorly connected, residents may remain reluctant to change their travel habits.",
+   "expectedLexicalItem": "reluctant",
+   "expectedPos": "adjective",
+   "expectedConcept": "not willing or eager to do something",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": false,
+    "note": "MW usable: routing must never request WiktApi"
+   }
+  },
+  {
+   "id": "not-necessarily",
+   "surface": "not necessarily",
+   "failureClass": "control",
+   "mwStatus": "usable",
+   "source": "ai-and-learning",
+   "context": "However, completing a task more efficiently does not necessarily mean that more learning has taken place.",
+   "expectedLexicalItem": "not necessarily",
+   "expectedPos": "phrase",
+   "expectedConcept": "possibly but not certainly",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": false,
+    "note": "MW usable: routing must never request WiktApi"
+   }
+  },
+  {
+   "id": "air-conditioning",
+   "surface": "air conditioning",
+   "failureClass": "control",
+   "mwStatus": "usable",
+   "source": "urban-heat",
+   "context": "It can also raise demand for air conditioning and place additional pressure on electricity systems.",
+   "expectedLexicalItem": "air conditioning",
+   "expectedPos": "noun",
+   "expectedConcept": "a system for cooling the air in a building",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": false,
+    "note": "MW usable: routing must never request WiktApi"
+   }
+  },
+  {
+   "id": "judgement",
+   "surface": "judgement",
+   "failureClass": "control",
+   "mwStatus": "usable",
+   "source": "ai-and-learning",
+   "context": "If schools design activities that preserve thinking, feedback, and independent judgement, AI may become a valuable learning tool.",
+   "expectedLexicalItem": "judgement",
+   "expectedPos": "noun",
+   "expectedConcept": "the ability to make careful, sensible decisions",
+   "curatedInReading": false,
+   "wiktapi": {
+    "queried": false,
+    "note": "MW usable: routing must never request WiktApi"
+   }
+  }
+ ]
+}

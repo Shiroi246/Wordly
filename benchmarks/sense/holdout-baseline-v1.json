@@ -1,0 +1,360 @@
+{
+ "generatedAt": "2026-11-04T13:57:08.898Z",
+ "resolver": "v1",
+ "mode": "snapshot",
+ "total": 29,
+ "passed": 3,
+ "autoCorrect": 3,
+ "uncertain": 0,
+ "autoWrong": 26,
+ "cases": {
+  "address-noun-home": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:address:verb:1",
+   "expected": "mw:address:noun:1",
+   "stage": "pos-handling",
+   "shortlist": [
+    "mw:address:verb:1",
+    "mw:address:verb:2",
+    "mw:address:verb:3"
+   ]
+  },
+  "address-verb-problem": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:address:verb:1",
+   "expected": "mw:address:verb:6",
+   "stage": "sense-ranking",
+   "shortlist": [
+    "mw:address:verb:1",
+    "mw:address:verb:2",
+    "mw:address:verb:3"
+   ]
+  },
+  "address-noun-speech": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:address:noun:1",
+   "expected": "mw:address:noun:3",
+   "stage": "sense-ranking",
+   "shortlist": [
+    "mw:address:noun:1",
+    "mw:address:noun:2",
+    "mw:address:noun:3"
+   ]
+  },
+  "figure-noun-value": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:figure:noun:1",
+   "expected": "mw:figure:noun:2",
+   "stage": "sense-ranking",
+   "shortlist": [
+    "mw:figure:noun:1",
+    "mw:figure:noun:2",
+    "mw:figure:noun:3"
+   ]
+  },
+  "figure-noun-shape": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:figure:noun:1",
+   "expected": "mw:figure:noun:3",
+   "stage": "sense-ranking",
+   "shortlist": [
+    "mw:figure:noun:1",
+    "mw:figure:noun:2",
+    "mw:figure:noun:3"
+   ]
+  },
+  "figure-noun-person": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:figure:noun:1",
+   "expected": "mw:figure:noun:6",
+   "stage": "sense-ranking",
+   "shortlist": [
+    "mw:figure:noun:1",
+    "mw:figure:noun:2",
+    "mw:figure:noun:3"
+   ]
+  },
+  "raise-hand": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:raised:adjective:1",
+   "expected": "mw:raise:verb:1",
+   "stage": "lemma-selection",
+   "shortlist": [
+    "mw:raised:adjective:1",
+    "mw:raise:verb:1",
+    "mw:raise:verb:2"
+   ]
+  },
+  "raise-prices": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:raise:verb:1",
+   "expected": "mw:raise:verb:3",
+   "stage": "sense-ranking",
+   "shortlist": [
+    "mw:raise:verb:1",
+    "mw:raise:verb:2",
+    "mw:raise:verb:3"
+   ]
+  },
+  "raise-money": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:raised:adjective:1",
+   "expected": "mw:raise:verb:5",
+   "stage": "lemma-selection",
+   "shortlist": [
+    "mw:raised:adjective:1",
+    "mw:raise:verb:1",
+    "mw:raise:verb:2"
+   ]
+  },
+  "raise-children": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:raised:adjective:1",
+   "expected": "mw:raise:verb:10",
+   "stage": "lemma-selection",
+   "shortlist": [
+    "mw:raised:adjective:1",
+    "mw:raise:verb:1",
+    "mw:raise:verb:2"
+   ]
+  },
+  "raise-question": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:raised:adjective:1",
+   "expected": "mw:raise:verb:7",
+   "stage": "lemma-selection",
+   "shortlist": [
+    "mw:raised:adjective:1",
+    "mw:raise:verb:1",
+    "mw:raise:verb:2"
+   ]
+  },
+  "settle-home": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:settle:verb:2",
+   "expected": "mw:settle:verb:3",
+   "stage": "sense-ranking",
+   "shortlist": [
+    "mw:settle:verb:2",
+    "mw:settle:verb:1",
+    "mw:settle:verb:3"
+   ]
+  },
+  "settle-dispute": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:settled:adjective:1",
+   "expected": "mw:settle:verb:1",
+   "stage": "lemma-selection",
+   "shortlist": [
+    "mw:settled:adjective:1",
+    "mw:settled:adjective:2",
+    "mw:settled:adjective:3"
+   ]
+  },
+  "settle-bill": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:settle:verb:1",
+   "expected": "mw:settle:verb:12",
+   "stage": "sense-ranking",
+   "shortlist": [
+    "mw:settle:verb:1",
+    "mw:settle:verb:2",
+    "mw:settle:verb:3"
+   ]
+  },
+  "state-condition": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:state:noun:1",
+   "expected": "mw:state:noun:2",
+   "stage": "sense-ranking",
+   "shortlist": [
+    "mw:state:noun:1",
+    "mw:state:noun:2",
+    "mw:state:noun:3"
+   ]
+  },
+  "state-region": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:state:noun:1",
+   "expected": "mw:state:noun:8",
+   "stage": "sense-ranking",
+   "shortlist": [
+    "mw:state:noun:1",
+    "mw:state:noun:2",
+    "mw:state:noun:3"
+   ]
+  },
+  "state-verb-formal": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:stated:adjective:1",
+   "expected": "mw:state:verb:1",
+   "stage": "lemma-selection",
+   "shortlist": [
+    "mw:stated:adjective:1",
+    "mw:state:noun:1",
+    "mw:state:noun:2"
+   ]
+  },
+  "rate-birth": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:rate:noun:1",
+   "expected": "mw:rate:noun:2",
+   "stage": "sense-ranking",
+   "shortlist": [
+    "mw:rate:noun:1",
+    "mw:rate:noun:2",
+    "mw:rate:noun:3"
+   ]
+  },
+  "rate-price": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:rate:noun:1",
+   "expected": "mw:rate:noun:3",
+   "stage": "sense-ranking",
+   "shortlist": [
+    "mw:rate:noun:1",
+    "mw:rate:noun:2",
+    "mw:rate:noun:3"
+   ]
+  },
+  "rate-verb-judge": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:rate:noun:1",
+   "expected": "mw:rate:verb:1",
+   "stage": "pos-handling",
+   "shortlist": [
+    "mw:rate:noun:1",
+    "mw:rate:noun:2",
+    "mw:rate:noun:3"
+   ]
+  },
+  "reach-arrive": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:reach:verb:1",
+   "expected": "mw:reach:verb:3",
+   "stage": "sense-ranking",
+   "shortlist": [
+    "mw:reach:verb:1",
+    "mw:reach:verb:2",
+    "mw:reach:verb:3"
+   ]
+  },
+  "reach-touch": {
+   "pass": true,
+   "outcome": "AUTO_CORRECT",
+   "selected": "mw:reach:verb:1",
+   "expected": "mw:reach:verb:1",
+   "stage": null,
+   "shortlist": [
+    "mw:reach:verb:1",
+    "mw:reach:verb:2",
+    "mw:reach:verb:3"
+   ]
+  },
+  "reach-level": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:reach:verb:1",
+   "expected": "mw:reach:verb:4",
+   "stage": "sense-ranking",
+   "shortlist": [
+    "mw:reach:verb:1",
+    "mw:reach:verb:2",
+    "mw:reach:verb:3"
+   ]
+  },
+  "reach-contact": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:reach:verb:1",
+   "expected": "mw:reach:verb:8",
+   "stage": "sense-ranking",
+   "shortlist": [
+    "mw:reach:verb:1",
+    "mw:reach:verb:2",
+    "mw:reach:verb:3"
+   ]
+  },
+  "bank-money": {
+   "pass": true,
+   "outcome": "AUTO_CORRECT",
+   "selected": "mw:bank:noun:1",
+   "expected": "mw:bank:noun:1",
+   "stage": null,
+   "shortlist": [
+    "mw:bank:noun:1",
+    "mw:bank:noun:2",
+    "mw:bank:noun:3"
+   ]
+  },
+  "bank-river": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:bank:noun:1",
+   "expected": "mw:bank:noun:4",
+   "stage": "sense-ranking",
+   "shortlist": [
+    "mw:bank:noun:1",
+    "mw:bank:noun:2",
+    "mw:bank:noun:3"
+   ]
+  },
+  "bear-animal": {
+   "pass": true,
+   "outcome": "AUTO_CORRECT",
+   "selected": "mw:bear:noun:1",
+   "expected": "mw:bear:noun:1",
+   "stage": null,
+   "shortlist": [
+    "mw:bear:noun:1",
+    "mw:bear:noun:2",
+    "mw:bear:noun:3"
+   ]
+  },
+  "bear-endure": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:bear:noun:1",
+   "expected": "mw:bear:verb:1",
+   "stage": "pos-handling",
+   "shortlist": [
+    "mw:bear:noun:1",
+    "mw:bear:noun:2",
+    "mw:bear:noun:3"
+   ]
+  },
+  "bear-birth": {
+   "pass": false,
+   "outcome": "AUTO_WRONG",
+   "selected": "mw:bore:verb:1",
+   "expected": "mw:bear:verb:9",
+   "stage": "lemma-selection",
+   "shortlist": [
+    "mw:bore:verb:1",
+    "mw:bore:verb:2",
+    "mw:bore:verb:3"
+   ]
+  }
+ }
+}

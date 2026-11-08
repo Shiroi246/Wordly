@@ -1,0 +1,3991 @@
+{
+ "generatedAt": "2026-11-05T07:45:46.156Z",
+ "source": "lookupDictionaryForm (Merriam-Webster Learner's), no AI enrichment",
+ "forms": {
+  "residents": {
+   "entries": [
+    {
+     "word": "resident",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈrɛzədənt",
+     "audio": null,
+     "grammar": "count",
+     "inflections": [
+      "residents"
+     ],
+     "meanings": [
+      {
+       "definition": "someone who lives in a particular place",
+       "examples": [
+        "She is a resident of New York. [=she lives in New York]",
+        "apartment residents"
+       ]
+      },
+      {
+       "definition": "a doctor who is training at a hospital to become a specialist in a particular field of medicine",
+       "examples": [
+        "a first-year resident"
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "resident",
+     "partOfSpeech": "adjective",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [],
+     "meanings": [
+      {
+       "definition": "living in a particular place usually for a long period of time",
+       "examples": [
+        "the city's resident voters",
+        "Several tribes are resident in this part of the country."
+       ]
+      },
+      {
+       "definition": "working regularly at a particular place",
+       "examples": [
+        "the magazine's resident critic"
+       ],
+       "grammar": "often used humorously to refer to the person in a group who has a particular skill, area of knowledge, etc."
+      }
+     ],
+     "formMatch": false
+    }
+   ]
+  },
+  "revenue": {
+   "entries": [
+    {
+     "word": "revenue",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈrɛvəˌnuː",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/r/revenu01.mp3",
+     "inflections": [
+      "revenues"
+     ],
+     "meanings": [
+      {
+       "definition": "money that is made by or paid to a business or an organization",
+       "examples": [
+        "The factory lost revenue because of the strike by the workers.",
+        "The company receives millions of dollars in advertising revenue. [=money paid by advertisers]",
+        "The firm is looking for another source of revenue."
+       ]
+      },
+      {
+       "definition": "money that is collected for public use by a government through taxes see also inland revenue internal revenue service",
+       "examples": [
+        "Government officials have reported a decrease in revenue.",
+        "state and federal tax revenues"
+       ]
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "planners": {
+   "entries": [
+    {
+     "word": "planner",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈplænɚ",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/p/plann01ld.mp3",
+     "grammar": "count",
+     "inflections": [
+      "planners"
+     ],
+     "meanings": [
+      {
+       "definition": "a person who plans things",
+       "examples": []
+      },
+      {
+       "definition": "a person whose job is to plan the growth and development of a town or city",
+       "examples": [
+        "City planners refused to approve a proposed shopping center."
+       ]
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "critics": {
+   "entries": [
+    {
+     "word": "critic",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈkrɪtɪk",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/c/critic01.mp3",
+     "grammar": "count",
+     "inflections": [
+      "critics"
+     ],
+     "meanings": [
+      {
+       "definition": "a person who gives opinions about books, movies, or other forms of art",
+       "examples": [
+        "a film/theater/art critic",
+        "He is an influential literary critic.",
+        "Critics praised the book."
+       ]
+      },
+      {
+       "definition": "a person who disapproves of someone or something: a person who criticizes someone or something",
+       "examples": [
+        "Critics of the new law say that it will not reduce crime.",
+        "The actor had to answer many charges from his critics.",
+        "He is a fierce/loud/outspoken critic of tax reform."
+       ]
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "supporters": {
+   "entries": [
+    {
+     "word": "supporter",
+     "partOfSpeech": "noun",
+     "pronunciation": "səˈpoɚtɚ",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/s/suppo01v.mp3",
+     "grammar": "count",
+     "inflections": [
+      "supporters"
+     ],
+     "meanings": [
+      {
+       "definition": "a person who supports an idea, a politician, a cause, etc.",
+       "examples": [
+        "the proposal's supporters",
+        "the President's supporters",
+        "a supporter of the Independent party"
+       ]
+      },
+      {
+       "definition": "a fan of a sports team",
+       "examples": [
+        "the team's loyal supporters"
+       ]
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "drivers": {
+   "entries": [
+    {
+     "word": "driver",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈdraɪvɚ",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/d/driver01.mp3",
+     "grammar": "count",
+     "inflections": [
+      "drivers"
+     ],
+     "meanings": [
+      {
+       "definition": "a person who drives a car, truck, etc. see also backseat driver",
+       "examples": [
+        "Who was the driver at the time of the accident?",
+        "He's a good/careful/fast/bad driver.",
+        "The front door on the driver's side [=the side of the car where the driver sits] is scratched."
+       ]
+      },
+      {
+       "definition": "a person whose job is to drive a vehicle (such as a taxi, truck, or bus)",
+       "examples": [
+        "We told the taxi driver to take us to the library.",
+        "He likes to sit at the front of the bus, near the driver.",
+        "an ambulance/truck driver"
+       ]
+      },
+      {
+       "definition": "a piece of computer software that controls a device (such as a mouse or printer) that is attached to the computer",
+       "examples": [
+        "There's a problem with the printer's driver."
+       ]
+      },
+      {
+       "definition": "a club that is used for hitting long shots off a tee",
+       "examples": []
+      }
+     ],
+     "idioms": [
+      "in the driver's seat"
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "reduce": {
+   "entries": [
+    {
+     "word": "reduce",
+     "partOfSpeech": "verb",
+     "pronunciation": "rɪˈduːs",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/r/reduce01.mp3",
+     "inflections": [
+      "reduces",
+      "reduced",
+      "reducing"
+     ],
+     "meanings": [
+      {
+       "definition": "to make (something) smaller in size, amount, number, etc.: decrease",
+       "examples": [
+        "The medicine reduces the risk of infection.",
+        "We are trying to reduce our debt.",
+        "Stricter speed limit enforcement has reduced the number of car accidents."
+       ]
+      },
+      {
+       "definition": "to cause (someone) to be in a specified state or condition",
+       "examples": [],
+       "grammar": "+ to"
+      },
+      {
+       "definition": "to cause (something) to be in a specified form by breaking it, burning it, etc.",
+       "examples": [],
+       "grammar": "+ to"
+      },
+      {
+       "definition": "to force (someone) to do something that causes shame, embarrassment, etc.",
+       "examples": [],
+       "grammar": "followed by to + -ing verb"
+      },
+      {
+       "definition": "to describe (something) in a way that includes only some of the facts and details",
+       "examples": [],
+       "grammar": "+ to"
+      },
+      {
+       "definition": "to boil (a liquid) so that there is less of it",
+       "examples": [
+        "Simmer the broth until it is reduced to 2 cups. [=until there are only two cups of it]",
+        "Simmer the broth until it reduces to 2 cups."
+       ]
+      },
+      {
+       "definition": "to change (someone's rank) to a lower or less important one",
+       "examples": [
+        "As part of her sentence, the sergeant's rank was reduced to private."
+       ]
+      },
+      {
+       "definition": "to gradually decrease your weight by eating less",
+       "examples": [
+        "He's on a (weight) reducing diet."
+       ]
+      },
+      {
+       "definition": "to change (a fraction) so that it is written with the lowest possible numbers",
+       "examples": [
+        "You can reduce ²/₄ to ¹/₂."
+       ]
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "reducer",
+       "partOfSpeech": "noun",
+       "grammar": "count",
+       "pronunciation": null,
+       "audio": null,
+       "examples": [
+        "a fever reducer",
+        "noise/weight reducers"
+       ]
+      },
+      {
+       "word": "reducible",
+       "partOfSpeech": "adjective",
+       "pronunciation": "rɪˈduːsəbəl",
+       "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/r/reduce03.mp3",
+       "examples": [
+        "The theories are not reducible to easy interpretation.",
+        "The fraction is reducible."
+       ]
+      }
+     ],
+     "idioms": [
+      "reduced circumstances"
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "introduced": {
+   "entries": [
+    {
+     "word": "introduce",
+     "partOfSpeech": "verb",
+     "pronunciation": "ˌɪntrəˈduːs",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/i/introd01.mp3",
+     "grammar": "+ obj",
+     "inflections": [
+      "introduces",
+      "introduced",
+      "introducing"
+     ],
+     "meanings": [
+      {
+       "definition": "to make (someone) known to someone else by name",
+       "examples": [
+        "introduce two strangers",
+        "He introduced his guest.",
+        "Let me introduce myself: my name is John Smith."
+       ],
+       "grammar": "often + to"
+      },
+      {
+       "definition": "to cause (something) to begin to be used for the first time",
+       "examples": [
+        "They have been slow to introduce changes in procedure."
+       ]
+      },
+      {
+       "definition": "to make (something) available for sale for the first time",
+       "examples": [
+        "The designer is introducing a new line of clothes."
+       ]
+      },
+      {
+       "definition": "to present (something) for discussion or consideration",
+       "examples": [
+        "He introduced several issues during the meeting.",
+        "New evidence was introduced at the trial.",
+        "introduce a bill to Congress"
+       ]
+      },
+      {
+       "definition": "to bring (something, such as a type of plant or animal) to a place for the first time",
+       "examples": [],
+       "grammar": "often + to"
+      },
+      {
+       "definition": "to speak briefly to an audience about (someone who is about to speak, perform, etc., or something that is about to begin)",
+       "examples": [
+        "She introduced the speaker.",
+        "He introduced the show's second act."
+       ]
+      },
+      {
+       "definition": "to mention or refer to (something) for the first time",
+       "examples": [
+        "The main topics are introduced in the first chapter."
+       ]
+      },
+      {
+       "definition": "to cause (someone) to learn about or try (something) for the first time",
+       "examples": [],
+       "grammar": "+ to"
+      },
+      {
+       "definition": "to put or insert (something) into something else",
+       "examples": [
+        "introduce a needle into a vein",
+        "The new carpet introduces some color into [=adds some color to] the living room.",
+        "The rivalry introduced more drama to/into the competition."
+       ]
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "measures": {
+   "entries": [
+    {
+     "word": "measure",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈmɛʒɚ",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/m/measur02.mp3",
+     "inflections": [
+      "measures"
+     ],
+     "meanings": [
+      {
+       "definition": "an amount or degree of something",
+       "examples": [
+        "She felt equal measures of hope and fear.",
+        "The show mixes comedy and drama in equal measure. [=in equal amounts]",
+        "He returned their hostility in full measure. [=he was as hostile toward them as they were toward him]"
+       ],
+       "grammar": "usually singular"
+      },
+      {
+       "definition": "something (such as a cup or a ruler) that is used to measure things see also tape measure",
+       "examples": []
+      },
+      {
+       "definition": "a unit used in measuring something see also made-to-measure",
+       "examples": [
+        "The meter is a measure of length.",
+        "The dictionary includes a table of weights and measures."
+       ]
+      },
+      {
+       "definition": "an action planned or taken to achieve a desired result",
+       "examples": [
+        "The legislature has passed a measure aimed at protecting consumers.",
+        "The governor has proposed a number of cost-cutting measures.",
+        "They were forced to resort to desperate/extreme measures."
+       ]
+      },
+      {
+       "definition": "a sign or indication of something",
+       "examples": [],
+       "grammar": "usually singular"
+      },
+      {
+       "definition": "a way of judging something",
+       "examples": [
+        "The company is a success by any measure.",
+        "Are IQ tests the best measure of intelligence?"
+       ]
+      },
+      {
+       "definition": "a part of a line of written music that is between two vertical lines or the group of beats between these lines",
+       "examples": [
+        "a brief clarinet solo in the third measure",
+        "Can you hum a few measures [=bars] of that song?"
+       ]
+      }
+     ],
+     "idioms": [
+      "beyond measure",
+      "for good measure",
+      "have/take/get the measure of"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "measure",
+     "partOfSpeech": "verb",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "measures",
+      "measured",
+      "measuring"
+     ],
+     "meanings": [
+      {
+       "definition": "to find out the size, length, or amount of (something)",
+       "examples": [
+        "using a ruler to measure a piece of paper",
+        "an instrument for measuring air pressure",
+        "I measured [=estimated] the distance with my eye."
+       ]
+      },
+      {
+       "definition": "to find out the size of (someone) for clothing",
+       "examples": [
+        "He's being measured for a new suit."
+       ]
+      },
+      {
+       "definition": "to judge the importance, value, or extent of (something)",
+       "examples": [
+        "It's difficult to measure [=evaluate] the importance of these events.",
+        "His success cannot be measured solely on the basis of his popularity."
+       ],
+       "grammar": "often + against"
+      },
+      {
+       "definition": "to have a specified size",
+       "examples": [
+        "The cloth measures 3 meters.",
+        "The room measures 15 feet wide by 30 feet long."
+       ]
+      },
+      {
+       "definition": "to measure (something) and mark its edges or its beginning and ending",
+       "examples": [
+        "They measured off a half-acre plot for the house lot.",
+        "He measured off three yards of cloth."
+       ],
+       "phrase": "measure off",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to measure and remove (something) from a larger amount",
+       "examples": [
+        "She carefully measured out three cups of flour."
+       ],
+       "phrase": "measure out",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to be as good as expected or needed",
+       "examples": [
+        "His early works were promising, but his recent films haven't measured up. [=his recent films haven't been as good as his early ones]"
+       ],
+       "grammar": "often + to",
+       "phrase": "measure up",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "measurer",
+       "partOfSpeech": "noun",
+       "grammar": "count",
+       "pronunciation": "ˈmɛʒɚrɚ",
+       "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/m/measur07.mp3",
+       "examples": []
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "remain": {
+   "entries": [
+    {
+     "word": "remain",
+     "partOfSpeech": "verb",
+     "pronunciation": "rɪˈmeɪn",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/r/remain01.mp3",
+     "inflections": [
+      "remains",
+      "remained",
+      "remaining"
+     ],
+     "meanings": [
+      {
+       "definition": "to be left when the other parts are gone or have been used",
+       "examples": [
+        "Little remained after the fire.",
+        "Only two minutes still remain in the game.",
+        "The memory of that day will remain [=stay] with me for the rest of my life."
+       ]
+      },
+      {
+       "definition": "to be something that still needs to be done, dealt with, etc.",
+       "examples": [
+        "The question/mystery remains: who fired the shot?"
+       ],
+       "grammar": "often followed by to + verb"
+      },
+      {
+       "definition": "to stay in the same place or with the same person or group: to stay after others have gone",
+       "examples": [
+        "She remained in Boston after she finished college.",
+        "The soldiers were ordered to remain at their posts.",
+        "I remained behind after the class had ended."
+       ]
+      },
+      {
+       "definition": "to continue in a specified state, condition, or position: to continue to be something specified",
+       "examples": [
+        "She remained [=kept, stayed] calm.",
+        "Please remain standing/seated.",
+        "It remains true that the best wines are not always the most expensive."
+       ]
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "remaining",
+       "partOfSpeech": "adjective",
+       "pronunciation": null,
+       "audio": null,
+       "examples": [
+        "Add the remaining ingredients to the sauce.",
+        "a few remaining guests"
+       ]
+      }
+     ],
+     "idioms": [
+      "the fact remains"
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "leave": {
+   "entries": [
+    {
+     "word": "leave",
+     "partOfSpeech": "verb",
+     "pronunciation": "ˈliːv",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/l/leave001.mp3",
+     "inflections": [
+      "leaves",
+      "left",
+      "leaving"
+     ],
+     "meanings": [
+      {
+       "definition": "to go away from (a place)",
+       "examples": [
+        "What time will you leave the office?",
+        "Don't leave home without your wallet.",
+        "I left the party at seven o'clock."
+       ],
+       "grammar": "often + for"
+      },
+      {
+       "definition": "to go away from (a place) to live in a different place",
+       "examples": [
+        "They left the country for a new life in the city.",
+        "He left town a month ago.",
+        "He left home [=left his parent's house and lived somewhere else] after graduating from high school."
+       ]
+      },
+      {
+       "definition": "to go away from (a person)",
+       "examples": [
+        "She left her friends and went home.",
+        "We left him so that he could do his work. = We left him to his work. = He had work to do, so we left him to it.",
+        "We left him doing his work. [=he was doing his work when we left him]"
+       ]
+      },
+      {
+       "definition": "to stop living with and having a close personal relationship with (someone)",
+       "examples": [
+        "His mother left [=abandoned, deserted] him when he was very young.",
+        "He left his wife and children.",
+        "His wife left him for another man."
+       ]
+      },
+      {
+       "definition": "to give up or stop having (a job, position, etc.)",
+       "examples": [
+        "He left [=quit] his job and went back to school.",
+        "a politician who will be leaving office next year"
+       ]
+      },
+      {
+       "definition": "to stop attending, belonging to, or working for (a school, a group, an organization, etc.)",
+       "examples": [
+        "She left school and got a job.",
+        "She left our team and joined another one.",
+        "He has one more year before he leaves the army."
+       ]
+      },
+      {
+       "definition": "to stop participating in (something, such as a game)",
+       "examples": [
+        "The starting quarterback had to leave the game because of an injury.",
+        "When did she leave the meeting?"
+       ]
+      },
+      {
+       "definition": "to go away and allow or cause (something or someone) to remain: to put or bring (something or someone) somewhere and go away",
+       "examples": [
+        "Please leave your books at home.",
+        "You may leave your things in this room.",
+        "I left the groceries on the table."
+       ]
+      },
+      {
+       "definition": "to go away and forget or neglect to take (something)",
+       "examples": [
+        "He left [=forgot] his wallet at the restaurant.",
+        "I left my homework in my car.",
+        "Did you leave your key in the door again?"
+       ]
+      },
+      {
+       "definition": "to go away permanently without taking (something or someone)",
+       "examples": [
+        "He left nothing in his old apartment."
+       ],
+       "grammar": "often + behind"
+      },
+      {
+       "definition": "to put (something) in a place for another person to take or have",
+       "examples": [
+        "Did she leave a package for me?",
+        "We left a good tip for our waitress. = We left our waitress a good tip.",
+        "I left a message (for you) on your answering machine."
+       ]
+      },
+      {
+       "definition": "to allow someone else to deal with or do (something)",
+       "examples": [],
+       "grammar": "often + with"
+      },
+      {
+       "definition": "to cause (something or someone) to be or remain in a specified condition or position",
+       "examples": [
+        "Years of pollution has left [=made] the water undrinkable.",
+        "Their argument left him angry and confused.",
+        "The accident left him paralyzed."
+       ],
+       "grammar": "often + -ing verb"
+      },
+      {
+       "definition": "to allow (something) to remain available or unused",
+       "examples": [
+        "He wanted to leave a way out for himself. = He wanted to leave himself a way out.",
+        "Please leave space/room for another chair.",
+        "Don't eat too much. You need to leave room for dessert. [=you need to leave enough room in your stomach so that you can eat dessert]"
+       ]
+      },
+      {
+       "definition": "to cause (something) to remain as a result, mark, or sign",
+       "examples": [
+        "The cut left an ugly scar.",
+        "The grape juice left a stain on the carpet.",
+        "The rain is leaving a thin layer of ice on the roads."
+       ]
+      },
+      {
+       "definition": "to have (family members) living after your death",
+       "examples": [
+        "He left (behind) a widow and two children.",
+        "She leaves (behind) 7 children and 28 grandchildren."
+       ]
+      },
+      {
+       "definition": "to give (something, such as money or property) to (someone) after your death",
+       "examples": [
+        "She left a fortune to her husband.",
+        "His parents left him a house and a small amount of money."
+       ]
+      },
+      {
+       "definition": "to have (a number) as a remainder",
+       "examples": [
+        "Taking 7 from 10 leaves 3."
+       ]
+      },
+      {
+       "definition": "to stop before finishing a story, conversation, etc.",
+       "examples": [
+        "Let's begin where we left off.",
+        "Where did we leave off in our conversation?"
+       ],
+       "phrase": "leave off",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to stop (doing something)",
+       "examples": [
+        "They finally left off trying to reach an agreement."
+       ],
+       "phrase": "leave off",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to not include or mention (someone or something)",
+       "examples": [
+        "The movie leaves a lot out of the story.",
+        "You left out the best part.",
+        "Did everyone get a piece of cake? I don't want to leave anyone out."
+       ],
+       "phrase": "leave out",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "idioms": [
+      "leave much to be desired",
+      "leave no stone unturned",
+      "leave guessing",
+      "leave in the dust",
+      "leave in the lurch",
+      "leave alone",
+      "leave be",
+      "leave for dead",
+      "leave out in the cold",
+      "leave to the imagination",
+      "leave well enough alone",
+      "leave you cold",
+      "left at the altar",
+      "take it or leave it"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "leave",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [],
+     "meanings": [
+      {
+       "definition": "a period of time when someone has special permission to be away from a job or from military service see also compassionate leave family leave shore leave sick leave",
+       "examples": [
+        "He took an unpaid leave from work.",
+        "The soldiers were given a two-month leave for the holidays.",
+        "12 weeks of leave"
+       ]
+      },
+      {
+       "definition": "permission to do something",
+       "examples": [
+        "I beg leave to differ with you, sir.",
+        "He was found guilty but was granted/given leave to appeal against the verdict.",
+        "The soldier was guilty of being absent without (official) leave."
+       ]
+      }
+     ],
+     "idioms": [
+      "take leave of someone",
+      "take leave of your senses",
+      "without a by your leave"
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "left": {
+   "entries": [
+    {
+     "word": "left",
+     "partOfSpeech": "adjective",
+     "pronunciation": "ˈlɛft",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/l/left0001.mp3",
+     "inflections": [],
+     "meanings": [
+      {
+       "definition": "located on the same side of your body as your heart",
+       "examples": [
+        "He felt a pain in his left side.",
+        "her left hand/leg"
+       ]
+      },
+      {
+       "definition": "done with your left hand opposite right",
+       "examples": [
+        "He hit him with a left hook to the jaw."
+       ]
+      },
+      {
+       "definition": "located nearer to the left side of your body than to the right",
+       "examples": [
+        "the left side of the street",
+        "a chair's left arm",
+        "taking a left turn"
+       ]
+      }
+     ],
+     "idioms": [
+      "two left feet"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "left",
+     "partOfSpeech": "adverb",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [],
+     "meanings": [
+      {
+       "definition": "toward the left",
+       "examples": [
+        "Please move left.",
+        "She ran left and caught the ball.",
+        "Taking one step left, he fell to the ground."
+       ]
+      },
+      {
+       "definition": "toward the political Left",
+       "examples": [
+        "a political party that has shifted left",
+        "His political views are slightly left of center. [=are slightly liberal]"
+       ]
+      },
+      {
+       "definition": "using the left hand opposite right",
+       "examples": [
+        "He bats/throws left. [=left-handed]"
+       ]
+      }
+     ],
+     "idioms": [
+      "left and right"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "left",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "lefts"
+     ],
+     "meanings": [
+      {
+       "definition": "a location closer to the left side of your body than to the right: the left side",
+       "examples": [
+        "We read from left to right."
+       ],
+       "grammar": "often used with on"
+      },
+      {
+       "definition": "a turn or movement toward the left",
+       "examples": [
+        "Go to the next intersection and take a left. = (US) Go to the next intersection and make/hang a left.",
+        "You'll take two lefts and then a right."
+       ]
+      },
+      {
+       "definition": "a punch made with the left hand",
+       "examples": [
+        "He hit him with two quick lefts to the stomach followed by a right to the jaw."
+       ]
+      },
+      {
+       "definition": "political groups who favor sharing money and property more equally among the members of a society: political groups who support liberal or socialist policies",
+       "examples": [
+        "His nomination is opposed by the country's Left.",
+        "The new law is disliked by the Left.",
+        "Members of the Left have voiced their opinions on this matter."
+       ]
+      },
+      {
+       "definition": "the position of people who support the beliefs and policies of the political Left compare right see also the far left at far:2",
+       "examples": [
+        "The party has shifted to the left. [=has become more liberal]"
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "left",
+     "partOfSpeech": "",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [],
+     "meanings": [],
+     "formMatch": true
+    },
+    {
+     "word": "leave",
+     "partOfSpeech": "verb",
+     "pronunciation": "ˈliːv",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/l/leave001.mp3",
+     "inflections": [
+      "leaves",
+      "left",
+      "leaving"
+     ],
+     "meanings": [
+      {
+       "definition": "to go away from (a place)",
+       "examples": [
+        "What time will you leave the office?",
+        "Don't leave home without your wallet.",
+        "I left the party at seven o'clock."
+       ],
+       "grammar": "often + for"
+      },
+      {
+       "definition": "to go away from (a place) to live in a different place",
+       "examples": [
+        "They left the country for a new life in the city.",
+        "He left town a month ago.",
+        "He left home [=left his parent's house and lived somewhere else] after graduating from high school."
+       ]
+      },
+      {
+       "definition": "to go away from (a person)",
+       "examples": [
+        "She left her friends and went home.",
+        "We left him so that he could do his work. = We left him to his work. = He had work to do, so we left him to it.",
+        "We left him doing his work. [=he was doing his work when we left him]"
+       ]
+      },
+      {
+       "definition": "to stop living with and having a close personal relationship with (someone)",
+       "examples": [
+        "His mother left [=abandoned, deserted] him when he was very young.",
+        "He left his wife and children.",
+        "His wife left him for another man."
+       ]
+      },
+      {
+       "definition": "to give up or stop having (a job, position, etc.)",
+       "examples": [
+        "He left [=quit] his job and went back to school.",
+        "a politician who will be leaving office next year"
+       ]
+      },
+      {
+       "definition": "to stop attending, belonging to, or working for (a school, a group, an organization, etc.)",
+       "examples": [
+        "She left school and got a job.",
+        "She left our team and joined another one.",
+        "He has one more year before he leaves the army."
+       ]
+      },
+      {
+       "definition": "to stop participating in (something, such as a game)",
+       "examples": [
+        "The starting quarterback had to leave the game because of an injury.",
+        "When did she leave the meeting?"
+       ]
+      },
+      {
+       "definition": "to go away and allow or cause (something or someone) to remain: to put or bring (something or someone) somewhere and go away",
+       "examples": [
+        "Please leave your books at home.",
+        "You may leave your things in this room.",
+        "I left the groceries on the table."
+       ]
+      },
+      {
+       "definition": "to go away and forget or neglect to take (something)",
+       "examples": [
+        "He left [=forgot] his wallet at the restaurant.",
+        "I left my homework in my car.",
+        "Did you leave your key in the door again?"
+       ]
+      },
+      {
+       "definition": "to go away permanently without taking (something or someone)",
+       "examples": [
+        "He left nothing in his old apartment."
+       ],
+       "grammar": "often + behind"
+      },
+      {
+       "definition": "to put (something) in a place for another person to take or have",
+       "examples": [
+        "Did she leave a package for me?",
+        "We left a good tip for our waitress. = We left our waitress a good tip.",
+        "I left a message (for you) on your answering machine."
+       ]
+      },
+      {
+       "definition": "to allow someone else to deal with or do (something)",
+       "examples": [],
+       "grammar": "often + with"
+      },
+      {
+       "definition": "to cause (something or someone) to be or remain in a specified condition or position",
+       "examples": [
+        "Years of pollution has left [=made] the water undrinkable.",
+        "Their argument left him angry and confused.",
+        "The accident left him paralyzed."
+       ],
+       "grammar": "often + -ing verb"
+      },
+      {
+       "definition": "to allow (something) to remain available or unused",
+       "examples": [
+        "He wanted to leave a way out for himself. = He wanted to leave himself a way out.",
+        "Please leave space/room for another chair.",
+        "Don't eat too much. You need to leave room for dessert. [=you need to leave enough room in your stomach so that you can eat dessert]"
+       ]
+      },
+      {
+       "definition": "to cause (something) to remain as a result, mark, or sign",
+       "examples": [
+        "The cut left an ugly scar.",
+        "The grape juice left a stain on the carpet.",
+        "The rain is leaving a thin layer of ice on the roads."
+       ]
+      },
+      {
+       "definition": "to have (family members) living after your death",
+       "examples": [
+        "He left (behind) a widow and two children.",
+        "She leaves (behind) 7 children and 28 grandchildren."
+       ]
+      },
+      {
+       "definition": "to give (something, such as money or property) to (someone) after your death",
+       "examples": [
+        "She left a fortune to her husband.",
+        "His parents left him a house and a small amount of money."
+       ]
+      },
+      {
+       "definition": "to have (a number) as a remainder",
+       "examples": [
+        "Taking 7 from 10 leaves 3."
+       ]
+      },
+      {
+       "definition": "to stop before finishing a story, conversation, etc.",
+       "examples": [
+        "Let's begin where we left off.",
+        "Where did we leave off in our conversation?"
+       ],
+       "phrase": "leave off",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to stop (doing something)",
+       "examples": [
+        "They finally left off trying to reach an agreement."
+       ],
+       "phrase": "leave off",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to not include or mention (someone or something)",
+       "examples": [
+        "The movie leaves a lot out of the story.",
+        "You left out the best part.",
+        "Did everyone get a piece of cake? I don't want to leave anyone out."
+       ],
+       "phrase": "leave out",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "idioms": [
+      "leave much to be desired",
+      "leave no stone unturned",
+      "leave guessing",
+      "leave in the dust",
+      "leave in the lurch",
+      "leave alone",
+      "leave be",
+      "leave for dead",
+      "leave out in the cold",
+      "leave to the imagination",
+      "leave well enough alone",
+      "leave you cold",
+      "left at the altar",
+      "take it or leave it"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "leave",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [],
+     "meanings": [
+      {
+       "definition": "a period of time when someone has special permission to be away from a job or from military service see also compassionate leave family leave shore leave sick leave",
+       "examples": [
+        "He took an unpaid leave from work.",
+        "The soldiers were given a two-month leave for the holidays.",
+        "12 weeks of leave"
+       ]
+      },
+      {
+       "definition": "permission to do something",
+       "examples": [
+        "I beg leave to differ with you, sir.",
+        "He was found guilty but was granted/given leave to appeal against the verdict.",
+        "The soldier was guilty of being absent without (official) leave."
+       ]
+      }
+     ],
+     "idioms": [
+      "take leave of someone",
+      "take leave of your senses",
+      "without a by your leave"
+     ],
+     "formMatch": false
+    }
+   ]
+  },
+  "leaves": {
+   "entries": [
+    {
+     "word": "leaves",
+     "partOfSpeech": "",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [],
+     "meanings": [],
+     "formMatch": true
+    },
+    {
+     "word": "leaf",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈliːf",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/l/leaf0001.mp3",
+     "inflections": [
+      "leaves"
+     ],
+     "meanings": [
+      {
+       "definition": "one of the flat and typically green parts of a plant that grow from a stem or twig",
+       "examples": [
+        "a maple leaf",
+        "a tobacco leaf",
+        "tea leaves"
+       ]
+      },
+      {
+       "definition": "a sheet of paper in a book: page see also flyleaf loose-leaf",
+       "examples": [],
+       "grammar": "usually used figuratively"
+      },
+      {
+       "definition": "a part that can be added to or removed from a table to change the size of its top surface",
+       "examples": []
+      },
+      {
+       "definition": "a very thin sheet of metal (such as gold or silver) that is used to decorate something",
+       "examples": [
+        "silver leaf"
+       ]
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "leafless",
+       "partOfSpeech": "adjective",
+       "pronunciation": "ˈliːfləs",
+       "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/l/leaf0004.mp3",
+       "examples": [
+        "leafless trees"
+       ]
+      },
+      {
+       "word": "leaflike",
+       "partOfSpeech": "adjective",
+       "pronunciation": "ˈliːfˌlaɪk",
+       "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/l/leaf0005.mp3",
+       "examples": []
+      }
+     ],
+     "idioms": [
+      "turn over a new leaf"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "leaf",
+     "partOfSpeech": "verb",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "leafs",
+      "leafed",
+      "leafing"
+     ],
+     "meanings": [
+      {
+       "definition": "to produce leaves",
+       "examples": [
+        "The tree will leaf out in the spring."
+       ],
+       "phrase": "leaf out",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to turn the pages of (a book, a magazine, etc.)",
+       "examples": [
+        "She was leafing through the magazine, looking at the pictures."
+       ],
+       "phrase": "leaf through",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "formMatch": false
+    },
+    {
+     "word": "leave",
+     "partOfSpeech": "verb",
+     "pronunciation": "ˈliːv",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/l/leave001.mp3",
+     "inflections": [
+      "leaves",
+      "left",
+      "leaving"
+     ],
+     "meanings": [
+      {
+       "definition": "to go away from (a place)",
+       "examples": [
+        "What time will you leave the office?",
+        "Don't leave home without your wallet.",
+        "I left the party at seven o'clock."
+       ],
+       "grammar": "often + for"
+      },
+      {
+       "definition": "to go away from (a place) to live in a different place",
+       "examples": [
+        "They left the country for a new life in the city.",
+        "He left town a month ago.",
+        "He left home [=left his parent's house and lived somewhere else] after graduating from high school."
+       ]
+      },
+      {
+       "definition": "to go away from (a person)",
+       "examples": [
+        "She left her friends and went home.",
+        "We left him so that he could do his work. = We left him to his work. = He had work to do, so we left him to it.",
+        "We left him doing his work. [=he was doing his work when we left him]"
+       ]
+      },
+      {
+       "definition": "to stop living with and having a close personal relationship with (someone)",
+       "examples": [
+        "His mother left [=abandoned, deserted] him when he was very young.",
+        "He left his wife and children.",
+        "His wife left him for another man."
+       ]
+      },
+      {
+       "definition": "to give up or stop having (a job, position, etc.)",
+       "examples": [
+        "He left [=quit] his job and went back to school.",
+        "a politician who will be leaving office next year"
+       ]
+      },
+      {
+       "definition": "to stop attending, belonging to, or working for (a school, a group, an organization, etc.)",
+       "examples": [
+        "She left school and got a job.",
+        "She left our team and joined another one.",
+        "He has one more year before he leaves the army."
+       ]
+      },
+      {
+       "definition": "to stop participating in (something, such as a game)",
+       "examples": [
+        "The starting quarterback had to leave the game because of an injury.",
+        "When did she leave the meeting?"
+       ]
+      },
+      {
+       "definition": "to go away and allow or cause (something or someone) to remain: to put or bring (something or someone) somewhere and go away",
+       "examples": [
+        "Please leave your books at home.",
+        "You may leave your things in this room.",
+        "I left the groceries on the table."
+       ]
+      },
+      {
+       "definition": "to go away and forget or neglect to take (something)",
+       "examples": [
+        "He left [=forgot] his wallet at the restaurant.",
+        "I left my homework in my car.",
+        "Did you leave your key in the door again?"
+       ]
+      },
+      {
+       "definition": "to go away permanently without taking (something or someone)",
+       "examples": [
+        "He left nothing in his old apartment."
+       ],
+       "grammar": "often + behind"
+      },
+      {
+       "definition": "to put (something) in a place for another person to take or have",
+       "examples": [
+        "Did she leave a package for me?",
+        "We left a good tip for our waitress. = We left our waitress a good tip.",
+        "I left a message (for you) on your answering machine."
+       ]
+      },
+      {
+       "definition": "to allow someone else to deal with or do (something)",
+       "examples": [],
+       "grammar": "often + with"
+      },
+      {
+       "definition": "to cause (something or someone) to be or remain in a specified condition or position",
+       "examples": [
+        "Years of pollution has left [=made] the water undrinkable.",
+        "Their argument left him angry and confused.",
+        "The accident left him paralyzed."
+       ],
+       "grammar": "often + -ing verb"
+      },
+      {
+       "definition": "to allow (something) to remain available or unused",
+       "examples": [
+        "He wanted to leave a way out for himself. = He wanted to leave himself a way out.",
+        "Please leave space/room for another chair.",
+        "Don't eat too much. You need to leave room for dessert. [=you need to leave enough room in your stomach so that you can eat dessert]"
+       ]
+      },
+      {
+       "definition": "to cause (something) to remain as a result, mark, or sign",
+       "examples": [
+        "The cut left an ugly scar.",
+        "The grape juice left a stain on the carpet.",
+        "The rain is leaving a thin layer of ice on the roads."
+       ]
+      },
+      {
+       "definition": "to have (family members) living after your death",
+       "examples": [
+        "He left (behind) a widow and two children.",
+        "She leaves (behind) 7 children and 28 grandchildren."
+       ]
+      },
+      {
+       "definition": "to give (something, such as money or property) to (someone) after your death",
+       "examples": [
+        "She left a fortune to her husband.",
+        "His parents left him a house and a small amount of money."
+       ]
+      },
+      {
+       "definition": "to have (a number) as a remainder",
+       "examples": [
+        "Taking 7 from 10 leaves 3."
+       ]
+      },
+      {
+       "definition": "to stop before finishing a story, conversation, etc.",
+       "examples": [
+        "Let's begin where we left off.",
+        "Where did we leave off in our conversation?"
+       ],
+       "phrase": "leave off",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to stop (doing something)",
+       "examples": [
+        "They finally left off trying to reach an agreement."
+       ],
+       "phrase": "leave off",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to not include or mention (someone or something)",
+       "examples": [
+        "The movie leaves a lot out of the story.",
+        "You left out the best part.",
+        "Did everyone get a piece of cake? I don't want to leave anyone out."
+       ],
+       "phrase": "leave out",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "idioms": [
+      "leave much to be desired",
+      "leave no stone unturned",
+      "leave guessing",
+      "leave in the dust",
+      "leave in the lurch",
+      "leave alone",
+      "leave be",
+      "leave for dead",
+      "leave out in the cold",
+      "leave to the imagination",
+      "leave well enough alone",
+      "leave you cold",
+      "left at the altar",
+      "take it or leave it"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "leave",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [],
+     "meanings": [
+      {
+       "definition": "a period of time when someone has special permission to be away from a job or from military service see also compassionate leave family leave shore leave sick leave",
+       "examples": [
+        "He took an unpaid leave from work.",
+        "The soldiers were given a two-month leave for the holidays.",
+        "12 weeks of leave"
+       ]
+      },
+      {
+       "definition": "permission to do something",
+       "examples": [
+        "I beg leave to differ with you, sir.",
+        "He was found guilty but was granted/given leave to appeal against the verdict.",
+        "The soldier was guilty of being absent without (official) leave."
+       ]
+      }
+     ],
+     "idioms": [
+      "take leave of someone",
+      "take leave of your senses",
+      "without a by your leave"
+     ],
+     "formMatch": false
+    }
+   ]
+  },
+  "charges": {
+   "entries": [
+    {
+     "word": "charge",
+     "partOfSpeech": "verb",
+     "pronunciation": "ˈtʃɑɚʤ",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/c/charge01.mp3",
+     "inflections": [
+      "charges",
+      "charged",
+      "charging"
+     ],
+     "meanings": [
+      {
+       "definition": "to give an amount of electricity to (something): to put electricity into a battery so that a machine or device will run",
+       "examples": [
+        "charge a car's battery",
+        "My cell phone needs to be charged. = The battery in my cell phone needs to be charged.",
+        "The battery is charging. [=is being charged]"
+       ]
+      },
+      {
+       "definition": "to give a job or responsibility to (a person or group): to make (a person or group) responsible for something",
+       "examples": [],
+       "grammar": "usually used as (be) charged"
+      },
+      {
+       "definition": "to formally accuse (someone) of a crime",
+       "examples": [],
+       "grammar": "usually + with"
+      },
+      {
+       "definition": "to say that someone has done something wrong",
+       "examples": [
+        "The government charged that he had not paid taxes for five years.",
+        "It is not clear if he violated the rules, as his critics have charged."
+       ]
+      },
+      {
+       "definition": "to say that a player has broken the rules in a game",
+       "examples": [
+        "The basketball player was charged with a foul."
+       ]
+      },
+      {
+       "definition": "to rush toward (a person, place, etc.)",
+       "examples": [
+        "The bull charged the matador.",
+        "Fans charged [=rushed] the stage but were stopped by the security guards."
+       ]
+      },
+      {
+       "definition": "to rush in a particular direction",
+       "examples": [
+        "People charged toward the stage.",
+        "She came charging into the room.",
+        "The bull charged right at me."
+       ]
+      },
+      {
+       "definition": "to create a record of an amount of money that is owed",
+       "examples": [
+        "The clerk charged the purchase to my account.",
+        "The expenses were charged against the company's earnings."
+       ]
+      },
+      {
+       "definition": "to ask for money in return for providing or doing something",
+       "examples": [
+        "Do you charge for fixing flat tires?",
+        "They charge a fee for late payment.",
+        "charge tuition"
+       ]
+      },
+      {
+       "definition": "to ask for (a specific amount of money) as a price, rate, or fee",
+       "examples": [
+        "The shop charged $100 for repairs.",
+        "The bank charged eight percent interest on the loan."
+       ]
+      },
+      {
+       "definition": "to ask for payment from (a customer, client, etc.)",
+       "examples": [
+        "They charged me $500 to fix the engine.",
+        "She charged the city thousands of dollars for her work."
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "charge",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "charges"
+     ],
+     "meanings": [
+      {
+       "definition": "an amount of electricity",
+       "examples": [
+        "an electrical charge"
+       ]
+      },
+      {
+       "definition": "the amount of an explosive material (such as dynamite) that is used in a single blast compare depth charge",
+       "examples": [
+        "He set off a charge that destroyed the mountain."
+       ]
+      },
+      {
+       "definition": "the responsibility of managing or watching over something",
+       "examples": [
+        "He has charge of the building.",
+        "He wanted to take charge [=take control] of the organization."
+       ]
+      },
+      {
+       "definition": "an amount of money that someone asks for in return for providing or doing something: the price charged for something",
+       "examples": [
+        "There is no charge for fixing the tire.",
+        "a delivery charge for the refrigerator",
+        "a monthly charge"
+       ]
+      },
+      {
+       "definition": "a formal accusation that someone committed a crime",
+       "examples": [
+        "a charge of burglary",
+        "They dropped the charges against him.",
+        "She pleaded guilty to a lesser charge."
+       ]
+      },
+      {
+       "definition": "a statement that criticizes someone or says that someone has done something wrong: an accusation or criticism",
+       "examples": [
+        "The senator rejects charges that he is too liberal.",
+        "She responded to the charges of plagiarism."
+       ]
+      },
+      {
+       "definition": "a person (such as a child) that another person must guard or take care of",
+       "examples": [
+        "She loved to play with her young charges at the day-care center."
+       ]
+      },
+      {
+       "definition": "a judge's instructions to a jury before it begins deciding a verdict",
+       "examples": [
+        "The judge delivered his charge to the jury."
+       ]
+      },
+      {
+       "definition": "an act of running or rushing forward especially in order to make an attack",
+       "examples": [
+        "a cavalry charge",
+        "Tennyson's poem “The Charge of the Light Brigade”"
+       ]
+      },
+      {
+       "definition": "a feeling of joy or excitement",
+       "examples": [
+        "The children got a charge out of [=were amused by] the juggler.",
+        "He gets a charge out of teasing his sister."
+       ]
+      }
+     ],
+     "idioms": [
+      "in charge",
+      "reverse the charges"
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "charged": {
+   "entries": [
+    {
+     "word": "charged",
+     "partOfSpeech": "adjective",
+     "pronunciation": "ˈtʃɑɚʤd",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/c/charge03.mp3",
+     "inflections": [],
+     "meanings": [
+      {
+       "definition": "having an amount of electricity",
+       "examples": [
+        "a charged particle"
+       ]
+      },
+      {
+       "definition": "showing or causing strong feelings",
+       "examples": [
+        "The singer gave an emotionally charged interview.",
+        "a politically charged subject"
+       ],
+       "grammar": "often + up"
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "charge",
+     "partOfSpeech": "verb",
+     "pronunciation": "ˈtʃɑɚʤ",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/c/charge01.mp3",
+     "inflections": [
+      "charges",
+      "charged",
+      "charging"
+     ],
+     "meanings": [
+      {
+       "definition": "to give an amount of electricity to (something): to put electricity into a battery so that a machine or device will run",
+       "examples": [
+        "charge a car's battery",
+        "My cell phone needs to be charged. = The battery in my cell phone needs to be charged.",
+        "The battery is charging. [=is being charged]"
+       ]
+      },
+      {
+       "definition": "to give a job or responsibility to (a person or group): to make (a person or group) responsible for something",
+       "examples": [],
+       "grammar": "usually used as (be) charged"
+      },
+      {
+       "definition": "to formally accuse (someone) of a crime",
+       "examples": [],
+       "grammar": "usually + with"
+      },
+      {
+       "definition": "to say that someone has done something wrong",
+       "examples": [
+        "The government charged that he had not paid taxes for five years.",
+        "It is not clear if he violated the rules, as his critics have charged."
+       ]
+      },
+      {
+       "definition": "to say that a player has broken the rules in a game",
+       "examples": [
+        "The basketball player was charged with a foul."
+       ]
+      },
+      {
+       "definition": "to rush toward (a person, place, etc.)",
+       "examples": [
+        "The bull charged the matador.",
+        "Fans charged [=rushed] the stage but were stopped by the security guards."
+       ]
+      },
+      {
+       "definition": "to rush in a particular direction",
+       "examples": [
+        "People charged toward the stage.",
+        "She came charging into the room.",
+        "The bull charged right at me."
+       ]
+      },
+      {
+       "definition": "to create a record of an amount of money that is owed",
+       "examples": [
+        "The clerk charged the purchase to my account.",
+        "The expenses were charged against the company's earnings."
+       ]
+      },
+      {
+       "definition": "to ask for money in return for providing or doing something",
+       "examples": [
+        "Do you charge for fixing flat tires?",
+        "They charge a fee for late payment.",
+        "charge tuition"
+       ]
+      },
+      {
+       "definition": "to ask for (a specific amount of money) as a price, rate, or fee",
+       "examples": [
+        "The shop charged $100 for repairs.",
+        "The bank charged eight percent interest on the loan."
+       ]
+      },
+      {
+       "definition": "to ask for payment from (a customer, client, etc.)",
+       "examples": [
+        "They charged me $500 to fix the engine.",
+        "She charged the city thousands of dollars for her work."
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "charge",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "charges"
+     ],
+     "meanings": [
+      {
+       "definition": "an amount of electricity",
+       "examples": [
+        "an electrical charge"
+       ]
+      },
+      {
+       "definition": "the amount of an explosive material (such as dynamite) that is used in a single blast compare depth charge",
+       "examples": [
+        "He set off a charge that destroyed the mountain."
+       ]
+      },
+      {
+       "definition": "the responsibility of managing or watching over something",
+       "examples": [
+        "He has charge of the building.",
+        "He wanted to take charge [=take control] of the organization."
+       ]
+      },
+      {
+       "definition": "an amount of money that someone asks for in return for providing or doing something: the price charged for something",
+       "examples": [
+        "There is no charge for fixing the tire.",
+        "a delivery charge for the refrigerator",
+        "a monthly charge"
+       ]
+      },
+      {
+       "definition": "a formal accusation that someone committed a crime",
+       "examples": [
+        "a charge of burglary",
+        "They dropped the charges against him.",
+        "She pleaded guilty to a lesser charge."
+       ]
+      },
+      {
+       "definition": "a statement that criticizes someone or says that someone has done something wrong: an accusation or criticism",
+       "examples": [
+        "The senator rejects charges that he is too liberal.",
+        "She responded to the charges of plagiarism."
+       ]
+      },
+      {
+       "definition": "a person (such as a child) that another person must guard or take care of",
+       "examples": [
+        "She loved to play with her young charges at the day-care center."
+       ]
+      },
+      {
+       "definition": "a judge's instructions to a jury before it begins deciding a verdict",
+       "examples": [
+        "The judge delivered his charge to the jury."
+       ]
+      },
+      {
+       "definition": "an act of running or rushing forward especially in order to make an attack",
+       "examples": [
+        "a cavalry charge",
+        "Tennyson's poem “The Charge of the Light Brigade”"
+       ]
+      },
+      {
+       "definition": "a feeling of joy or excitement",
+       "examples": [
+        "The children got a charge out of [=were amused by] the juggler.",
+        "He gets a charge out of teasing his sister."
+       ]
+      }
+     ],
+     "idioms": [
+      "in charge",
+      "reverse the charges"
+     ],
+     "formMatch": false
+    }
+   ]
+  },
+  "charge": {
+   "entries": [
+    {
+     "word": "charge",
+     "partOfSpeech": "verb",
+     "pronunciation": "ˈtʃɑɚʤ",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/c/charge01.mp3",
+     "inflections": [
+      "charges",
+      "charged",
+      "charging"
+     ],
+     "meanings": [
+      {
+       "definition": "to give an amount of electricity to (something): to put electricity into a battery so that a machine or device will run",
+       "examples": [
+        "charge a car's battery",
+        "My cell phone needs to be charged. = The battery in my cell phone needs to be charged.",
+        "The battery is charging. [=is being charged]"
+       ]
+      },
+      {
+       "definition": "to give a job or responsibility to (a person or group): to make (a person or group) responsible for something",
+       "examples": [],
+       "grammar": "usually used as (be) charged"
+      },
+      {
+       "definition": "to formally accuse (someone) of a crime",
+       "examples": [],
+       "grammar": "usually + with"
+      },
+      {
+       "definition": "to say that someone has done something wrong",
+       "examples": [
+        "The government charged that he had not paid taxes for five years.",
+        "It is not clear if he violated the rules, as his critics have charged."
+       ]
+      },
+      {
+       "definition": "to say that a player has broken the rules in a game",
+       "examples": [
+        "The basketball player was charged with a foul."
+       ]
+      },
+      {
+       "definition": "to rush toward (a person, place, etc.)",
+       "examples": [
+        "The bull charged the matador.",
+        "Fans charged [=rushed] the stage but were stopped by the security guards."
+       ]
+      },
+      {
+       "definition": "to rush in a particular direction",
+       "examples": [
+        "People charged toward the stage.",
+        "She came charging into the room.",
+        "The bull charged right at me."
+       ]
+      },
+      {
+       "definition": "to create a record of an amount of money that is owed",
+       "examples": [
+        "The clerk charged the purchase to my account.",
+        "The expenses were charged against the company's earnings."
+       ]
+      },
+      {
+       "definition": "to ask for money in return for providing or doing something",
+       "examples": [
+        "Do you charge for fixing flat tires?",
+        "They charge a fee for late payment.",
+        "charge tuition"
+       ]
+      },
+      {
+       "definition": "to ask for (a specific amount of money) as a price, rate, or fee",
+       "examples": [
+        "The shop charged $100 for repairs.",
+        "The bank charged eight percent interest on the loan."
+       ]
+      },
+      {
+       "definition": "to ask for payment from (a customer, client, etc.)",
+       "examples": [
+        "They charged me $500 to fix the engine.",
+        "She charged the city thousands of dollars for her work."
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "charge",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "charges"
+     ],
+     "meanings": [
+      {
+       "definition": "an amount of electricity",
+       "examples": [
+        "an electrical charge"
+       ]
+      },
+      {
+       "definition": "the amount of an explosive material (such as dynamite) that is used in a single blast compare depth charge",
+       "examples": [
+        "He set off a charge that destroyed the mountain."
+       ]
+      },
+      {
+       "definition": "the responsibility of managing or watching over something",
+       "examples": [
+        "He has charge of the building.",
+        "He wanted to take charge [=take control] of the organization."
+       ]
+      },
+      {
+       "definition": "an amount of money that someone asks for in return for providing or doing something: the price charged for something",
+       "examples": [
+        "There is no charge for fixing the tire.",
+        "a delivery charge for the refrigerator",
+        "a monthly charge"
+       ]
+      },
+      {
+       "definition": "a formal accusation that someone committed a crime",
+       "examples": [
+        "a charge of burglary",
+        "They dropped the charges against him.",
+        "She pleaded guilty to a lesser charge."
+       ]
+      },
+      {
+       "definition": "a statement that criticizes someone or says that someone has done something wrong: an accusation or criticism",
+       "examples": [
+        "The senator rejects charges that he is too liberal.",
+        "She responded to the charges of plagiarism."
+       ]
+      },
+      {
+       "definition": "a person (such as a child) that another person must guard or take care of",
+       "examples": [
+        "She loved to play with her young charges at the day-care center."
+       ]
+      },
+      {
+       "definition": "a judge's instructions to a jury before it begins deciding a verdict",
+       "examples": [
+        "The judge delivered his charge to the jury."
+       ]
+      },
+      {
+       "definition": "an act of running or rushing forward especially in order to make an attack",
+       "examples": [
+        "a cavalry charge",
+        "Tennyson's poem “The Charge of the Light Brigade”"
+       ]
+      },
+      {
+       "definition": "a feeling of joy or excitement",
+       "examples": [
+        "The children got a charge out of [=were amused by] the juggler.",
+        "He gets a charge out of teasing his sister."
+       ]
+      }
+     ],
+     "idioms": [
+      "in charge",
+      "reverse the charges"
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "transport": {
+   "entries": [
+    {
+     "word": "transport",
+     "partOfSpeech": "verb",
+     "pronunciation": "ˌtrænsˈpoɚt",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/t/transp23.mp3",
+     "grammar": "+ obj",
+     "inflections": [
+      "transports",
+      "transported",
+      "transporting"
+     ],
+     "meanings": [
+      {
+       "definition": "to carry (someone or something) from one place to another",
+       "examples": [
+        "A van at the hotel transports guests to and from the airport.",
+        "the cost of producing and transporting goods",
+        "The melons are transported in large wooden crates."
+       ]
+      },
+      {
+       "definition": "to cause (someone) to imagine that he or she is in a different place or time",
+       "examples": [
+        "The movie transports us to a world of stunning beauty.",
+        "While reading, I was transported back to the year 1492."
+       ]
+      },
+      {
+       "definition": "to cause (someone) to feel very happy, interested, or excited",
+       "examples": [],
+       "grammar": "usually used as (be) transported"
+      },
+      {
+       "definition": "to send (a criminal) to live in a distant country as a form of punishment",
+       "examples": [
+        "He was transported for stealing."
+       ]
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "transportable",
+       "partOfSpeech": "adjective",
+       "grammar": "more ~; most ~",
+       "pronunciation": "ˌtrænsˈpoɚtəbəl",
+       "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/t/transp25.mp3",
+       "examples": [
+        "easily transportable goods"
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "transport",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈtrænsˌpoɚt",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/t/transp26.mp3",
+     "inflections": [
+      "transports"
+     ],
+     "meanings": [
+      {
+       "definition": "the act or process of moving people or things from one place to another: transportation",
+       "examples": [
+        "the transport of manufactured goods"
+       ]
+      },
+      {
+       "definition": "a ship that is made for carrying soldiers or military equipment",
+       "examples": [
+        "a troop transport"
+       ]
+      },
+      {
+       "definition": "an airplane that is used to carry people or goods",
+       "examples": [
+        "an executive jet transport",
+        "supersonic transports"
+       ]
+      },
+      {
+       "definition": "transportation",
+       "examples": [
+        "I was left without transport when the car broke down.",
+        "She relies on public transport."
+       ]
+      },
+      {
+       "definition": "a strong or extremely pleasant emotion",
+       "examples": [],
+       "grammar": "usually plural"
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "support": {
+   "entries": [
+    {
+     "word": "support",
+     "partOfSpeech": "verb",
+     "pronunciation": "səˈpoɚt",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/s/suppor01.mp3",
+     "grammar": "+ obj",
+     "inflections": [
+      "supports",
+      "supported",
+      "supporting"
+     ],
+     "meanings": [
+      {
+       "definition": "to agree with or approve of (someone or something)",
+       "examples": [
+        "I completely support your decision to stay.",
+        "She no longer supports the war.",
+        "The senator says that he supports the proposed legislation."
+       ]
+      },
+      {
+       "definition": "to show that you approve of (someone or something) by doing something",
+       "examples": [
+        "The country's citizens were asked to support the war effort.",
+        "Her friends supported her by signing her petition."
+       ]
+      },
+      {
+       "definition": "to give help or assistance to (someone or something)",
+       "examples": [
+        "The charity supports needy families.",
+        "Bombers were called in to support the ground troops."
+       ]
+      },
+      {
+       "definition": "to provide what is needed by (someone or something)",
+       "examples": [
+        "The planet's atmosphere cannot support human life.",
+        "This computer does not support that software. [=you cannot use that software on this computer]"
+       ]
+      },
+      {
+       "definition": "to provide the money that is needed by or for (someone or something)",
+       "examples": [
+        "He works two jobs to support his family.",
+        "She has two children to support.",
+        "We support the charity by making annual donations."
+       ]
+      },
+      {
+       "definition": "to hold (something or someone) up: to stop (something or someone) from falling down",
+       "examples": [
+        "Thick cables help support the bridge.",
+        "The roof is supported by thick wooden pillars throughout the house.",
+        "She supported herself on my arm as we walked together."
+       ]
+      },
+      {
+       "definition": "to provide evidence for (something): to help show that (something) is true",
+       "examples": [
+        "His alibi is supported by his neighbors.",
+        "The results of the study support her theory.",
+        "Their claims are not supported by the evidence."
+       ]
+      },
+      {
+       "definition": "to be a fan of (a sports team)",
+       "examples": [
+        "She supports both teams."
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "support",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "supports"
+     ],
+     "meanings": [
+      {
+       "definition": "the act of showing that you believe that someone or something is good or acceptable: approval of someone or something",
+       "examples": [
+        "The proposal has had little public support. [=few people have supported the proposal]",
+        "The team gets a lot of support from its fans.",
+        "The candidate is gaining support among young voters. [=many more young voters say they will vote for the candidate]"
+       ],
+       "grammar": "often + for"
+      },
+      {
+       "definition": "the act of helping someone by giving love, encouragement, etc.",
+       "examples": [
+        "I'd like to thank my parents for all of their love and support over the years.",
+        "He depended on his wife for emotional support.",
+        "We all came along to give her moral support. [=to give her encouragement]"
+       ]
+      },
+      {
+       "definition": "help that is given in the form of money or other valuable things see also child support",
+       "examples": [
+        "He applied for financial support from the state.",
+        "They had no means of support [=source of income] after they lost their farm."
+       ]
+      },
+      {
+       "definition": "the act of helping someone by giving information or services",
+       "examples": [
+        "She was having trouble connecting to the Internet, so she called technical/tech support [=a department or person that helps people with computer problems] for assistance.",
+        "the company's friendly support staff"
+       ]
+      },
+      {
+       "definition": "something that holds a person or thing up and stops that person or thing from falling down",
+       "examples": [
+        "Inspectors found that some of the bridge's supports were weak.",
+        "She used my arm as a support and limped to the chair."
+       ]
+      },
+      {
+       "definition": "the act of holding something up",
+       "examples": [
+        "These sneakers are designed to give your feet extra support."
+       ],
+       "grammar": "often used after for"
+      },
+      {
+       "definition": "evidence which shows that something is true",
+       "examples": [
+        "The results of the study give further support to the hypothesis.",
+        "The police continue to gather support for their case."
+       ]
+      }
+     ],
+     "idioms": [
+      "in support of"
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "point": {
+   "entries": [
+    {
+     "word": "point",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈpoɪnt",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/p/point001.mp3",
+     "inflections": [
+      "points"
+     ],
+     "meanings": [
+      {
+       "definition": "an idea that you try to make other people accept or understand",
+       "examples": [
+        "She showed us several graphs to illustrate the point she was making.",
+        "I see your point, but I don't think everyone will agree.",
+        "There's no use in arguing the point."
+       ]
+      },
+      {
+       "definition": "a particular detail of an idea or argument",
+       "examples": [
+        "There are two critical/crucial/key points that I would like to discuss.",
+        "There are several weak points in their theory."
+       ]
+      },
+      {
+       "definition": "the main or most important idea of something that is said or written see also to the point",
+       "examples": [
+        "It took several paragraphs for her to come/get to the point of her argument.",
+        "If you drive while drunk, you could lose your license, but even more to the point [=more importantly], you could kill someone."
+       ]
+      },
+      {
+       "definition": "a reason for doing something: purpose",
+       "examples": [
+        "Is there a point to/for all of this paperwork?",
+        "There's not much point in making rules if no one's going to follow them."
+       ],
+       "grammar": "often + of"
+      },
+      {
+       "definition": "an individual detail or part of something see also rallying point selling point sticking point talking point",
+       "examples": [
+        "The only point at issue is when the meeting should be held.",
+        "Carefully consider each point in the witness's testimony.",
+        "We debated the fine/finer points of the law."
+       ]
+      },
+      {
+       "definition": "a particular position, location, or place",
+       "examples": [
+        "We met at a point halfway between the two cities.",
+        "The sun reaches its highest point in the sky at noon.",
+        "the country's northernmost point"
+       ]
+      },
+      {
+       "definition": "a particular time or a particular stage in the development of something see also breaking point point of no return turning point",
+       "examples": [],
+       "grammar": "usually singular"
+      },
+      {
+       "definition": "a unit of measurement see also boiling point dew point flash point freezing point melting point",
+       "examples": [
+        "Her blood pressure had risen 16 points since her last checkup.",
+        "Support for the President dropped three points [=percent] after the incident.",
+        "She is currently 10 points behind the leading candidate in the polls."
+       ]
+      },
+      {
+       "definition": "a unit that is used to score a game or contest see also extra point game point match point set point",
+       "examples": [
+        "We won (the game) by three points.",
+        "They scored 13 points in the first quarter.",
+        "She has to win this point in order to win the match."
+       ]
+      },
+      {
+       "definition": "praise, credit, or approval for doing something good or helpful",
+       "examples": [
+        "She washed the car in order to score points [=brownie points] with her father.",
+        "He's not too smart, but he gets points for effort. [=he should be given credit for the effort he makes]"
+       ]
+      },
+      {
+       "definition": "the usually sharp end of something (such as a sword, needle, or pencil)",
+       "examples": [
+        "the sharp point [=tip] of the needle",
+        "She sharpened the pencil down to a point.",
+        "The alligator's tail tapers to a point."
+       ]
+      },
+      {
+       "definition": "a small dot",
+       "examples": [
+        "We see the stars and planets as tiny points of light.",
+        "a line drawn between two points"
+       ]
+      },
+      {
+       "definition": "decimal point",
+       "examples": [],
+       "grammar": "used especially in speech to say a number that includes a decimal point"
+      },
+      {
+       "definition": "any one of the 32 marks on a compass that are used for showing directions",
+       "examples": [
+        "The point SSW is between the points S and SW.",
+        "The cardinal points [=the four main directions] are North, South, East, and West."
+       ]
+      },
+      {
+       "definition": "a piece of land that sticks out into a lake, ocean, etc.",
+       "examples": [
+        "The light was coming from the lighthouse on the point."
+       ],
+       "grammar": "sometimes used in names"
+      },
+      {
+       "definition": "outlet",
+       "examples": []
+      },
+      {
+       "definition": "a unit that measures the size of letters typed on a computer or printed in a published work",
+       "examples": [
+        "Your essays should be double-spaced and written in 12-point type."
+       ]
+      }
+     ],
+     "idioms": [
+      "beside the point",
+      "in point of",
+      "make a point",
+      "on point",
+      "to the point",
+      "up to a point"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "point",
+     "partOfSpeech": "verb",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "points",
+      "pointed",
+      "pointing"
+     ],
+     "meanings": [
+      {
+       "definition": "to show someone where to look by moving your finger or an object held in your hand in a particular direction see also finger-pointing",
+       "examples": [
+        "“It's not polite to point,” she said.",
+        "When I asked the child where his mother was, he pointed in the direction of the house.",
+        "Pointing with his cane, the old man asked, “Whose dog is that?”"
+       ],
+       "grammar": "often + at"
+      },
+      {
+       "definition": "to cause the front or tip of (something) to be turned toward someone or something",
+       "examples": [
+        "Point [=aim] the flashlight into the hole.",
+        "They pointed their microphones in my direction."
+       ],
+       "grammar": "often + at"
+      },
+      {
+       "definition": "to have the end or tip extended, aimed, or turned in a specified direction",
+       "examples": [
+        "We can leave when the minute hand points to 12.",
+        "Stand with your arms at your sides and your hands pointing downward.",
+        "The ship was pointing into the wind."
+       ]
+      },
+      {
+       "definition": "to use a mouse or other device to move the pointer on a computer screen to a particular object or place",
+       "examples": [
+        "Just point the arrow on the icon and click.",
+        "Just point and click."
+       ]
+      },
+      {
+       "definition": "to show (someone) which direction to travel in order to reach a particular place: to direct (someone) toward something",
+       "examples": [
+        "She pointed him to the school's library.",
+        "Could you point me in the direction of the train station?",
+        "If you just point me in the general direction, I think I can find it."
+       ]
+      },
+      {
+       "definition": "to give a sharp end to (something)",
+       "examples": [
+        "He was pointing [=(more commonly) sharpening] a stick with a knife."
+       ]
+      },
+      {
+       "definition": "to repair (a wall, chimney, etc.) by putting new cement or other material between the bricks or stones",
+       "examples": [
+        "The wall needs to be pointed."
+       ]
+      },
+      {
+       "definition": "to direct someone's attention to (someone or something) by pointing",
+       "examples": [
+        "He pointed his girlfriend out in the crowd.",
+        "Could you point out the restrooms, please.",
+        "We asked her to point out (to us) her country on the map."
+       ],
+       "phrase": "point out",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to talk about or mention (something that you think is important)",
+       "examples": [
+        "Let me point out [=mention] a few things before we switch topics.",
+        "He was quick to point our mistake out.",
+        "He pointed out the benefits/importance of daily exercise."
+       ],
+       "phrase": "point out",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to mention or refer to (something) as a way of supporting an argument or claim",
+       "examples": [
+        "The prosecution is unable to point to anything that proves its case.",
+        "I can point to several past accomplishments that show that I can perform the job well."
+       ],
+       "phrase": "point to",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to show that something is true or probably true",
+       "examples": [
+        "All the evidence points to him as the murderer. [=all the evidence indicates that he is the murderer]",
+        "Her symptoms point to diabetes. [=her symptoms suggest that she has diabetes]",
+        "Everything points to a bright future for their company."
+       ],
+       "phrase": "point to/toward",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to bring attention to (something): to highlight or emphasize (something)",
+       "examples": [
+        "The speaker pointed up the importance of improving public education.",
+        "The destruction caused by the earthquake points up the need for improvements in construction standards."
+       ],
+       "phrase": "point up",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "idioms": [
+      "point the way",
+      "point your toes"
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "pointed": {
+   "entries": [
+    {
+     "word": "pointed",
+     "partOfSpeech": "adjective",
+     "pronunciation": "ˈpoɪntəd",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/p/pointe02.mp3",
+     "grammar": "more ~; most ~",
+     "inflections": [],
+     "meanings": [
+      {
+       "definition": "ending in a point",
+       "examples": [
+        "a sharply pointed pencil",
+        "the long pointed [=pointy] leaves of a willow tree",
+        "pointed rocks"
+       ]
+      },
+      {
+       "definition": "having a particular number of points",
+       "examples": [],
+       "grammar": "used in combination"
+      },
+      {
+       "definition": "clearly directed toward a particular person or group",
+       "examples": [
+        "pointed remarks/criticism",
+        "He made a pointed reference to his mother-in-law."
+       ]
+      },
+      {
+       "definition": "very easy to see or notice",
+       "examples": [
+        "She reacted to the news with pointed indifference."
+       ]
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "pointedness",
+       "partOfSpeech": "noun",
+       "grammar": "noncount",
+       "pronunciation": null,
+       "audio": null,
+       "examples": [
+        "the pointedness of their remarks"
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "point",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈpoɪnt",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/p/point001.mp3",
+     "inflections": [
+      "points"
+     ],
+     "meanings": [
+      {
+       "definition": "an idea that you try to make other people accept or understand",
+       "examples": [
+        "She showed us several graphs to illustrate the point she was making.",
+        "I see your point, but I don't think everyone will agree.",
+        "There's no use in arguing the point."
+       ]
+      },
+      {
+       "definition": "a particular detail of an idea or argument",
+       "examples": [
+        "There are two critical/crucial/key points that I would like to discuss.",
+        "There are several weak points in their theory."
+       ]
+      },
+      {
+       "definition": "the main or most important idea of something that is said or written see also to the point",
+       "examples": [
+        "It took several paragraphs for her to come/get to the point of her argument.",
+        "If you drive while drunk, you could lose your license, but even more to the point [=more importantly], you could kill someone."
+       ]
+      },
+      {
+       "definition": "a reason for doing something: purpose",
+       "examples": [
+        "Is there a point to/for all of this paperwork?",
+        "There's not much point in making rules if no one's going to follow them."
+       ],
+       "grammar": "often + of"
+      },
+      {
+       "definition": "an individual detail or part of something see also rallying point selling point sticking point talking point",
+       "examples": [
+        "The only point at issue is when the meeting should be held.",
+        "Carefully consider each point in the witness's testimony.",
+        "We debated the fine/finer points of the law."
+       ]
+      },
+      {
+       "definition": "a particular position, location, or place",
+       "examples": [
+        "We met at a point halfway between the two cities.",
+        "The sun reaches its highest point in the sky at noon.",
+        "the country's northernmost point"
+       ]
+      },
+      {
+       "definition": "a particular time or a particular stage in the development of something see also breaking point point of no return turning point",
+       "examples": [],
+       "grammar": "usually singular"
+      },
+      {
+       "definition": "a unit of measurement see also boiling point dew point flash point freezing point melting point",
+       "examples": [
+        "Her blood pressure had risen 16 points since her last checkup.",
+        "Support for the President dropped three points [=percent] after the incident.",
+        "She is currently 10 points behind the leading candidate in the polls."
+       ]
+      },
+      {
+       "definition": "a unit that is used to score a game or contest see also extra point game point match point set point",
+       "examples": [
+        "We won (the game) by three points.",
+        "They scored 13 points in the first quarter.",
+        "She has to win this point in order to win the match."
+       ]
+      },
+      {
+       "definition": "praise, credit, or approval for doing something good or helpful",
+       "examples": [
+        "She washed the car in order to score points [=brownie points] with her father.",
+        "He's not too smart, but he gets points for effort. [=he should be given credit for the effort he makes]"
+       ]
+      },
+      {
+       "definition": "the usually sharp end of something (such as a sword, needle, or pencil)",
+       "examples": [
+        "the sharp point [=tip] of the needle",
+        "She sharpened the pencil down to a point.",
+        "The alligator's tail tapers to a point."
+       ]
+      },
+      {
+       "definition": "a small dot",
+       "examples": [
+        "We see the stars and planets as tiny points of light.",
+        "a line drawn between two points"
+       ]
+      },
+      {
+       "definition": "decimal point",
+       "examples": [],
+       "grammar": "used especially in speech to say a number that includes a decimal point"
+      },
+      {
+       "definition": "any one of the 32 marks on a compass that are used for showing directions",
+       "examples": [
+        "The point SSW is between the points S and SW.",
+        "The cardinal points [=the four main directions] are North, South, East, and West."
+       ]
+      },
+      {
+       "definition": "a piece of land that sticks out into a lake, ocean, etc.",
+       "examples": [
+        "The light was coming from the lighthouse on the point."
+       ],
+       "grammar": "sometimes used in names"
+      },
+      {
+       "definition": "outlet",
+       "examples": []
+      },
+      {
+       "definition": "a unit that measures the size of letters typed on a computer or printed in a published work",
+       "examples": [
+        "Your essays should be double-spaced and written in 12-point type."
+       ]
+      }
+     ],
+     "idioms": [
+      "beside the point",
+      "in point of",
+      "make a point",
+      "on point",
+      "to the point",
+      "up to a point"
+     ],
+     "formMatch": false
+    },
+    {
+     "word": "point",
+     "partOfSpeech": "verb",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "points",
+      "pointed",
+      "pointing"
+     ],
+     "meanings": [
+      {
+       "definition": "to show someone where to look by moving your finger or an object held in your hand in a particular direction see also finger-pointing",
+       "examples": [
+        "“It's not polite to point,” she said.",
+        "When I asked the child where his mother was, he pointed in the direction of the house.",
+        "Pointing with his cane, the old man asked, “Whose dog is that?”"
+       ],
+       "grammar": "often + at"
+      },
+      {
+       "definition": "to cause the front or tip of (something) to be turned toward someone or something",
+       "examples": [
+        "Point [=aim] the flashlight into the hole.",
+        "They pointed their microphones in my direction."
+       ],
+       "grammar": "often + at"
+      },
+      {
+       "definition": "to have the end or tip extended, aimed, or turned in a specified direction",
+       "examples": [
+        "We can leave when the minute hand points to 12.",
+        "Stand with your arms at your sides and your hands pointing downward.",
+        "The ship was pointing into the wind."
+       ]
+      },
+      {
+       "definition": "to use a mouse or other device to move the pointer on a computer screen to a particular object or place",
+       "examples": [
+        "Just point the arrow on the icon and click.",
+        "Just point and click."
+       ]
+      },
+      {
+       "definition": "to show (someone) which direction to travel in order to reach a particular place: to direct (someone) toward something",
+       "examples": [
+        "She pointed him to the school's library.",
+        "Could you point me in the direction of the train station?",
+        "If you just point me in the general direction, I think I can find it."
+       ]
+      },
+      {
+       "definition": "to give a sharp end to (something)",
+       "examples": [
+        "He was pointing [=(more commonly) sharpening] a stick with a knife."
+       ]
+      },
+      {
+       "definition": "to repair (a wall, chimney, etc.) by putting new cement or other material between the bricks or stones",
+       "examples": [
+        "The wall needs to be pointed."
+       ]
+      },
+      {
+       "definition": "to direct someone's attention to (someone or something) by pointing",
+       "examples": [
+        "He pointed his girlfriend out in the crowd.",
+        "Could you point out the restrooms, please.",
+        "We asked her to point out (to us) her country on the map."
+       ],
+       "phrase": "point out",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to talk about or mention (something that you think is important)",
+       "examples": [
+        "Let me point out [=mention] a few things before we switch topics.",
+        "He was quick to point our mistake out.",
+        "He pointed out the benefits/importance of daily exercise."
+       ],
+       "phrase": "point out",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to mention or refer to (something) as a way of supporting an argument or claim",
+       "examples": [
+        "The prosecution is unable to point to anything that proves its case.",
+        "I can point to several past accomplishments that show that I can perform the job well."
+       ],
+       "phrase": "point to",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to show that something is true or probably true",
+       "examples": [
+        "All the evidence points to him as the murderer. [=all the evidence indicates that he is the murderer]",
+        "Her symptoms point to diabetes. [=her symptoms suggest that she has diabetes]",
+        "Everything points to a bright future for their company."
+       ],
+       "phrase": "point to/toward",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to bring attention to (something): to highlight or emphasize (something)",
+       "examples": [
+        "The speaker pointed up the importance of improving public education.",
+        "The destruction caused by the earthquake points up the need for improvements in construction standards."
+       ],
+       "phrase": "point up",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "idioms": [
+      "point the way",
+      "point your toes"
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "issue": {
+   "entries": [
+    {
+     "word": "issue",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈɪˌʃuː",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/i/issue001.mp3",
+     "inflections": [
+      "issues"
+     ],
+     "meanings": [
+      {
+       "definition": "something that people are talking about, thinking about, etc.: an important subject or topic",
+       "examples": [
+        "She is concerned with a variety of social/moral/economic issues.",
+        "Water purity is a public health issue.",
+        "The President's speech addressed a number of important issues."
+       ]
+      },
+      {
+       "definition": "the version of a newspaper, magazine, etc., that is published at a particular time",
+       "examples": [
+        "There's an interesting article on page 12 of this issue.",
+        "the most recent issue of the magazine/journal",
+        "the current/latest issue"
+       ]
+      },
+      {
+       "definition": "the act of officially making something available or giving something to people to be used: the act of issuing something see also standard-issue",
+       "examples": [
+        "Several senators are calling for the issue [=issuance] of new guidelines.",
+        "a government-issue gun [=a gun that the government has officially given to someone]"
+       ]
+      },
+      {
+       "definition": "problems or concerns",
+       "examples": [
+        "the health issues associated with aging"
+       ]
+      }
+     ],
+     "idioms": [
+      "at issue",
+      "force the issue",
+      "have issues",
+      "make an issue of",
+      "take issue with",
+      "without issue"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "issue",
+     "partOfSpeech": "verb",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "issues",
+      "issued",
+      "issuing"
+     ],
+     "meanings": [
+      {
+       "definition": "to give (something) to someone in an official way: to give or supply (something) to (someone)",
+       "examples": [
+        "The police have issued [=handed out] numerous tickets for speeding in recent days.",
+        "The jail issued him an orange uniform. = (Brit) The jail issued him with an orange uniform.",
+        "Each employee will be issued an identification card."
+       ]
+      },
+      {
+       "definition": "to make (something) available to be sold or used",
+       "examples": [
+        "The Post Office will issue a new first-class stamp.",
+        "The company plans to raise money by issuing more stock.",
+        "The bank will be issuing a new credit card."
+       ]
+      },
+      {
+       "definition": "to announce (something) in a public and official way",
+       "examples": [
+        "The king issued a decree forbidding all protests.",
+        "A severe storm warning has been issued.",
+        "The police have issued a warrant for her arrest."
+       ]
+      },
+      {
+       "definition": "to go, come, or flow out from some source",
+       "examples": [
+        "A steady flow of lava issued from a crack in the rock."
+       ]
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "issuer",
+       "partOfSpeech": "noun",
+       "grammar": "count",
+       "pronunciation": null,
+       "audio": null,
+       "examples": [
+        "credit card issuers = issuers of credit cards"
+       ]
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "issued": {
+   "entries": [
+    {
+     "word": "issue",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈɪˌʃuː",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/i/issue001.mp3",
+     "inflections": [
+      "issues"
+     ],
+     "meanings": [
+      {
+       "definition": "something that people are talking about, thinking about, etc.: an important subject or topic",
+       "examples": [
+        "She is concerned with a variety of social/moral/economic issues.",
+        "Water purity is a public health issue.",
+        "The President's speech addressed a number of important issues."
+       ]
+      },
+      {
+       "definition": "the version of a newspaper, magazine, etc., that is published at a particular time",
+       "examples": [
+        "There's an interesting article on page 12 of this issue.",
+        "the most recent issue of the magazine/journal",
+        "the current/latest issue"
+       ]
+      },
+      {
+       "definition": "the act of officially making something available or giving something to people to be used: the act of issuing something see also standard-issue",
+       "examples": [
+        "Several senators are calling for the issue [=issuance] of new guidelines.",
+        "a government-issue gun [=a gun that the government has officially given to someone]"
+       ]
+      },
+      {
+       "definition": "problems or concerns",
+       "examples": [
+        "the health issues associated with aging"
+       ]
+      }
+     ],
+     "idioms": [
+      "at issue",
+      "force the issue",
+      "have issues",
+      "make an issue of",
+      "take issue with",
+      "without issue"
+     ],
+     "formMatch": false
+    },
+    {
+     "word": "issue",
+     "partOfSpeech": "verb",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "issues",
+      "issued",
+      "issuing"
+     ],
+     "meanings": [
+      {
+       "definition": "to give (something) to someone in an official way: to give or supply (something) to (someone)",
+       "examples": [
+        "The police have issued [=handed out] numerous tickets for speeding in recent days.",
+        "The jail issued him an orange uniform. = (Brit) The jail issued him with an orange uniform.",
+        "Each employee will be issued an identification card."
+       ]
+      },
+      {
+       "definition": "to make (something) available to be sold or used",
+       "examples": [
+        "The Post Office will issue a new first-class stamp.",
+        "The company plans to raise money by issuing more stock.",
+        "The bank will be issuing a new credit card."
+       ]
+      },
+      {
+       "definition": "to announce (something) in a public and official way",
+       "examples": [
+        "The king issued a decree forbidding all protests.",
+        "A severe storm warning has been issued.",
+        "The police have issued a warrant for her arrest."
+       ]
+      },
+      {
+       "definition": "to go, come, or flow out from some source",
+       "examples": [
+        "A steady flow of lava issued from a crack in the rock."
+       ]
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "issuer",
+       "partOfSpeech": "noun",
+       "grammar": "count",
+       "pronunciation": null,
+       "audio": null,
+       "examples": [
+        "credit card issuers = issuers of credit cards"
+       ]
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "measure": {
+   "entries": [
+    {
+     "word": "measure",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈmɛʒɚ",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/m/measur02.mp3",
+     "inflections": [
+      "measures"
+     ],
+     "meanings": [
+      {
+       "definition": "an amount or degree of something",
+       "examples": [
+        "She felt equal measures of hope and fear.",
+        "The show mixes comedy and drama in equal measure. [=in equal amounts]",
+        "He returned their hostility in full measure. [=he was as hostile toward them as they were toward him]"
+       ],
+       "grammar": "usually singular"
+      },
+      {
+       "definition": "something (such as a cup or a ruler) that is used to measure things see also tape measure",
+       "examples": []
+      },
+      {
+       "definition": "a unit used in measuring something see also made-to-measure",
+       "examples": [
+        "The meter is a measure of length.",
+        "The dictionary includes a table of weights and measures."
+       ]
+      },
+      {
+       "definition": "an action planned or taken to achieve a desired result",
+       "examples": [
+        "The legislature has passed a measure aimed at protecting consumers.",
+        "The governor has proposed a number of cost-cutting measures.",
+        "They were forced to resort to desperate/extreme measures."
+       ]
+      },
+      {
+       "definition": "a sign or indication of something",
+       "examples": [],
+       "grammar": "usually singular"
+      },
+      {
+       "definition": "a way of judging something",
+       "examples": [
+        "The company is a success by any measure.",
+        "Are IQ tests the best measure of intelligence?"
+       ]
+      },
+      {
+       "definition": "a part of a line of written music that is between two vertical lines or the group of beats between these lines",
+       "examples": [
+        "a brief clarinet solo in the third measure",
+        "Can you hum a few measures [=bars] of that song?"
+       ]
+      }
+     ],
+     "idioms": [
+      "beyond measure",
+      "for good measure",
+      "have/take/get the measure of"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "measure",
+     "partOfSpeech": "verb",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "measures",
+      "measured",
+      "measuring"
+     ],
+     "meanings": [
+      {
+       "definition": "to find out the size, length, or amount of (something)",
+       "examples": [
+        "using a ruler to measure a piece of paper",
+        "an instrument for measuring air pressure",
+        "I measured [=estimated] the distance with my eye."
+       ]
+      },
+      {
+       "definition": "to find out the size of (someone) for clothing",
+       "examples": [
+        "He's being measured for a new suit."
+       ]
+      },
+      {
+       "definition": "to judge the importance, value, or extent of (something)",
+       "examples": [
+        "It's difficult to measure [=evaluate] the importance of these events.",
+        "His success cannot be measured solely on the basis of his popularity."
+       ],
+       "grammar": "often + against"
+      },
+      {
+       "definition": "to have a specified size",
+       "examples": [
+        "The cloth measures 3 meters.",
+        "The room measures 15 feet wide by 30 feet long."
+       ]
+      },
+      {
+       "definition": "to measure (something) and mark its edges or its beginning and ending",
+       "examples": [
+        "They measured off a half-acre plot for the house lot.",
+        "He measured off three yards of cloth."
+       ],
+       "phrase": "measure off",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to measure and remove (something) from a larger amount",
+       "examples": [
+        "She carefully measured out three cups of flour."
+       ],
+       "phrase": "measure out",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to be as good as expected or needed",
+       "examples": [
+        "His early works were promising, but his recent films haven't measured up. [=his recent films haven't been as good as his early ones]"
+       ],
+       "grammar": "often + to",
+       "phrase": "measure up",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "measurer",
+       "partOfSpeech": "noun",
+       "grammar": "count",
+       "pronunciation": "ˈmɛʒɚrɚ",
+       "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/m/measur07.mp3",
+       "examples": []
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "increases": {
+   "entries": [
+    {
+     "word": "increase",
+     "partOfSpeech": "verb",
+     "pronunciation": "ɪnˈkriːs",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/i/increa02.mp3",
+     "inflections": [
+      "increases",
+      "increased",
+      "increasing"
+     ],
+     "meanings": [
+      {
+       "definition": "to become larger or greater in size, amount, number, etc.",
+       "examples": [
+        "Sales increased [=rose] this year.",
+        "Skill increases with practice.",
+        "The population is increasing [=growing] dramatically."
+       ]
+      },
+      {
+       "definition": "to make (something) larger or greater in size, amount, number, etc. opposite decrease",
+       "examples": [
+        "They will soon increase [=raise] the price from $50 to $60.",
+        "She increased her wealth substantially.",
+        "The pilot increased speed."
+       ]
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "increased",
+       "partOfSpeech": "adjective",
+       "pronunciation": null,
+       "audio": null,
+       "examples": [
+        "These symptoms are associated with an increased risk of heart disease."
+       ]
+      },
+      {
+       "word": "increasing",
+       "partOfSpeech": "adjective",
+       "pronunciation": null,
+       "audio": null,
+       "examples": [
+        "There has been increasing criticism of his policies."
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "increase",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈɪnˌkriːs",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/i/increa01.mp3",
+     "inflections": [
+      "increases"
+     ],
+     "meanings": [
+      {
+       "definition": "the act of becoming larger or of making something larger or greater in size, amount, number, etc.",
+       "examples": [
+        "a tax increase",
+        "population increases",
+        "increases in sales"
+       ]
+      },
+      {
+       "definition": "the amount by which something is made larger or greater opposite decrease",
+       "examples": [
+        "The report showed increases of between 20 and 30 percent.",
+        "an increase of three dollars"
+       ]
+      }
+     ],
+     "idioms": [
+      "on the increase"
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "expanding": {
+   "entries": [
+    {
+     "word": "expand",
+     "partOfSpeech": "verb",
+     "pronunciation": "ɪkˈspænd",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/e/expand01.mp3",
+     "inflections": [
+      "expands",
+      "expanded",
+      "expanding"
+     ],
+     "meanings": [
+      {
+       "definition": "to increase in size, range, or amount: to become bigger",
+       "examples": [
+        "The liquid expands and contracts with changes in temperature.",
+        "the expanding universe",
+        "His business has expanded to serve the entire state."
+       ]
+      },
+      {
+       "definition": "to cause (something) to increase in size, range, or amount: to make (something) bigger",
+       "examples": [
+        "He has expanded his business to serve the entire state.",
+        "There are plans to expand the airport.",
+        "The police have decided to expand their investigation."
+       ]
+      },
+      {
+       "definition": "to write (something) in full form",
+       "examples": [
+        "Expand the abbreviation “deg.” to “degree.”"
+       ]
+      },
+      {
+       "definition": "to speak or write about (something) in a more complete or detailed way",
+       "examples": [
+        "She declined to expand on her earlier statement.",
+        "Please expand [=elaborate] on that idea.",
+        "Researchers will expand upon their data in a new study."
+       ],
+       "phrase": "expand on/upon",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "expandable",
+       "partOfSpeech": "adjective",
+       "grammar": "more ~; most ~",
+       "pronunciation": "ɪkˈspændəbəl",
+       "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/e/expand03.mp3",
+       "examples": [
+        "expandable computer memory [=computer memory that can be easily increased]"
+       ]
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "alternatives": {
+   "entries": [
+    {
+     "word": "alternative",
+     "partOfSpeech": "adjective",
+     "pronunciation": "ɑlˈtɚnətɪv",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/a/altern04.mp3",
+     "inflections": [],
+     "meanings": [
+      {
+       "definition": "offering or expressing a choice",
+       "examples": [
+        "We have alternative [=other] plans in case the weather is bad.",
+        "an alternative explanation",
+        "We took an alternative route [=a different route] to avoid the traffic."
+       ]
+      },
+      {
+       "definition": "not usual or traditional",
+       "examples": [
+        "alternative rock music",
+        "He developed an alternative design for the new engine.",
+        "alternative medicine [=methods of healing or treating disease that are different from the usual methods taught in Western medical schools]"
+       ],
+       "grammar": "often used to describe something that is more natural or that causes less pollution than the usual product, method, etc."
+      },
+      {
+       "definition": "existing or functioning outside of the established society",
+       "examples": [
+        "an alternative newspaper",
+        "alternative lifestyles"
+       ]
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "alternatively",
+       "partOfSpeech": "adverb",
+       "pronunciation": null,
+       "audio": null,
+       "examples": [
+        "We could meet at the library or, alternatively, we could all meet at my house."
+       ]
+      }
+     ],
+     "formMatch": false
+    },
+    {
+     "word": "alternative",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "grammar": "count",
+     "inflections": [
+      "alternatives"
+     ],
+     "meanings": [
+      {
+       "definition": "something that can be chosen instead of something else: a choice or option",
+       "examples": [
+        "We decided to leave since our only other alternative was to wait in the rain.",
+        "They left me no alternative but to call the police. [=I had to call the police]",
+        "I was offered no alternative."
+       ],
+       "grammar": "often + to"
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "contributes": {
+   "entries": [
+    {
+     "word": "contribute",
+     "partOfSpeech": "verb",
+     "pronunciation": "kənˈtrɪbjuːt",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/c/contri01.mp3",
+     "inflections": [
+      "contributes",
+      "contributed",
+      "contributing"
+     ],
+     "meanings": [
+      {
+       "definition": "to give (something, such as money, goods, or time) to help a person, group, cause, or organization",
+       "examples": [
+        "He contributed [=donated] 100 dollars to the charity.",
+        "The volunteers contributed their time towards cleaning up the city.",
+        "She contributed [=added] little to the discussion."
+       ],
+       "grammar": "usually + to or toward"
+      },
+      {
+       "definition": "to help to cause something to happen",
+       "examples": [
+        "In order for the team to win, everyone has to contribute."
+       ],
+       "grammar": "usually + to"
+      },
+      {
+       "definition": "to write (something, such as a story, poem, or essay) for a magazine",
+       "examples": [
+        "He contributed many poems to the magazine.",
+        "Ten scientists contributed to the special edition of the journal."
+       ]
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "contributing",
+       "partOfSpeech": "adjective",
+       "pronunciation": null,
+       "audio": null,
+       "examples": [
+        "The coach's positive attitude was a contributing factor to/in the team's success. [=the coach's positive attitude was a reason for the team's success]",
+        "She has been a contributing writer/editor for the magazine for 10 years."
+       ]
+      },
+      {
+       "word": "contributor",
+       "partOfSpeech": "noun",
+       "grammar": "count",
+       "pronunciation": "kənˈtrɪbjətɚ",
+       "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/c/contre06.mp3",
+       "examples": [
+        "She is a regular/frequent contributor to the magazine.",
+        "a list of contributors who have donated more than one thousand dollars"
+       ]
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "contributed": {
+   "entries": [
+    {
+     "word": "contribute",
+     "partOfSpeech": "verb",
+     "pronunciation": "kənˈtrɪbjuːt",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/c/contri01.mp3",
+     "inflections": [
+      "contributes",
+      "contributed",
+      "contributing"
+     ],
+     "meanings": [
+      {
+       "definition": "to give (something, such as money, goods, or time) to help a person, group, cause, or organization",
+       "examples": [
+        "He contributed [=donated] 100 dollars to the charity.",
+        "The volunteers contributed their time towards cleaning up the city.",
+        "She contributed [=added] little to the discussion."
+       ],
+       "grammar": "usually + to or toward"
+      },
+      {
+       "definition": "to help to cause something to happen",
+       "examples": [
+        "In order for the team to win, everyone has to contribute."
+       ],
+       "grammar": "usually + to"
+      },
+      {
+       "definition": "to write (something, such as a story, poem, or essay) for a magazine",
+       "examples": [
+        "He contributed many poems to the magazine.",
+        "Ten scientists contributed to the special edition of the journal."
+       ]
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "contributing",
+       "partOfSpeech": "adjective",
+       "pronunciation": null,
+       "audio": null,
+       "examples": [
+        "The coach's positive attitude was a contributing factor to/in the team's success. [=the coach's positive attitude was a reason for the team's success]",
+        "She has been a contributing writer/editor for the magazine for 10 years."
+       ]
+      },
+      {
+       "word": "contributor",
+       "partOfSpeech": "noun",
+       "grammar": "count",
+       "pronunciation": "kənˈtrɪbjətɚ",
+       "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/c/contre06.mp3",
+       "examples": [
+        "She is a regular/frequent contributor to the magazine.",
+        "a list of contributors who have donated more than one thousand dollars"
+       ]
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "generate": {
+   "entries": [
+    {
+     "word": "generate",
+     "partOfSpeech": "verb",
+     "pronunciation": "ˈʤɛnəˌreɪt",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/g/genera12.mp3",
+     "grammar": "+ obj",
+     "inflections": [
+      "generates",
+      "generated",
+      "generating"
+     ],
+     "meanings": [
+      {
+       "definition": "to produce (something) or cause (something) to be produced",
+       "examples": [
+        "windmills used to generate electricity",
+        "generate heat",
+        "This business should generate a lot of revenue."
+       ]
+      },
+      {
+       "definition": "to be the cause of or reason for (something, such as interest or excitement)",
+       "examples": [
+        "His theories have generated a great deal of interest among other scientists.",
+        "Her comments have generated a good deal of excitement/controversy.",
+        "They have been unable to generate much support for their proposals."
+       ]
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "generative",
+       "partOfSpeech": "adjective",
+       "pronunciation": "ˈʤɛnrətɪv",
+       "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/g/genera16.mp3",
+       "examples": [
+        "generative power"
+       ]
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "provide": {
+   "entries": [
+    {
+     "word": "provide",
+     "partOfSpeech": "verb",
+     "pronunciation": "prəˈvaɪd",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/p/provid01.mp3",
+     "inflections": [
+      "provides",
+      "provided",
+      "providing"
+     ],
+     "meanings": [
+      {
+       "definition": "to make (something) available: to supply (something that is wanted or needed)",
+       "examples": [
+        "The Web site provides information about local activities.",
+        "The curtains on the windows provide privacy.",
+        "The school provided new uniforms for the band."
+       ]
+      },
+      {
+       "definition": "to give something wanted or needed to (someone or something): to supply (someone or something) with something",
+       "examples": [
+        "The Web site provides users with information about local activities.",
+        "The school provided the band with new uniforms.",
+        "The store provides its customers with excellent service."
+       ]
+      },
+      {
+       "definition": "to say that something will or should happen: to make it certain or possible that something will happen or be done",
+       "examples": [
+        "The contract provides that certain deadlines will be met.",
+        "The law provides that minors will be treated differently from adults."
+       ]
+      },
+      {
+       "definition": "to supply what is needed for someone to live",
+       "examples": [
+        "All we can do is work hard and trust that the Lord will provide."
+       ]
+      },
+      {
+       "definition": "to do what is needed to prepare for (something bad that might happen)",
+       "examples": [
+        "We should store extra supplies now to provide against a possible scarcity in the coming months."
+       ],
+       "phrase": "provide against",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to cause (something) to be available or to happen in the future",
+       "examples": [
+        "The contract provides for 10 paid holidays.",
+        "The grant provides for more research.",
+        "The law provides for the appointment of a new official."
+       ],
+       "phrase": "provide for",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to supply what is needed for (something or someone)",
+       "examples": [
+        "It's hard to make enough money to provide for such a large family.",
+        "They agreed to provide for the child's education."
+       ],
+       "phrase": "provide for",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "encourage": {
+   "entries": [
+    {
+     "word": "encourage",
+     "partOfSpeech": "verb",
+     "pronunciation": "ɪnˈkɚrɪʤ",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/e/encour01.mp3",
+     "grammar": "+ obj",
+     "inflections": [
+      "encourages",
+      "encouraged",
+      "encouraging"
+     ],
+     "meanings": [
+      {
+       "definition": "to make (someone) more determined, hopeful, or confident opposite discourage",
+       "examples": [
+        "They encouraged us in our work.",
+        "Encourage each other with kind words."
+       ],
+       "grammar": "often used as (be) encouraged"
+      },
+      {
+       "definition": "to make (something) more appealing or more likely to happen",
+       "examples": [
+        "The program is meant to encourage savings.",
+        "Warm weather encourages plant growth.",
+        "He claims the new regulations will encourage investment."
+       ]
+      },
+      {
+       "definition": "to make (someone) more likely to do something: to tell or advise (someone) to do something opposite discourage",
+       "examples": [
+        "He claims the new regulations will encourage people to invest.",
+        "We want to encourage students to read more.",
+        "My parents encouraged me to go back to college."
+       ]
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "encouraged",
+       "partOfSpeech": "adjective",
+       "grammar": "more ~; most ~",
+       "pronunciation": null,
+       "audio": null,
+       "examples": [
+        "Our early success left us feeling hopeful and encouraged."
+       ]
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "discourage": {
+   "entries": [
+    {
+     "word": "discourage",
+     "partOfSpeech": "verb",
+     "pronunciation": "dɪˈskɚrəʤ",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/d/discou07.mp3",
+     "grammar": "+ obj",
+     "inflections": [
+      "discourages",
+      "discouraged",
+      "discouraging"
+     ],
+     "meanings": [
+      {
+       "definition": "to make (someone) less determined, hopeful, or confident",
+       "examples": [
+        "Try not to let losing discourage you."
+       ],
+       "grammar": "often used (be/get) discouraged"
+      },
+      {
+       "definition": "to make (something) less likely to happen",
+       "examples": [
+        "The area's dry climate discourages agriculture.",
+        "He claims the new regulations will discourage investment."
+       ]
+      },
+      {
+       "definition": "to try to make people not want to do (something) opposite encourage",
+       "examples": [
+        "The purpose of the law is to discourage [=deter] speeding.",
+        "That type of behavior ought to be discouraged."
+       ]
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "discouraged",
+       "partOfSpeech": "adjective",
+       "grammar": "more ~; most ~",
+       "pronunciation": null,
+       "audio": null,
+       "examples": [
+        "The team's losing streak has left many fans feeling hopeless and discouraged. [=downhearted, disheartened]"
+       ]
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "adopted": {
+   "entries": [
+    {
+     "word": "adopt",
+     "partOfSpeech": "verb",
+     "pronunciation": "əˈdɑːpt",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/a/adopt001.mp3",
+     "inflections": [
+      "adopts",
+      "adopted",
+      "adopting"
+     ],
+     "meanings": [
+      {
+       "definition": "to take a child of other parents legally as your own child",
+       "examples": [
+        "They were unable to have children of their own, so they decided to adopt.",
+        "They decided to adopt a child.",
+        "He was adopted as an infant."
+       ]
+      },
+      {
+       "definition": "to begin to use or have (a different manner, method, etc.)",
+       "examples": [
+        "Their boss has recently adopted a friendlier manner. [=has started behaving in a friendlier way]",
+        "Did he adopt your point of view?",
+        "We adopted some of the local customs."
+       ]
+      },
+      {
+       "definition": "to begin to use (a name that is not your real or original name)",
+       "examples": [
+        "The author Samuel Clemens adopted the name “Mark Twain.”"
+       ]
+      },
+      {
+       "definition": "to live in (a country that is not your original country) and regard it as your home",
+       "examples": [
+        "He was born in England but he has adopted Canada as his home."
+       ]
+      },
+      {
+       "definition": "to accept or approve (something, such as a proposal) in a formal or official way",
+       "examples": [
+        "The assembly adopted a new constitution.",
+        "The resolution was unanimously adopted by the Senate."
+       ]
+      },
+      {
+       "definition": "to select (someone) officially as a candidate",
+       "examples": [
+        "The party adopted [=selected, chose] her as its candidate for mayor."
+       ]
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "adopted",
+       "partOfSpeech": "adjective",
+       "pronunciation": null,
+       "audio": null,
+       "examples": [
+        "an adopted child [=a child who has been adopted]",
+        "She is their adopted daughter.",
+        "“Mark Twain” was the adopted name of Samuel Clemens."
+       ]
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "result": {
+   "entries": [
+    {
+     "word": "result",
+     "partOfSpeech": "noun",
+     "pronunciation": "rɪˈzʌlt",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/r/result01.mp3",
+     "inflections": [
+      "results"
+     ],
+     "meanings": [
+      {
+       "definition": "something that is caused by something else that happened or was done before",
+       "examples": [
+        "The book is the result of years of hard work and dedication.",
+        "The end/final result of his work was a classic American novel.",
+        "As a result of [=because of] the accident, he was out of work for three months."
+       ]
+      },
+      {
+       "definition": "the final score or a description of who won and lost in a game, election, etc.",
+       "examples": [
+        "What was the result of last night's game? [=who won last night's game?]"
+       ],
+       "grammar": "often plural"
+      },
+      {
+       "definition": "a win especially in a soccer match",
+       "examples": [],
+       "grammar": "usually singular"
+      },
+      {
+       "definition": "the grade received on a test or examination",
+       "examples": [],
+       "grammar": "usually plural"
+      },
+      {
+       "definition": "information that you get from a scientific or medical test",
+       "examples": [
+        "My blood test result was fine."
+       ]
+      },
+      {
+       "definition": "something you want that is achieved successfully",
+       "examples": [
+        "We are waiting for the experiment to produce results.",
+        "This method gets results. [=this method is effective and successful]"
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "result",
+     "partOfSpeech": "verb",
+     "pronunciation": null,
+     "audio": null,
+     "grammar": "no obj",
+     "inflections": [
+      "results",
+      "resulted",
+      "resulting"
+     ],
+     "meanings": [
+      {
+       "definition": "to happen because of something else that happened or was done before: to be caused by something else",
+       "examples": [
+        "If you take this drug, side effects may result."
+       ],
+       "grammar": "usually + from"
+      },
+      {
+       "definition": "to cause (something) to happen: to produce (something) as a result",
+       "examples": [
+        "The disease resulted in his death.",
+        "The trial resulted in an acquittal."
+       ],
+       "phrase": "result in",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "resulting",
+       "partOfSpeech": "adjective",
+       "pronunciation": null,
+       "audio": null,
+       "examples": [
+        "the accident and his resulting death"
+       ]
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  }
+ }
+}

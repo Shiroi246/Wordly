@@ -1,0 +1,360 @@
+{
+ "generatedAt": "2026-11-04T13:57:08.621Z",
+ "resolver": "v2",
+ "mode": "snapshot",
+ "total": 29,
+ "passed": 2,
+ "autoCorrect": 2,
+ "uncertain": 27,
+ "autoWrong": 0,
+ "cases": {
+  "address-noun-home": {
+   "pass": true,
+   "outcome": "AUTO_CORRECT",
+   "selected": "mw:address:noun:1",
+   "expected": "mw:address:noun:1",
+   "stage": null,
+   "shortlist": [
+    "mw:address:noun:1",
+    "mw:address:noun:2",
+    "mw:address:noun:3"
+   ]
+  },
+  "address-verb-problem": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:address:verb:6",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:address:verb:1",
+    "mw:address:verb:2",
+    "mw:address:verb:3"
+   ]
+  },
+  "address-noun-speech": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:address:noun:3",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:address:noun:1",
+    "mw:address:noun:2",
+    "mw:address:noun:3"
+   ]
+  },
+  "figure-noun-value": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:figure:noun:2",
+   "stage": "lemma-or-pos-ambiguous",
+   "shortlist": [
+    "mw:figure:verb:4",
+    "mw:figure:noun:1",
+    "mw:figure:noun:2"
+   ]
+  },
+  "figure-noun-shape": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:figure:noun:3",
+   "stage": "lemma-or-pos-ambiguous",
+   "shortlist": [
+    "mw:figure:noun:1",
+    "mw:figure:noun:2",
+    "mw:figure:noun:3"
+   ]
+  },
+  "figure-noun-person": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:figure:noun:6",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:figure:verb:7",
+    "mw:figure:verb:8",
+    "mw:figure:verb:1"
+   ]
+  },
+  "raise-hand": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:raise:verb:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:raise:verb:1",
+    "mw:raise:verb:8",
+    "mw:raise:verb:2"
+   ]
+  },
+  "raise-prices": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:raise:verb:3",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:raise:verb:3",
+    "mw:raise:verb:1",
+    "mw:raise:verb:2"
+   ]
+  },
+  "raise-money": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:raise:verb:5",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:raise:verb:5",
+    "mw:raise:verb:7",
+    "mw:raise:verb:1"
+   ]
+  },
+  "raise-children": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:raise:verb:10",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:raise:verb:10",
+    "mw:raise:verb:1",
+    "mw:raise:verb:2"
+   ]
+  },
+  "raise-question": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:raise:verb:7",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:raise:verb:8",
+    "mw:raise:verb:1",
+    "mw:raise:verb:2"
+   ]
+  },
+  "settle-home": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:settle:verb:3",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:settle:verb:5",
+    "mw:settle:verb:2",
+    "mw:settle:verb:1"
+   ]
+  },
+  "settle-dispute": {
+   "pass": true,
+   "outcome": "AUTO_CORRECT",
+   "selected": "mw:settle:verb:1",
+   "expected": "mw:settle:verb:1",
+   "stage": null,
+   "shortlist": [
+    "mw:settle:verb:1",
+    "mw:settle:verb:2",
+    "mw:settle:verb:3"
+   ]
+  },
+  "settle-bill": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:settle:verb:12",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:settle:verb:1",
+    "mw:settle:verb:12",
+    "mw:settle:verb:14"
+   ]
+  },
+  "state-condition": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:state:noun:2",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:state:noun:2",
+    "mw:state:noun:1",
+    "mw:state:noun:3"
+   ]
+  },
+  "state-region": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:state:noun:8",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:state:noun:8",
+    "mw:state:noun:10",
+    "mw:state:noun:1"
+   ]
+  },
+  "state-verb-formal": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:state:verb:1",
+   "stage": "lemma-or-pos-ambiguous",
+   "shortlist": [
+    "mw:state:verb:1",
+    "mw:state:verb:2",
+    "mw:state:noun:9"
+   ]
+  },
+  "rate-birth": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:rate:noun:2",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:rate:noun:2",
+    "mw:rate:noun:1",
+    "mw:rate:noun:3"
+   ]
+  },
+  "rate-price": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:rate:noun:3",
+   "stage": "lemma-or-pos-ambiguous",
+   "shortlist": [
+    "mw:rate:noun:3",
+    "mw:rate:noun:1",
+    "mw:rate:noun:2"
+   ]
+  },
+  "rate-verb-judge": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:rate:verb:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:rate:verb:1",
+    "mw:rate:verb:2",
+    "mw:rate:verb:3"
+   ]
+  },
+  "reach-arrive": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:reach:verb:3",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:reach:verb:7",
+    "mw:reach:verb:1",
+    "mw:reach:verb:2"
+   ]
+  },
+  "reach-touch": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:reach:verb:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:reach:verb:2",
+    "mw:reach:verb:1",
+    "mw:reach:verb:3"
+   ]
+  },
+  "reach-level": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:reach:verb:4",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:reach:verb:1",
+    "mw:reach:verb:2",
+    "mw:reach:verb:3"
+   ]
+  },
+  "reach-contact": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:reach:verb:8",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:reach:verb:8",
+    "mw:reach:verb:3",
+    "mw:reach:verb:6"
+   ]
+  },
+  "bank-money": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:bank:noun:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:bank:noun:1",
+    "mw:bank:noun:2",
+    "mw:bank:noun:3"
+   ]
+  },
+  "bank-river": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:bank:noun:4",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:bank:noun:4",
+    "mw:bank:noun:8",
+    "mw:bank:noun:1"
+   ]
+  },
+  "bear-animal": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:bear:noun:1",
+   "stage": "lemma-or-pos-ambiguous",
+   "shortlist": [
+    "mw:bear:noun:1",
+    "mw:bear:noun:2",
+    "mw:bear:noun:3"
+   ]
+  },
+  "bear-endure": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:bear:verb:1",
+   "stage": "weak-sense-evidence",
+   "shortlist": [
+    "mw:bear:verb:1",
+    "mw:bear:verb:2",
+    "mw:bear:verb:3"
+   ]
+  },
+  "bear-birth": {
+   "pass": false,
+   "outcome": "UNCERTAIN",
+   "selected": null,
+   "expected": "mw:bear:verb:9",
+   "stage": "lemma-or-pos-ambiguous",
+   "shortlist": [
+    "mw:bear:verb:9",
+    "mw:bore:verb:1",
+    "mw:bore:verb:2"
+   ]
+  }
+ }
+}

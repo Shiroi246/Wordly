@@ -1,0 +1,133 @@
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+# Wordly Agent Instructions
+
+## Source of truth
+
+Before changing Wordly product behavior or UI, read the relevant documentation in `docs/`.
+
+Documentation hierarchy:
+
+1. `docs/PRODUCT.md`
+   - Product intent
+   - MVP priorities
+   - Current vs. future scope
+   - Wins when product requirements conflict
+
+2. Feature documentation
+   - `docs/DICTIONARY.md`
+   - `docs/MY_WORDS.md`
+   - `docs/LEARNING.md`
+   - `docs/LOOKUP.md` (Reading lookup and the semantic-target contract; frozen architecture)
+   - Defines feature-specific behavior within PRODUCT scope
+
+3. `docs/DESIGN.md`
+   - Visual and interaction principles
+   - Must not introduce new product requirements
+
+If documents conflict, follow this hierarchy rather than guessing.
+
+## Product rules
+
+- Wordly has two valid entry paths: Reading-first and Dictionary-first. Do not make either path silently replace the other.
+- Users save specific meanings/senses, not generic whole words.
+- Never automatically save a searched word.
+- Practice/review operates on saved exact meanings.
+- Practice must remain meaningful with one saved meaning.
+- Do not require a minimum vocabulary count before learning.
+- Day 0 is currently frozen: Reading → Understand → at most one retrieval question per saved meaning → completion. Do not redesign it without explicit evidence/task scope.
+- Keep the existing Day 2 implementation unless the task explicitly targets it; Meaning → Word ambiguity is known but not yet a reason for broad redesign.
+- New Context Completion and Sentence Use may exist in code but must not be auto-scheduled unless explicitly requested.
+- Exact-sense consistency is a hard rule across Reading/Dictionary → saved item → Practice → feedback → later review.
+- Reading lookup follows `docs/LOOKUP.md`: the clicked word stays primary unless it cannot represent its use; a larger lexical unit is promoted per clicked constituent only then; otherwise it is offered as `Also here: …`. Collocations are context, not targets.
+- Surface form, canonical lexical unit and exact sense are distinct and must not be collapsed. Practice context tasks use the encountered form; meaning tasks may use the canonical form.
+- Merriam-Webster is the primary lexical source; the bounded Wiktionary fallback is only for supported MW source gaps and keeps its own ids and attribution. Vietnamese support attaches to the resolved exact sense and cannot change target scope.
+- Do not imply mastery from a short practice session.
+- English remains the primary learning language.
+- EN/VI state persists across client-side route navigation in the same session.
+- A full page reload resets EN/VI to the default state.
+- Do not permanently persist the EN/VI preference.
+- Guests should receive useful value before login is required.
+- Do not treat one learner action as proof of proficiency, interest, or mastery.
+
+## UX rules
+
+- Prefer familiar interaction patterns.
+- Keep the interface calm, simple, light, and readable.
+- Avoid unnecessary animation, badges, status labels, and visual complexity.
+- Do not create a complex learning-status icon system.
+- Saved headwords in My Words should directly open the corresponding Dictionary meaning.
+- Secondary actions such as Remove should not obscure the primary Dictionary navigation action.
+- If bulk selection exists, use familiar checkboxes/tick selection.
+- Do not reintroduce learner-facing “Common meaning” / “Less common meaning” headings; use reliable usefulness/commonness only to inform sense ordering.
+- Discovery tags such as Academic and IELTS should only look interactive when they have useful behavior.
+- Do not make every synonym or related word directly addable unless a specific meaning can be intentionally saved.
+
+## Scope discipline
+
+- Do not redesign Wordly unless explicitly asked.
+- Do not add features merely because they are common in other products.
+- Do not implement future/optional ideas as MVP requirements.
+- Do not introduce a dedicated Review route unless explicitly requested.
+- Do not introduce account infrastructure, production dictionary APIs, advanced AI evaluation, folders, or large organization systems unless explicitly requested.
+- Mock data is acceptable while validating the core product loop.
+- Prefer small changes that strengthen the end-to-end core loop.
+
+## Coding workflow
+
+### Think before coding
+
+- Clarify the requested outcome and success criteria before editing.
+- If the existing implementation already satisfies the task, make no code change.
+- If external research is needed, keep it scoped to the current implementation question; do not turn a coding task into a broad product survey.
+- Prefer the smallest solution that satisfies the request.
+- Do not refactor neighboring code, add abstractions, or install dependencies unless they are necessary for the requested outcome.
+- Every changed line should serve the requested goal or its targeted verification.
+- When uncertain about a product decision, surface the uncertainty instead of guessing or inventing a feature.
+
+Before editing:
+1. Read the relevant docs.
+2. Inspect the existing implementation.
+3. Preserve working behavior unless the requested change requires altering it.
+4. Identify conflicts with product documentation rather than silently choosing a different behavior.
+
+After editing:
+1. Check the diff.
+2. Run appropriate lint/type/build checks when practical. For lookup, target-selection, Practice-surface or Vietnamese changes, `npm run bench:target:strict` must keep passing (never edit `benchmarks/semantic-target/cases.mjs` to make code pass), and the main/holdout resolver benchmarks must stay unchanged unless there is new evidence.
+3. For Reading interaction changes, verify with real browser input where appropriate (click vs native text selection, lookup panel behavior); unit tests and programmatic selection cannot establish this. `playwright-cli.cmd open --browser=msedge <url>` works on this machine.
+4. Report exactly what changed.
+5. Report anything that remains incomplete.
+6. Do not commit unless explicitly asked.
+
+## Skills and external guidance
+
+Installed skills are supporting tools, not product authorities.
+
+Priority order:
+1. Explicit instructions from the current task/user
+2. Wordly product decisions and approved UI behavior
+3. docs/PRODUCT.md
+4. Feature docs: DICTIONARY.md, MY_WORDS.md, LEARNING.md
+5. docs/DESIGN.md
+6. Project skills and external best-practice guidance
+7. Generic conventions
+
+Rules:
+- Skills may audit, verify, diagnose, or recommend.
+- A skill must not override an established Wordly product or UI decision.
+- Do not redesign existing approved UI solely because a generic design skill recommends another pattern.
+- When skill guidance conflicts with Wordly documentation or an approved UI decision, follow Wordly.
+- If the conflict is meaningful, report it instead of silently changing the product.
+- Do not install additional skills, packages, dependencies, or tools without explicit approval.
+- Do not automatically apply every audit finding.
+- Separate actual bugs/regressions from preferences and optional improvements.
+- Use browser/rendered evidence when making visual claims whenever practical.
+- Preserve approved behavior while fixing implementation issues.

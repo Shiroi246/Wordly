@@ -1,0 +1,115 @@
+{
+  "_about": "Human judgements for the MW-gap benchmark. `match` is the short sha1 of the KEPT candidate gloss that carries the expected concept (null = no kept candidate carries it). No provider text is stored here. Judgements are subjective; the rubric is below. Re-run `node spikes/wiktapi/benchmark.mjs --review` to see candidates and hashes. `circular: true` marks a gloss that only restates the headword's root.",
+  "_rubric": {
+    "GOOD": "explains the meaning in words other than the headword's own root, in plain vocabulary, reasonably short, not dated: an IELTS learner needs no second definition",
+    "ACCEPTABLE": "correct but circular (restates the root: 'in an X manner', 'the quality of being X', 'pertaining to X'), thin, dated, somewhat long or difficult",
+    "POOR": "technically correct but unsuitable to show a learner as it stands (for example circular AND carrying a source artefact)",
+    "NONE": "no relevant gloss"
+  },
+  "availability": {
+    "match": "498564fb",
+    "readability": "ACCEPTABLE",
+    "note": "correct sense; defined by restating the root 'available'",
+    "circular": true
+  },
+  "environmental": {
+    "match": "caa3a6c2",
+    "readability": "ACCEPTABLE",
+    "note": "correct and thin: restates the root; the computing noun sense is correctly rejected",
+    "circular": true
+  },
+  "commuters": {
+    "match": "6f68ecc1",
+    "readability": "POOR",
+    "note": "reached by an inflection link; the only kept sense restates the verb and carries a source artefact ('etymology 1'); the good transport-labelled senses were rejected by the domain rule"
+  },
+  "congestion": {
+    "match": "4d982301",
+    "readability": "ACCEPTABLE",
+    "note": "traffic sense present; long nested gloss; a medical sense without a topic label is still kept (metadata cannot resolve it)"
+  },
+  "disproportionately": {
+    "match": "3ceffb29",
+    "readability": "ACCEPTABLE",
+    "note": "right entry; pure root restatement, adds nothing a learner who does not know 'disproportionate' can use",
+    "circular": true
+  },
+  "affordable": {
+    "match": "45efcb86",
+    "readability": "GOOD",
+    "note": "gives plain synonyms, not only the root"
+  },
+  "efficiently": {
+    "match": "91348be0",
+    "readability": "ACCEPTABLE",
+    "note": "pure root restatement",
+    "circular": true
+  },
+  "densely": {
+    "match": "5b2018b3",
+    "readability": "ACCEPTABLE",
+    "note": "pure root restatement",
+    "circular": true
+  },
+  "commonly": {
+    "match": "2e791b88",
+    "readability": "GOOD",
+    "note": "plain synonyms; the obsolete sense is correctly rejected"
+  },
+  "generative": {
+    "match": "39861057",
+    "readability": "ACCEPTABLE",
+    "note": "correct but formal vocabulary; says nothing about producing content; a second sense (euphemistic, reproductive) is unrelated noise that metadata does not remove"
+  },
+  "independently": {
+    "match": "5fbc59cc",
+    "readability": "ACCEPTABLE",
+    "note": "pure root restatement",
+    "circular": true
+  },
+  "reliability": {
+    "match": "c1a9e7d2",
+    "readability": "GOOD",
+    "note": "plain synonyms; education and engineering senses correctly rejected"
+  },
+  "chatbot": {
+    "match": "130a67da",
+    "readability": "ACCEPTABLE",
+    "note": "right concept, dated wording tied to chat rooms"
+  },
+  "green-space": {
+    "match": "a001e978",
+    "readability": "ACCEPTABLE",
+    "note": "reached through a verified alternative-form link; the definition uses planning/zoning wording"
+  },
+  "heat-island": {
+    "match": "8b0b3bc0",
+    "readability": "ACCEPTABLE",
+    "note": "correct but generic: drops the urban point the passage needs; the passage's exact phrase has no entry"
+  },
+  "urban-heat-island": {
+    "match": null,
+    "readability": "NONE",
+    "note": "provider returns no entry; correctly a safe no-result"
+  },
+  "quality-of-life": {
+    "match": "73b56c50",
+    "readability": "GOOD",
+    "note": "plain and non-circular; computing and law-enforcement senses rejected"
+  },
+  "public-transport": {
+    "match": "8c51c336",
+    "readability": "GOOD",
+    "note": "clear; carries UK/Australia/New Zealand regional labels"
+  },
+  "congestion-charges": {
+    "match": "a9cdeb2c",
+    "readability": "ACCEPTABLE",
+    "note": "reached by an inflection link to the singular; long, somewhat formal wording"
+  },
+  "travel-habits": {
+    "match": null,
+    "readability": "NONE",
+    "note": "provider returns no entry (a free combination of words); correctly a safe no-result"
+  }
+}

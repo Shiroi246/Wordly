@@ -1,0 +1,2644 @@
+{
+ "generatedAt": "2026-11-05T07:45:53.854Z",
+ "source": "lookupDictionaryForm (Merriam-Webster Learner's), no AI enrichment",
+ "forms": {
+  "address": {
+   "entries": [
+    {
+     "word": "address",
+     "partOfSpeech": "verb",
+     "pronunciation": "əˈdrɛs",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/a/addres01.mp3",
+     "grammar": "+ obj",
+     "inflections": [
+      "addresses",
+      "addressed",
+      "addressing"
+     ],
+     "meanings": [
+      {
+       "definition": "to write on an envelope, package, letter, etc., the name and address of the person or business it is being sent to",
+       "examples": [
+        "I've addressed the letter, but it still needs a stamp.",
+        "The package is sealed; it just needs to be addressed.",
+        "We spent the afternoon addressing invitations to all our friends."
+       ]
+      },
+      {
+       "definition": "to speak to (a person or group)",
+       "examples": [
+        "She ignored most of the people at the table, addressing only the man who was sitting next to her.",
+        "One of the characters addresses the audience directly throughout the play."
+       ]
+      },
+      {
+       "definition": "to use a specified name or title when speaking or writing to (someone)",
+       "examples": [],
+       "grammar": "+ as"
+      },
+      {
+       "definition": "to direct (spoken or written words) to someone",
+       "examples": [
+        "She addressed her comments to the man [=she spoke to the man] who was sitting next to her.",
+        "Most of the speaker's remarks were addressed to those with experience in the industry."
+       ]
+      },
+      {
+       "definition": "to give a formal speech to (a group of people)",
+       "examples": [
+        "Before the awards were given, the mayor addressed the crowd."
+       ]
+      },
+      {
+       "definition": "to give attention to (something): to deal with (a matter, issue, problem, etc.)",
+       "examples": [
+        "We're all curious about how the mayor plans to address the issue.",
+        "Air pollution is one of the many problems being addressed by the scientists at the conference.",
+        "The principal held a meeting to address the students' concerns."
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "address",
+     "partOfSpeech": "noun",
+     "pronunciation": "əˈdrɛs",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/a/addres01.mp3",
+     "grammar": "count",
+     "inflections": [
+      "addresses"
+     ],
+     "meanings": [
+      {
+       "definition": "the words and numbers that are used to describe the location of a building and that are written on letters, envelopes, and packages so that they can be mailed to that location see picture at mail",
+       "examples": [
+        "Write your name, address, and phone number in the spaces provided.",
+        "Our address [=the address of our home] is 82 Third Street.",
+        "Please deliver the package to my work address. [=the address of the building where I work]"
+       ]
+      },
+      {
+       "definition": "the letters, numbers, and symbols that are used to direct an e-mail message or to show the location of a site on the Internet",
+       "examples": [
+        "an e-mail address",
+        "a Web address"
+       ]
+      },
+      {
+       "definition": "a formal speech see also keynote address public address system",
+       "examples": [
+        "We listened to the President's inaugural address on the radio.",
+        "She was asked to give/deliver a formal address at the ceremony."
+       ]
+      }
+     ],
+     "idioms": [
+      "form/term of address"
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "figure": {
+   "entries": [
+    {
+     "word": "figure",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈfɪgjɚ",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/f/figure01.mp3",
+     "grammar": "count",
+     "inflections": [
+      "figures"
+     ],
+     "meanings": [
+      {
+       "definition": "a symbol that represents a number: digit",
+       "examples": [
+        "He has a six-figure salary. [=he has a salary of at least $100,000]"
+       ]
+      },
+      {
+       "definition": "a value that is expressed in numbers",
+       "examples": [
+        "Are you sure of your figures?",
+        "I came up with a very different figure.",
+        "No precise/exact/official figures are available yet."
+       ]
+      },
+      {
+       "definition": "a person or animal that can be seen only as a shape or outline",
+       "examples": [
+        "We could barely make out some figures moving in the mist."
+       ]
+      },
+      {
+       "definition": "the shape or form of a person's body",
+       "examples": [
+        "the human figure",
+        "the male/female figure"
+       ]
+      },
+      {
+       "definition": "a drawing, sculpture, etc., that represents the form of a person or animal see also stick figure",
+       "examples": [
+        "The vase is decorated with figures of birds and fish.",
+        "The walls of the cave are covered with drawings of human and animal figures.",
+        "a male/female figure"
+       ]
+      },
+      {
+       "definition": "a person who has a specified status or who is regarded in a specified way see also action figure father figure mother figure",
+       "examples": [
+        "a noted/familiar/popular/prominent sports figure",
+        "He began by writing letters to well-known figures in journalism.",
+        "a mysterious/shadowy figure"
+       ]
+      },
+      {
+       "definition": "a diagram or picture",
+       "examples": [
+        "Turn your attention to the figure on page 15."
+       ],
+       "grammar": "abbr. fig."
+      },
+      {
+       "definition": "a combination of points, lines, or surfaces in geometry",
+       "examples": [
+        "A circle is a closed plane figure.",
+        "geometric figures"
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "figure",
+     "partOfSpeech": "verb",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "figures",
+      "figured",
+      "figuring"
+     ],
+     "meanings": [
+      {
+       "definition": "to expect or think (something)",
+       "examples": [
+        "I figured (that) they would lose. [=I expected them to lose]",
+        "I figured [=thought] he'd get tired of it in a few days.",
+        "The media figured that she would be the appointee. = The media figured her to be the appointee."
+       ]
+      },
+      {
+       "definition": "to understand or find (something, such as a reason) by thinking",
+       "examples": [
+        "Their reasons for doing this are hard to figure. [=figure out]",
+        "I've finally figured [=figured out] a way to manage my time better.",
+        "We've got to figure [=find] a way out of this mess."
+       ]
+      },
+      {
+       "definition": "to appear likely to do something",
+       "examples": [
+        "She figures to finish by noon.",
+        "He doesn't figure to win. [=he probably won't win]"
+       ]
+      },
+      {
+       "definition": "to be or appear important: to have an important part in something",
+       "examples": [
+        "The debate over tax rates figured prominently in the last election."
+       ]
+      },
+      {
+       "definition": "to calculate (an amount, cost, etc.)",
+       "examples": [
+        "He figured the cost at about $10,000.",
+        "The cost in dollars is easily figured."
+       ]
+      },
+      {
+       "definition": "to seem reasonable, normal, or expected",
+       "examples": [
+        "His explanation just doesn't figure. [=add up, make sense]",
+        "It figures [=it is not surprising] that he would be late today.",
+        "“He's late.” “Well, it figures.”"
+       ]
+      },
+      {
+       "definition": "to include (something) while making calculations",
+       "examples": [
+        "When they were preparing a budget, they forgot to figure in [=factor in] occasional travel expenses."
+       ],
+       "phrase": "figure in",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to be involved in (something, such as an activity)",
+       "examples": [
+        "persons who figured in the robbery"
+       ],
+       "phrase": "figure in",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to be included as a part of (something)",
+       "examples": [
+        "Age may figure into the equation."
+       ],
+       "phrase": "figure into",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to expect to get or have (something)",
+       "examples": [
+        "They weren't figuring on the extra income."
+       ],
+       "phrase": "figure on",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to plan to do (something)",
+       "examples": [
+        "I figure on going [=I plan to go] downtown later today."
+       ],
+       "phrase": "figure on",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to understand or find (something, such as a reason or a solution) by thinking",
+       "examples": [
+        "I'm trying to figure out a way to do it.",
+        "He claims he has it all figured out.",
+        "I finally figured it out."
+       ],
+       "phrase": "figure out",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to find an answer or solution for (something, such as a problem)",
+       "examples": [
+        "figure out [=solve] a math problem"
+       ],
+       "phrase": "figure out",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to understand the behavior of (someone)",
+       "examples": [
+        "He does these crazy things, and I just can't figure him out."
+       ],
+       "phrase": "figure out",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "idioms": [
+      "go figure"
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "raised": {
+   "entries": [
+    {
+     "word": "raised",
+     "partOfSpeech": "adjective",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [],
+     "meanings": [
+      {
+       "definition": "higher than the surrounding area or surface",
+       "examples": [
+        "a raised platform",
+        "a raised flower bed",
+        "a plaque with raised lettering"
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "raise",
+     "partOfSpeech": "verb",
+     "pronunciation": "ˈreɪz",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/r/raise001.mp3",
+     "grammar": "+ obj",
+     "inflections": [
+      "raises",
+      "raised",
+      "raising"
+     ],
+     "meanings": [
+      {
+       "definition": "to lift or move (something or someone) to a higher position",
+       "examples": [
+        "Raise your hand if you know the answer.",
+        "Raise your arms above your head.",
+        "He raised his head and looked around."
+       ]
+      },
+      {
+       "definition": "to lift or move (something or someone) to a standing or more upright position opposite lower",
+       "examples": [
+        "They raised [=erected, put up] a flagpole in the quadrangle.",
+        "I carefully raised her to a sitting position.",
+        "She raised herself onto her knees."
+       ],
+       "grammar": "often + up"
+      },
+      {
+       "definition": "to increase the amount or level of (something)",
+       "examples": [
+        "Our landlord is raising the rent.",
+        "The store is raising its prices.",
+        "The governor wants to raise the minimum wage."
+       ]
+      },
+      {
+       "definition": "to increase the quality of (something)",
+       "examples": [
+        "She needs to raise her game in the play-offs. [=she needs to play better in the play-offs]"
+       ]
+      },
+      {
+       "definition": "to collect (money) from people for a particular cause",
+       "examples": [
+        "The organization is raising money to help the hurricane victims."
+       ],
+       "grammar": "usually + for"
+      },
+      {
+       "definition": "to form (something, such as an army) by gathering a group of people together",
+       "examples": [
+        "The rebels were able to raise an army quickly."
+       ]
+      },
+      {
+       "definition": "to mention (something) for people to think or talk about",
+       "examples": [
+        "The issue of money was never raised.",
+        "I'm sorry that I have to raise this subject, but we can't ignore it any longer."
+       ]
+      },
+      {
+       "definition": "to cause people to think about or be aware of (something)",
+       "examples": [
+        "The book raises many questions about our biological origins.",
+        "The discovery raises the possibility of a cure for the disease. [=the discovery makes it possible that a cure for the disease will be found]"
+       ]
+      },
+      {
+       "definition": "to cause (something) to happen or exist: to produce (something)",
+       "examples": [
+        "The news raised hopes for peace.",
+        "The news raised fears of war.",
+        "Her comment raised a few smiles/laughs."
+       ]
+      },
+      {
+       "definition": "to take care of and teach (a child): to bring up or rear (a child)",
+       "examples": [
+        "We have raised two wonderful girls.",
+        "They have raised their children to be well-mannered.",
+        "She was raised by her grandparents."
+       ]
+      },
+      {
+       "definition": "to keep and take care of (animals or crops)",
+       "examples": [
+        "He raises [=breeds] chickens on his farm.",
+        "They're raising [=growing] corn this year."
+       ]
+      },
+      {
+       "definition": "to cause (a dead person) to live again: resurrect",
+       "examples": [
+        "He claimed that he could raise people from the dead. = He claimed that he could raise the dead.",
+        "That noise is loud enough to raise the dead."
+       ]
+      },
+      {
+       "definition": "to stop or remove (something that is preventing or blocking an activity) often for only a short period of time",
+       "examples": [
+        "They raised the siege/embargo/blockade.",
+        "The city has temporarily raised [=lifted] its ban on smoking in bars."
+       ]
+      },
+      {
+       "definition": "to build (a monument, statue, etc.): erect",
+       "examples": [
+        "The city raised a monument in his honor."
+       ]
+      },
+      {
+       "definition": "to multiply (a number) by itself a specified number of times",
+       "examples": [
+        "Raise two to the fourth power.",
+        "Two raised to the fourth power is 16."
+       ]
+      },
+      {
+       "definition": "to get (someone) to speak with you on a radio: to contact (someone) by radio",
+       "examples": [
+        "We tried to raise him on the radio, but we couldn't get through."
+       ]
+      },
+      {
+       "definition": "to bet more than (a previous player in a card game)",
+       "examples": [
+        "I'll match that bet and raise you five. [=I'll increase your bet by 5]"
+       ]
+      }
+     ],
+     "idioms": [
+      "raise a glass",
+      "raise an/your eyebrow, raise eyebrows",
+      "raise cain",
+      "raise hell",
+      "raise its ugly head",
+      "raise the bar",
+      "raise the roof",
+      "raise your voice"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "raise",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "grammar": "count",
+     "inflections": [
+      "raises"
+     ],
+     "meanings": [
+      {
+       "definition": "an increase in the amount of your pay",
+       "examples": [
+        "I asked my boss for a raise. [=(Brit) rise]",
+        "a raise in salary = a pay raise"
+       ]
+      }
+     ],
+     "formMatch": false
+    }
+   ]
+  },
+  "raise": {
+   "entries": [
+    {
+     "word": "raise",
+     "partOfSpeech": "verb",
+     "pronunciation": "ˈreɪz",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/r/raise001.mp3",
+     "grammar": "+ obj",
+     "inflections": [
+      "raises",
+      "raised",
+      "raising"
+     ],
+     "meanings": [
+      {
+       "definition": "to lift or move (something or someone) to a higher position",
+       "examples": [
+        "Raise your hand if you know the answer.",
+        "Raise your arms above your head.",
+        "He raised his head and looked around."
+       ]
+      },
+      {
+       "definition": "to lift or move (something or someone) to a standing or more upright position opposite lower",
+       "examples": [
+        "They raised [=erected, put up] a flagpole in the quadrangle.",
+        "I carefully raised her to a sitting position.",
+        "She raised herself onto her knees."
+       ],
+       "grammar": "often + up"
+      },
+      {
+       "definition": "to increase the amount or level of (something)",
+       "examples": [
+        "Our landlord is raising the rent.",
+        "The store is raising its prices.",
+        "The governor wants to raise the minimum wage."
+       ]
+      },
+      {
+       "definition": "to increase the quality of (something)",
+       "examples": [
+        "She needs to raise her game in the play-offs. [=she needs to play better in the play-offs]"
+       ]
+      },
+      {
+       "definition": "to collect (money) from people for a particular cause",
+       "examples": [
+        "The organization is raising money to help the hurricane victims."
+       ],
+       "grammar": "usually + for"
+      },
+      {
+       "definition": "to form (something, such as an army) by gathering a group of people together",
+       "examples": [
+        "The rebels were able to raise an army quickly."
+       ]
+      },
+      {
+       "definition": "to mention (something) for people to think or talk about",
+       "examples": [
+        "The issue of money was never raised.",
+        "I'm sorry that I have to raise this subject, but we can't ignore it any longer."
+       ]
+      },
+      {
+       "definition": "to cause people to think about or be aware of (something)",
+       "examples": [
+        "The book raises many questions about our biological origins.",
+        "The discovery raises the possibility of a cure for the disease. [=the discovery makes it possible that a cure for the disease will be found]"
+       ]
+      },
+      {
+       "definition": "to cause (something) to happen or exist: to produce (something)",
+       "examples": [
+        "The news raised hopes for peace.",
+        "The news raised fears of war.",
+        "Her comment raised a few smiles/laughs."
+       ]
+      },
+      {
+       "definition": "to take care of and teach (a child): to bring up or rear (a child)",
+       "examples": [
+        "We have raised two wonderful girls.",
+        "They have raised their children to be well-mannered.",
+        "She was raised by her grandparents."
+       ]
+      },
+      {
+       "definition": "to keep and take care of (animals or crops)",
+       "examples": [
+        "He raises [=breeds] chickens on his farm.",
+        "They're raising [=growing] corn this year."
+       ]
+      },
+      {
+       "definition": "to cause (a dead person) to live again: resurrect",
+       "examples": [
+        "He claimed that he could raise people from the dead. = He claimed that he could raise the dead.",
+        "That noise is loud enough to raise the dead."
+       ]
+      },
+      {
+       "definition": "to stop or remove (something that is preventing or blocking an activity) often for only a short period of time",
+       "examples": [
+        "They raised the siege/embargo/blockade.",
+        "The city has temporarily raised [=lifted] its ban on smoking in bars."
+       ]
+      },
+      {
+       "definition": "to build (a monument, statue, etc.): erect",
+       "examples": [
+        "The city raised a monument in his honor."
+       ]
+      },
+      {
+       "definition": "to multiply (a number) by itself a specified number of times",
+       "examples": [
+        "Raise two to the fourth power.",
+        "Two raised to the fourth power is 16."
+       ]
+      },
+      {
+       "definition": "to get (someone) to speak with you on a radio: to contact (someone) by radio",
+       "examples": [
+        "We tried to raise him on the radio, but we couldn't get through."
+       ]
+      },
+      {
+       "definition": "to bet more than (a previous player in a card game)",
+       "examples": [
+        "I'll match that bet and raise you five. [=I'll increase your bet by 5]"
+       ]
+      }
+     ],
+     "idioms": [
+      "raise a glass",
+      "raise an/your eyebrow, raise eyebrows",
+      "raise cain",
+      "raise hell",
+      "raise its ugly head",
+      "raise the bar",
+      "raise the roof",
+      "raise your voice"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "raise",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "grammar": "count",
+     "inflections": [
+      "raises"
+     ],
+     "meanings": [
+      {
+       "definition": "an increase in the amount of your pay",
+       "examples": [
+        "I asked my boss for a raise. [=(Brit) rise]",
+        "a raise in salary = a pay raise"
+       ]
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "settle": {
+   "entries": [
+    {
+     "word": "settle",
+     "partOfSpeech": "verb",
+     "pronunciation": "ˈsɛtl̟",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/s/settle01.mp3",
+     "inflections": [
+      "settles",
+      "settled",
+      "settling"
+     ],
+     "meanings": [
+      {
+       "definition": "to end (something, such as an argument) by reaching an agreement",
+       "examples": [
+        "They were determined to settle the dispute/argument before going home for the day.",
+        "settle a case/lawsuit",
+        "The two sides have settled their differences."
+       ]
+      },
+      {
+       "definition": "to make a final decision about (something): decide",
+       "examples": [
+        "We need to settle this question once and for all.",
+        "That settles it. I can't take the day off from work, so I'm not going."
+       ],
+       "grammar": "often used as (be) settled"
+      },
+      {
+       "definition": "to move to a place and make it your home",
+       "examples": [
+        "His grandparents were immigrants from Germany who settled in Pennsylvania.",
+        "He always thought he'd leave the city and settle in the country.",
+        "the people who settled the West"
+       ],
+       "grammar": "often used as (be) settled"
+      },
+      {
+       "definition": "to put or place (someone) in a comfortable position",
+       "examples": [
+        "He settled the baby into its crib.",
+        "She settled herself behind the wheel and pulled the car out of the driveway.",
+        "He settled back into his chair."
+       ]
+      },
+      {
+       "definition": "to begin to feel comfortable in a new place, job, position, etc.",
+       "examples": [],
+       "grammar": "+ in or into"
+      },
+      {
+       "definition": "to make (someone or something) quiet or calm",
+       "examples": [
+        "Rocking settled the baby.",
+        "She had a drink to settle her nerves."
+       ]
+      },
+      {
+       "definition": "to become quiet or calm",
+       "examples": [
+        "I'm still waiting for my nerves to settle. [=settle down]"
+       ]
+      },
+      {
+       "definition": "to relieve pain and discomfort in (the stomach)",
+       "examples": [
+        "Ginger and peppermint tea are good for settling the/your stomach."
+       ]
+      },
+      {
+       "definition": "to move slowly downward: to sink gradually",
+       "examples": [
+        "The foundation of the house has settled a little.",
+        "an area where the ground has settled"
+       ]
+      },
+      {
+       "definition": "to go or fall down to a surface see also the dust settles at dust:1",
+       "examples": [
+        "Dust settled on the shelves.",
+        "The cocoa settled to the bottom of the mug.",
+        "Some of the contents (of the package) may have settled during shipping."
+       ]
+      },
+      {
+       "definition": "to stop flying, moving, etc., and rest on something",
+       "examples": [],
+       "grammar": "often + on"
+      },
+      {
+       "definition": "to pay money that is owed",
+       "examples": [
+        "We settled the bill.",
+        "When do you intend to settle your account? [=pay what you owe]"
+       ],
+       "grammar": "often + with or up"
+      },
+      {
+       "definition": "to arrange who will be given control or ownership of (a property, business, etc.)",
+       "examples": [
+        "She had to settle her aunt's estate after her death."
+       ]
+      },
+      {
+       "definition": "to put (something) in order so that nothing else needs to be done",
+       "examples": [
+        "He settled his affairs before entering the army."
+       ]
+      },
+      {
+       "definition": "to become quiet, calm, or orderly",
+       "examples": [
+        "Settle down, children.",
+        "When things settle down here, I'll come for a visit."
+       ],
+       "phrase": "settle down",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to make (someone or something) quiet, calm, or orderly",
+       "examples": [
+        "He managed to settle the dog down long enough to give her the medicine."
+       ],
+       "phrase": "settle down",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to begin to live a quiet and steady life by getting a regular job, getting married, etc.",
+       "examples": [
+        "They swore they would never settle down and get married."
+       ],
+       "phrase": "settle down",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to put yourself into a comfortable position",
+       "examples": [
+        "She settled down on the bed.",
+        "He settled down for the night."
+       ],
+       "phrase": "settle down",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to become quiet and begin giving your attention to something",
+       "examples": [
+        "They quickly settled down to their work."
+       ],
+       "phrase": "settle down",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to be happy or satisfied with (something): to accept (something)",
+       "examples": [
+        "Neither team would settle for a tie score.",
+        "He asked his parents if he could borrow $20 but settled for $10. [=he accepted $10 because that was all they would give him]",
+        "I'm determined to win the championship and I won't settle for less."
+       ],
+       "phrase": "settle for",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to choose (something or someone) after thinking about other possible choices",
+       "examples": [
+        "We weren't sure what color we'd paint the kitchen, but we finally settled on a soft yellow.",
+        "Hours later, they settled on a plan."
+       ],
+       "phrase": "settle on/upon",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to arrange to give (money or property) to (someone)",
+       "examples": [
+        "She settled her whole fortune on her grandchildren."
+       ],
+       "phrase": "settle on/upon",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "idioms": [
+      "settle a/the score"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "settle",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "grammar": "count",
+     "inflections": [
+      "settles"
+     ],
+     "meanings": [
+      {
+       "definition": "a long wooden bench with arms, a high solid back, and often with space under the seat which can be used to store things",
+       "examples": []
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "settled": {
+   "entries": [
+    {
+     "word": "settled",
+     "partOfSpeech": "adjective",
+     "pronunciation": null,
+     "audio": null,
+     "grammar": "more ~; most ~",
+     "inflections": [],
+     "meanings": [
+      {
+       "definition": "not likely to move or change",
+       "examples": [
+        "settled peoples",
+        "She had to adjust to the settled habits of her new coworkers.",
+        "He hated moving so often and longed for a more settled life."
+       ]
+      },
+      {
+       "definition": "comfortable or happy with your home, job, etc.",
+       "examples": [
+        "You'll feel more settled once you make some new friends."
+       ]
+      },
+      {
+       "definition": "having people living in it",
+       "examples": [
+        "settled areas of the country",
+        "a densely/sparsely settled neighborhood [=a neighborhood where many/few people live]"
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "settle",
+     "partOfSpeech": "verb",
+     "pronunciation": "ˈsɛtl̟",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/s/settle01.mp3",
+     "inflections": [
+      "settles",
+      "settled",
+      "settling"
+     ],
+     "meanings": [
+      {
+       "definition": "to end (something, such as an argument) by reaching an agreement",
+       "examples": [
+        "They were determined to settle the dispute/argument before going home for the day.",
+        "settle a case/lawsuit",
+        "The two sides have settled their differences."
+       ]
+      },
+      {
+       "definition": "to make a final decision about (something): decide",
+       "examples": [
+        "We need to settle this question once and for all.",
+        "That settles it. I can't take the day off from work, so I'm not going."
+       ],
+       "grammar": "often used as (be) settled"
+      },
+      {
+       "definition": "to move to a place and make it your home",
+       "examples": [
+        "His grandparents were immigrants from Germany who settled in Pennsylvania.",
+        "He always thought he'd leave the city and settle in the country.",
+        "the people who settled the West"
+       ],
+       "grammar": "often used as (be) settled"
+      },
+      {
+       "definition": "to put or place (someone) in a comfortable position",
+       "examples": [
+        "He settled the baby into its crib.",
+        "She settled herself behind the wheel and pulled the car out of the driveway.",
+        "He settled back into his chair."
+       ]
+      },
+      {
+       "definition": "to begin to feel comfortable in a new place, job, position, etc.",
+       "examples": [],
+       "grammar": "+ in or into"
+      },
+      {
+       "definition": "to make (someone or something) quiet or calm",
+       "examples": [
+        "Rocking settled the baby.",
+        "She had a drink to settle her nerves."
+       ]
+      },
+      {
+       "definition": "to become quiet or calm",
+       "examples": [
+        "I'm still waiting for my nerves to settle. [=settle down]"
+       ]
+      },
+      {
+       "definition": "to relieve pain and discomfort in (the stomach)",
+       "examples": [
+        "Ginger and peppermint tea are good for settling the/your stomach."
+       ]
+      },
+      {
+       "definition": "to move slowly downward: to sink gradually",
+       "examples": [
+        "The foundation of the house has settled a little.",
+        "an area where the ground has settled"
+       ]
+      },
+      {
+       "definition": "to go or fall down to a surface see also the dust settles at dust:1",
+       "examples": [
+        "Dust settled on the shelves.",
+        "The cocoa settled to the bottom of the mug.",
+        "Some of the contents (of the package) may have settled during shipping."
+       ]
+      },
+      {
+       "definition": "to stop flying, moving, etc., and rest on something",
+       "examples": [],
+       "grammar": "often + on"
+      },
+      {
+       "definition": "to pay money that is owed",
+       "examples": [
+        "We settled the bill.",
+        "When do you intend to settle your account? [=pay what you owe]"
+       ],
+       "grammar": "often + with or up"
+      },
+      {
+       "definition": "to arrange who will be given control or ownership of (a property, business, etc.)",
+       "examples": [
+        "She had to settle her aunt's estate after her death."
+       ]
+      },
+      {
+       "definition": "to put (something) in order so that nothing else needs to be done",
+       "examples": [
+        "He settled his affairs before entering the army."
+       ]
+      },
+      {
+       "definition": "to become quiet, calm, or orderly",
+       "examples": [
+        "Settle down, children.",
+        "When things settle down here, I'll come for a visit."
+       ],
+       "phrase": "settle down",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to make (someone or something) quiet, calm, or orderly",
+       "examples": [
+        "He managed to settle the dog down long enough to give her the medicine."
+       ],
+       "phrase": "settle down",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to begin to live a quiet and steady life by getting a regular job, getting married, etc.",
+       "examples": [
+        "They swore they would never settle down and get married."
+       ],
+       "phrase": "settle down",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to put yourself into a comfortable position",
+       "examples": [
+        "She settled down on the bed.",
+        "He settled down for the night."
+       ],
+       "phrase": "settle down",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to become quiet and begin giving your attention to something",
+       "examples": [
+        "They quickly settled down to their work."
+       ],
+       "phrase": "settle down",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to be happy or satisfied with (something): to accept (something)",
+       "examples": [
+        "Neither team would settle for a tie score.",
+        "He asked his parents if he could borrow $20 but settled for $10. [=he accepted $10 because that was all they would give him]",
+        "I'm determined to win the championship and I won't settle for less."
+       ],
+       "phrase": "settle for",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to choose (something or someone) after thinking about other possible choices",
+       "examples": [
+        "We weren't sure what color we'd paint the kitchen, but we finally settled on a soft yellow.",
+        "Hours later, they settled on a plan."
+       ],
+       "phrase": "settle on/upon",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to arrange to give (money or property) to (someone)",
+       "examples": [
+        "She settled her whole fortune on her grandchildren."
+       ],
+       "phrase": "settle on/upon",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "idioms": [
+      "settle a/the score"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "settle",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "grammar": "count",
+     "inflections": [
+      "settles"
+     ],
+     "meanings": [
+      {
+       "definition": "a long wooden bench with arms, a high solid back, and often with space under the seat which can be used to store things",
+       "examples": []
+      }
+     ],
+     "formMatch": false
+    }
+   ]
+  },
+  "state": {
+   "entries": [
+    {
+     "word": "state",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈsteɪt",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/s/state001.mp3",
+     "inflections": [
+      "states"
+     ],
+     "meanings": [
+      {
+       "definition": "a way of living or existing",
+       "examples": [
+        "Happiness is the state or condition of being happy.",
+        "We must keep our armed forces in a constant state of readiness.",
+        "She meditates to achieve a higher state of being."
+       ]
+      },
+      {
+       "definition": "the overall physical condition of something: the ability of something to be used, enjoyed, etc.",
+       "examples": [
+        "The museum restored the painting to its original state. [=condition]",
+        "The building is in such a sorry state that it's hardly worth fixing.",
+        "The car is in a good/bad state of repair. [=the car is in good/bad condition]"
+       ]
+      },
+      {
+       "definition": "the things that affect the way you think or feel: your physical or mental condition",
+       "examples": [
+        "her mental/emotional state",
+        "By the time I arrived, he was in quite a state. [=he was very upset, worried, angry, etc.]"
+       ],
+       "grammar": "often + of"
+      },
+      {
+       "definition": "the things that affect the way something is or happens: the characteristics of a situation see also state-of-the-art state of emergency at emergency",
+       "examples": [
+        "What is the company's financial state? [=condition]"
+       ],
+       "grammar": "often + of"
+      },
+      {
+       "definition": "the fact of being a liquid, solid, or gas",
+       "examples": [
+        "water in a gaseous state",
+        "the solid and liquid states"
+       ]
+      },
+      {
+       "definition": "a politically organized group of people usually occupying a definite territory: nation see also city-state nation-state",
+       "examples": [
+        "African/Arabic states",
+        "the member states of the United Nations Security Council"
+       ]
+      },
+      {
+       "definition": "a particular kind of government or politically organized society see also police state slave state welfare state",
+       "examples": []
+      },
+      {
+       "definition": "a region of a country that is controlled by the country's central government but that has the authority to make its own laws about certain things see also downstate upstate",
+       "examples": [
+        "the 50 states of the U.S.",
+        "Chihuahua is a state in northern Mexico.",
+        "Vermont was the only New England state to pass the law."
+       ],
+       "grammar": "often used in combination"
+      },
+      {
+       "definition": "the United States of America",
+       "examples": [
+        "My cousin from England is coming to visit me in the States.",
+        "The band plans to tour the States."
+       ]
+      },
+      {
+       "definition": "the government of a country see also state's evidence",
+       "examples": [
+        "matters of state [=government business]",
+        "the separation of church and state",
+        "a crown worn only on state occasions"
+       ]
+      }
+     ],
+     "idioms": [
+      "lie in state"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "state",
+     "partOfSpeech": "verb",
+     "pronunciation": null,
+     "audio": null,
+     "grammar": "+ obj",
+     "inflections": [
+      "states",
+      "stated",
+      "stating"
+     ],
+     "meanings": [
+      {
+       "definition": "to express (something) formally in speech or writing",
+       "examples": [
+        "The lawyer will state the facts of the case.",
+        "He stated his name in full.",
+        "I was merely stating an opinion."
+       ]
+      },
+      {
+       "definition": "to give (specific information, instructions, rules, etc.) in writing",
+       "examples": [
+        "The rules clearly state that you can only draw one card."
+       ],
+       "grammar": "often used as (be) stated"
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "stated": {
+   "entries": [
+    {
+     "word": "stated",
+     "partOfSpeech": "adjective",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [],
+     "meanings": [
+      {
+       "definition": "expressed formally or officially",
+       "examples": [
+        "The board shall meet at the stated [=indicated] times.",
+        "Their stated [=declared] intention/goal is to settle the dispute quickly."
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "state",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈsteɪt",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/s/state001.mp3",
+     "inflections": [
+      "states"
+     ],
+     "meanings": [
+      {
+       "definition": "a way of living or existing",
+       "examples": [
+        "Happiness is the state or condition of being happy.",
+        "We must keep our armed forces in a constant state of readiness.",
+        "She meditates to achieve a higher state of being."
+       ]
+      },
+      {
+       "definition": "the overall physical condition of something: the ability of something to be used, enjoyed, etc.",
+       "examples": [
+        "The museum restored the painting to its original state. [=condition]",
+        "The building is in such a sorry state that it's hardly worth fixing.",
+        "The car is in a good/bad state of repair. [=the car is in good/bad condition]"
+       ]
+      },
+      {
+       "definition": "the things that affect the way you think or feel: your physical or mental condition",
+       "examples": [
+        "her mental/emotional state",
+        "By the time I arrived, he was in quite a state. [=he was very upset, worried, angry, etc.]"
+       ],
+       "grammar": "often + of"
+      },
+      {
+       "definition": "the things that affect the way something is or happens: the characteristics of a situation see also state-of-the-art state of emergency at emergency",
+       "examples": [
+        "What is the company's financial state? [=condition]"
+       ],
+       "grammar": "often + of"
+      },
+      {
+       "definition": "the fact of being a liquid, solid, or gas",
+       "examples": [
+        "water in a gaseous state",
+        "the solid and liquid states"
+       ]
+      },
+      {
+       "definition": "a politically organized group of people usually occupying a definite territory: nation see also city-state nation-state",
+       "examples": [
+        "African/Arabic states",
+        "the member states of the United Nations Security Council"
+       ]
+      },
+      {
+       "definition": "a particular kind of government or politically organized society see also police state slave state welfare state",
+       "examples": []
+      },
+      {
+       "definition": "a region of a country that is controlled by the country's central government but that has the authority to make its own laws about certain things see also downstate upstate",
+       "examples": [
+        "the 50 states of the U.S.",
+        "Chihuahua is a state in northern Mexico.",
+        "Vermont was the only New England state to pass the law."
+       ],
+       "grammar": "often used in combination"
+      },
+      {
+       "definition": "the United States of America",
+       "examples": [
+        "My cousin from England is coming to visit me in the States.",
+        "The band plans to tour the States."
+       ]
+      },
+      {
+       "definition": "the government of a country see also state's evidence",
+       "examples": [
+        "matters of state [=government business]",
+        "the separation of church and state",
+        "a crown worn only on state occasions"
+       ]
+      }
+     ],
+     "idioms": [
+      "lie in state"
+     ],
+     "formMatch": false
+    },
+    {
+     "word": "state",
+     "partOfSpeech": "verb",
+     "pronunciation": null,
+     "audio": null,
+     "grammar": "+ obj",
+     "inflections": [
+      "states",
+      "stated",
+      "stating"
+     ],
+     "meanings": [
+      {
+       "definition": "to express (something) formally in speech or writing",
+       "examples": [
+        "The lawyer will state the facts of the case.",
+        "He stated his name in full.",
+        "I was merely stating an opinion."
+       ]
+      },
+      {
+       "definition": "to give (specific information, instructions, rules, etc.) in writing",
+       "examples": [
+        "The rules clearly state that you can only draw one card."
+       ],
+       "grammar": "often used as (be) stated"
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "rate": {
+   "entries": [
+    {
+     "word": "rate",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈreɪt",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/r/rate0001.mp3",
+     "grammar": "count",
+     "inflections": [
+      "rates"
+     ],
+     "meanings": [
+      {
+       "definition": "the speed at which something happens over a particular period of time",
+       "examples": [
+        "The cold weather meant a slower growing rate for many crops.",
+        "At the rate we're moving, it will be morning before we arrive.",
+        "People work at different rates."
+       ]
+      },
+      {
+       "definition": "the number of times something happens or is done during a particular period of time see also birthrate death rate",
+       "examples": [
+        "There is a high success rate for this surgery. [=this surgery is often/usually successful]",
+        "Economists are concerned about the city's rising unemployment rate. [=the increasing number of people who are unemployed]",
+        "Crime rates have declined in recent years."
+       ]
+      },
+      {
+       "definition": "an amount that is paid: a price or amount to be paid that is set according to a scale or standard see also exchange rate prime rate",
+       "examples": [
+        "The hotel's rates start at $65/night. [=the least expensive rooms at the hotel cost $65 for one night's stay and other rooms cost more than $65]",
+        "What's the interest rate on the loan?",
+        "tax rates"
+       ]
+      }
+     ],
+     "idioms": [
+      "at any rate",
+      "at a rate of knots",
+      "at this/that rate",
+      "going rate"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "rate",
+     "partOfSpeech": "verb",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "rates",
+      "rated",
+      "rating"
+     ],
+     "meanings": [
+      {
+       "definition": "to make a judgment about the quality, ability, or value of (someone or something) see also overrate underrate",
+       "examples": [
+        "On a scale of 1 to 5, I'd rate the book at/a 4.",
+        "Judges rated each song according to a number of criteria."
+       ],
+       "grammar": "often used as (be) rated"
+      },
+      {
+       "definition": "to be judged as having a particular level of quality, ability, or value",
+       "examples": [
+        "The car rates as one of the best on the market. [=the car is one of the best on the market]",
+        "The movie rates among the worst ever.",
+        "The shoes rate high as far as comfort goes, but they're not very stylish."
+       ]
+      },
+      {
+       "definition": "to consider something or someone to be (something)",
+       "examples": [
+        "The boat is just large enough to be rated a ship.",
+        "Based on recent polls, the policy should be rated a failure."
+       ]
+      },
+      {
+       "definition": "to officially state that a movie, video game, etc., is appropriate for a specific audience",
+       "examples": [],
+       "grammar": "usually used as (be) rated"
+      },
+      {
+       "definition": "to state the normal power or limit of (a machine, engine, etc.)",
+       "examples": [],
+       "grammar": "usually used as (be) rated"
+      },
+      {
+       "definition": "to deserve (something) because of being important, good, etc.",
+       "examples": [
+        "The new museum rates a visit. [=the new museum is worth visiting]",
+        "I don't understand why the ceremony didn't even rate [=merit] a mention in the newspaper. [=I don't understand why the ceremony wasn't mentioned in the newspaper]"
+       ]
+      },
+      {
+       "definition": "to be liked by someone and get special treatment or privileges",
+       "examples": [],
+       "grammar": "usually + with"
+      },
+      {
+       "definition": "to think of (someone or something) as being good or of a high quality: like",
+       "examples": [
+        "I don't rate their chances (of winning).",
+        "They didn't rate him as a player."
+       ]
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "reached": {
+   "entries": [
+    {
+     "word": "reach",
+     "partOfSpeech": "verb",
+     "pronunciation": "ˈriːtʃ",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/r/reach001.mp3",
+     "inflections": [
+      "reaches",
+      "reached",
+      "reaching"
+     ],
+     "meanings": [
+      {
+       "definition": "to be able to touch, pick up, or grab (something) by moving or stretching",
+       "examples": [
+        "She couldn't reach the apple. She was too short.",
+        "He couldn't reach the apple, even with a stick.",
+        "Can you reach me that pencil? = Can you reach that pencil for me? [=can you pick up that pencil and give it to me?]"
+       ]
+      },
+      {
+       "definition": "to move or stretch (your hand, arm, etc.) when you are trying to touch or grab something",
+       "examples": [
+        "She can't reach that far."
+       ],
+       "grammar": "+ out, into, up, etc."
+      },
+      {
+       "definition": "to arrive at (a place that you have been traveling to)",
+       "examples": [
+        "We reached California after driving for two days.",
+        "The rescue team reached the stranded hikers this morning. [=the rescue team arrived this morning at the place where the hikers were stranded]"
+       ],
+       "grammar": "often used figuratively"
+      },
+      {
+       "definition": "to grow, develop, or increase to (a particular amount, size, etc.)",
+       "examples": [
+        "You are an adult when you reach [=become] 18.",
+        "The lottery is expected to reach $50 million.",
+        "The temperature could reach 100°F this afternoon."
+       ]
+      },
+      {
+       "definition": "to come to (a particular situation or condition)",
+       "examples": [
+        "The situation has reached [=gotten to, arrived at] a critical point.",
+        "We've reached a crisis in the negotiations."
+       ]
+      },
+      {
+       "definition": "to succeed in achieving (something) after making an effort over a period of time",
+       "examples": [
+        "The school has reached their goal of raising $10,000.",
+        "They are still trying to reach an agreement.",
+        "Have you reached a decision?"
+       ]
+      },
+      {
+       "definition": "to be seen or heard by (someone)",
+       "examples": [
+        "Your letter reached me yesterday. [=I received your letter yesterday]",
+        "The news just reached us. [=we just heard the news]",
+        "The news won't reach his parents until tomorrow."
+       ]
+      },
+      {
+       "definition": "to call or write to (someone): to communicate with (someone)",
+       "examples": [
+        "I tried to reach [=contact] you by phone.",
+        "You can reach me by e-mail."
+       ]
+      },
+      {
+       "definition": "to get the attention or interest of (someone)",
+       "examples": [
+        "The company is using TV commercials to reach a bigger audience.",
+        "Her music reaches young people."
+       ]
+      },
+      {
+       "definition": "to make (someone) understand or accept something",
+       "examples": [
+        "I don't think I'm reaching my son."
+       ]
+      },
+      {
+       "definition": "to move your hand in order to get or touch (someone or something)",
+       "examples": [
+        "She reached for the salt and pepper.",
+        "He reached into his pocket for a dime.",
+        "She reached inside the bag for a pen."
+       ],
+       "phrase": "reach for",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to try hard to achieve or succeed at (something) see also reach for the moon at moon:1 reach for the stars at star:1",
+       "examples": [
+        "Success won't come to you, you have to reach for it."
+       ],
+       "phrase": "reach for",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to make an effort to do something for other people",
+       "examples": [
+        "The church is reaching out to help the poor."
+       ],
+       "phrase": "reach out",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to offer help or support to (someone)",
+       "examples": [
+        "The students are reaching out to the homeless.",
+        "a community reaching out to refugees"
+       ],
+       "phrase": "reach out",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to try to get the attention and interest of (someone)",
+       "examples": [
+        "He's reaching out to young voters."
+       ],
+       "phrase": "reach out",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "reachable",
+       "partOfSpeech": "adjective",
+       "pronunciation": "ˈriːtʃəbəl",
+       "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/r/reach002.mp3",
+       "examples": [
+        "The island is only reachable by boat.",
+        "a reachable goal",
+        "She is always reachable by cell phone."
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "reach",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "reaches"
+     ],
+     "meanings": [
+      {
+       "definition": "the distance that you can stretch your arm to touch, pick up, or grab something",
+       "examples": [
+        "The toy was within/in her reach. [=she was able to touch/reach the toy]",
+        "Keep chemicals out of the reach of [=away from] children.",
+        "The ball was just out of her reach. [=she was not quite able to touch or grab the ball]"
+       ]
+      },
+      {
+       "definition": "the ability or power of someone or something to do, achieve, or control something",
+       "examples": [
+        "Victory was within their reach. [=they were close to victory]",
+        "Buying a new car is beyond our reach right now. [=we do not have enough money to buy a new car right now]",
+        "His illness was beyond the reach of medicine. [=medicine could not cure his illness]"
+       ]
+      },
+      {
+       "definition": "the parts of an area that are a long way from the center",
+       "examples": [
+        "The country's farthest reaches had not been explored."
+       ],
+       "grammar": "often + of"
+      },
+      {
+       "definition": "levels of an organization",
+       "examples": [
+        "the upper/higher/lower reaches of the business"
+       ]
+      },
+      {
+       "definition": "a straight part of a stream or river",
+       "examples": [
+        "the upper/lower reaches of the river"
+       ]
+      }
+     ],
+     "idioms": [
+      "within reach of"
+     ],
+     "formMatch": false
+    }
+   ]
+  },
+  "reach": {
+   "entries": [
+    {
+     "word": "reach",
+     "partOfSpeech": "verb",
+     "pronunciation": "ˈriːtʃ",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/r/reach001.mp3",
+     "inflections": [
+      "reaches",
+      "reached",
+      "reaching"
+     ],
+     "meanings": [
+      {
+       "definition": "to be able to touch, pick up, or grab (something) by moving or stretching",
+       "examples": [
+        "She couldn't reach the apple. She was too short.",
+        "He couldn't reach the apple, even with a stick.",
+        "Can you reach me that pencil? = Can you reach that pencil for me? [=can you pick up that pencil and give it to me?]"
+       ]
+      },
+      {
+       "definition": "to move or stretch (your hand, arm, etc.) when you are trying to touch or grab something",
+       "examples": [
+        "She can't reach that far."
+       ],
+       "grammar": "+ out, into, up, etc."
+      },
+      {
+       "definition": "to arrive at (a place that you have been traveling to)",
+       "examples": [
+        "We reached California after driving for two days.",
+        "The rescue team reached the stranded hikers this morning. [=the rescue team arrived this morning at the place where the hikers were stranded]"
+       ],
+       "grammar": "often used figuratively"
+      },
+      {
+       "definition": "to grow, develop, or increase to (a particular amount, size, etc.)",
+       "examples": [
+        "You are an adult when you reach [=become] 18.",
+        "The lottery is expected to reach $50 million.",
+        "The temperature could reach 100°F this afternoon."
+       ]
+      },
+      {
+       "definition": "to come to (a particular situation or condition)",
+       "examples": [
+        "The situation has reached [=gotten to, arrived at] a critical point.",
+        "We've reached a crisis in the negotiations."
+       ]
+      },
+      {
+       "definition": "to succeed in achieving (something) after making an effort over a period of time",
+       "examples": [
+        "The school has reached their goal of raising $10,000.",
+        "They are still trying to reach an agreement.",
+        "Have you reached a decision?"
+       ]
+      },
+      {
+       "definition": "to be seen or heard by (someone)",
+       "examples": [
+        "Your letter reached me yesterday. [=I received your letter yesterday]",
+        "The news just reached us. [=we just heard the news]",
+        "The news won't reach his parents until tomorrow."
+       ]
+      },
+      {
+       "definition": "to call or write to (someone): to communicate with (someone)",
+       "examples": [
+        "I tried to reach [=contact] you by phone.",
+        "You can reach me by e-mail."
+       ]
+      },
+      {
+       "definition": "to get the attention or interest of (someone)",
+       "examples": [
+        "The company is using TV commercials to reach a bigger audience.",
+        "Her music reaches young people."
+       ]
+      },
+      {
+       "definition": "to make (someone) understand or accept something",
+       "examples": [
+        "I don't think I'm reaching my son."
+       ]
+      },
+      {
+       "definition": "to move your hand in order to get or touch (someone or something)",
+       "examples": [
+        "She reached for the salt and pepper.",
+        "He reached into his pocket for a dime.",
+        "She reached inside the bag for a pen."
+       ],
+       "phrase": "reach for",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to try hard to achieve or succeed at (something) see also reach for the moon at moon:1 reach for the stars at star:1",
+       "examples": [
+        "Success won't come to you, you have to reach for it."
+       ],
+       "phrase": "reach for",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to make an effort to do something for other people",
+       "examples": [
+        "The church is reaching out to help the poor."
+       ],
+       "phrase": "reach out",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to offer help or support to (someone)",
+       "examples": [
+        "The students are reaching out to the homeless.",
+        "a community reaching out to refugees"
+       ],
+       "phrase": "reach out",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to try to get the attention and interest of (someone)",
+       "examples": [
+        "He's reaching out to young voters."
+       ],
+       "phrase": "reach out",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "reachable",
+       "partOfSpeech": "adjective",
+       "pronunciation": "ˈriːtʃəbəl",
+       "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/r/reach002.mp3",
+       "examples": [
+        "The island is only reachable by boat.",
+        "a reachable goal",
+        "She is always reachable by cell phone."
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "reach",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "reaches"
+     ],
+     "meanings": [
+      {
+       "definition": "the distance that you can stretch your arm to touch, pick up, or grab something",
+       "examples": [
+        "The toy was within/in her reach. [=she was able to touch/reach the toy]",
+        "Keep chemicals out of the reach of [=away from] children.",
+        "The ball was just out of her reach. [=she was not quite able to touch or grab the ball]"
+       ]
+      },
+      {
+       "definition": "the ability or power of someone or something to do, achieve, or control something",
+       "examples": [
+        "Victory was within their reach. [=they were close to victory]",
+        "Buying a new car is beyond our reach right now. [=we do not have enough money to buy a new car right now]",
+        "His illness was beyond the reach of medicine. [=medicine could not cure his illness]"
+       ]
+      },
+      {
+       "definition": "the parts of an area that are a long way from the center",
+       "examples": [
+        "The country's farthest reaches had not been explored."
+       ],
+       "grammar": "often + of"
+      },
+      {
+       "definition": "levels of an organization",
+       "examples": [
+        "the upper/higher/lower reaches of the business"
+       ]
+      },
+      {
+       "definition": "a straight part of a stream or river",
+       "examples": [
+        "the upper/lower reaches of the river"
+       ]
+      }
+     ],
+     "idioms": [
+      "within reach of"
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "bank": {
+   "entries": [
+    {
+     "word": "bank",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈbæŋk",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/b/bank0001.mp3",
+     "grammar": "count",
+     "inflections": [
+      "banks"
+     ],
+     "meanings": [
+      {
+       "definition": "a business where people keep their money, borrow money, etc., or the building where such a business operates see also savings bank",
+       "examples": [
+        "Our paychecks are deposited in/into the bank automatically.",
+        "How much money do you have in the bank?",
+        "My cousin works in/at a bank."
+       ],
+       "grammar": "often used before another noun"
+      },
+      {
+       "definition": "a small closed container in which money is saved see also piggy bank",
+       "examples": [
+        "She saves all her change in a small bank on her desk."
+       ]
+      },
+      {
+       "definition": "a place where a particular thing is stored until it is needed see also blood bank sperm bank",
+       "examples": [
+        "information stored in a computer's memory banks"
+       ]
+      }
+     ],
+     "idioms": [
+      "break the bank"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "bank",
+     "partOfSpeech": "verb",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "banks",
+      "banked",
+      "banking"
+     ],
+     "meanings": [
+      {
+       "definition": "to have money in a bank: to use the services of a bank",
+       "examples": [
+        "We bank locally.",
+        "Where do you bank? [=which bank do you use?]"
+       ]
+      },
+      {
+       "definition": "to put (something, such as money) in a bank",
+       "examples": [
+        "bank a check"
+       ]
+      },
+      {
+       "definition": "to feel confident or sure about (something)",
+       "examples": [
+        "We're banking on [=counting on] fair weather for the trip.",
+        "She may support us, but don't bank on [=rely on, depend on] it."
+       ],
+       "phrase": "bank on",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "bank",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "grammar": "count",
+     "inflections": [
+      "banks"
+     ],
+     "meanings": [
+      {
+       "definition": "the higher ground that is along the edge of a river, stream, etc.",
+       "examples": [
+        "We sat on the bank of the river [=on the riverbank] to watch the boats.",
+        "The stream overflowed its banks."
+       ]
+      },
+      {
+       "definition": "a steep slope: the side of a hill see also sandbank",
+       "examples": [
+        "We planted bushes all along the bank in front of the house.",
+        "They climbed a steep bank to get to the terrace."
+       ]
+      },
+      {
+       "definition": "a small hill that is built next to a road along a curve in order to make driving on that section of road safer",
+       "examples": []
+      },
+      {
+       "definition": "a thick mass of clouds or fog see also snowbank",
+       "examples": [
+        "a fog bank",
+        "A bank of dark clouds entered the region."
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "bank",
+     "partOfSpeech": "verb",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "banks",
+      "banked",
+      "banking"
+     ],
+     "meanings": [
+      {
+       "definition": "to cause (something, such as an airplane) to tilt or lean to one side when turning",
+       "examples": [
+        "The pilot banked the plane (to the right/left) and then leveled it out to land.",
+        "The pilot/plane banked (right/left) and then leveled out to land.",
+        "The motorcycle banked steeply as it went around the curve."
+       ]
+      },
+      {
+       "definition": "to cause (something, such as a ball) to bounce off a surface",
+       "examples": [
+        "The basketball player banked the ball off the backboard."
+       ]
+      },
+      {
+       "definition": "to form (something) into a pile",
+       "examples": [],
+       "grammar": "often + up"
+      },
+      {
+       "definition": "to cover (a fire) with fresh fuel in order to make it continue to burn",
+       "examples": [],
+       "grammar": "often + up"
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "bank",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "grammar": "count",
+     "inflections": [
+      "banks"
+     ],
+     "meanings": [
+      {
+       "definition": "a group or series of objects that are arranged close together in a row",
+       "examples": [],
+       "grammar": "usually + of"
+      }
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "bear": {
+   "entries": [
+    {
+     "word": "bear",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈbeɚ",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/b/bear0001.mp3",
+     "grammar": "count",
+     "inflections": [
+      "bear",
+      "bears"
+     ],
+     "meanings": [
+      {
+       "definition": "any one of a group of large and heavy animals that have thick hair and sharp claws and that can stand on two legs like a person see also black bear grizzly bear polar bear teddy bear",
+       "examples": [
+        "a mother bear and her cubs"
+       ],
+       "grammar": "sometimes used figuratively to describe a large man"
+      },
+      {
+       "definition": "a person who expects the price of stocks to go down and who sells them to avoid losing money compare bull:1 see also bear market",
+       "examples": [
+        "The bears outnumbered the bulls on Wall Street today."
+       ]
+      },
+      {
+       "definition": "something that is difficult to do or deal with",
+       "examples": [
+        "This oven is a bear to clean. [=this oven is very hard to clean]"
+       ]
+      }
+     ],
+     "idioms": [
+      "loaded for bear"
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "bear",
+     "partOfSpeech": "verb",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "bears",
+      "bore",
+      "borne",
+      "bearing"
+     ],
+     "meanings": [
+      {
+       "definition": "to accept or endure (something) (US)",
+       "examples": [
+        "He bore [=tolerated] their insults patiently."
+       ],
+       "grammar": "usually used in questions and negative statements with can, can't, could, and couldn't"
+      },
+      {
+       "definition": "to be worthy of (something): to deserve or allow (something)",
+       "examples": [
+        "a joke too silly to bear repeating [=a joke that is too silly to be worth repeating]",
+        "It's so horrible it doesn't bear thinking about! [=it's so horrible that I don't want to think about it]",
+        "a symphony that can bear comparison with Beethoven's best"
+       ]
+      },
+      {
+       "definition": "to assume or accept (something, such as cost or responsibility)",
+       "examples": [
+        "The company agreed to bear the costs/expenses.",
+        "The criminals must bear full responsibility for the deaths of these innocent people.",
+        "Who will bear the blame for this tragedy?"
+       ]
+      },
+      {
+       "definition": "to move while holding up and supporting (something): carry",
+       "examples": [
+        "The demonstrators bore banners and sang songs.",
+        "They arrived bearing gifts.",
+        "The leaves were borne aloft/away by the wind."
+       ]
+      },
+      {
+       "definition": "to have (something) as a feature or characteristic",
+       "examples": [
+        "His leg was badly injured in the accident and it still bears [=shows] the scars/wounds/marks.",
+        "His face bears marks/signs of suffering.",
+        "Your conclusion bears [=has] no relation to the evidence."
+       ]
+      },
+      {
+       "definition": "to have a surface on which something is written, drawn, etc.",
+       "examples": [
+        "The cornerstone bears a Latin inscription.",
+        "a letter bearing the date of 1900",
+        "a shield bearing strange symbols"
+       ]
+      },
+      {
+       "definition": "to have (a name, price, etc.)",
+       "examples": [
+        "He bore the name (of) John.",
+        "The store sells imported goods bearing [=having, with] high prices."
+       ]
+      },
+      {
+       "definition": "to have or hold (a feeling) in the mind",
+       "examples": [
+        "She still bears a grudge against him. = She still bears him a grudge.",
+        "She says she bears him no resentment for the way he treated her.",
+        "I can't deny the love I still bear [=feel] for her."
+       ]
+      },
+      {
+       "definition": "to give birth to (a child)",
+       "examples": [
+        "She has borne three children.",
+        "She has borne her husband three children."
+       ]
+      },
+      {
+       "definition": "to produce (something) see also bear fruit",
+       "examples": [
+        "a bank account that bears interest = an interest-bearing bank account",
+        "a bush that bears red flowers",
+        "trees that bear fruit"
+       ]
+      },
+      {
+       "definition": "to support the weight of (something)",
+       "examples": [
+        "How much weight is that wall able to bear?"
+       ]
+      },
+      {
+       "definition": "to go, move, or turn in a specified direction",
+       "examples": [
+        "Bear south.",
+        "The road bears (to the) right.",
+        "When you get to the fork in the road, you should bear [=turn] left."
+       ]
+      },
+      {
+       "definition": "to use all of your strength and effort to do something: to try very hard to do something",
+       "examples": [
+        "The pitcher bore down and struck out the last batter.",
+        "If we're going to finish on time, we really have to bear down."
+       ],
+       "phrase": "bear down",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to push or lean down on (something)",
+       "examples": [
+        "The old man bore down heavily on his cane.",
+        "She bore down hard on her pencil."
+       ],
+       "phrase": "bear down on",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to place pressure on (someone)",
+       "examples": [
+        "Don't let your problems bear down too hard on you. [=don't let your problems weigh you down]"
+       ],
+       "phrase": "bear down on",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to approach or move toward (something or someone) quickly and in a frightening or impressive way",
+       "examples": [
+        "The enemy battleship bore down on us."
+       ],
+       "phrase": "bear down on",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to have an effect on (something)",
+       "examples": [
+        "Personal feelings did not bear on our decision. [=did not affect or influence our decision]"
+       ],
+       "phrase": "bear on",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to apply or relate to (something)",
+       "examples": [
+        "What are the facts bearing directly on this matter?"
+       ],
+       "phrase": "bear on",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to show the correctness of (something or someone)",
+       "examples": [
+        "The facts bore out [=confirmed] her story. [=the facts showed that her story was true]",
+        "Research has fully borne him out. [=has shown that he was completely correct]"
+       ],
+       "phrase": "bear out",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to not be overwhelmed during a time of trouble, pain, etc.",
+       "examples": [
+        "She's been going through a tough time, but she's bearing up pretty well."
+       ],
+       "grammar": "often + under",
+       "phrase": "bear up",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to be patient with (someone)",
+       "examples": [
+        "I'll have that information for you soon. Just bear with me for another minute or two."
+       ],
+       "phrase": "bear with",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "idioms": [
+      "bear fruit",
+      "bear in mind",
+      "bear witness",
+      "bear yourself",
+      "bring to bear",
+      "cross to bear",
+      "grin and bear it"
+     ],
+     "formMatch": true
+    }
+   ]
+  },
+  "bore": {
+   "entries": [
+    {
+     "word": "bore",
+     "partOfSpeech": "verb",
+     "pronunciation": "ˈboɚ",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/b/bore0001.mp3",
+     "grammar": "+ obj",
+     "inflections": [
+      "bores",
+      "bored",
+      "boring"
+     ],
+     "meanings": [
+      {
+       "definition": "to make (someone) tired and annoyed by being uninteresting or too much the same",
+       "examples": [
+        "He was bored by the lecture. = The lecture bored him.",
+        "Good writers will avoid boring their readers at any cost.",
+        "Eventually she got bored with the party and left."
+       ]
+      }
+     ],
+     "derivatives": [
+      {
+       "word": "bored",
+       "partOfSpeech": "adjective",
+       "grammar": "more ~; most ~",
+       "pronunciation": null,
+       "audio": null,
+       "examples": [
+        "a few bored teenagers",
+        "I've never been so bored."
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "bore",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "grammar": "count",
+     "inflections": [
+      "bores"
+     ],
+     "meanings": [
+      {
+       "definition": "an uninteresting person or thing: a person or thing that makes people feel tired and annoyed compare bore:4 bore:5",
+       "examples": [
+        "They're a bunch of bores!",
+        "The lecture was a total bore."
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "bore",
+     "partOfSpeech": "verb",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "bores",
+      "bored",
+      "boring"
+     ],
+     "meanings": [
+      {
+       "definition": "to make (a hole, tunnel, etc.) in something with a tool or by digging",
+       "examples": [
+        "My drill isn't powerful enough to bore a hole through that post.",
+        "She designs machines that are used to bore tunnels.",
+        "Along the trunk of the tree are holes where insects have bored into the tree."
+       ],
+       "grammar": "often used figuratively"
+      },
+      {
+       "definition": "to move forward steadily",
+       "examples": [
+        "We bored through the crowd and finally got to the gate."
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "bore",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "grammar": "count",
+     "inflections": [
+      "bores"
+     ],
+     "meanings": [
+      {
+       "definition": "a hole made by boring",
+       "examples": []
+      },
+      {
+       "definition": "the space inside a gun barrel that is shaped like a tube",
+       "examples": []
+      },
+      {
+       "definition": "the width of the inside part of a gun barrel",
+       "examples": [
+        "a.22 bore revolver"
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "bore",
+     "partOfSpeech": "noun",
+     "pronunciation": null,
+     "audio": null,
+     "grammar": "count",
+     "inflections": [
+      "bores"
+     ],
+     "meanings": [
+      {
+       "definition": "a giant wave that rushes into a river or bay",
+       "examples": [
+        "a tidal bore"
+       ]
+      }
+     ],
+     "formMatch": true
+    },
+    {
+     "word": "bore",
+     "partOfSpeech": "",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [],
+     "meanings": [],
+     "formMatch": true
+    },
+    {
+     "word": "bear",
+     "partOfSpeech": "noun",
+     "pronunciation": "ˈbeɚ",
+     "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/b/bear0001.mp3",
+     "grammar": "count",
+     "inflections": [
+      "bear",
+      "bears"
+     ],
+     "meanings": [
+      {
+       "definition": "any one of a group of large and heavy animals that have thick hair and sharp claws and that can stand on two legs like a person see also black bear grizzly bear polar bear teddy bear",
+       "examples": [
+        "a mother bear and her cubs"
+       ],
+       "grammar": "sometimes used figuratively to describe a large man"
+      },
+      {
+       "definition": "a person who expects the price of stocks to go down and who sells them to avoid losing money compare bull:1 see also bear market",
+       "examples": [
+        "The bears outnumbered the bulls on Wall Street today."
+       ]
+      },
+      {
+       "definition": "something that is difficult to do or deal with",
+       "examples": [
+        "This oven is a bear to clean. [=this oven is very hard to clean]"
+       ]
+      }
+     ],
+     "idioms": [
+      "loaded for bear"
+     ],
+     "formMatch": false
+    },
+    {
+     "word": "bear",
+     "partOfSpeech": "verb",
+     "pronunciation": null,
+     "audio": null,
+     "inflections": [
+      "bears",
+      "bore",
+      "borne",
+      "bearing"
+     ],
+     "meanings": [
+      {
+       "definition": "to accept or endure (something) (US)",
+       "examples": [
+        "He bore [=tolerated] their insults patiently."
+       ],
+       "grammar": "usually used in questions and negative statements with can, can't, could, and couldn't"
+      },
+      {
+       "definition": "to be worthy of (something): to deserve or allow (something)",
+       "examples": [
+        "a joke too silly to bear repeating [=a joke that is too silly to be worth repeating]",
+        "It's so horrible it doesn't bear thinking about! [=it's so horrible that I don't want to think about it]",
+        "a symphony that can bear comparison with Beethoven's best"
+       ]
+      },
+      {
+       "definition": "to assume or accept (something, such as cost or responsibility)",
+       "examples": [
+        "The company agreed to bear the costs/expenses.",
+        "The criminals must bear full responsibility for the deaths of these innocent people.",
+        "Who will bear the blame for this tragedy?"
+       ]
+      },
+      {
+       "definition": "to move while holding up and supporting (something): carry",
+       "examples": [
+        "The demonstrators bore banners and sang songs.",
+        "They arrived bearing gifts.",
+        "The leaves were borne aloft/away by the wind."
+       ]
+      },
+      {
+       "definition": "to have (something) as a feature or characteristic",
+       "examples": [
+        "His leg was badly injured in the accident and it still bears [=shows] the scars/wounds/marks.",
+        "His face bears marks/signs of suffering.",
+        "Your conclusion bears [=has] no relation to the evidence."
+       ]
+      },
+      {
+       "definition": "to have a surface on which something is written, drawn, etc.",
+       "examples": [
+        "The cornerstone bears a Latin inscription.",
+        "a letter bearing the date of 1900",
+        "a shield bearing strange symbols"
+       ]
+      },
+      {
+       "definition": "to have (a name, price, etc.)",
+       "examples": [
+        "He bore the name (of) John.",
+        "The store sells imported goods bearing [=having, with] high prices."
+       ]
+      },
+      {
+       "definition": "to have or hold (a feeling) in the mind",
+       "examples": [
+        "She still bears a grudge against him. = She still bears him a grudge.",
+        "She says she bears him no resentment for the way he treated her.",
+        "I can't deny the love I still bear [=feel] for her."
+       ]
+      },
+      {
+       "definition": "to give birth to (a child)",
+       "examples": [
+        "She has borne three children.",
+        "She has borne her husband three children."
+       ]
+      },
+      {
+       "definition": "to produce (something) see also bear fruit",
+       "examples": [
+        "a bank account that bears interest = an interest-bearing bank account",
+        "a bush that bears red flowers",
+        "trees that bear fruit"
+       ]
+      },
+      {
+       "definition": "to support the weight of (something)",
+       "examples": [
+        "How much weight is that wall able to bear?"
+       ]
+      },
+      {
+       "definition": "to go, move, or turn in a specified direction",
+       "examples": [
+        "Bear south.",
+        "The road bears (to the) right.",
+        "When you get to the fork in the road, you should bear [=turn] left."
+       ]
+      },
+      {
+       "definition": "to use all of your strength and effort to do something: to try very hard to do something",
+       "examples": [
+        "The pitcher bore down and struck out the last batter.",
+        "If we're going to finish on time, we really have to bear down."
+       ],
+       "phrase": "bear down",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to push or lean down on (something)",
+       "examples": [
+        "The old man bore down heavily on his cane.",
+        "She bore down hard on her pencil."
+       ],
+       "phrase": "bear down on",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to place pressure on (someone)",
+       "examples": [
+        "Don't let your problems bear down too hard on you. [=don't let your problems weigh you down]"
+       ],
+       "phrase": "bear down on",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to approach or move toward (something or someone) quickly and in a frightening or impressive way",
+       "examples": [
+        "The enemy battleship bore down on us."
+       ],
+       "phrase": "bear down on",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to have an effect on (something)",
+       "examples": [
+        "Personal feelings did not bear on our decision. [=did not affect or influence our decision]"
+       ],
+       "phrase": "bear on",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to apply or relate to (something)",
+       "examples": [
+        "What are the facts bearing directly on this matter?"
+       ],
+       "phrase": "bear on",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to show the correctness of (something or someone)",
+       "examples": [
+        "The facts bore out [=confirmed] her story. [=the facts showed that her story was true]",
+        "Research has fully borne him out. [=has shown that he was completely correct]"
+       ],
+       "phrase": "bear out",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to not be overwhelmed during a time of trouble, pain, etc.",
+       "examples": [
+        "She's been going through a tough time, but she's bearing up pretty well."
+       ],
+       "grammar": "often + under",
+       "phrase": "bear up",
+       "phraseType": "phrasal verb"
+      },
+      {
+       "definition": "to be patient with (someone)",
+       "examples": [
+        "I'll have that information for you soon. Just bear with me for another minute or two."
+       ],
+       "phrase": "bear with",
+       "phraseType": "phrasal verb"
+      }
+     ],
+     "idioms": [
+      "bear fruit",
+      "bear in mind",
+      "bear witness",
+      "bear yourself",
+      "bring to bear",
+      "cross to bear",
+      "grin and bear it"
+     ],
+     "formMatch": true
+    }
+   ]
+  }
+ }
+}

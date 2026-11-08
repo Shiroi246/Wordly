@@ -1,0 +1,53 @@
+{
+  "name": "wordly",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "build:word-families": "node scripts/build-word-families.mjs",
+    "bench:sense": "node scripts/sense-benchmark.mjs",
+    "bench:sense:live": "node scripts/sense-benchmark.mjs --live",
+    "test:lexical": "node scripts/lexical-regression.mjs",
+    "test:fallback": "node scripts/lexical-fallback-check.mjs",
+    "test:units": "node scripts/lexical-units-check.mjs",
+    "test:wikt": "node scripts/wiktionary-fallback-check.mjs",
+    "test:promotion": "node scripts/lexical-promotion-check.mjs",
+    "test:practice-surface": "node scripts/practice-surface-check.mjs",
+    "test:vi": "node scripts/vi-exact-sense-check.mjs",
+    "bench:target": "node scripts/semantic-target-benchmark.mjs",
+    "bench:target:strict": "node scripts/semantic-target-benchmark.mjs --strict",
+    "bench:target:strict:all": "node scripts/semantic-target-benchmark.mjs --strict-all",
+    "check:reading-selection": "node scripts/check-reading-selection.mjs",
+    "check:reading-uncertainty": "node scripts/check-reading-uncertainty.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.58.0",
+    "next": "^16.4.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.6.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.2",
+    "postcss": "^8.5.30",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^6.0.3"
+  }
+}

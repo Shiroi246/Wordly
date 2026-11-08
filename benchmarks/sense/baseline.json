@@ -1,0 +1,302 @@
+{
+ "generatedAt": "2026-11-04T12:09:12.166Z",
+ "mode": "live",
+ "total": 49,
+ "passed": 22,
+ "cases": {
+  "resident-city": {
+   "pass": true,
+   "selected": "mw:resident:noun:1",
+   "expected": "mw:resident:noun:1",
+   "stage": null
+  },
+  "revenue-company": {
+   "pass": true,
+   "selected": "mw:revenue:noun:1",
+   "expected": "mw:revenue:noun:1",
+   "stage": null
+  },
+  "planners-urban": {
+   "pass": true,
+   "selected": "mw:planner:noun:2",
+   "expected": "mw:planner:noun:2",
+   "stage": null
+  },
+  "critics-charges": {
+   "pass": true,
+   "selected": "mw:critic:noun:2",
+   "expected": "mw:critic:noun:2",
+   "stage": null
+  },
+  "supporters-argue": {
+   "pass": true,
+   "selected": "mw:supporter:noun:1",
+   "expected": "mw:supporter:noun:1",
+   "stage": null
+  },
+  "drivers-pay": {
+   "pass": true,
+   "selected": "mw:driver:noun:1",
+   "expected": "mw:driver:noun:1",
+   "stage": null
+  },
+  "reduce-traffic": {
+   "pass": true,
+   "selected": "mw:reduce:verb:1",
+   "expected": "mw:reduce:verb:1",
+   "stage": null
+  },
+  "introduced-measures": {
+   "pass": true,
+   "selected": "mw:introduce:verb:2",
+   "expected": "mw:introduce:verb:2",
+   "stage": null
+  },
+  "measures-noun-action": {
+   "pass": true,
+   "selected": "mw:measure:noun:4",
+   "expected": "mw:measure:noun:4",
+   "stage": null
+  },
+  "remain-reluctant": {
+   "pass": false,
+   "selected": "mw:remain:verb:1",
+   "expected": "mw:remain:verb:4",
+   "stage": "sense-ranking"
+  },
+  "remain-tickets": {
+   "pass": true,
+   "selected": "mw:remain:verb:1",
+   "expected": "mw:remain:verb:1",
+   "stage": null
+  },
+  "remain-seated": {
+   "pass": false,
+   "selected": "mw:remain:verb:1",
+   "expected": "mw:remain:verb:4",
+   "stage": "sense-ranking"
+  },
+  "remain-london": {
+   "pass": false,
+   "selected": "mw:remain:verb:1",
+   "expected": "mw:remain:verb:3",
+   "stage": "sense-ranking"
+  },
+  "leave-cars-home": {
+   "pass": false,
+   "selected": "mw:leave:verb:1",
+   "expected": "mw:leave:verb:8",
+   "stage": "sense-ranking"
+  },
+  "leave-umbrella": {
+   "pass": false,
+   "selected": "mw:left:adjective:1",
+   "expected": "mw:leave:verb:9",
+   "stage": "lemma-selection"
+  },
+  "leave-train": {
+   "pass": false,
+   "selected": "mw:leaf:noun:1",
+   "expected": "mw:leave:verb:1",
+   "stage": "lemma-selection"
+  },
+  "leave-job": {
+   "pass": false,
+   "selected": "mw:left:adjective:1",
+   "expected": "mw:leave:verb:5",
+   "stage": "lemma-selection"
+  },
+  "leave-noun-maternity": {
+   "pass": false,
+   "selected": "mw:leave:verb:1",
+   "expected": "mw:leave:noun:1",
+   "stage": "pos-handling"
+  },
+  "charge-noun-fee": {
+   "pass": true,
+   "selected": "mw:charge:noun:4",
+   "expected": "mw:charge:noun:4",
+   "stage": null
+  },
+  "charge-verb-accuse": {
+   "pass": false,
+   "selected": "mw:charge:verb:9",
+   "expected": "mw:charge:verb:3",
+   "stage": "sense-ranking"
+  },
+  "charge-verb-battery": {
+   "pass": false,
+   "selected": "mw:charge:noun:4",
+   "expected": "mw:charge:verb:1",
+   "stage": "pos-handling"
+  },
+  "charge-in-charge-of": {
+   "pass": false,
+   "selected": "mw:charge:noun:4",
+   "expected": "mw:charge:noun:3",
+   "stage": "sense-ranking"
+  },
+  "transport-verb": {
+   "pass": false,
+   "selected": "mw:transport:noun:1",
+   "expected": "mw:transport:verb:1",
+   "stage": "pos-handling"
+  },
+  "transport-noun-act": {
+   "pass": true,
+   "selected": "mw:transport:noun:1",
+   "expected": "mw:transport:noun:1",
+   "stage": null
+  },
+  "support-noun-emotional": {
+   "pass": false,
+   "selected": "mw:support:verb:1",
+   "expected": "mw:support:noun:2",
+   "stage": "pos-handling"
+  },
+  "support-verb-evidence": {
+   "pass": false,
+   "selected": "mw:support:verb:1",
+   "expected": "mw:support:verb:7",
+   "stage": "sense-ranking"
+  },
+  "support-verb-hold-up": {
+   "pass": false,
+   "selected": "mw:support:verb:1",
+   "expected": "mw:support:verb:6",
+   "stage": "sense-ranking"
+  },
+  "point-noun-main": {
+   "pass": true,
+   "selected": "mw:point:noun:3",
+   "expected": "mw:point:noun:3",
+   "stage": null
+  },
+  "point-noun-time": {
+   "pass": false,
+   "selected": "mw:point:noun:1",
+   "expected": "mw:point:noun:7",
+   "stage": "sense-ranking"
+  },
+  "point-noun-score": {
+   "pass": false,
+   "selected": "mw:point:noun:1",
+   "expected": "mw:point:noun:9",
+   "stage": "sense-ranking"
+  },
+  "point-verb-finger": {
+   "pass": false,
+   "selected": "mw:pointed:adjective:1",
+   "expected": "mw:point:verb:1",
+   "stage": "lemma-selection"
+  },
+  "issue-noun-topic": {
+   "pass": true,
+   "selected": "mw:issue:noun:1",
+   "expected": "mw:issue:noun:1",
+   "stage": null
+  },
+  "issue-noun-magazine": {
+   "pass": true,
+   "selected": "mw:issue:noun:2",
+   "expected": "mw:issue:noun:2",
+   "stage": null
+  },
+  "issue-verb-announce": {
+   "pass": false,
+   "selected": "mw:issue:noun:1",
+   "expected": "mw:issue:verb:3",
+   "stage": "pos-handling"
+  },
+  "measure-verb-size": {
+   "pass": false,
+   "selected": "mw:measure:noun:4",
+   "expected": "mw:measure:verb:1",
+   "stage": "pos-handling"
+  },
+  "revenue-government": {
+   "pass": true,
+   "selected": "mw:revenue:noun:2",
+   "expected": "mw:revenue:noun:2",
+   "stage": null
+  },
+  "increases-verb": {
+   "pass": false,
+   "selected": "mw:increase:verb:1",
+   "expected": "mw:increase:verb:2",
+   "stage": "sense-ranking"
+  },
+  "expanding-public-transport": {
+   "pass": false,
+   "selected": "mw:expand:verb:1",
+   "expected": "mw:expand:verb:2",
+   "stage": "sense-ranking"
+  },
+  "alternatives-provide": {
+   "pass": false,
+   "selected": "mw:alternative:adjective:1",
+   "expected": "mw:alternative:noun:1",
+   "stage": "pos-handling"
+  },
+  "contribute-pollution": {
+   "pass": true,
+   "selected": "mw:contribute:verb:2",
+   "expected": "mw:contribute:verb:2",
+   "stage": null
+  },
+  "contribute-money": {
+   "pass": true,
+   "selected": "mw:contribute:verb:1",
+   "expected": "mw:contribute:verb:1",
+   "stage": null
+  },
+  "contribute-to-fund": {
+   "pass": false,
+   "selected": "mw:contribute:verb:2",
+   "expected": "mw:contribute:verb:1",
+   "stage": "sense-ranking"
+  },
+  "generate-revenue": {
+   "pass": true,
+   "selected": "mw:generate:verb:1",
+   "expected": "mw:generate:verb:1",
+   "stage": null
+  },
+  "provide-alternatives": {
+   "pass": true,
+   "selected": "mw:provide:verb:1",
+   "expected": "mw:provide:verb:1",
+   "stage": null
+  },
+  "encourage-commuters": {
+   "pass": false,
+   "selected": "mw:encourage:verb:1",
+   "expected": "mw:encourage:verb:3",
+   "stage": "sense-ranking"
+  },
+  "discourage-car-use": {
+   "pass": true,
+   "selected": "mw:discourage:verb:3",
+   "expected": "mw:discourage:verb:3",
+   "stage": null
+  },
+  "adopted-solution": {
+   "pass": true,
+   "selected": "mw:adopt:verb:2",
+   "expected": "mw:adopt:verb:2",
+   "stage": null
+  },
+  "result-in-delays": {
+   "pass": false,
+   "selected": "mw:result:verb:1",
+   "expected": "mw:result:verb:2",
+   "stage": "sense-ranking"
+  },
+  "result-from-tiredness": {
+   "pass": false,
+   "selected": "mw:result:noun:1",
+   "expected": "mw:result:verb:1",
+   "stage": "pos-handling"
+  }
+ }
+}

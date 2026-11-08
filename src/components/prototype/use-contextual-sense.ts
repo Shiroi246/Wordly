@@ -1,0 +1,58 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { DerivedFormMatch, DictionaryLookupResult } from "@/lib/dictionary/mw";
+import { resolveContextSenseOutcome, type ContextSenseOutcome } from "@/lib/reading/context-sense";
+import type { WordSpan } from "@/lib/reading/sentence";
+
+export interface WordSelection {
+  /** What the Reading contains for this lookup, as written (lowercased): "taken place". Shown to the learner. */
+  surface: string;
+  /**
+   * The dictionary form of the lexical unit, when it differs from `surface` ("take place"). This is the
+   * lookup query; `surface` is never replaced by it. Set only for a unit MW itself defines.
+   */
+  canonical?: string;
+  /** Set only when the unit comes from the fallback source (Wiktionary); absent means Merriam-Webster. */
+  source?: "wiktionary";
+  sentence: string;
+  wordIndex: number;
+  /** Words the click covers: [i, i] for one word, a longer range for a phrase. */
+  span: WordSpan;
+  /** Set when the click landed inside a controlled phrase unit. */
+  phraseId?: string;
+  /** Stable DOM anchor for returning the learner to the word after lookup. */
+  anchorId?: string;
+}
+
+type Loaded = { key: string; outcome: ContextSenseOutcome | null; derived: DerivedFormMatch | null };
+
+/** Looks up the clicked form (or its canonical unit) and resolves its contextual sense. Pass null to do nothing. */
+export function useContextualSense(selection: WordSelection | null) {
+  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const query = selection ? selection.canonical ?? selection.surface : undefined;
+  const fallbackSource = selection?.source;
+  const sentence = selection?.sentence;
+  const wordIndex = selection?.wordIndex;
+  const key = query === undefined ? null : `${fallbackSource ?? "mw"}|${query}|${wordIndex}|${sentence}`;
+
+  useEffect(() => {
+    if (key === null || query === undefined || sentence === undefined || wordIndex === undefined) return;
+    const controller = new AbortController();
+    fetch(`/api/dictionary/${encodeURIComponent(query)}?${fallbackSource === "wiktionary" ? "wikt" : "form"}=1`, { signal: controller.signal })
+      .then((response) => response.json())
+      .then((data: DictionaryLookupResult | { error: string }) => ({
+        outcome: "entries" in data ? resolveContextSenseOutcome({ surface: query, sentence, wordIndex, entries: data.entries }) : null,
+        // A word MW lists only as a run-on of another entry: known, but with no meaning of its own.
+        derived: "notFound" in data ? data.derived ?? null : null,
+      }))
+      .catch(() => ({ outcome: null, derived: null }))
+      .then(({ outcome, derived }) => {
+        if (!controller.signal.aborted) setLoaded({ key, outcome, derived });
+      });
+    return () => controller.abort();
+  }, [key, query, fallbackSource, sentence, wordIndex]);
+
+  const ready = key !== null && loaded?.key === key;
+  return { loading: key !== null && !ready, outcome: ready ? loaded.outcome : null, derived: ready ? loaded.derived : null };
+}

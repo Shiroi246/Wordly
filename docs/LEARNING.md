@@ -1,0 +1,156 @@
+# Wordly — Learning / Practice Specification
+
+## Purpose
+
+Wordly turns saved exact senses into vocabulary the learner can remember, transfer to new contexts, and eventually use. Practice should create useful retrieval without trying to exhaust a vocabulary item in one session.
+
+Core loop:
+
+**Meet → Understand → Remember → Transfer → Use → Meet Again**
+
+The north-star learning metric is **Delayed Transfer Rate**.
+
+## Hard Rule: Exact Sense
+
+Learning operates on exact saved meanings, not generic headwords.
+
+The same sense identity must remain consistent through:
+
+**encounter → save → Understand → Practice → feedback → later review**
+
+A task, example, or feedback item must not silently switch to another sense of the same word.
+
+## Day 0 — Current Frozen Baseline
+
+Current flow:
+
+**Reading → Understand → Practice → Practice complete**
+
+For each saved exact meaning, Day 0 schedules at most **one retrieval question**.
+
+Current scheduled task mix:
+
+- **Word → Meaning**
+- **Meaning → Word**
+
+Do not automatically schedule these on Day 0:
+
+- **New Context Completion**
+- **Sentence Use**
+
+Their implementations may remain in the code for later experiments.
+
+### Day 0 Feedback
+
+After an answer, reinforce the same exact sense with:
+
+- target word
+- short exact meaning
+- useful example/context
+
+Keep feedback brief and useful. Misses are non-punitive. Do not force immediate review and do not claim mastery after Day 0.
+
+### Day 0 Completion
+
+Completion may list practiced meanings and note misses neutrally. The learner should be able to finish without extra gates.
+
+**Do not redesign or polish Day 0 without new evidence.**
+
+### Practice surface vs. meaning
+
+A saved meaning keeps its canonical lexical identity (`word`, with the exact sense id) and the form the Reading contained (`sourceWord`). Meaning tasks may use the canonical form. Any task built from the original Reading sentence uses the encountered form as one span and does not accept a canonical form that does not fit the sentence. See `docs/LOOKUP.md`.
+
+## Understand — Unresolved
+
+Understand currently exists between Reading and Practice, but its value has not been proven.
+
+Do not expand, decorate, or add content merely to justify the stage. Future evidence may support keeping, simplifying, merging, or removing it.
+
+## Day 2 — Current Baseline
+
+Keep the existing Day 2 implementation for now.
+
+The review is intended to provide evidence about:
+
+1. delayed access to the exact sense;
+2. exact-sense consistency;
+3. ability to handle the same sense beyond the original Reading context;
+4. difficulty;
+5. learner effort/friction.
+
+Current hands-on evidence suggests the overall difficulty is reasonable and real retrieval effort occurs.
+
+### Known issue: Meaning → Word ambiguity
+
+A definition or meaning cue can sometimes support several valid English words. Therefore, a wrong typed answer does not always prove that the learner forgot the target vocabulary.
+
+Do not solve this by automatically replacing all typed retrieval with multiple choice or context completion. Those alternatives have different measurement tradeoffs and are not yet validated as better defaults.
+
+Keep this as a known issue until stronger user evidence justifies a change.
+
+## Experimental Task Types
+
+### New Context Completion
+
+Potential role: test transfer of the same exact sense in a new context.
+
+Use only when the context can support a fair task. If many answers are natural, the item is ambiguous rather than a clean transfer measure.
+
+Do not auto-schedule it merely because the implementation exists.
+
+### Sentence Use
+
+Potential role: productive/generative use after earlier retrieval and transfer.
+
+Sentence Use is not automatically scheduled on Day 0 and is not yet required on Day 2. Keep the implementation for future experiments.
+
+Do not imply real AI evaluation unless such evaluation is actually implemented.
+
+## Exercise Design Principles
+
+- One screen should have one main cognitive task.
+- Retrieval should require useful effort, not trick guessing.
+- Do not mark natural, idiomatic English wrong solely because it differs from one pre-programmed answer when the prompt permits multiple answers.
+- Multiple choice measures recognition more than free recall; use it intentionally rather than treating it as a universal fix for ambiguity.
+- Context completion is valuable only when the context supports the intended exact sense and a fair answer space.
+- Different senses may eventually use different task types. Do not build an adaptive task engine until evidence requires it.
+
+## Later Learning Hypothesis — Not an Implementation Requirement
+
+Working model:
+
+**Day 0:** encounter + understand exact sense + one initial retrieval
+
+**Later:** delayed recall → context transfer → productive use → re-encounter
+
+This progression is a hypothesis for future experiments. Do not create Day 7, a mastery engine, or an advanced scheduler solely to complete the diagram.
+
+## Learning Evidence
+
+Useful evidence may eventually include:
+
+- exact-sense recognition
+- delayed recall
+- word recall from meaning
+- new-context transfer
+- productive use
+- repeated difficulty
+- collocation difficulty
+
+Keep evidence mostly behind the scenes. One action or short session must never prove mastery.
+
+## English and Vietnamese Support
+
+English remains primary and visible. Vietnamese may support definitions, explanations, hints, feedback, and difficult instructions where it helps comprehension.
+
+## Development Rule for Learning Changes
+
+Before changing learning behavior:
+
+1. State the learning problem or hypothesis.
+2. Ask whether the existing prototype can test it without code.
+3. Prefer a small content/manual experiment before implementation when possible.
+4. Do not enable dormant exercise types just because they exist.
+5. After evidence, make the smallest change that tests or fixes the identified problem.
+
+Current priority is public-MVP readiness, not further Day 0/Day 2 optimization without new evidence.
