@@ -1,4 +1,6 @@
 import { paragraphs as urbanParagraphs, urbanWords, type PrototypeWord } from "@/data/urban-transport";
+import { citiesCongestion } from "@/data/cities-congestion";
+import type { ReadingQuestion } from "@/lib/reading/questions";
 
 export interface ReadingPassage {
   slug: string;
@@ -9,6 +11,8 @@ export interface ReadingPassage {
   paragraphs: string[];
   curatedWords?: PrototypeWord[];
   sourceNotes?: string[];
+  /** Optional comprehension questions. A passage without them reads and ends exactly as before. */
+  questions?: ReadingQuestion[];
 }
 
 export const readingPassages: ReadingPassage[] = [
@@ -53,6 +57,17 @@ export const readingPassages: ReadingPassage[] = [
     ],
     curatedWords: [],
     sourceNotes: ["Original Wordly synthesis informed by OECD Digital Education Outlook 2026 and UNESCO guidance on generative AI in education."],
+  },
+  {
+    slug: citiesCongestion.slug,
+    title: citiesCongestion.title,
+    topic: "Urban Transport",
+    type: "IELTS Reading",
+    estimatedMinutes: 4,
+    paragraphs: citiesCongestion.paragraphs,
+    curatedWords: [],
+    sourceNotes: citiesCongestion.sourceNotes,
+    questions: citiesCongestion.questions,
   },
 ];
 

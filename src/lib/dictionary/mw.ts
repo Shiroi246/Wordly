@@ -690,12 +690,14 @@ export interface UnitEvidence {
   definitions: Record<string, { phrasalVerb: boolean; glosses: string[] }>;
   /** The word's OWN senses: the short definitions of its entries (and its lemmas'). Phrases are not included. */
   ownGlosses: string[];
+  /** Example sentences of the word's OWN senses (the entry's senses; idioms and run-ons are not included). */
+  ownExamples: string[];
 }
 
 export async function lookupUnitEvidence(surface: string): Promise<UnitEvidence> {
   const form = stripPossessive(surface.trim().toLowerCase());
   const data = await fetchLearnersData(form);
-  if (isSuggestionList(data)) return { lemmas: [], defined: [], mentioned: [], definitions: {}, ownGlosses: [] };
+  if (isSuggestionList(data)) return { lemmas: [], defined: [], mentioned: [], definitions: {}, ownGlosses: [], ownExamples: [] };
 
   const defined = new Set<string>();
   const definitions: UnitEvidence["definitions"] = {};
@@ -724,9 +726,11 @@ export async function lookupUnitEvidence(surface: string): Promise<UnitEvidence>
   const lemmas = inflectedHeadwords(data, form).filter((lemma) => !lemma.includes(" "));
   const own = new Set([form, ...lemmas].map(headwordKey));
   const ownGlosses: string[] = [];
+  const ownExamples: string[] = [];
   for (const raw of Array.isArray(data) ? data : [data]) {
     if (!isMerriamEntry(raw) || !own.has(headwordKey(cleanHeadword(raw)))) continue;
     for (const gloss of asArray((raw as unknown as Json).shortdef)) if (typeof gloss === "string") ownGlosses.push(cleanDefinition(gloss));
+    for (const meaning of parseDefBlocks(raw.def)) ownExamples.push(...(meaning.examples ?? []));
   }
   return {
     lemmas,
@@ -734,6 +738,7 @@ export async function lookupUnitEvidence(surface: string): Promise<UnitEvidence>
     mentioned: Array.from(stems).filter((phrase) => !defined.has(phrase)),
     definitions,
     ownGlosses,
+    ownExamples,
   };
 }
 

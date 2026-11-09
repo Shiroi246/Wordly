@@ -29,7 +29,7 @@ export function HomeView() {
           <div className="grid gap-3">
             {readingPassages.slice(0, 3).map((passage) => (
               <Link key={passage.slug} href={`/reading/${passage.slug}`} className="block rounded-md border border-border bg-surface p-5 transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
-                <p className="text-metadata text-muted-foreground">{passage.type} · {passage.topic} · ~{passage.estimatedMinutes} min</p>
+                <p className="text-metadata text-muted-foreground">{passage.type} · {passage.topic}</p>
                 <p className="mt-1 text-body font-semibold text-foreground">{passage.title}</p>
                 <p className="mt-3 text-control font-medium text-primary">Start reading →</p>
               </Link>

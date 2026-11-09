@@ -107,6 +107,12 @@ Before integrating a GitHub repository:
 
 ---
 
+## Firecrawl
+
+Firecrawl is an internal source-research and content-authoring tool. It is not part of the learner-facing runtime and must not be called from product code. Keep source reading bounded and set credit limits (long PDFs are expensive and unreliable). The content-authoring pipeline is not automated. See `docs/READING.md`.
+
+---
+
 ## AI Product Architecture
 
 Do not tightly couple Wordly to one AI provider.

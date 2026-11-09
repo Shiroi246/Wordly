@@ -56,6 +56,10 @@ Completion may list practiced meanings and note misses neutrally. The learner sh
 
 **Do not redesign or polish Day 0 without new evidence.**
 
+### Reading comprehension questions are separate from Day 0
+
+Reading Questions (`docs/READING.md`) check understanding of the passage. They are not Day 0 retrieval questions on saved meanings, and they do not change the frozen Day 0 flow. A wrong answer is not evidence about a particular word.
+
 ### Practice surface vs. meaning
 
 A saved meaning keeps its canonical lexical identity (`word`, with the exact sense id) and the form the Reading contained (`sourceWord`). Meaning tasks may use the canonical form. Any task built from the original Reading sentence uses the encountered form as one span and does not accept a canonical form that does not fit the sentence. See `docs/LOOKUP.md`.

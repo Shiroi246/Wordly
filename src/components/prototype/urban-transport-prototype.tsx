@@ -100,7 +100,7 @@ export function UrbanTransportPrototype() {
       {step === "read" ? (
         <main className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:py-12">
           <article className="rounded-xl border border-border bg-surface p-6 sm:p-9">
-            <div className="flex flex-wrap items-center gap-2 text-metadata text-muted-foreground"><span className="rounded-full bg-primary-subtle px-2.5 py-1 font-semibold text-primary">IELTS Reading</span><span>Urban Transport</span><span>•</span><span>~3 min</span></div>
+            <div className="flex flex-wrap items-center gap-2 text-metadata text-muted-foreground"><span className="rounded-full bg-primary-subtle px-2.5 py-1 font-semibold text-primary">IELTS Reading</span><span>Urban Transport</span></div>
             <h1 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">Rethinking urban transport</h1>
             <p className="mt-3 max-w-2xl text-support text-muted-foreground">Read naturally. Tap a word when you want to check it.</p>
             <div className="prototype-reading mt-8 space-y-5 text-[1.08rem] leading-8">{paragraphs.map((paragraph, pIndex) => <ClickableParagraph key={pIndex} text={paragraph} onWord={setSelection} />)}</div>

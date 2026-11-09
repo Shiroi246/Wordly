@@ -8,6 +8,8 @@ It supersedes any earlier Reading lookup rule that conflicts with it (see *Super
 
 Do not reopen these decisions without new evidence. Behavior changes must keep the regression gates below passing.
 
+The foundation is frozen at commit `e11c10c`, with one later correctness fix: the source-evidence veto that prevents `farther from` → `far from` (sections 3 and 8). Reading Questions (`docs/READING.md`) build on it without changing it: when a learner returns to the evidence for a question, they inspect words and phrases through this lookup exactly as specified here. A wrong answer is not treated as a lookup, a save, or proof that a particular word is unknown.
+
 ---
 
 ## 1. Core principles
@@ -48,7 +50,8 @@ For each (verified unit, clicked constituent), discovery assigns a **role** — 
 5. **Vetoes — any evidence that the clicked word explains itself keeps it primary:**
    - the unit's definition is built from the clicked word ("a system for cooling the *air*");
    - the definition's head term is one the word's own senses name ("a *roof* that…", "an *area*…");
-   - the word's own senses share two or more defining content words with the unit.
+   - the word's own senses share two or more defining content words with the unit;
+   - **source evidence of literal use:** the unit's words occur, contiguously and in order, in an example sentence of the clicked word's own (non-idiom) senses. MW itself then shows the word used in that frame, so it can represent itself and the larger unit stays secondary (`literal-use-attested`). This is a structural rule, not a word list.
    Dictionary usage notes after an em dash ("—often used before another noun") are not meaning and are ignored.
 6. **Otherwise** primary: nothing in the word's own senses accounts for the unit (`take place`, `rather than`, `conditioning`).
 
@@ -94,13 +97,15 @@ The decision does **not** depend on the source. A Wiktionary unit is not automat
 
 ## 8. Permanent regression gates
 
-The **semantic-target benchmark is a permanent regression gate**: `npm run bench:target:strict`. Contract: **39 click rows over 22 real Reading expressions**, covering standalone polysemy, inflection, strong lexical units, compositional compounds, collocations, function-word constituents, ambiguous intent, source fallback and unsupported cases. Expectations live in `benchmarks/semantic-target/cases.mjs` and encode the product contract; **do not edit them to make code pass**. It gates target selection, offers, save scope, surface at Save and in Practice, source, gloss, and exact-sense Vietnamese (VI_MISMATCH and VI_MISSING must be zero under the stand-in translator). `npm run bench:target` reports without failing; `bench:target:strict:all` is an alias of the strict gate.
+The **semantic-target benchmark is a permanent regression gate**: `npm run bench:target:strict`. Contract: **40 click rows over 23 real Reading expressions**, covering standalone polysemy, inflection, strong lexical units, compositional compounds, collocations, function-word constituents, ambiguous intent, source fallback and unsupported cases. Expectations live in `benchmarks/semantic-target/cases.mjs` and encode the product contract; **do not edit them to make code pass**. It gates target selection, offers, save scope, surface at Save and in Practice, source, gloss, and exact-sense Vietnamese (VI_MISMATCH and VI_MISSING must be zero under the stand-in translator). `npm run bench:target` reports without failing; `bench:target:strict:all` is an alias of the strict gate.
 
-State at freeze: strict gate passing (0 of 39 rows violate a gated dimension).
+State: strict gate passing (0 of 40 rows violate a gated dimension).
+
+**Permanent correctness case — `move farther from work`.** Clicking `farther` must stay on the standalone, physical-distance `farther` (`mw:farther:adverb:1`); the idiom `far from` (= certainly not) must never replace that encounter. Before the source-evidence veto above, `far from` was promoted by absence of adequacy evidence (rule 6). The idiom may still be **offered** (`Also here`), never primary. The fixture uses real MW captures (`far`, `farther`, `far from`, plus the neighbour words the lookup needs); `test:promotion` also guards that a genuine `far from perfect` keeps the expression offered.
 
 Supporting suites (all passing at freeze): `test:lexical`, `test:units`, `test:fallback`, `test:wikt`, `test:promotion`, `test:practice-surface`, `test:vi`, plus the real-browser checks `check:reading-selection` and `check:reading-uncertainty`. Reading interaction changes must also be checked with real browser input.
 
-**Resolver outputs are preserved.** `node scripts/sense-benchmark.mjs` (main) and `--set holdout` are byte-identical to their approved baseline (main 6/49 auto-correct, 0 auto-wrong; holdout 2/29, 0 auto-wrong). Do not reopen resolver scoring without new evidence.
+**Resolver outputs are preserved.** `node scripts/sense-benchmark.mjs` (main) and `--set holdout` are byte-identical to their approved baseline (main 6/49 auto-correct, 0 auto-wrong; holdout 2/29, 0 auto-wrong); the veto changed no resolver scoring and both outputs are unchanged. Do not reopen resolver scoring without new evidence.
 
 ## 9. Manual validation (approved)
 
@@ -112,6 +117,7 @@ Manual semantic and Vietnamese testing passed for: `take place`, `point out`, st
 
 Recorded so they are not mistaken for regressions. None blocks the current foundation.
 
+- The literal-use veto looks at all of the word's own entry senses (discovery runs before sense resolution), so a literal example for one sense can demote the unit for another, and a genuine idiomatic use of the same words is only offered, not promoted. A false promotion costs more than one extra click.
 - A brief intermediate result can flash before some lexical-unit decisions resolve (for example `point` showing before it becomes `point out`).
 - Mobile context visibility needs a later visual pass: below the desktop breakpoint the panel stacks under the text, so removing the repeated sentence leaves the context out of sight.
 - **Translation quality itself is not benchmarked**, only exact-sense attachment (which sense each Vietnamese string belongs to).

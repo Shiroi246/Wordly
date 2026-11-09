@@ -75,6 +75,12 @@ export const CASES = [
   ...expression("greater", ["B"], "a greater challenge", {}, "Normalisation through `great` is only how the entry is found. The learner is asking about the encountered comparative; the surface `greater` is kept. The degree/extent sense is the contextual one.", {
     greater: { expected: { ...standalone("great", ["mw:great:adjective:2"]), encounteredSurface: "greater" } },
   }),
+  // The comparative is an inflection of `far`, and MW lists the idiom `far from` (= certainly not) under `far`. The sentence is the
+  // literal, physical use ("more distant from work"): `farther` has its own distance senses, so the idiom must not replace the click.
+  ...expression("farther from", ["B", "C"], "move farther from work", {}, "Comparative of `far`, used literally for physical distance. MW's own examples for `far` already use `far from` literally (`wandered far from home`), so the click can represent itself; the idiom `far from` = 'certainly not' must not take over.", {
+    farther: { expected: { ...standalone("farther", ["mw:farther:adverb:1"]), offerLarger: "optional", encounteredSurface: "farther" },
+      why: "The click stays `farther`. Whether `far from` may still be OFFERED is left optional: the source evidence cannot tell this literal use from a genuine idiomatic use of the same words, so offering keeps the real expression reachable (Rule 6); it must never be primary." },
+  }),
   ...expression("neighbourhoods", ["B"], "In neighbourhoods", {}, "British spelling + plural normalise to `neighborhood`; the encountered form is kept.", {
     neighbourhoods: { expected: { ...standalone("neighborhood", ["mw:neighborhood:noun:1"]), encounteredSurface: "neighbourhoods" } },
   }),

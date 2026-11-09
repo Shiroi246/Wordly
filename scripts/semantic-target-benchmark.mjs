@@ -71,7 +71,8 @@ const grab = (text, from, to) => [...text.slice(from, to).matchAll(/^\s+"([^"]{6
 const rp = readFileSync(resolve(ROOT, "src/data/reading-passages.ts"), "utf8");
 const urbanSrc = readFileSync(resolve(ROOT, "src/data/urban-transport.tsx"), "utf8");
 const heatAt = rp.indexOf('slug: "urban-heat"'), aiAt = rp.indexOf('slug: "ai-and-learning"');
-const sentences = [...grab(urbanSrc, urbanSrc.indexOf("export const paragraphs"), urbanSrc.length).slice(0, 4), ...grab(rp, heatAt, aiAt), ...grab(rp, aiAt, rp.length)].flatMap((p) => cs.splitSentences(p).map((s) => s.trim()));
+const citiesSrc = readFileSync(resolve(ROOT, "src/data/cities-congestion.ts"), "utf8");
+const sentences = [...grab(urbanSrc, urbanSrc.indexOf("export const paragraphs"), urbanSrc.length).slice(0, 4), ...grab(rp, heatAt, aiAt), ...grab(rp, aiAt, rp.length), ...grab(citiesSrc, citiesSrc.indexOf("paragraphs: ["), citiesSrc.indexOf("sourceNotes"))].flatMap((p) => cs.splitSentences(p).map((s) => s.trim()));
 const wordsOf = (s) => cs.sentenceWords(s).map((w) => w.toLowerCase());
 const lower = (s) => String(s ?? "").toLowerCase();
 const form = (s) => lower(s).split(/[-\s]+/).filter(Boolean).join(" ");

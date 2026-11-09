@@ -59,6 +59,7 @@ export type RoleBasis =
   | "word-in-definition" // the unit's definition is built from the clicked word
   | "head-retained" // the unit is a kind of what the clicked word's own sense names ("a green roof is a roof")
   | "shared-meaning" // the clicked word's own senses share the unit's defining vocabulary
+  | "literal-use-attested" // the dictionary's own examples for the clicked word already use it in this frame, literally
   | "no-definition"; // nothing to compare: conservative
 
 /** Merriam-Webster is primary; Wiktionary is only a fallback when MW has no defined unit for the words. */

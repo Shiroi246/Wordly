@@ -20,6 +20,9 @@ import type { LexicalUnit, RoleBasis, UnitRole } from "./lexical-unit";
  *        a. the unit's definition is built from the clicked word ("a system for cooling the AIR");
  *        b. the definition's head term is one the word's own senses name ("a ROOF that ..." / "an AREA ...");
  *        c. the word's own senses share its defining vocabulary (two or more content stems).
+ *      d. SOURCE EVIDENCE OF LITERAL USE: the unit's own words occur, in that order, in an example sentence of
+ *         the clicked word's own (non-idiom) senses. The dictionary itself shows the word used in this frame
+ *         without the idiom, so the word can represent itself here.
  *   6. otherwise -> PRIMARY (nothing in the word's own senses accounts for the unit).
  *
  * Only 2 (explicit MW metadata) and 6 can promote. 6 is promotion by ABSENCE of any adequacy evidence, so it
@@ -34,7 +37,7 @@ import type { LexicalUnit, RoleBasis, UnitRole } from "./lexical-unit";
  * (npm run bench:target) is the authority, not this function.
  */
 export interface RoleInput {
-  unit: Pick<LexicalUnit, "tier" | "surface">;
+  unit: Pick<LexicalUnit, "tier" | "surface"> & { canonical?: string };
   /** The clicked word as written plus the dictionary lemma(s) it normalises to, lowercase. */
   clickedWords: readonly string[];
   phrasalVerb: boolean;
@@ -42,6 +45,8 @@ export interface RoleInput {
   unitGlosses: readonly string[];
   /** The clicked word's OWN senses (phrases excluded), as the dictionary words them. */
   ownGlosses: readonly string[];
+  /** Example sentences of the clicked word's OWN senses (entry senses; idioms and run-ons excluded). */
+  ownExamples?: readonly string[];
 }
 
 /** Closed-class words that make a leading "frame": prepositions, articles/determiners, negators, "as". */
@@ -84,6 +89,18 @@ export function glossHead(gloss: string): string | null {
   return words.length > 0 ? stemOf(words[words.length - 1]) : null;
 }
 
+const wordsIn = (text: string): string[] => text.toLowerCase().match(/[a-z]+/g) ?? [];
+
+/** The unit's words appear contiguously, in order, in one of the clicked word's own example sentences. */
+function literalUseAttested(input: RoleInput): boolean {
+  const forms = [input.unit.canonical, input.unit.surface].filter((form): form is string => Boolean(form)).map(wordsIn).filter((words) => words.length >= 2);
+  if (forms.length === 0) return false;
+  return (input.ownExamples ?? []).some((example) => {
+    const tokens = wordsIn(example);
+    return forms.some((form) => tokens.some((_, at) => form.every((word, k) => tokens[at + k] === word)));
+  });
+}
+
 export function decideUnitRole(input: RoleInput): { role: UnitRole; basis: RoleBasis } {
   const primary = (basis: RoleBasis) => ({ role: "primary" as const, basis });
   const secondary = (basis: RoleBasis) => ({ role: "secondary" as const, basis });
@@ -107,6 +124,7 @@ export function decideUnitRole(input: RoleInput): { role: UnitRole; basis: RoleB
   const heads = unitMeanings.map(glossHead).filter((head): head is string => head !== null);
   if (heads.some((head) => ownStems.has(head))) return secondary("head-retained");
   if ([...unitStems].filter((stem) => ownStems.has(stem)).length >= 2) return secondary("shared-meaning");
+  if (literalUseAttested(input)) return secondary("literal-use-attested");
 
   return primary("no-standalone-support");
 }

@@ -35,6 +35,8 @@ Reading → learner inspects a word → contextual exact sense → optional save
 - Reading may finish with zero saved meanings.
 - With one or more saved meanings, the learner may continue into the learning flow.
 
+**Reading Questions direction (V1 experiment implemented on one passage).** The intended Reading flow is `Read → Check understanding → Questions → Review evidence → Vocabulary lookup → Practice`. A wrong or uncertain answer shows where comprehension may have broken down; it does not prove the learner does not know a particular word, and Wordly must not automatically diagnose vocabulary from it. `Review in reading` / `See it in the reading` returns the learner to the evidence paragraph (no exact answer sentence is highlighted), where the existing lookup applies. For a passage with questions the end-of-passage action is `Check your understanding`; there is no skip or finish-without-questions button, and learner-facing reading-time estimates are not shown. Details, question design and content authoring rules are in `docs/READING.md`. The Day 0 baseline below stays frozen; Reading Questions hand off to it unchanged.
+
 ### Dictionary-first
 
 Search → Dictionary → inspect exact senses → intentionally save a sense → My Words → Practice/review
@@ -142,7 +144,7 @@ Prioritize in this order:
 1. **Core correctness** — exact-sense consistency, reliable saving/loading, and correct sense use across Reading, Dictionary, My Words, Practice, and review.
 2. **Complete user journey** — a new learner can arrive, understand the product, start from Reading or Dictionary, save meanings, practice, return, and review without developer guidance.
 3. **Persistence / real-user readiness** — determine the smallest storage/account requirements from actual needs; do not automatically build auth/backend.
-4. **Content readiness** — enough IELTS-relevant Reading content and reliable contextual sense mapping for a useful first release; do not build a giant library first.
+4. **Content readiness** — enough IELTS-relevant Reading content and reliable contextual sense mapping for a useful first release; do not build a giant library first. Future Reading content is grounded in reputable real sources and independently written for Wordly, with provenance preserved (see `docs/READING.md`). The first source-grounded POC passage is not production content, and the current production passage is not replaced by it yet.
 5. **Basic public UX** — fix blockers, dead ends, confusing empty/error/loading states, exposed prototype controls, and major mobile issues. Avoid broad visual redesign.
 6. **Deployment/reliability** — production build, environment/API behavior, error handling, performance, and basic mobile verification when approaching release.
 
@@ -158,6 +160,8 @@ Do not make these requirements without new evidence or an explicit task:
 - mastery algorithm
 - corpus/authentic-context infrastructure
 - AI-generated exercise pipeline
+- automated Firecrawl (or any automated) content-authoring pipeline; Firecrawl is an internal authoring tool, not a learner-facing dependency
+- learner-facing difficulty labels for Reading content (not calibrated yet)
 - mandatory Sentence Use
 - sophisticated learning-state visuals
 - streaks or gamification
@@ -173,6 +177,6 @@ Product/content reasoning does not require a code change. Keep implementation sc
 ## Documentation Authority
 
 - `PRODUCT.md` is authoritative for product intent, current baseline, MVP priorities, and current versus future scope.
-- `DICTIONARY.md`, `MY_WORDS.md`, and `LEARNING.md` are authoritative for feature-specific behavior within this scope.
+- `DICTIONARY.md`, `MY_WORDS.md`, `LEARNING.md`, `LOOKUP.md`, and `READING.md` are authoritative for feature-specific behavior within this scope.
 - `DESIGN.md` is authoritative for visual and interaction principles only; it must not silently introduce product requirements.
 - When documents conflict, PRODUCT governs scope; feature docs govern behavior within that scope; DESIGN governs presentation and interaction.

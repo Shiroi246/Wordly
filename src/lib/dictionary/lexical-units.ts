@@ -69,7 +69,7 @@ export async function discoverLexicalUnits(sentence: string, wordIndex: number, 
   // The role is decided for THIS click: the same unit can be primary for one constituent and secondary for another.
   const withRole = (unit: LexicalUnit, phrasalVerb: boolean, unitGlosses: readonly string[]): LexicalUnit => ({
     ...unit,
-    ...decideUnitRole({ unit, clickedWords, phrasalVerb, unitGlosses, ownGlosses: clicked.ownGlosses }),
+    ...decideUnitRole({ unit, clickedWords, phrasalVerb, unitGlosses, ownGlosses: clicked.ownGlosses, ownExamples: clicked.ownExamples }),
   });
   const mwUnits = matchLexicalUnits(words, wordIndex, lemmasAt, phrases).map((unit) => {
     const known = [...evidence.values()].find((item) => item.definitions[unit.canonical])?.definitions[unit.canonical];

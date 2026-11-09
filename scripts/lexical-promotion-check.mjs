@@ -39,7 +39,8 @@ const grab = (text, from, to) => [...text.slice(from, to).matchAll(/^\s+"([^"]{6
 const rp = readFileSync(resolve(ROOT, "src/data/reading-passages.ts"), "utf8");
 const urbanSrc = readFileSync(resolve(ROOT, "src/data/urban-transport.tsx"), "utf8");
 const heatAt = rp.indexOf('slug: "urban-heat"'), aiAt = rp.indexOf('slug: "ai-and-learning"');
-const sentences = [...grab(urbanSrc, urbanSrc.indexOf("export const paragraphs"), urbanSrc.length).slice(0, 4), ...grab(rp, heatAt, aiAt), ...grab(rp, aiAt, rp.length)].flatMap((p) => cs.splitSentences(p).map((s) => s.trim()));
+const citiesSrc = readFileSync(resolve(ROOT, "src/data/cities-congestion.ts"), "utf8");
+const sentences = [...grab(urbanSrc, urbanSrc.indexOf("export const paragraphs"), urbanSrc.length).slice(0, 4), ...grab(rp, heatAt, aiAt), ...grab(rp, aiAt, rp.length), ...grab(citiesSrc, citiesSrc.indexOf("paragraphs: ["), citiesSrc.indexOf("sourceNotes"))].flatMap((p) => cs.splitSentences(p).map((s) => s.trim()));
 const sentenceWith = (needle) => sentences.find((s) => s.toLowerCase().includes(needle.toLowerCase()));
 const wordsOf = (s) => cs.sentenceWords(s).map((w) => w.toLowerCase());
 
@@ -74,6 +75,24 @@ for (const [needle, word, surface, canonical, basis] of [
   const r = await click(needle, word);
   check(`1 promote "${surface}" from "${word}" (${basis}); surface as written, MW, the click is not modified`, r.target?.surface === surface && r.target.canonical === canonical && !r.target.source && roleOf(r)?.basis === basis && r.base.wordIndex === r.index && r.target.span[0] <= r.index && r.index <= r.target.span[1], `${brief(r.target)} ${roleOf(r)?.basis}`);
 }
+
+// ---- 1b. SOURCE EVIDENCE OF LITERAL USE: the dictionary's own examples for the word already use it in this frame ----------------------------------
+// `farther from work`: MW lists the idiom `far from` (= certainly not) under `far`, but its own examples for `far` use `far from` literally
+// ("wandered far from home"), so the clicked word represents itself and the idiom must not take over. Structural, not a word list.
+const farther = await click("move farther from work", "farther");
+check("1b `farther from work`: the idiom `far from` is NOT promoted; the click stays `farther` (literal-use-attested)", farther.unit === undefined && farther.target === null && roleOf(farther)?.role === "secondary" && roleOf(farther).basis === "literal-use-attested", `${farther.unit?.canonical} ${JSON.stringify(roleOf(farther))}`);
+check("1b the idiom stays reachable as an offer (never disabled), never as the primary target", farther.offers.some((o) => o.canonical === "far from"), JSON.stringify(farther.offers.map((o) => o.canonical)));
+// A genuine idiomatic use of the same words (synthetic sentence; the real MW responses are captured): the same structural rule applies, and the expression is still offered.
+const idiomSentence = "The result is far from perfect.";
+const idiomIndex = wordsOf(idiomSentence).indexOf("far");
+const idiomUnits = await discoverLexicalUnits(idiomSentence, idiomIndex);
+const idiomOffers = phraseSuggestions(idiomSentence, idiomUnits.filter((u) => u.role !== "primary")).filter((o) => o.span[0] <= idiomIndex && idiomIndex <= o.span[1]);
+check("1b guard: `far from perfect` keeps the expression available: click `far` stays `far` and `far from` is offered (the rule demotes, it does not delete)", promotableUnit(idiomUnits, idiomIndex) === undefined && idiomOffers.some((o) => o.canonical === "far from"), JSON.stringify(idiomUnits));
+// The rule itself, on its own (pure): contiguous, in order, from the word's own examples only.
+const roleBase = { unit: { tier: "defined", surface: "far from", canonical: "far from" }, clickedWords: ["farther", "far"], phrasalVerb: false, unitGlosses: ["certainly not"], ownGlosses: ["to or at a more distant place"] };
+check("1b rule: no own example uses the unit -> the existing decision stands (primary, no-standalone-support)", decideUnitRole({ ...roleBase, ownExamples: ["She lives far away.", "He is far taller, from what I saw."] }).role === "primary" && decideUnitRole({ ...roleBase }).role === "primary");
+check("1b rule: an own example that uses the unit's words contiguously and in order -> secondary (literal-use-attested)", (() => { const d = decideUnitRole({ ...roleBase, ownExamples: ["The dog wandered far from home."] }); return d.role === "secondary" && d.basis === "literal-use-attested"; })());
+check("1b rule: a phrasal verb is decided earlier by MW metadata and is never demoted by this rule", decideUnitRole({ ...roleBase, unit: { tier: "defined", surface: "point out", canonical: "point out" }, phrasalVerb: true, ownExamples: ["Please point out the mistake."] }).basis === "phrasal-verb");
 
 // ---- 2. ASYMMETRY: the same unit, a different clicked constituent -----------------------------------------------------------------
 const cond = await click("air conditioning and place", "conditioning");
