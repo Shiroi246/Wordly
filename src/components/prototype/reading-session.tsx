@@ -330,7 +330,7 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
   if (step === "day2" && day2Tasks.length) return <PracticeStep label="Day 2 Review" tasks={day2Tasks} {...shell} onBack={() => setStep("done")} onDone={(finished) => { recordMisses(finished); setDay2Results(finished); setStep("day2-done"); }} />;
   if (step === "done") return <PracticeComplete meanings={activeMeanings} results={results} {...shell} onBackToReading={startOver} onStartDay2={() => setStep("day2")} />;
   if (step === "understand" && activeMeanings.length) return <UnderstandStep meanings={activeMeanings} {...shell} onBack={() => setStep("select")} onDone={() => setStep("practice")} />;
-  if (step === "practice" && tasks.length) return <PracticeStep tasks={tasks} {...shell} onBack={() => setStep("understand")} onDone={(finished) => { recordMisses(finished); setResults(finished); setStep("done"); }} />;
+  if (step === "practice" && tasks.length) return <PracticeStep tasks={tasks} {...shell} onBack={() => setStep("select")} onDone={(finished) => { recordMisses(finished); setResults(finished); setStep("done"); }} />;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -404,7 +404,7 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
           </aside>
         </main>
       ) : (
-        <Selection pool={savedItems} active={active} onToggle={toggleActive} onBack={() => setStep(questionsOpened ? "questions" : "read")} onContinue={() => setStep("understand")} />
+        <Selection pool={savedItems} active={active} onToggle={toggleActive} onBack={() => setStep(questionsOpened ? "questions" : "read")} onContinue={() => setStep("practice")} />
       )}
     </div>
   );

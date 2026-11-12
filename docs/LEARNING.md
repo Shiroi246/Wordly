@@ -20,18 +20,15 @@ The same sense identity must remain consistent through:
 
 A task, example, or feedback item must not silently switch to another sense of the same word.
 
-## Day 0 — Current Frozen Baseline
+## Day 0 — Current POC (Practice POC 1: Clean First Retrieval)
 
-Current flow:
+Current Reading-session flow:
 
-**Reading → Understand → Practice → Practice complete**
+**Reading → selection → Practice → Practice complete**
 
-For each saved exact meaning, Day 0 schedules at most **one retrieval question**.
+The mandatory Understand step is bypassed in the Reading-session flow. The Understand code is retained (not deleted or redesigned) for later evaluation. This is a POC, not a proven final learning design.
 
-Current scheduled task mix:
-
-- **Word → Meaning**
-- **Meaning → Word**
+For each saved exact meaning, Day 0 schedules exactly **one retrieval question**, always **Word → Meaning**. The former alternation with Meaning → Word is removed from Day 0 (Meaning → Word remains in Day 2). Immediate feedback after each answer is unchanged. Day 2 and the main `/practice` system are unchanged.
 
 Do not automatically schedule these on Day 0:
 
@@ -54,7 +51,7 @@ Keep feedback brief and useful. Misses are non-punitive. Do not force immediate 
 
 Completion may list practiced meanings and note misses neutrally. The learner should be able to finish without extra gates.
 
-**Do not redesign or polish Day 0 without new evidence.**
+**Do not redesign or polish Day 0 beyond this POC without new evidence.**
 
 ### Reading comprehension questions are separate from Day 0
 
@@ -66,7 +63,7 @@ A saved meaning keeps its canonical lexical identity (`word`, with the exact sen
 
 ## Understand — Unresolved
 
-Understand currently exists between Reading and Practice, but its value has not been proven.
+Understand is currently bypassed in the Reading-session flow (Practice POC 1); its code is retained. Its value has not been proven.
 
 Do not expand, decorate, or add content merely to justify the stage. Future evidence may support keeping, simplifying, merging, or removing it.
 

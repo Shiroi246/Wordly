@@ -1,0 +1,53 @@
+// Focused checks for Practice POC 1 — Clean First Retrieval.
+//
+//   npm run test:practice-day0
+//
+// Reading → selection → Day 0 Practice (Understand bypassed, code kept). Day 0 = exactly one Word → Meaning
+// question per saved meaning. Day 2 unchanged. Offline.
+import { readFileSync } from "node:fs";
+import { register } from "node:module";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+register(pathToFileURL(resolve(ROOT, "scripts/ts-loader.mjs")));
+const ses = await import(pathToFileURL(resolve(ROOT, "src/lib/reading/session.ts")).href);
+import { mkdirSync, writeFileSync } from "node:fs";
+import ts from "typescript";
+// practice.ts imports a .tsx data module (only `urbanWords`, distractor fallback) that the script loader cannot
+// resolve; transpile a cache copy with that one import stubbed. The Day 0 / Day 2 planners are untouched.
+const src = readFileSync(resolve(ROOT, "src/lib/reading/practice.ts"), "utf8").replace('import { urbanWords } from "@/data/urban-transport";', "const urbanWords = [];");
+const src2 = src.replace('from "./session"', 'from "@/lib/reading/session"');
+const cacheDir = resolve(ROOT, "node_modules/.cache/wordly-scripts");
+mkdirSync(cacheDir, { recursive: true });
+const cached = resolve(cacheDir, "practice-day0-check-practice.mjs");
+writeFileSync(cached, ts.transpileModule(src2, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText);
+const pr = await import(pathToFileURL(cached).href);
+
+let failed = 0;
+const check = (name, ok, detail) => { console.log(`${ok ? "PASS" : "FAIL"}  ${name}${ok ? "" : ` — ${detail ?? ""}`}`); if (!ok) failed += 1; };
+
+const mk = (n, word, pos) => ses.sessionMeaningFor({ sentence: `The ${word} was clear.`, span: [1, 1] }, { id: `mw:${word}:${pos}:${n}`, lemma: word, partOfSpeech: pos, definition: `definition of ${word} number ${n}` }, []);
+const meanings = [mk(1, "alpha", "noun"), mk(1, "bravo", "noun"), mk(1, "charlie", "adjective"), mk(1, "delta", "verb"), mk(2, "echo", "noun")];
+
+for (const count of [1, 2, 3, 5]) {
+  const set = meanings.slice(0, count);
+  const picks = pr.chooseDay0Tasks(set);
+  const tasks = pr.planPractice(set);
+  check(`Day 0 (${count} saved): exactly one question per saved meaning, in order`, picks.length === count && tasks.length === count && tasks.every((t, i) => t.meaning.id === set[i].id));
+  check(`Day 0 (${count} saved): every question is Word → Meaning (choice, exact-sense answer key)`, tasks.every((t) => t.kind === "word-to-meaning" && Array.isArray(t.options) && t.options[t.answerIndex] === t.gloss));
+}
+check("Day 0: no meaning-to-word / context / sentence-use task for any index", pr.planPractice(meanings).every((t) => t.kind === "word-to-meaning"));
+
+const day2 = pr.chooseDay2Tasks(meanings);
+check("Day 2 unchanged: still one task per meaning and still delayed recall (meaning → word) for meanings with no controlled new context", day2.length === meanings.length && day2.every((p) => p.kind === "meaning-to-word"));
+
+const session = readFileSync(resolve(ROOT, "src/components/prototype/reading-session.tsx"), "utf8");
+const stages = readFileSync(resolve(ROOT, "src/components/prototype/learning-stages.tsx"), "utf8");
+check("Reading session: Selection continues directly to Practice", /onContinue=\{\(\) => setStep\("practice"\)\}/.test(session) && !/onContinue=\{\(\) => setStep\("understand"\)\}/.test(session));
+check("Reading session: Practice back goes to Selection, not Understand", /<PracticeStep tasks=\{tasks\}[^\n]*onBack=\{\(\) => setStep\("select"\)\}/.test(session));
+check("Understand code still exists (not deleted, not redesigned)", /export function UnderstandStep/.test(stages) && /step === "understand"/.test(session) && /UnderstandStep/.test(session));
+check("Day 2 entry is unchanged (done → day2 via onStartDay2)", /onStartDay2=\{\(\) => setStep\("day2"\)\}/.test(session));
+
+if (failed) { console.log(`\n${failed} check(s) failed.`); process.exit(1); }
+console.log("\nAll Day 0 POC checks passed.");

@@ -53,13 +53,11 @@ type Pick = { meaning: SessionMeaning; kind: TaskKind };
 
 /**
  * Day 0 (initial retrieval right after the Reading): exactly ONE lightweight task
- * per saved meaning, alternating recognition (word → meaning) and recall
- * (meaning → word). No transfer or writing yet; Day 0 does not try to exhaust a word.
+ * per saved meaning, always recognition (word → meaning) — Practice POC 1 "Clean First
+ * Retrieval". No recall, transfer or writing yet; Day 0 does not try to exhaust a word.
  */
-const DAY0_KINDS: TaskKind[] = ["word-to-meaning", "meaning-to-word"];
-
 export function chooseDay0Tasks(meanings: SessionMeaning[]): Pick[] {
-  return meanings.map((meaning, index) => ({ meaning, kind: DAY0_KINDS[index % DAY0_KINDS.length] }));
+  return meanings.map((meaning) => ({ meaning, kind: "word-to-meaning" as const }));
 }
 
 export function planPractice(meanings: SessionMeaning[]): PracticeTask[] {

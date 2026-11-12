@@ -238,9 +238,9 @@ async (page) => {
   const pool = await pageText();
   check("D13 'Practice N meanings' enters the existing Day 0 selection with the one saved meaning", pool.includes("Choose what to learn now") && /space/i.test(pool) && pool.includes("1 selected"), pool.slice(0, 300));
   await clickByText("Start learning");
-  await page.waitForSelector("text=Understand");
-  check("D13 then the existing Understand stage (Day 0 unchanged)", /space/i.test(await pageText()));
-  await page.getByRole("button", { name: "Understand" }).first().click();
+  await page.waitForSelector("text=Which meaning did you save?");
+  check("D13 then Day 0 Practice directly (Understand bypassed, Practice POC 1)", /space/i.test(await pageText()) && !/Understand/.test(await pageText()));
+  await page.locator("header button").first().click();
   await page.waitForSelector("text=Choose what to learn now");
   await page.getByRole("button", { name: "Back to reading" }).click();
   await page.waitForSelector("[data-question-id]");

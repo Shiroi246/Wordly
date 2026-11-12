@@ -58,8 +58,8 @@ Problem found on `cities-congestion`: of 31 representative encounters only 6 res
 
 Detail: `docs/LEARNING.md`.
 
-- **Day 0 (frozen):** Reading → Understand → at most **one** retrieval question per saved meaning → complete. Mix: Word → Meaning and Meaning → Word. Practice works with one saved meaning; no minimum vocabulary count.
-- **Day 2 (kept as is):** known Meaning → Word ambiguity is recorded, not a reason for a broad redesign.
+- **Day 0 (Practice POC 1 — Clean First Retrieval, not a proven final design):** Reading → selection → exactly **one** Word → Meaning question per saved exact meaning → complete. The mandatory Understand step is bypassed in the Reading-session flow; its code is retained for later evaluation. Immediate feedback (gloss/example) is unchanged. Practice works with one saved meaning; no minimum vocabulary count.
+- **Day 2 and main `/practice` (kept as is):** known Meaning → Word ambiguity is recorded, not a reason for a broad redesign.
 - New Context Completion and Sentence Use exist in code but are **not auto-scheduled** unless explicitly requested.
 - **Only explicitly saved exact meanings enter Practice.** Questions never auto-save vocabulary. No mastery claim from a short session; no gamification.
 - Understand is unproven: do not polish it just to justify it.
