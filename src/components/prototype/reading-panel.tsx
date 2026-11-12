@@ -105,7 +105,7 @@ export function ContextPanel({ selection, unit, uncertainCandidates = [], uncert
         <div><h2 className="text-2xl font-semibold tracking-tight capitalize">{selection.surface}</h2><p className="mt-1 text-metadata italic text-muted-foreground">{derived.partOfSpeech}</p></div>
         {closeButton}
       </div>
-      <p className="mt-5 text-support leading-6 text-foreground">The dictionary lists “{derived.word}” as a form of “{derived.parent.word}” and gives it no separate meaning.</p>
+      <p className="mt-5 text-support leading-6 text-foreground">Listed under “{derived.parent.word}”; no separate definition is available.</p>
       <button onClick={() => setInspecting(derived.parent.word)} className="mt-5 inline-flex min-h-11 items-center text-control font-medium text-primary hover:underline">See the meanings of “{derived.parent.word}”</button>
     </div>
   );
@@ -247,8 +247,8 @@ function UncertainSenseChooser({ selection, candidates, idiom, phraseSuggestions
         {closeButton}
       </div>
       {idiom && <p className="mt-4 text-support leading-6 text-muted-foreground">Part of the phrase “{idiom}”, which has its own meaning. These are meanings of “{selection.surface}” on its own.</p>}
-      <p className="mt-5 font-semibold">Wordly isn’t sure which meaning “{selection.surface}” has here.</p>
-      <p className="mt-1 text-support text-muted-foreground">Possible meanings from the dictionary. Pick the one you mean.</p>
+      {/* A neutral dictionary-style list: the first candidate is not presented as certified for this sentence. */}
+      <p className="mt-5 text-metadata font-semibold text-muted-foreground">Meanings</p>
       {/* A larger unit that did not replace the click is offered here; choosing it stays the learner's action. */}
       <PhraseSuggestions suggestions={phraseSuggestions} onPick={onPickSpan} />
       <div ref={listRef} className="mt-4 grid gap-2">

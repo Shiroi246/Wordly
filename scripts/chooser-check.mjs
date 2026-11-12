@@ -113,7 +113,8 @@ check("7. the learner-selected state is not the `Meaning here` look or label", c
 check("7. the learner-selected state says Wordly could not confirm it (the unresolved lookup stays visible)", /couldn’t tell from the sentence/.test(chosenView));
 check("7. saving a pick passes origin `learner-selected`", chosenView.includes("onAdd(chosen, ") && chosenView.includes('"learner-selected")'));
 check("7. the way back to the other candidates stays", chosenView.includes("Choose a different meaning"));
-check("uncertain wording is not a graded question", !chooser.includes("Which meaning fits") && listView.includes("isn’t sure") && listView.includes("Pick the one you mean"));
+check("uncertain wording is a neutral `Meanings` list, not a graded question or a Wordly-is-unsure prompt", !chooser.includes("Which meaning fits") && listView.includes(">Meanings</p>") && !/isn’t sure|Pick the one you mean|Possible meanings from the dictionary/.test(listView) && !listView.includes(">Meaning here<"));
+check("no-definition form: shortened copy, no invented meaning", panel.includes("Listed under “{derived.parent.word}”; no separate definition is available.") && !panel.includes("gives it no separate meaning"));
 check("10. uncertainty uses no success or error colour", !/(?:text|bg|border|ring)-(?:green|red|emerald|rose|success|destructive|danger|error|warning)/.test(chooser));
 check("4. the chooser can reveal the remaining meanings (every candidate reachable)", listView.includes("choiceWindow") === false && chooser.includes("choiceWindow(candidates, reveals)") && /Show \{next\} more meaning/.test(listView) && chooser.includes("setReveals"));
 check("4. the Dictionary link no longer stands in for hidden meanings", !panel.includes("More meanings in Dictionary"));
