@@ -55,7 +55,7 @@ Project specifications live in:
 
 /docs
 
-Agents should read relevant documentation before making major product or architecture changes.
+Agents read `docs/SOURCE_OF_TRUTH.md` first (current state), then only the specialist doc relevant to the task, before making major product or architecture changes. Git history and the tests are the final authority on actual code state.
 
 ---
 

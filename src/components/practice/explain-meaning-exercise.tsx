@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { LanguageMode, SavedWordItem } from "@/types/dictionary";
 import { SourceNote } from "@/components/source-note";
+import { isLearnerSelected } from "@/lib/reading/session";
 import { getBlankedExample, getContextAnswer, getMeaningContext } from "@/data/practice-session";
 interface ExplainMeaningExerciseProps {
   item: SavedWordItem;
@@ -38,7 +39,7 @@ export function ExplainMeaningExercise({
         )}
         <h2 className="text-question font-semibold text-foreground">
           {context
-            ? `What does “${getContextAnswer(item) ?? item.word}” mean in this sentence? Explain it in your own words.`
+            ? (isLearnerSelected(item) ? `What did you take “${getContextAnswer(item) ?? item.word}” to mean in this sentence? Explain it in your own words.` : `What does “${getContextAnswer(item) ?? item.word}” mean in this sentence? Explain it in your own words.`)
             : "Explain this meaning in your own words."}
         </h2>
         {context && language === "VI" && item.exampleVi && (

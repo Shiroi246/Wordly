@@ -1,5 +1,6 @@
 import { paragraphs as urbanParagraphs, urbanWords, type PrototypeWord } from "@/data/urban-transport";
 import { citiesCongestion } from "@/data/cities-congestion";
+import type { ContextSupport } from "@/lib/reading/context-support";
 import type { ReadingQuestion } from "@/lib/reading/questions";
 
 export interface ReadingPassage {
@@ -13,6 +14,8 @@ export interface ReadingPassage {
   sourceNotes?: string[];
   /** Optional comprehension questions. A passage without them reads and ends exactly as before. */
   questions?: ReadingQuestion[];
+  /** Optional authored exact-sense validations for a few encounters (selective Context Support POC). */
+  contextSupport?: ContextSupport[];
 }
 
 export const readingPassages: ReadingPassage[] = [
@@ -68,6 +71,7 @@ export const readingPassages: ReadingPassage[] = [
     curatedWords: [],
     sourceNotes: citiesCongestion.sourceNotes,
     questions: citiesCongestion.questions,
+    contextSupport: citiesCongestion.contextSupport,
   },
 ];
 

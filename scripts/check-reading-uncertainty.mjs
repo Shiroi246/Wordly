@@ -29,7 +29,7 @@ try {
 register(pathToFileURL(resolve(ROOT, "scripts/ts-loader.mjs")));
 delete process.env.ANTHROPIC_API_KEY;
 process.env.MERRIAM_WEBSTER_API_KEY = "fixture";
-const fixtures = { ...JSON.parse(readFileSync(resolve(ROOT, "benchmarks/lexical/mw-raw.json"), "utf8")), ...JSON.parse(readFileSync(resolve(ROOT, "benchmarks/lexical/mw-units.json"), "utf8")), ...JSON.parse(readFileSync(resolve(ROOT, "benchmarks/semantic-target/mw-captures.json"), "utf8")) };
+const fixtures = { ...JSON.parse(readFileSync(resolve(ROOT, "benchmarks/lexical/mw-raw.json"), "utf8")), ...JSON.parse(readFileSync(resolve(ROOT, "benchmarks/lexical/mw-units.json"), "utf8")), ...JSON.parse(readFileSync(resolve(ROOT, "benchmarks/semantic-target/mw-captures.json"), "utf8")), ...JSON.parse(readFileSync(resolve(ROOT, "benchmarks/semantic-safety/mw-captures.json"), "utf8")) };
 globalThis.fetch = async (url) => {
   const u = String(url);
   if (!u.includes("dictionaryapi.com/api/v3/references/learners/json/")) return new Response("[]", { status: 200 });
@@ -44,10 +44,10 @@ const stubs = {};
 const enrichment = await import(pathToFileURL(resolve(ROOT, "src/lib/dictionary/enrichment.ts")).href);
 const viKey = (definition) => String(definition).toLowerCase().split(/\s+(?:see also|compare)\b/i)[0].replace(/\s+/g, " ").replace(/[.:;,\s]+$/, "").trim();
 enrichment.setEnrichmentTranslatorForTests(async (entry) => entry.meanings.map((meaning) => ({ definitionVi: `VI«${viKey(meaning.definition)}»`, synonyms: [] })));
-for (const word of ["green", "conditioning", "greater", "limited", "air conditioning", "take place", "air", "space", "roofs"]) stubs[word] = await lookupDictionaryForm(word);
+for (const word of ["green", "conditioning", "greater", "limited", "air conditioning", "take place", "air", "space", "roofs", "tools"]) stubs[word] = await lookupDictionaryForm(word);
 
 // Lexical-unit discovery for the clicks the snippet makes: the production discovery on the captured data.
-const { discoverLexicalUnits } = await import(pathToFileURL(resolve(ROOT, "src/lib/dictionary/lexical-units.ts")).href);
+const { discoverLexicalUnits, discoverSelectionUnits } = await import(pathToFileURL(resolve(ROOT, "src/lib/dictionary/lexical-units.ts")).href);
 const { sentenceWords, splitSentences } = await import(pathToFileURL(resolve(ROOT, "src/lib/reading/context-sense.ts")).href);
 const passageText = readFileSync(resolve(ROOT, "src/data/reading-passages.ts"), "utf8") + "\n" + readFileSync(resolve(ROOT, "src/data/urban-transport.tsx"), "utf8");
 const allSentences = [...passageText.matchAll(/^\s+"([^"]{60,})",?\s*$/gm)].flatMap((m) => splitSentences(m[1]).map((s) => s.trim()));
@@ -56,10 +56,12 @@ stubs.__units = {};
 const { lookupFallbackEntries } = await import(pathToFileURL(resolve(ROOT, "src/lib/dictionary/fallback-wiktionary.ts")).href);
 stubs.__wikt = {};
 for (const canonical of ["greenspace", "green roof"]) stubs.__wikt[canonical] = { entries: await lookupFallbackEntries(canonical), collocations: [] };
-for (const [needle, words] of [["air conditioning and place", ["air", "conditioning"]], ["limited green space", ["green", "space"]], ["has taken place", ["taken", "place"]], ["Green roofs may also help", ["roofs"]], ["commonly known as the urban heat island", ["heat"]], ["people to move around cities", ["move"]], ["reduces the quality of life", ["quality"]], ["increase health risks", ["health"]]]) {
+for (const [needle, words] of [["air conditioning and place", ["air", "conditioning"]], ["limited green space", ["green", "space"]], ["has taken place", ["taken", "place"]], ["AI tools become easier", ["tools"]], ["Green roofs may also help", ["roofs"]], ["commonly known as the urban heat island", ["heat"]], ["people to move around cities", ["move"]], ["reduces the quality of life", ["quality"]], ["increase health risks", ["health"]]]) {
   const sentence = allSentences.find((s) => s.includes(needle));
   const tokens = sentenceWords(sentence).map((w) => w.toLowerCase());
   for (const word of words) stubs.__units[`${sentence}|${tokens.indexOf(word)}`] = await discoverLexicalUnits(sentence, tokens.indexOf(word));
+  // An explicit selection of these words asks the route with &end=: it also reports whether independent evidence supports the exact-span unit.
+  if (words.length > 1) stubs.__units[`${sentence}|${tokens.indexOf(words[0])}|${tokens.indexOf(words[words.length - 1])}`] = await discoverSelectionUnits(sentence, tokens.indexOf(words[0]), tokens.indexOf(words[words.length - 1]));
 }
 
 const snippet = readFileSync(resolve(ROOT, "scripts/reading-uncertainty.playwright.js"), "utf8").replace("const stubs = __STUBS__;", () => `const stubs = ${JSON.stringify(stubs)};`);

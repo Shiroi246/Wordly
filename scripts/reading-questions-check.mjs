@@ -89,6 +89,8 @@ check("4b the in-sentence answer is accepted in both tenses and rejects partial 
 const ui = readFileSync(resolve(ROOT, "src/components/prototype/reading-questions.tsx"), "utf8");
 check("4c radio group: roving tabindex and arrow-key handling", /tabIndex=\{index === tabStop \? 0 : -1\}/.test(ui) && /ArrowDown/.test(ui) && /ArrowUp/.test(ui));
 check("4c graded states: green + '✓ Correct answer'; the revealed wrong pick is light red + '× Your answer'; a selected ungraded option is neutral", /Correct answer/.test(ui) && /Your answer/.test(ui) && /shownMine \? "border-danger bg-danger-subtle"/.test(ui) && /border-foreground bg-surface-subtle/.test(ui));
+check("4c typed answers follow the same colour semantics: green when confirmed correct, red only when confirmed wrong after a reveal (never for review), with '× Your answer'", /confirmedCorrect \? "border-success bg-success-subtle" : confirmedWrong \? "border-danger bg-danger-subtle"/.test(ui) && /confirmedWrong = progress\.status === "revealed"/.test(ui) && /Your answer\{vi/.test(ui));
+check("4c the needs-review block is amber (warning tokens), never red", /border-warning\/40 bg-warning-subtle/.test(ui) && !/review[^\n]*danger/i.test(ui.slice(ui.indexOf("function Feedback"), ui.indexOf("function Feedback") + 900)));
 check("4c the text input keeps its focus ring classes (focus-visible:ring-2)", /lg:text-support focus-visible:outline-none focus-visible:ring-2/.test(ui));
 check("4c the text answer is 16px below the desktop breakpoint", /text-base lg:text-support/.test(ui));
 

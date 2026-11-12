@@ -219,6 +219,17 @@ Learning surfaces should create understanding and support active use in a calm, 
 - Keep exit controls neutral by default; any destructive styling should be restrained and contextual.
 - Learning sequence and instructional wording are defined in `LEARNING.md`, not here.
 
+## Feedback colours (answers and results)
+
+Learner feedback colour carries one meaning each, always with a non-colour cue (icon and words):
+
+- **Neutral** — unchecked, ordinary and selected-but-not-graded states. A selection must never look like success.
+- **Amber** — needs another look; nothing is revealed and it does not imply which answer is wrong.
+- **Green** — confirmed correct only.
+- **Red** — a confirmed wrong learner response after the answer may be revealed, restrained (light background, clear border/text/icon). Never red for uncertainty, review, a vocabulary chooser or validation before grading, and never a whole large card.
+
+Translation (Vietnamese) text stays secondary and does not take a state colour. Existing Practice feedback already uses the same success/danger tokens.
+
 ## Interaction Principles
 
 - Prefer mainstream, familiar controls over custom interaction systems.

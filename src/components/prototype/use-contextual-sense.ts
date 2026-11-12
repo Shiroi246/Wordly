@@ -9,8 +9,9 @@ export interface WordSelection {
   /** What the Reading contains for this lookup, as written (lowercased): "taken place". Shown to the learner. */
   surface: string;
   /**
-   * The dictionary form of the lexical unit, when it differs from `surface` ("take place"). This is the
-   * lookup query; `surface` is never replaced by it. Set only for a unit MW itself defines.
+   * The dictionary form of the lexical unit ("take place"). This is the lookup query; `surface` is never replaced
+   * by it. Set for a unit MW itself defines when it differs from `surface`, and ALWAYS for a unit the learner
+   * deliberately opened from an offer ("Also here"), so that choice is distinguishable from a raw selection.
    */
   canonical?: string;
   /** Set only when the unit comes from the fallback source (Wiktionary); absent means Merriam-Webster. */

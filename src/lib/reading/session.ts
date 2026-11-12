@@ -1,6 +1,6 @@
 import { PRACTICE_GLOSSES } from "@/data/practice-glosses";
 import { WIKTIONARY_SHORT_GLOSSES } from "@/data/lexical-sources/wiktionary-short-glosses";
-import type { SavedWordItem, SenseSource } from "@/types/dictionary";
+import type { SenseOrigin, SavedWordItem, SenseSource } from "@/types/dictionary";
 import type { ReadingSense } from "./context-sense";
 import type { WordSpan } from "./sentence";
 import { splitAtSpan } from "./sentence";
@@ -9,6 +9,32 @@ import { splitAtSpan } from "./sentence";
  * One exact meaning the learner saved from this Reading, kept with the sentence
  * and the words they clicked. This is the unit Understand and Practice work on.
  */
+/**
+ * Where a lookup's meaning came from (`SenseOrigin`, defined with SavedWordItem, which persists it). Learner
+ * interaction cannot raise Wordly's semantic confidence: a sense the learner picked from an unresolved candidate set
+ * stays "learner-selected" and is never presented or kept as if the resolver had confirmed it. Curated words and
+ * phrases (Reading's own authored content) carry no origin.
+ */
+export type { SenseOrigin };
+
+/**
+ * The provenance of a meaning, from a session meaning (`origin`) or a saved item (`senseOrigin`). An item with no
+ * recorded origin is UNKNOWN: never silently "context-resolved". Nothing is fabricated for items saved before
+ * provenance existed, and nothing about them is rewritten.
+ */
+export function senseOriginOf(item: { origin?: SenseOrigin; senseOrigin?: SenseOrigin }): SenseOrigin | "unknown" {
+  return item.origin ?? item.senseOrigin ?? "unknown";
+}
+
+/**
+ * True when the exact sense is the learner's own pick from candidates Wordly could not decide between. A task or
+ * surface that would otherwise say "this is the meaning in this sentence" must not state that as fact for such a
+ * sense: it asks about the meaning the learner SAVED. Exact-sense learning itself is unchanged.
+ */
+export function isLearnerSelected(item: { origin?: SenseOrigin; senseOrigin?: SenseOrigin }): boolean {
+  return senseOriginOf(item) === "learner-selected";
+}
+
 export interface SessionMeaning {
   /** Stable dictionary sense id: mw:{lemma}:{pos}:{n}, or a prototype id for curated words and phrases. */
   id: string;
@@ -26,6 +52,8 @@ export interface SessionMeaning {
   source?: SenseSource;
   /** This word's other senses (with their own ids), used as fair wrong answers. */
   otherSenses: { id: string; definition: string; partOfSpeech: string }[];
+  /** How Wordly came to offer this sense (see `SenseOrigin`). Absent for curated content. */
+  origin?: SenseOrigin;
 }
 
 /** The part of a dictionary definition before any ": " gloss, for quick reading. */
@@ -94,7 +122,7 @@ export function clickedForm(meaning: SessionMeaning): string {
  * definition and provenance) together with the encountered sentence and span. Understand and Practice in
  * the Reading consume this; nothing downstream re-interprets the clicked surface.
  */
-export function sessionMeaningFor(target: { sentence: string; span: WordSpan }, sense: ReadingSense, alternatives: readonly ReadingSense[], usage?: string): SessionMeaning {
+export function sessionMeaningFor(target: { sentence: string; span: WordSpan }, sense: ReadingSense, alternatives: readonly ReadingSense[], usage?: string, origin?: SenseOrigin): SessionMeaning {
   return {
     id: sense.id,
     word: sense.lemma,
@@ -106,6 +134,7 @@ export function sessionMeaningFor(target: { sentence: string; span: WordSpan }, 
     usage,
     ...(sense.source ? { source: sense.source } : {}),
     otherSenses: alternatives.map((other) => ({ id: other.id, definition: other.definition, partOfSpeech: other.partOfSpeech })),
+    ...(origin ? { origin } : {}),
   };
 }
 
@@ -120,6 +149,8 @@ export function savedItemFor(meaning: SessionMeaning, dateAdded: string): SavedW
     example: meaning.sentence,
     dateAdded,
     sourceWord: clickedForm(meaning),
+    // Provenance is recorded only when known; its absence means unknown, never context-resolved.
+    ...(meaning.origin ? { senseOrigin: meaning.origin } : {}),
     ...(meaning.source ? { source: meaning.source } : {}),
   };
 }

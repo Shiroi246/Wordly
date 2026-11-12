@@ -45,6 +45,14 @@ export interface LexicalUnit {
    */
   role: UnitRole;
   basis: RoleBasis;
+  /** Set when the surface is MW's spelling variant of a single-word headword (see RoleBasis "spelling-variant"). */
+  spellingVariant?: boolean;
+  /**
+   * Set only on a unit whose span EXACTLY equals an explicit selection (see discoverSelectionUnits): whether independent
+   * evidence supports this sentence instantiating the unit, i.e. the unit is judged primary for a click on at least one of its
+   * words. Absent or false = the dictionary proves only that the lexical interpretation EXISTS.
+   */
+  selectionSupported?: boolean;
 }
 
 export type UnitRole = "primary" | "secondary";
@@ -60,15 +68,21 @@ export type RoleBasis =
   | "head-retained" // the unit is a kind of what the clicked word's own sense names ("a green roof is a roof")
   | "shared-meaning" // the clicked word's own senses share the unit's defining vocabulary
   | "literal-use-attested" // the dictionary's own examples for the clicked word already use it in this frame, literally
-  | "no-definition"; // nothing to compare: conservative
+  | "no-definition" // nothing to compare: conservative
+  | "instantiation-undecidable" // a candidate Wordly cannot tell apart from ordinary syntax with its source evidence: offered, never claimed (see unit-role.ts)
+  | "spelling-variant"; // MW lists these words as a spelling variant of ONE headword ("per cent" = "percent"): not independent words
 
 /** Merriam-Webster is primary; Wiktionary is only a fallback when MW has no defined unit for the words. */
 export type LexicalSource = "merriam-webster" | "wiktionary";
 
 export interface UnitPhrase {
-  /** Canonical multi-word form, lowercase words separated by single spaces. */
+  /** The multi-word form to look for in the sentence, lowercase words separated by single spaces. */
   phrase: string;
   tier: UnitTier;
+  /** The dictionary headword this form is a spelling variant of, when it is not the headword itself. */
+  canonical?: string;
+  /** MW lists the form as a spelling variant of a SINGLE-word headword: one word written as several. */
+  spellingVariant?: boolean;
 }
 
 const MAX_UNIT_WORDS = 6;
@@ -89,7 +103,7 @@ export function matchLexicalUnits(
   if (!words[wordIndex]) return [];
   const found = new Map<string, LexicalUnit>();
 
-  for (const { phrase, tier } of phrases) {
+  for (const { phrase, tier, canonical, spellingVariant } of phrases) {
     const parts = phrase.split(" ").filter(Boolean);
     if (parts.length < 2 || parts.length > MAX_UNIT_WORDS) continue;
     const firstStart = Math.max(0, wordIndex - parts.length + 1);
@@ -101,7 +115,7 @@ export function matchLexicalUnits(
       const existing = found.get(key);
       // The same expression can be both defined and merely mentioned: defined wins.
       if (existing && (existing.tier === "defined" || tier === "mentioned")) continue;
-      found.set(key, { surface: words.slice(start, end + 1).join(" "), span: [start, end], canonical: parts.join(" "), source: "merriam-webster", tier, role: "secondary", basis: "undecided" });
+      found.set(key, { surface: words.slice(start, end + 1).join(" "), span: [start, end], canonical: canonical ?? parts.join(" "), source: "merriam-webster", tier, role: "secondary", basis: "undecided", ...(spellingVariant ? { spellingVariant: true } : {}) });
     }
   }
   // Wider units are the more specific lexical item; defined before mentioned at equal width.

@@ -10,31 +10,20 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Wordly Agent Instructions
 
-## Source of truth
+## Where to read (route by task, do not load every doc)
 
-Before changing Wordly product behavior or UI, read the relevant documentation in `docs/`.
+1. **Always read `docs/SOURCE_OF_TRUTH.md` first.** It is the concise CURRENT product and engineering state (what is true now, what is frozen, what is a POC, what the gates are).
+2. **Then read only the specialist doc for the task** — they hold implementation detail, not current state:
+   - Reading, Questions, content authoring → `docs/READING.md`
+   - Lookup, target selection, promotion, benchmark → `docs/LOOKUP.md`
+   - Practice, Day 0 / Day 2 → `docs/LEARNING.md`
+   - Dictionary → `docs/DICTIONARY.md`; My Words → `docs/MY_WORDS.md`
+   - Visual / interaction → `docs/DESIGN.md`; stack, tooling, Firecrawl → `docs/TECH_STACK.md`
+   - Scope or product-intent conflicts → `docs/PRODUCT.md`
+3. Do **not** load every historical doc by default; this keeps context small.
+4. Treat `SOURCE_OF_TRUTH.md` as the CURRENT product state and the specialist docs as detail references. **Git history and the tests are the final authority on actual code state.**
 
-Documentation hierarchy:
-
-1. `docs/PRODUCT.md`
-   - Product intent
-   - MVP priorities
-   - Current vs. future scope
-   - Wins when product requirements conflict
-
-2. Feature documentation
-   - `docs/DICTIONARY.md`
-   - `docs/MY_WORDS.md`
-   - `docs/LEARNING.md`
-   - `docs/LOOKUP.md` (Reading lookup and the semantic-target contract; frozen architecture)
-   - `docs/READING.md` (Reading Questions direction and Reading content authoring/provenance)
-   - Defines feature-specific behavior within PRODUCT scope
-
-3. `docs/DESIGN.md`
-   - Visual and interaction principles
-   - Must not introduce new product requirements
-
-If documents conflict, follow this hierarchy rather than guessing.
+If documents conflict: PRODUCT governs scope, feature docs govern behavior within that scope, DESIGN governs presentation only. Report a meaningful conflict instead of guessing.
 
 ## Product rules
 
@@ -51,7 +40,8 @@ If documents conflict, follow this hierarchy rather than guessing.
 - Reading lookup follows `docs/LOOKUP.md`: the clicked word stays primary unless it cannot represent its use; a larger lexical unit is promoted per clicked constituent only then; otherwise it is offered as `Also here: …`. Collocations are context, not targets.
 - Surface form, canonical lexical unit and exact sense are distinct and must not be collapsed. Practice context tasks use the encountered form; meaning tasks may use the canonical form.
 - Merriam-Webster is the primary lexical source; the bounded Wiktionary fallback is only for supported MW source gaps and keeps its own ids and attribution. Vietnamese support attaches to the resolved exact sense and cannot change target scope.
-- The contextual vocabulary / semantic foundation is frozen at commit `e11c10c`, plus the `farther from` correctness fix recorded in `docs/LOOKUP.md`. Selective authored contextual support is a documented NEXT experiment (`docs/READING.md` section 8), not implemented.
+- The contextual vocabulary / semantic foundation is frozen at commit `e11c10c`, plus the `farther from` correctness fix recorded in `docs/LOOKUP.md`. Selective authored Context Support is a **POC** (`docs/SOURCE_OF_TRUTH.md` section 4): it may bypass the chooser only when one exact sense is confidently human-validated; do not add mappings or expand it without explicit evidence/task.
+- **Reading expansion and Context Support expansion are paused pending semantic safety repair** (audit 2026-11-10). The nine semantic safety invariants in `docs/LOOKUP.md` section 10 are the contract (a learner action is not semantic evidence; explicit selection is surface intent; `Meaning here` needs independent support; promotion needs sentence compatibility). `npm run bench:safety:regressions` must stay green; `bench:safety:strict` is intentionally red until the repair batches land and must never be weakened.
 - Reading Questions follow `docs/READING.md`: `Read → Check understanding → Questions → Review evidence → Vocabulary lookup → Practice`. A wrong or uncertain answer shows where comprehension may have broken down; it does not prove the learner lacks a particular word, and vocabulary must not be diagnosed automatically from it. `See it in the reading` returns the learner to the exact evidence, where the existing lookup system applies. `Finish reading` is no longer assumed to be the main end-of-passage CTA.
 - Reading Questions V1 exists as an experiment on the dedicated passage `cities-congestion` (see `docs/READING.md` section 7). Keep `npm run test:questions` and `npm run check:reading-questions` passing when changing it. Do not add questions to other passages or generate them dynamically without an explicit task, and do not restart from the old `Rethinking urban transport` passage.
 - Future Reading content is grounded in reputable real sources and independently written for Wordly, with provenance preserved and no copied source prose. Difficulty is assessed after the passage and questions exist, and uncalibrated difficulty labels are not shown to learners.

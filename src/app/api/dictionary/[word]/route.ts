@@ -16,7 +16,7 @@ import {
 } from "@/lib/dictionary/mw";
 
 import { getWordFamily } from "@/lib/dictionary/word-family";
-import { discoverLexicalUnits } from "@/lib/dictionary/lexical-units";
+import { discoverLexicalUnits, discoverSelectionUnits } from "@/lib/dictionary/lexical-units";
 import { lookupFallbackEntries } from "@/lib/dictionary/fallback-wiktionary";
 
 export async function GET(
@@ -43,6 +43,9 @@ export async function GET(
       const sentence = params.get("sentence") ?? "";
       const index = Number(params.get("index"));
       if (!sentence || sentence.length > 800 || !Number.isInteger(index)) return NextResponse.json({ units: [] });
+      // &end=M (an explicit selection of words index..M) also reports whether independent evidence supports the exact-span unit.
+      const end = Number(params.get("end"));
+      if (params.has("end") && Number.isInteger(end) && end > index && end - index < 6) return NextResponse.json({ units: await discoverSelectionUnits(sentence, index, end).catch(() => []) });
       return NextResponse.json({ units: await discoverLexicalUnits(sentence, index).catch(() => []) });
     }
 

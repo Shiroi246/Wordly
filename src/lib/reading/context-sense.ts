@@ -20,6 +20,8 @@
  */
 
 import type { DictionaryEntry } from "@/lib/dictionary/mw";
+import { newIdCounters, placeMeanings } from "@/lib/dictionary/note-senses";
+import { instantiationUndecidable } from "./unit-role";
 import type { SenseSource } from "@/types/dictionary";
 
 /** One exact dictionary sense: word + part of speech + position. */
@@ -91,15 +93,14 @@ export function cleanSenseDefinition(definition: string): string {
 
 /** Flatten entries into senses with ids identical to the Dictionary page's. */
 export function flattenSenses(entries: DictionaryEntry[]): ReadingSense[] {
-  const counts = new Map<string, number>();
-  return entries.flatMap((entry) =>
-    entry.meanings.map((meaning) => {
-      // A phrase's spaces become hyphens in its id ("rather than" -> "rather-than").
-      const group = `${entry.word.toLowerCase().split(" ").join("-")}:${entry.partOfSpeech}`;
-      const position = (counts.get(group) ?? 0) + 1;
-      counts.set(group, position);
+  const counters = newIdCounters();
+  return entries.flatMap((entry) => {
+    // A phrase's spaces become hyphens in its id ("rather than" -> "rather-than").
+    const group = `${entry.word.toLowerCase().split(" ").join("-")}:${entry.partOfSpeech}`;
+    // Regular senses keep their positional ids; note senses (defined only in a usage note) have their own, so no id moves.
+    return placeMeanings(entry, group, group, counters).map(({ meaning, id }) => {
       const sense: ReadingSense = {
-        id: meaning.id ?? `mw:${group}:${position}`,
+        id,
         lemma: entry.word.toLowerCase(),
         partOfSpeech: entry.partOfSpeech,
         definition: cleanSenseDefinition(meaning.definition),
@@ -116,8 +117,8 @@ export function flattenSenses(entries: DictionaryEntry[]): ReadingSense[] {
       if (meaning.shortGloss) sense.shortGloss = meaning.shortGloss;
       if (entry.idioms) sense.idioms = entry.idioms;
       return sense;
-    })
-  );
+    });
+  });
 }
 
 // --- Part of speech from the words around the click -------------------------
@@ -338,6 +339,16 @@ function phraseMatch(sense: ReadingSense, after: string[]): PhraseMatch {
   return matches ? "match" : "mismatch";
 }
 
+/**
+ * Whether the particle following the word counts as EVIDENCE for a phrase-labelled sense. Adjacency is not instantiation
+ * when the phrase ends in a preposition: the same words are also ordinary verb + prepositional phrase, and Wordly cannot
+ * tell them apart (see `instantiationUndecidable`). Such a sense stays a candidate; it is neither rewarded for the
+ * adjacency nor does it penalise the word's plain senses, so it can never become `Meaning here` on adjacency alone.
+ */
+function particleCountsAsEvidence(sense: ReadingSense, after: string[]): boolean {
+  return phraseMatch(sense, after) === "match" && !instantiationUndecidable({ surface: sense.phrase ?? "" });
+}
+
 /** Weight of a context word shared with an example sentence, and with the definition. */
 const EXAMPLE_WORD_WEIGHT = 1;
 const DEFINITION_WORD_WEIGHT = 0.5;
@@ -373,7 +384,7 @@ function senseEvidence(sense: ReadingSense, ctx: EvidenceContext): number {
   }
   score += grammarEvidence(sense, ctx.next);
   score += morphologyMeaningEvidence(sense, ctx);
-  if (phraseMatch(sense, ctx.after) === "match") score += 2.5;
+  if (particleCountsAsEvidence(sense, ctx.after)) score += 2.5;
   return score;
 }
 
@@ -423,10 +434,22 @@ interface Scored {
  * filtering never changes an id.
  */
 function candidateSenses(entries: DictionaryEntry[], words: string[], index: number): ReadingSense[] {
+  return candidatePartition(entries, words, index).kept;
+}
+
+/**
+ * The candidates, and the senses that were filtered out ONLY because the dictionary's inflection list does not name the
+ * clicked form (`formMatch === false`). That list is morphology, not grammar: MW lists "funding" only under the VERB "fund",
+ * so the noun senses of "fund" are filtered out even in a sentence that plainly uses the noun. They are kept apart so the
+ * resolver can take a filtered sense back when strong grammatical evidence contradicts the survivors.
+ */
+function candidatePartition(entries: DictionaryEntry[], words: string[], index: number): { all: ReadingSense[]; kept: ReadingSense[]; droppedByForm: ReadingSense[] } {
   const all = flattenSenses(entries);
   const tokenIsLowercase = index > 0 && /^[a-z]/.test(words[index] ?? "");
   const kept = all.filter((sense) => sense.formMatch !== false && !(sense.proper && tokenIsLowercase));
-  return kept.length > 0 ? kept : all;
+  if (kept.length === 0) return { all, kept: all, droppedByForm: [] };
+  const droppedByForm = all.filter((sense) => sense.formMatch === false && !(sense.proper && tokenIsLowercase));
+  return { all, kept, droppedByForm };
 }
 
 /** An idiom listed in the entry that contains the clicked word, as it appears in the sentence. */
@@ -464,12 +487,19 @@ export function resolveContextSenseOutcome(
   const words = sentenceWords(sentence);
   const surfaceLower = surface.toLowerCase();
   const index = words[wordIndex]?.toLowerCase() === surfaceLower ? wordIndex : words.findIndex((w) => w.toLowerCase() === surfaceLower);
-  const senses = candidateSenses(entries, words, index);
-  if (senses.length === 0) return null;
+  const { all: allSenses, kept, droppedByForm } = candidatePartition(entries, words, index);
+  if (kept.length === 0) return null;
   const before = index >= 0 ? words.slice(0, index) : [];
   const after = index >= 0 ? words.slice(index + 1) : [];
 
   const posScores = inferPartOfSpeech(surface, before, after);
+  // Grammatical evidence may VETO what form filtering left, never prove a sense. When a part of speech that filtering removed has
+  // at least the evidence the resolver itself needs to choose a group (minGroupMargin) and beats every surviving part of speech, the
+  // survivors are contradicted by the context: the filtered senses of that part of speech are candidates again, so a lone surviving
+  // sense can no longer resolve merely because the grammatically plausible senses were filtered away.
+  const survivorBest = Math.max(0, ...kept.map((sense) => posScores[sense.partOfSpeech] ?? 0));
+  const restored = droppedByForm.filter((sense) => (posScores[sense.partOfSpeech] ?? 0) >= minGroupMargin && (posScores[sense.partOfSpeech] ?? 0) > survivorBest);
+  const senses = restored.length > 0 ? allSenses.filter((sense) => kept.includes(sense) || restored.includes(sense)) : kept;
   const topPos = Math.max(0, ...senses.map((sense) => posScores[sense.partOfSpeech] ?? 0));
 
   // The clicked word and the headword are excluded, so a sense is not rewarded for repeating them.
@@ -502,7 +532,7 @@ export function resolveContextSenseOutcome(
       (posScores[hint.partOfSpeech] ?? 0) >= topPos
     );
 
-  const phraseMatched = new Set(senses.filter((sense) => phraseMatch(sense, after) === "match").map((sense) => sense.lemma));
+  const phraseMatched = new Set(senses.filter((sense) => particleCountsAsEvidence(sense, after)).map((sense) => sense.lemma));
   const scored: Scored[] = senses.map((sense, i) => {
     const pos = posScores[sense.partOfSpeech] ?? 0;
     const evidence = senseEvidence(sense, ctx);
@@ -535,14 +565,23 @@ export function resolveContextSenseOutcome(
   const bestRivalEvidence = Math.max(0, ...sameGroup.map((r) => r.evidence));
 
   let reason: UncertainReason | null = null;
+  // Best candidate is not a context-resolved sense. A one-sense group that beat OTHER groups of the same lookup won
+  // only through the part-of-speech cues (hand-built, and wrong often enough to matter): they may rank and filter
+  // candidates, but they carry no evidence about the sense, so such a sense needs positive sense evidence like any
+  // other. A SOLE candidate (nothing else was ever a candidate: one-sense entry, or only one entry lists the form)
+  // is a different case: nothing was outranked.
+  const wonOnPosAlone = sameGroup.length === 0 && otherGroups.length > 0 && top.evidence < minEvidence;
   if (groupLead < minGroupMargin) reason = "lemma-or-pos-ambiguous";
+  else if (wonOnPosAlone) reason = "weak-sense-evidence";
   else if (sameGroup.length > 0 && !(top.evidence >= minEvidence && top.evidence - bestRivalEvidence >= minSenseMargin)) {
     reason = "weak-sense-evidence";
   }
 
-  // A listed idiom ("rather than", "not necessarily") means the standalone senses may not apply.
-  const idiom = reason === null ? idiomContaining(top.sense, words, index) : null;
-  if (idiom) reason = "part-of-idiom";
+  // A listed idiom ("rather than", "not necessarily") means the standalone senses may not apply. The learner is told
+  // whenever the click sits in one, however many senses the word has; only a sense that was about to be resolved is
+  // demoted to "part-of-idiom" (an already uncertain result keeps its own reason).
+  const idiom = idiomContaining(top.sense, words, index);
+  if (idiom && reason === null) reason = "part-of-idiom";
 
   if (reason === null) {
     return { status: "resolved", primary: top.sense, alternatives: otherSensesInDisplayOrder(top.sense, senses), evidence: top.evidence };
@@ -551,7 +590,9 @@ export function resolveContextSenseOutcome(
   // Plausible groups: those whose best score is within the group margin of the winner's.
   const groupBest = new Map<string, number>();
   for (const r of ranked) if (!groupBest.has(r.group)) groupBest.set(r.group, r.score);
-  const plausible = display.filter((r) => top.score - (groupBest.get(r.group) ?? -Infinity) < minGroupMargin);
+  // When a part-of-speech win was demoted for lack of sense evidence, the groups it outranked stay candidates: the
+  // cues that outranked them are not evidence, so uncertainty must not also discard the sense the learner may need.
+  const plausible = wonOnPosAlone ? display : display.filter((r) => top.score - (groupBest.get(r.group) ?? -Infinity) < minGroupMargin);
   return {
     status: "uncertain",
     reason,

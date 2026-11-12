@@ -5,18 +5,21 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { saveWord } from "@/lib/guest-storage";
 import type { ReadingPassage } from "@/data/reading-passages";
-import { WORD_PATTERN, splitSentences, type ReadingSense } from "@/lib/reading/context-sense";
+import { WORD_PATTERN, splitSentences, type ContextSenseOutcome, type ReadingSense } from "@/lib/reading/context-sense";
 import { lookupIntent } from "@/lib/reading/lookup-intent";
 import { promotableUnit, promotedTarget } from "@/lib/reading/unit-promotion";
+import { instantiationUndecidable } from "@/lib/reading/unit-role";
+import { outcomeForTarget, selectionClaimable } from "@/lib/reading/target-claim";
 import { phraseSuggestions as suggestPhrases, type PhraseSuggestion } from "@/lib/reading/phrase-assist";
 import { findPhrase } from "@/lib/reading/phrases";
 import { recordMisses } from "@/lib/reading/misses";
 import { planDay2, planPractice, type TaskResult } from "@/lib/reading/practice";
 import { allResolved, canCheck as canCheckAnswers, checkAnswers, createQuestionState, markReviewed, needAnotherLookCount, setAnswer, evidenceView } from "@/lib/reading/questions";
-import { savedItemFor, sessionMeaningFor, shortDefinition, type SessionMeaning } from "@/lib/reading/session";
+import { savedItemFor, sessionMeaningFor, shortDefinition, type SenseOrigin, type SessionMeaning } from "@/lib/reading/session";
 import { PracticeComplete, PracticeStep, ReadingFinished, UnderstandStep } from "./learning-stages";
 import { PrimaryButton, PrototypeHeader } from "./prototype-ui";
 import { ContextPanel, type LookupUnit } from "./reading-panel";
+import { validatedContextSense } from "@/lib/reading/context-support";
 import { QuestionsPanel } from "./reading-questions";
 import { useContextualSense, type WordSelection } from "./use-contextual-sense";
 import { useLexicalUnits } from "./use-lexical-units";
@@ -81,13 +84,33 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
   // A dragged span MW or the fallback defines under another form ("taken place" -> "take place") is looked up by
   // that canonical form. The selection keeps the surface as written; the canonical form is only the query.
   const isSpan = Boolean(target && target.span[0] !== target.span[1]);
-  const exactUnit = target && isSpan ? units.units.find((u) => u.tier === "defined" && u.span[0] === target.span[0] && u.span[1] === target.span[1]) : undefined;
+  const exactSpanUnit = target && isSpan ? units.units.find((u) => u.tier === "defined" && u.span[0] === target.span[0] && u.span[1] === target.span[1]) : undefined;
+  // An explicit selection is the surface the learner wants help with, NOT a claim that the span is one lexical unit, and a
+  // dictionary unit matching it exactly is only a candidate. When that candidate is one Wordly cannot tell apart from ordinary
+  // syntax (see `instantiationUndecidable`), the span is not looked up as the unit and does not take its identity: the unit
+  // is offered ("Also here") and opening it is the learner's deliberate act. A curated phrase or an already chosen unit keeps its path.
+  const explicitSpan = Boolean(target && isSpan && !target.canonical && !target.source && !target.phraseId);
+  // This is its own decision, not the click's: a selection is judged by the unit's class, whatever role a click on one of its words would get.
+  const undecidedUnit = explicitSpan && exactSpanUnit && !exactSpanUnit.spellingVariant && instantiationUndecidable(exactSpanUnit) ? exactSpanUnit : undefined;
+  const exactUnit = undecidedUnit ? undefined : exactSpanUnit;
+  // An exact dictionary match proves the interpretation EXISTS, not that this sentence instantiates it, and selecting adds no
+  // confidence. Without independent support (the unit is primary for a click on one of its words) the selection is still looked
+  // up and directly reachable, but its senses stay a chooser; the learner's pick is learner-selected (see selectionClaimable).
+  // A promoted click is not a selection (its target may carry no canonical when the unit equals the surface): its own path decides.
+  const unclaimedSelection = explicitSpan && !promoted && !selectionClaimable(exactUnit);
+  // Even a supported selection target does not prove its sole dictionary sense: with no positive sense evidence it stays a chooser.
+  const explicitSelection = explicitSpan && !promoted;
+  // The unit evidence must be in before a plain span is looked up, so a result for the bare words never flashes first.
+  const holdForUnits = explicitSpan && units.loading;
   // A unit from the fallback source is looked up there (never merged with MW), even when its canonical form is the surface.
   const lookupSelection = target && exactUnit && !target.canonical && !target.source && (exactUnit.canonical !== target.surface || exactUnit.source === "wiktionary")
     ? { ...target, canonical: exactUnit.canonical, ...(exactUnit.source === "wiktionary" ? { source: "wiktionary" as const } : {}) }
     : target;
-  const lookup = useContextualSense(curatedWord ? null : lookupSelection);
-  const resolving = lookup.loading || waitingForUnits || (isSpan && units.loading && lookup.outcome === null);
+  const lookup = useContextualSense(curatedWord || undecidedUnit || holdForUnits ? null : lookupSelection);
+  // What the lookup may CLAIM given how its target came about (a unit the learner deliberately opened is never claimed;
+  // see `outcomeForTarget`).
+  const outcome: ContextSenseOutcome | null = target ? outcomeForTarget(target, lookup.outcome, { unclaimedSelection, explicitSelection }) : lookup.outcome;
+  const resolving = lookup.loading || waitingForUnits || holdForUnits || (isSpan && units.loading && lookup.outcome === null);
   // Exact-sense identity: a verified dictionary sense of the same lexical unit is the learning object.
   // The curated phrase is used only when the dictionary has no sense for it.
   const phrase = curatedPhrase && !resolving && lookup.outcome === null ? curatedPhrase : null;
@@ -102,17 +125,24 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
       alternatives: [],
       usage: curatedWord.usage,
     };
-  } else if (showDictionary && lookup.outcome?.status === "resolved") {
-    unit = { sense: lookup.outcome.primary, alternatives: lookup.outcome.alternatives };
+  } else if (showDictionary && outcome) {
+    // Selective Context Support: an editor validated this exact encounter against one real sense, so show it as the
+    // confident meaning instead of the chooser. Only for the plain clicked word, only while the mapping is current;
+    // otherwise (no mapping, stale mapping, a larger unit) the normal resolver flow below is unchanged.
+    const senses = outcome.status === "resolved" ? [outcome.primary, ...outcome.alternatives] : outcome.candidates;
+    const supported = validatedContextSense(passage.contextSupport, target, senses);
+    if (supported) unit = { sense: supported.sense, alternatives: supported.others, origin: "authored" };
+    else if (outcome.status === "resolved") unit = { sense: outcome.primary, alternatives: outcome.alternatives, origin: "context-resolved" };
   }
-  const uncertainCandidates = showDictionary && lookup.outcome?.status === "uncertain" ? lookup.outcome.candidates : [];
+  const uncertainCandidates = showDictionary && outcome?.status === "uncertain" ? outcome.candidates : [];
 
-  const addMeaning = (chosenSense?: ReadingSense, chosenAlternatives?: ReadingSense[]) => {
+  const addMeaning = (chosenSense?: ReadingSense, chosenAlternatives?: ReadingSense[], chosenOrigin?: SenseOrigin) => {
     if (!target) return;
     const sense = chosenSense ?? unit?.sense;
     const alternatives = chosenAlternatives ?? unit?.alternatives ?? [];
     if (!sense || savedIds.includes(sense.id)) return;
-    const meaning = sessionMeaningFor(target, sense, alternatives, unit?.usage);
+    // A pick from an unresolved candidate set arrives with its own origin ("learner-selected"); otherwise the lookup's.
+    const meaning = sessionMeaningFor(target, sense, alternatives, unit?.usage, chosenOrigin ?? unit?.origin);
     setSavedItems((items) => [...items, meaning]);
     saveWord(savedItemFor(meaning, new Date().toISOString()));
   };
@@ -135,7 +165,9 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
     setStandaloneKey(null);
     setSelection({
       ...intent,
-      ...(suggestion.canonical !== intent.surface ? { canonical: suggestion.canonical } : {}),
+      // Always recorded, even when it equals the surface: it is what tells a unit the learner DELIBERATELY opened from a raw
+      // drag-selection of the same words (which the capability boundary treats as surface intent only).
+      canonical: suggestion.canonical,
       ...(suggestion.source === "wiktionary" ? { source: "wiktionary" as const } : {}),
       sentence: selection.sentence,
       wordIndex: suggestion.span[0],
@@ -145,7 +177,9 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
   // Every unit that did not replace the click is offered next to it ("Also here"): verified units the clicked word
   // can do without, and weaker evidence a curated unit corroborates. A unit that was promoted is not offered, and
   // after "Just one word" a primary unit is not pushed back at the learner.
-  const suggestions = selection && isClick && !promoted ? suggestPhrases(selection.sentence, units.units.filter((u) => u.role !== "primary")) : [];
+  // An explicit span that matches an undecidable unit is offered the dictionary form of that unit, never converted to it.
+  const declinedOffer = selection && undecidedUnit ? suggestPhrases(selection.sentence, [undecidedUnit]).map((offer) => (offer.canonical !== offer.text ? { ...offer, text: offer.canonical } : offer)) : [];
+  const suggestions = selection && isClick && !promoted ? suggestPhrases(selection.sentence, units.units.filter((u) => u.role !== "primary")) : declinedOffer;
   const startLookup = (next: WordSelection) => {
     // The lookup panel takes the questions' place on desktop; remember where the learner was in the questions.
     if (!selection) asideScroll.current = asideRef.current?.scrollTop ?? 0;
@@ -343,7 +377,7 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
             )}
           </article>
           <aside ref={asideRef} className={`lg:sticky lg:top-8 lg:self-start ${inQuestions ? `${target ? "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-30 max-lg:max-h-[65vh] max-lg:overflow-y-auto max-lg:border-t max-lg:border-border max-lg:bg-background max-lg:p-3 max-lg:shadow-[0_-4px_12px_rgba(0,0,0,0.08)]" : ""} lg:overflow-y-auto ${reviewingQuestion ? "lg:max-h-[calc(100vh-14rem)]" : "lg:max-h-[calc(100vh-8rem)]"}` : ""}`}>
-            {target ? <ContextPanel key={`${target.surface}|${target.wordIndex}|${target.sentence}`} selection={target} unit={unit} uncertainCandidates={uncertainCandidates} uncertainIdiom={showDictionary && lookup.outcome?.status === "uncertain" ? lookup.outcome.idiom : undefined} derived={showDictionary ? lookup.derived : null} phraseSuggestions={suggestions} loading={resolving} savedIds={savedIds} language={language} onAdd={addMeaning} onPickSpan={pickSpan} onPickWord={pickWord} onClose={closeLookup} /> : (
+            {target ? <ContextPanel key={`${target.surface}|${target.wordIndex}|${target.sentence}`} selection={target} unit={unit} uncertainCandidates={uncertainCandidates} uncertainIdiom={showDictionary && outcome?.status === "uncertain" ? outcome.idiom : undefined} derived={showDictionary ? lookup.derived : null} phraseSuggestions={suggestions} loading={resolving} savedIds={savedIds} language={language} onAdd={addMeaning} onPickSpan={pickSpan} onPickWord={pickWord} onClose={closeLookup} /> : (
               inQuestions ? null : <p className="text-support text-muted-foreground">Tap a word, or select a phrase, to check its meaning.</p>
             )}
             {inQuestions && (

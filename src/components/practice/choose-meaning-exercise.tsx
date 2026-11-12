@@ -7,7 +7,7 @@ import {
   PracticeOutcome,
 } from "@/data/practice-session";
 import { ExerciseFeedback } from "@/components/practice/exercise-feedback";
-import { learnerGloss } from "@/lib/reading/session";
+import { isLearnerSelected, learnerGloss } from "@/lib/reading/session";
 interface ChooseMeaningExerciseProps {
   item: SavedWordItem;
   savedMeanings: SavedWordItem[];
@@ -143,7 +143,7 @@ export function ChooseMeaningExercise({
               className="text-question font-semibold text-foreground"
             >
               {context
-                ? `Which meaning does “${getContextAnswer(item) ?? item.word}” have in this sentence?`
+                ? (isLearnerSelected(item) ? `Which meaning did you save for “${getContextAnswer(item) ?? item.word}” in this sentence?` : `Which meaning does “${getContextAnswer(item) ?? item.word}” have in this sentence?`)
                 : `Which of these is the saved meaning of “${item.word}”?`}
             </h2>
             {context && language === "VI" && item.exampleVi && (

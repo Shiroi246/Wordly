@@ -10,8 +10,8 @@ import { MeaningItem } from "@/components/dictionary/meaning-item";
 import {
   ApiEntry,
   capitalizeFirst,
-  exactMeaningId,
 } from "@/components/dictionary/api-entry";
+import { newIdCounters, placeMeanings } from "@/lib/dictionary/note-senses";
 import { Collocations } from "@/components/dictionary/collocations";
 import { WordConnections } from "@/components/dictionary/word-connections";
 import { Synonyms } from "@/components/dictionary/synonyms";
@@ -49,14 +49,13 @@ const enrichingKeys = new Set<string>();
  * patches an item that still exists with the same English definition.
  */
 function enrichSavedMeanings(found: ApiDictionaryFound) {
-  const positions = new Map<string, number>();
+  const counters = newIdCounters();
   for (const entry of found.entries) {
-    for (const meaning of entry.meanings) {
-      const position = (positions.get(entry.partOfSpeech) ?? 0) + 1;
-      positions.set(entry.partOfSpeech, position);
+    const idBase = `${found.entries[0].word.toLowerCase().split(" ").join("-")}:${entry.partOfSpeech}`;
+    for (const { meaning, id } of placeMeanings(entry, entry.partOfSpeech, idBase, counters)) {
       if (!meaning.definitionVi) continue;
       addSavedWordDefinitionVi(
-        exactMeaningId(found.entries[0].word, entry.partOfSpeech, position),
+        id,
         capitalizeFirst(meaning.definition),
         meaning.definitionVi,
       );

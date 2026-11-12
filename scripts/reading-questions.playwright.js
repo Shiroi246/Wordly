@@ -88,8 +88,35 @@ async (page) => {
 
   check("D1 end of passage: the primary action is 'Check your understanding'", (await page.getByRole("button", { name: "Check your understanding", exact: true }).count()) === 1);
   check("D1 no 'Finish without questions' / skip control, and 'Finish reading' is not the end-of-passage action here", (await page.getByRole("button", { name: /Finish without questions|Skip questions/ }).count()) === 0 && (await page.getByRole("button", { name: "Finish reading", exact: true }).count()) === 0);
-  check("D1 no estimated reading time is shown to the learner", !/~s*d+s*min/.test(await pageText()));
+  check("D1 no estimated reading time is shown to the learner", !/~\s*\d+\s*min/.test(await pageText()));
   check("D1 questions are not shown while reading", (await page.locator("[data-question-id]").count()) === 0);
+
+  // ---- Selective Context Support POC (attractive, alternative validated; alongside and relief are negative controls: relief's mapping was removed in the final audit, 2026-11-12) ----------------
+  const panelText = () => page.locator("aside").innerText();
+  const openWord = async (word, sentence) => { await clickWord(word, sentence); await panelHeading(word); await wait(400); return panelText(); };
+  const addDirect = async () => { await page.locator("aside button", { hasText: "Add this meaning" }).first().click(); await wait(300); };
+  const SUPPORTED = [["attractive", "Faster journeys make driving more attractive", "mw:attractive:adjective:2", "Appealing; having qualities people like"], ["alternative", "gave drivers a realistic alternative", "mw:alternative:noun:1", "Another choice"]];
+  for (const [word, sentence, id, gloss] of SUPPORTED) {
+    const text = await openWord(word, sentence);
+    check("C " + word + ": no chooser; 'Meaning here' with the sense's short gloss", text.includes("Meaning here") && !/isn[’']t sure which meaning/i.test(text) && text.includes(gloss), text.slice(0, 200));
+    check("C " + word + ": the other meanings stay reachable", (await page.locator("aside button", { hasText: /Choose another meaning/i }).count()) > 0);
+    await addDirect();
+    check("C " + word + ": Add saves exactly " + id + ", with no second confirmation", (await saved()).includes(id), JSON.stringify(await saved()));
+    await closePanel();
+  }
+  const alongText = await openWord("alongside", "ran alongside busy transit lines");
+  check("C alongside (negative control): Wordly says it is not sure and offers possible meanings, no false 'Meaning here'", /isn[’']t sure which meaning/i.test(alongText) && /possible meanings/i.test(alongText) && !/which meaning fits/i.test(alongText) && !alongText.includes("Meaning here"), alongText.slice(0, 200));
+  await closePanel();
+  const relText = await openWord("relief", "the relief rarely lasts");
+  check("C relief (negative control, mapping removed): Wordly says it is not sure and offers possible meanings, no false 'Meaning here'", /isn[’']t sure which meaning/i.test(relText) && /possible meanings/i.test(relText) && !/which meaning fits/i.test(relText) && !relText.includes("Meaning here"), relText.slice(0, 200));
+  check("C relief: both plausible senses stay reachable (the feeling, and the reducing of something unpleasant)", /pleasant and relaxed feeling/i.test(relText) && /an easing of a problem/i.test(relText), relText.slice(0, 400));
+  check("C alongside/relief: nothing was selected or saved silently", (await saved()).length === 2 && !(await saved()).some((x) => x.startsWith("mw:relief")) && !(await saved()).some((x) => x.startsWith("mw:alongside")));
+  await closePanel();
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("wordly_saved_words") || "[]").map((w) => [w.id, w.word, w.sourceWord]));
+  check("C saved items keep the canonical word and the encountered surface", JSON.stringify([...stored].sort()) === JSON.stringify([["mw:alternative:noun:1", "alternative", "alternative"], ["mw:attractive:adjective:2", "attractive", "attractive"]]), JSON.stringify(stored));
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.waitForSelector("[data-reading-word]");
 
   await clickByText("Check your understanding");
   await page.waitForSelector("[data-question-id]");
@@ -129,7 +156,7 @@ async (page) => {
   check("D5 'Check again' is disabled until something has changed or been reviewed", await page.getByRole("button", { name: "Check again", exact: true }).isDisabled());
   const lead = await page.evaluate(() => { const el = document.querySelector('[data-question-id][data-status="review"]'); const r = el.getBoundingClientRect(); const a = document.activeElement; return { id: el.dataset.questionId, top: r.top, vh: window.innerHeight, focusReview: el.contains(a) && a.hasAttribute("data-review-control"), marked: document.querySelectorAll("[data-evidence-region]").length, reading: [...document.querySelectorAll("[data-reading-word]")].some((w) => w.getClientRects().length > 0) }; });
   check("D5 after Check answers the Questions pane leads to the first question needing review: in view, focus on its Review control, no evidence opened", lead.id === Q.cycling && lead.top >= 0 && lead.top < lead.vh && lead.focusReview && lead.marked === 0, JSON.stringify(lead));
-  check("D5 the review block says what to do: 'Take another look', 'Review the relevant part of the reading, then try again.', an actionable 'Review in reading' (and no red)", (await card(Q.cycling).innerText()).includes("Review the relevant part of the reading, then try again.") && !/rgb(164, 59, 53)/.test(await card(Q.cycling).locator('[role="status"]').evaluate((el) => getComputedStyle(el).color + getComputedStyle(el).backgroundColor + getComputedStyle(el).borderColor)));
+  check("D5 the review block says what to do: 'Take another look', 'Review the relevant part of the reading, then try again.', an actionable 'Review in reading' (and no red)", (await card(Q.cycling).innerText()).includes("Review the relevant part of the reading, then try again.") && !/rgb\(164, 59, 53\)/.test(await card(Q.cycling).locator('[role="status"]').evaluate((el) => getComputedStyle(el).color + getComputedStyle(el).backgroundColor + getComputedStyle(el).borderColor)));
   check("D5 a confirmed-correct choice is green with '✓ Correct answer'", (await card(Q.oslo).innerText()).includes("Correct answer") && (await card(Q.oslo).locator('[role="radio"][aria-checked="true"]').evaluate((el) => getComputedStyle(el).backgroundColor)) === "rgb(237, 244, 237)");
   check("D5 checking answers saved no vocabulary", (await saved()).length === 0);
 
@@ -160,6 +187,15 @@ async (page) => {
   check("D7 answers, review state and the saved meaning all survived the lookup", (await checked(Q.roads, "False")) && (await card(Q.strike).locator("input").inputValue()) === "ran alongside" && (await status(Q.fair)) === "review" && (await saved()).length === 1 && (await pageText()).includes("1 meaning saved"));
   check("D7 the evidence mark is still there and the way back is still offered", (await markedParagraphs()).length === 1 && (await page.getByRole("button", { name: "Back to questions" }).count()) === 1);
 
+  await clickByText("Back to questions");
+  // Context Support during evidence review: Q1's evidence paragraph contains 'relief'. Question state must not change.
+  await card(Q.roads).getByRole("button", { name: "See it in the reading" }).click();
+  await wait(900);
+  const before = JSON.stringify(await statuses());
+  const reliefText = await openWord("relief", "the relief rarely lasts");
+  check("C evidence review: relief is an honest chooser (no authored mapping), and the evidence mark and way back stay", !reliefText.includes("Meaning here") && /isn[’']t sure which meaning/i.test(reliefText) && (await markedParagraphs()).length === 1 && (await page.getByRole("button", { name: "Back to questions" }).count()) === 1, reliefText.slice(0, 160));
+  check("C evidence review: looking up a supported word changed no question state and saved nothing", JSON.stringify(await statuses()) === before && (await saved()).length === 1);
+  await closePanel();
   await clickByText("Back to questions");
   check("D8 back to questions: the evidence mark and banner are gone, nothing was reset", (await markedParagraphs()).length === 0 && (await page.getByRole("button", { name: "Back to questions" }).count()) === 0 && (await status(Q.roads)) === "correct");
 

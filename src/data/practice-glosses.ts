@@ -54,6 +54,9 @@ export const PRACTICE_GLOSSES: Record<string, PracticeGloss> = {
   "mw:policy:noun:1": { gloss: "an official set of rules or plans" },
   "mw:solution:noun:1": { gloss: "a way to solve a problem" },
   "mw:alternative:noun:1": { gloss: "another choice" },
+  // Selective Context Support POC (cities-congestion): sense-level glosses, shared by Reading and Practice.
+  "mw:attractive:adjective:2": { gloss: "appealing; having qualities people like" },
+  "mw:relief:noun:2": { gloss: "an easing of a problem" },
   "mw:quality:noun:1": { gloss: "how good or bad something is" },
   "mw:service:noun:1": { gloss: "a system that provides something to the public" },
   "mw:expensive:adjective:1": { gloss: "costing a lot of money" },

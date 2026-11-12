@@ -1,3 +1,4 @@
+import type { ContextSupport } from "@/lib/reading/context-support";
 import type { ReadingQuestion } from "@/lib/reading/questions";
 import { TRUE_FALSE_NOT_GIVEN } from "@/lib/reading/questions";
 
@@ -26,6 +27,26 @@ export const citiesCongestion = {
   sourceNotes: [
     "Original Wordly passage written from verified OECD (ENV/WKP(2023)3), ScienceDirect (Anciaes, Cheng and Watkins, 2025) and NBER Digest (July 2013) evidence.",
   ],
+  /**
+   * Selective Context Support POC: two encounters an editor validated against a real exact MW sense (see
+   * `src/lib/reading/context-support.ts`). Pointers only: no definition, canonical form, source or Vietnamese is
+   * stored here, and short glosses are keyed by the sense id in `practice-glosses.ts`. `alongside` is deliberately
+   * NOT mapped: two or more of its MW senses stay plausible, so it keeps the normal chooser.
+   *
+   * Editorial reasons (a mapping may bypass the chooser only when ONE sense is confidently defensible):
+   *  - attractive (adj:2 "a feature or quality that people like"): driving is made a more appealing option. Sense 1 is
+   *    about physical appearance (MW examples: a flower arrangement, a smile) and cannot apply to driving.
+   *  - relief: mapping REMOVED (final audit, 2026-11-12). "the relief rarely lasts" fits both noun:1 (a pleasant feeling someone has when
+   *    something unpleasant stops: drivers' relief) and noun:2 (the reducing of something unpleasant: the easing of congestion). The earlier
+   *    reasoning rested on the sentence naming no experiencer, which is an absence, not evidence. No editor can confidently validate ONE
+   *    sense, so `relief` uses the runtime chooser (both senses stay reachable). Do not re-add it without a defensible reason.
+   *  - alternative (noun:1 "something that can be chosen instead"): "a realistic alternative" is a noun; the adjective
+   *    senses cannot take "a realistic" as a modifier.
+   */
+  contextSupport: [
+    { sentence: "Faster journeys make driving more attractive, so more people take to the road, and some families move farther from work because the trip now looks manageable.", wordIndex: 5, surface: "attractive", senseId: "mw:attractive:adjective:2", senseCheck: "fe920dde" },
+    { sentence: "In several of these cities, public transport was improved at the same time, which gave drivers a realistic alternative.", wordIndex: 18, surface: "alternative", senseId: "mw:alternative:noun:1", senseCheck: "75bcfde1" },
+  ] satisfies ContextSupport[],
   questions: [
     {
       id: "q1-new-roads",

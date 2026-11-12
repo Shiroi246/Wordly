@@ -8,6 +8,7 @@ import { Collocations } from "./collocations";
 import type { DictionaryEntry, DictionaryMeaning } from "@/lib/dictionary/mw";
 import type { LanguageMode, SavedWordItem } from "@/types/dictionary";
 import type { WordFamilyItem } from "@/lib/dictionary/word-family";
+import { newIdCounters, placeMeanings } from "@/lib/dictionary/note-senses";
 
 interface ApiEntryProps {
   entries: DictionaryEntry[];
@@ -36,8 +37,8 @@ export function exactMeaningId(
 /** A meaning with its stable position inside its part-of-speech group. */
 interface GroupedMeaning {
   meaning: DictionaryMeaning;
-  /** 1-based position across the whole group; drives the stable saved id. */
-  position: number;
+  /** The stable saved id (see `placeMeanings`: positional for plain senses, `n{k}` for note senses). */
+  id: string;
   /** 1-based number shown to the reader (restarts inside a phrasal verb). */
   displayNumber: number;
 }
@@ -54,18 +55,20 @@ export function ApiEntry({
 }: ApiEntryProps) {
   const word = entries[0].word;
   const groups = new Map<string, GroupedMeaning[]>();
+  const counters = newIdCounters();
 
   for (const entry of entries) {
     const items = groups.get(entry.partOfSpeech) ?? [];
+    const idBase = `${word.toLowerCase().split(" ").join("-")}:${entry.partOfSpeech}`;
 
-    for (const meaning of entry.meanings) {
+    for (const { meaning, id } of placeMeanings(entry, entry.partOfSpeech, idBase, counters)) {
       const previous = items[items.length - 1];
       const samePhrase =
         previous !== undefined && previous.meaning.phrase === meaning.phrase;
 
       items.push({
         meaning,
-        position: items.length + 1,
+        id,
         displayNumber: samePhrase && previous ? previous.displayNumber + 1 : 1,
       });
     }
@@ -93,10 +96,9 @@ export function ApiEntry({
   {capitalizeFirst(partOfSpeech)}
 </h2>
 
-            {items.map(({ meaning, position, displayNumber }, index) => {
+            {items.map(({ meaning, id, displayNumber }, index) => {
               // Stable per word + part of speech + position; the definition
               // text itself is stored on the saved item.
-              const id = meaning.id ?? exactMeaningId(word, partOfSpeech, position);
               const definition = capitalizeFirst(meaning.definition);
               const example = meaning.examples[0];
 

@@ -89,7 +89,7 @@ function QuestionCard({ question, number, progress, vi, reviewing, onAnswer, onR
       {question.instruction && <p className="mt-1 text-metadata text-muted-foreground">{question.instruction}{vi && question.instructionVi ? <span lang="vi" className="block text-vi">{question.instructionVi}</span> : null}</p>}
       {isChoiceQuestion(question)
         ? <ChoiceInput question={question} promptId={promptId} progress={progress} locked={locked} vi={vi} onAnswer={onAnswer} />
-        : <TextInput question={question} promptId={promptId} progress={progress} locked={locked} onAnswer={onAnswer} />}
+        : <TextInput question={question} promptId={promptId} progress={progress} locked={locked} vi={vi} onAnswer={onAnswer} />}
       <Feedback question={question} status={status} vi={vi} onReview={onReview} />
     </li>
   );
@@ -140,9 +140,17 @@ function ChoiceInput({ question, promptId, progress, locked, vi, onAnswer }: { q
 }
 
 /** The one primitive for sentence completion. */
-function TextInput({ question, promptId, progress, locked, onAnswer }: { question: TextQuestion; promptId: string; progress: QuestionProgress; locked: boolean; onAnswer: (answer: string) => void }) {
+function TextInput({ question, promptId, progress, locked, vi, onAnswer }: { question: TextQuestion; promptId: string; progress: QuestionProgress; locked: boolean; vi: boolean; onAnswer: (answer: string) => void }) {
+  // The same result semantics as the options: neutral until graded, green = confirmed correct, red = confirmed wrong
+  // and only once the answer has been revealed (an empty answer has nothing to mark).
+  const confirmedCorrect = progress.status === "correct";
+  const confirmedWrong = progress.status === "revealed" && progress.answer.trim() !== "";
+  const tone = confirmedCorrect ? "border-success bg-success-subtle" : confirmedWrong ? "border-danger bg-danger-subtle" : "border-border bg-background read-only:bg-surface-subtle";
   return (
-    <input type="text" value={progress.answer} readOnly={locked} onChange={(event) => onAnswer(event.target.value)} aria-labelledby={promptId} autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder="Your answer" className="mt-3 min-h-11 w-full rounded-lg border border-border bg-background px-3 text-base lg:text-support focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary read-only:bg-surface-subtle" />
+    <>
+    <input type="text" value={progress.answer} readOnly={locked} onChange={(event) => onAnswer(event.target.value)} aria-labelledby={promptId} autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder="Your answer" className={`mt-3 min-h-11 w-full rounded-lg border px-3 text-base lg:text-support focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${tone}`} />
+    {confirmedWrong && <p className="mt-1 flex items-center gap-1.5 text-metadata font-semibold text-danger"><X size={14} aria-hidden="true" /> Your answer{vi && <span lang="vi" className="font-medium"> · Câu bạn chọn</span>}</p>}
+    </>
   );
 }
 

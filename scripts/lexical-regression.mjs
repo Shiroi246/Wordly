@@ -85,7 +85,13 @@ check("D form", `a real word with "our" ("hour") is never rewritten`, "entries" 
 // ---- G/E: homograph and proper-headword pollution of the candidate set -------------
 const limitedGreen = await reading("limited", "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.");
 check("G candidates", `"limited": the noun "limit" is not a candidate`, !candidateIds(limitedGreen.outcome).some((id) => id.startsWith("mw:limit:noun")), candidateIds(limitedGreen.outcome).join(","));
-check("F pos + G", `"limited green space" resolves to the adjective "limited"`, limitedGreen.outcome?.status === "resolved" && limitedGreen.outcome.primary.id === "mw:limited:adjective:1", JSON.stringify(topSense(limitedGreen.outcome)?.id));
+// CONTRACT CHANGE (Batch 2D, approved 2026-11-11): this used to require "resolved". The adjective won only through the
+// part-of-speech cues (a one-sense group outranking the verb "limit"), and the same cues produce confident wrong results
+// elsewhere, so part-of-speech/form compatibility may RANK and FILTER candidates but cannot by itself claim an exact
+// contextual sense. Best candidate is not a context-resolved sense: the adjective must lead and survive, and nothing may be claimed.
+const limitedList = limitedGreen.outcome?.status === "uncertain" ? limitedGreen.outcome.candidates : [];
+check("F pos + G", `"limited green space": the adjective leads the candidates but no exact sense is claimed (POS cues alone are not sense evidence)`,
+  limitedGreen.outcome?.status === "uncertain" && limitedGreen.outcome.reason === "weak-sense-evidence" && limitedList[0]?.id === "mw:limited:adjective:1" && limitedList.every((s, i) => i === 0 || s.partOfSpeech !== "adjective" || s.id !== "mw:limited:adjective:1") && limitedList.filter((s) => s.partOfSpeech === "verb").every((s) => limitedList.indexOf(s) > 0), JSON.stringify(limitedGreen.outcome && [limitedGreen.outcome.status, candidateIds(limitedGreen.outcome)]));
 const limitedIs = await reading("limited", "Green roofs may also help cool buildings and provide additional environmental benefits where ground-level space is limited.");
 check("G candidates", `"is limited": the noun "limit" is not a candidate either`, !candidateIds(limitedIs.outcome).some((id) => id.startsWith("mw:limit:noun")));
 const limitDictionary = await mw.lookupDictionaryWord("limit");
@@ -118,14 +124,20 @@ check("G candidates", `"green space": the adjective sense "covered by green gras
 
 // ---- I/J: idioms must not become confident standalone senses ----------------------
 const rather = await reading("rather", "One approach is to use AI as a guide rather than a replacement for the learner.");
-check("I/J idiom", `"rather than": no confident standalone sense`, rather.outcome?.status === "uncertain" && rather.outcome.reason === "part-of-idiom" && rather.outcome.idiom === "rather than", JSON.stringify(rather.outcome));
+// "rather" has several real MW senses (note senses are kept since Batch 2C), so it is uncertain for the ordinary reason; what must hold is
+// that it is never confident and that the learner is still told it sits in the listed idiom.
+check("I/J idiom", `"rather than": no confident standalone sense, and the idiom is reported`, rather.outcome?.status === "uncertain" && rather.outcome.idiom === "rather than", JSON.stringify(rather.outcome));
 const necessarily = await reading("necessarily", "However, completing a task more efficiently does not necessarily mean that more learning has taken place.");
 check("I/J idiom", `"not necessarily": no confident standalone sense`, necessarily.outcome?.status === "uncertain" && necessarily.outcome.reason === "part-of-idiom" && necessarily.outcome.idiom === "not necessarily");
 const ratherPlain = await reading("rather", "It was rather cold today.");
-check("I/J idiom", `control: plain "rather" (no idiom) is not held back`, ratherPlain.outcome?.status === "resolved", JSON.stringify(ratherPlain.outcome?.status));
+// Intent: the idiom rule must not fire when the sentence does not contain the idiom. (Plain "rather" used to be "resolved" only because
+// the source senses its note definitions were dropped from left a single candidate, which is not contextual evidence.)
+check("I/J idiom", `control: plain "rather" (no idiom) is not held back by the idiom rule`, ratherPlain.outcome?.status !== undefined && !ratherPlain.outcome?.idiom && ratherPlain.outcome?.reason !== "part-of-idiom", JSON.stringify(ratherPlain.outcome?.status));
 
 // ---- K: defined run-ons (MW `dros`) are their own lexical items -------------------------
 const senseIds = (entries) => cs.flattenSenses(entries).map((s) => s.id);
+// Note senses (defined only in a usage note) have their own id namespace "...:n{k}"; the regular positional ids are what must never move.
+const regularIds = (entries) => senseIds(entries).filter((id) => !/:n\d+$/.test(id));
 const ratherThan = await mw.lookupDictionaryForm("rather than");
 const rtEntry = "entries" in ratherThan && ratherThan.entries.length === 1 ? ratherThan.entries[0] : null;
 check("K run-on", `selected "rather than" reaches MW's defined run-on as its own entry (not a sense of "rather")`, rtEntry?.word === "rather than" && rtEntry.partOfSpeech === "phrase" && rtEntry.definedRunOn?.parent === "rather", JSON.stringify(rtEntry && { word: rtEntry.word, pos: rtEntry.partOfSpeech, runOn: rtEntry.definedRunOn }));
@@ -140,20 +152,28 @@ check("K run-on", `a sense defined only by a sense note is recovered, and the cr
 
 // Standalone lookup stays standalone: a click on one word never returns the phrase.
 const ratherAlone = await mw.lookupDictionaryForm("rather");
-check("K standalone", `"rather" alone returns only its own senses (no run-on entry, no "rather than" definition)`, "entries" in ratherAlone && ratherAlone.entries.every((e) => !e.definedRunOn && e.word === "rather") && !ratherAlone.entries.some((e) => e.meanings.some((m) => /in place of/i.test(m.definition))) && senseIds(ratherAlone.entries).join() === "mw:rather:adverb:1", JSON.stringify("entries" in ratherAlone && senseIds(ratherAlone.entries)));
+check("K standalone", `"rather" alone returns only its own senses (no run-on entry, no "rather than" definition)`, "entries" in ratherAlone && ratherAlone.entries.every((e) => !e.definedRunOn && e.word === "rather") && !ratherAlone.entries.some((e) => e.meanings.some((m) => /in place of/i.test(m.definition))) && regularIds(ratherAlone.entries).join() === "mw:rather:adverb:1", JSON.stringify("entries" in ratherAlone && senseIds(ratherAlone.entries)));
 check("K standalone", `"rather" still lists "rather than" only as phrase text for recognising it`, "entries" in ratherAlone && ratherAlone.entries.some((e) => e.idioms?.includes("rather than")));
 const necAlone = await mw.lookupDictionaryForm("necessarily");
 check("K standalone", `"necessarily" alone does not inherit the run-on's definition`, "entries" in necAlone && !necAlone.entries.some((e) => e.definedRunOn || e.meanings.some((m) => /possibly but not certainly/i.test(m.definition))));
 const dictRatherThan = await mw.lookupDictionaryWord("rather than");
 const dictRather = await mw.lookupDictionaryWord("rather");
-check("K dictionary", `Dictionary search for "rather than" reaches the run-on; "rather" is unchanged`, "entries" in dictRatherThan && dictRatherThan.entries[0].word === "rather than" && dictRatherThan.entries[0].meanings.length === 2 && "entries" in dictRather && senseIds(dictRather.entries).join() === "mw:rather:adverb:1");
+check("K dictionary", `Dictionary search for "rather than" reaches the run-on; "rather" is unchanged`, "entries" in dictRatherThan && dictRatherThan.entries[0].word === "rather than" && dictRatherThan.entries[0].meanings.length === 2 && "entries" in dictRather && regularIds(dictRather.entries).join() === "mw:rather:adverb:1");
 
 // Explicit phrase selection: only the run-on's own senses are candidates.
 const sentenceRT = "One approach is to use AI as a guide rather than a replacement for the learner.";
 const rtSel = await reading("rather than", sentenceRT);
 check("K candidates", `selected "rather than": candidates are exactly its own two senses and uncertainty is kept`, rtSel.outcome?.status === "uncertain" && candidateIds(rtSel.outcome).join() === "mw:rather-than:phrase:1,mw:rather-than:phrase:2", JSON.stringify(rtSel.outcome && [rtSel.outcome.status, candidateIds(rtSel.outcome)]));
 const nnSel = await reading("not necessarily", "However, completing a task more efficiently does not necessarily mean that more learning has taken place.");
-check("K candidates", `selected "not necessarily": its single sense resolves, without any sense of "necessarily" alone`, nnSel.outcome?.status === "resolved" && nnSel.outcome.primary.id === "mw:not-necessarily:phrase:1" && candidateIds(nnSel.outcome).every((id) => id.startsWith("mw:not-necessarily:")), JSON.stringify(nnSel.outcome && candidateIds(nnSel.outcome)));
+// AMENDED (approved 2026-11-12, selection-claim repair). This used to assert that the selection RESOLVES. An exact-span MW match proves the
+// unit EXISTS, not that this sentence instantiates it, and selecting adds no confidence; the same evidence basis also produced the
+// confident-wrong "in one" / "the new". So the unit stays directly reachable with its one correct sense, but Wordly does not claim
+// contextual lexical-unit identity without independent evidence. The full chain (discovered, reachable, no unrelated target, not
+// "Meaning here", learner-selected, saved with exact id and provenance) is `npm run test:selection-claim`.
+const nnClaim = await import(href("src/lib/reading/target-claim.ts"));
+const nnShown = nnClaim.outcomeForTarget({ surface: "not necessarily", span: [7, 8] }, nnSel.outcome, { unclaimedSelection: true });
+check("K candidates", `selected "not necessarily": its single correct sense stays available, without any sense of "necessarily" alone`, nnSel.outcome?.status === "resolved" && nnSel.outcome.primary.id === "mw:not-necessarily:phrase:1" && candidateIds(nnSel.outcome).every((id) => id.startsWith("mw:not-necessarily:")), JSON.stringify(nnSel.outcome && candidateIds(nnSel.outcome)));
+check("K candidates", `selected "not necessarily": Wordly does not claim it without independent evidence (a chooser with that one sense, never "Meaning here")`, nnShown?.status === "uncertain" && candidateIds(nnShown).join() === "mw:not-necessarily:phrase:1", JSON.stringify(nnShown && [nnShown.status, candidateIds(nnShown)]));
 const ratherClick = await reading("rather", sentenceRT);
 check("K single click", `a single click on "rather" still looks up "rather" only (never auto-expands to the phrase)`, candidateIds(ratherClick.outcome).every((id) => id.startsWith("mw:rather:adverb")) && !("entries" in ratherClick.lookup && ratherClick.lookup.entries.some((e) => e.definedRunOn)));
 
@@ -223,7 +243,7 @@ check("M choices", `"green": uncertain, with a short list (2-${MAX_SENSE_CHOICES
 check("M choices", `a chosen sense keeps its real stable id and its own definition (the existing save path takes it as is)`, greenChoices.every((s) => /^mw:green:(adjective|noun):\d+$/.test(s.id) && s.definition.length > 0));
 const panelSource = readFileSync(resolve(ROOT, "src/components/prototype/reading-panel.tsx"), "utf8");
 check("M panel", `Reading never labels a dictionary-order candidate "Likely meaning here"`, !panelSource.includes("Likely meaning here"));
-check("M panel", `the uncertain state asks the learner and has no save button before a meaning is chosen`, panelSource.includes("Which meaning fits “{selection.surface}” here?") && /if \(chosen\) return \(/.test(panelSource) && panelSource.indexOf("Which meaning fits “{selection.surface}” here?") > panelSource.indexOf('label="Add this meaning" onClick={() => onAdd(chosen'));
+check("M panel", `the uncertain state says Wordly is not sure, lets the learner pick, and has no save button before a meaning is chosen`, panelSource.includes("isn’t sure which meaning “{selection.surface}” has here") && /if \(chosen\) return \(/.test(panelSource) && panelSource.indexOf("isn’t sure which meaning “{selection.surface}” has here") > panelSource.indexOf('label="Add this meaning" onClick={() => onAdd(chosen'));
 
 // Phrase assist: the click stays the token; the phrase is only a verified suggestion with its own span.
 // (Neighbour lookups and inflection are covered by `npm run test:units`; here only already-captured words are used.)

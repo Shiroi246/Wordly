@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore, useMemo } from "react";
-import { SavedWordItem } from "@/types/dictionary";
+import type { SavedWordItem } from "@/types/dictionary";
 
 export const SAVED_WORDS_STORAGE_KEY = "wordly_saved_words";
 

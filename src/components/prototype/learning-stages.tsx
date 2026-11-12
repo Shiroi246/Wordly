@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, X } from "lucide-react";
 import { isAcceptedAnswer, splitAtBlank, type PracticeTask, type TaskResult } from "@/lib/reading/practice";
-import { learnerGloss, type SessionMeaning } from "@/lib/reading/session";
+import { isLearnerSelected, learnerGloss, type SessionMeaning } from "@/lib/reading/session";
 import { Choice, HighlightedSentence, LearningShell, MeaningLines, PrimaryButton, PrototypeHeader, type Language } from "./prototype-ui";
 import { SourceNote } from "@/components/source-note";
 
@@ -23,6 +23,8 @@ export function UnderstandStep({ meanings, onDone, ...shell }: ShellProps & { me
         <div className="mt-5"><MeaningLines definition={meaning.definition} definitionVi={meaning.definitionVi} language={shell.language} size="page" /></div>
         <SourceNote source={meaning.source} className="mt-2" />
         <HighlightedSentence sentence={meaning.sentence} span={meaning.span} className="mt-7 border-l-2 border-primary/40 pl-4 text-body leading-7" />
+        {/* A sense the learner picked while Wordly was unsure is theirs to keep, not a claim that Wordly resolved it. */}
+        {isLearnerSelected(meaning) && <p className="mt-3 text-metadata text-muted-foreground">You chose this meaning for the sentence.</p>}
         {meaning.usage && <p className="mt-4 text-support text-muted-foreground">Usage: <span className="font-medium text-foreground">{meaning.usage}</span></p>}
         <div className="mt-10 flex justify-end"><PrimaryButton onClick={() => (last ? onDone() : setIndex(index + 1))}>{last ? "Continue" : "Next"} <ArrowRight size={17} /></PrimaryButton></div>
       </div>
@@ -116,7 +118,8 @@ function TaskView({ task, language, last, onNext }: { task: PracticeTask; langua
 
       {task.kind === "word-to-meaning" && <>
         <h1 className="text-4xl font-semibold tracking-tight">{meaning.word}</h1>
-        <p className="mt-2 text-question text-muted-foreground">What does it mean here?</p>
+        {/* "Here" says Wordly knows the contextual meaning; for the learner's own pick the question is about what they saved. */}
+        <p className="mt-2 text-question text-muted-foreground">{isLearnerSelected(meaning) ? "Which meaning did you save?" : "What does it mean here?"}</p>
         {picked === null ? (
           <div className="mt-6 grid gap-3">
             {task.options?.map((option, optionIndex) => <Choice key={option} text={option} state="idle" onClick={() => setPicked(optionIndex)} />)}

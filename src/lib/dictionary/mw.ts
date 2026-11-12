@@ -11,6 +11,7 @@
 import type { SenseSource } from "@/types/dictionary";
 import { prefetchCollocations } from "./datamuse";
 import { enrichDictionaryEntries } from "./enrichment";
+import { newIdCounters, placeMeanings } from "./note-senses";
 
 interface MerriamHeadword {
   hw: string;
@@ -78,6 +79,11 @@ export interface DictionaryEntry {
   /** Inflected forms, e.g. amounts, amounted, amounting. */
   inflections: string[];
   meanings: DictionaryMeaning[];
+  /**
+   * Senses MW defines only inside a usage or sense note ("used to describe what often happens ..."). Kept apart from
+   * `meanings` because exact-sense ids are positional over `meanings`; see `note-senses.ts`. Absent when there are none.
+   */
+  noteSenses?: DictionaryMeaning[];
   /**
    * Undefined run-on entries: derived words MW lists under this entry with no
    * definition of their own (e.g. "availability" under "available").
@@ -310,6 +316,39 @@ function parseDefBlocks(defBlocks: unknown, runOn = false): DictionaryMeaning[] 
     .filter((meaning): meaning is DictionaryMeaning => meaning !== null);
 }
 
+/**
+ * Senses whose definition lives ONLY in a usage or sense note. `parseSense` returns null for them as entry senses
+ * (no plain definition text), which used to drop them. They are read the way a defined run-on's senses are.
+ */
+function parseNoteOnlyBlocks(defBlocks: unknown): DictionaryMeaning[] {
+  const senses: Json[] = [];
+  for (const block of asArray(defBlocks)) {
+    if (isPlainObject(block)) collectSenses(block.sseq, senses);
+  }
+  return senses
+    .filter((sense) => parseSense(sense) === null)
+    .map((sense) => parseSense(sense, true))
+    .filter((meaning): meaning is DictionaryMeaning => meaning !== null);
+}
+
+/** The entry's note-only senses (and its phrasal verbs'), minus any whose definition a plain sense already states. */
+function parseNoteSenses(entry: MerriamEntry, plain: readonly DictionaryMeaning[]): DictionaryMeaning[] {
+  const found = parseNoteOnlyBlocks(entry.def);
+  for (const phrase of asArray(entry.dros)) {
+    if (!isPlainObject(phrase) || phrase.gram !== "phrasal verb" || typeof phrase.drp !== "string") continue;
+    const label = cleanDefinition(phrase.drp);
+    for (const meaning of parseNoteOnlyBlocks(phrase.def)) found.push({ ...meaning, phrase: label, phraseType: "phrasal verb" });
+  }
+  // Source-grounded equivalence only: the same definition text is the same sense, not a second one.
+  const known = new Set(plain.map((meaning) => meaning.definition.toLowerCase()));
+  return found.filter((meaning) => {
+    const key = meaning.definition.toLowerCase();
+    if (known.has(key)) return false;
+    known.add(key);
+    return true;
+  });
+}
+
 /** Sense-level meanings from the entry's own senses, then its phrasal verbs. */
 function parseRichMeanings(entry: MerriamEntry): DictionaryMeaning[] {
   const meanings = parseDefBlocks(entry.def);
@@ -413,6 +452,10 @@ function normalizeEntry(entry: MerriamEntry): DictionaryEntry {
           .filter(Boolean)
           .map((definition) => ({ definition, examples: [] }));
 
+  // Note senses are only added next to real parsed senses. An entry with none falls back to its short definitions
+  // above (which already include note definitions), so adding them again would duplicate.
+  const noteSenses = richMeanings.length > 0 ? parseNoteSenses(entry, richMeanings) : [];
+
   return {
     word: cleanHeadword(entry),
     partOfSpeech: entry.fl ?? "",
@@ -423,6 +466,7 @@ function normalizeEntry(entry: MerriamEntry): DictionaryEntry {
       : {}),
     inflections: parseInflections(entry.ins),
     meanings,
+    ...(noteSenses.length > 0 ? { noteSenses } : {}),
     ...(parseRunOns(entry.uros).length > 0 ? { derivatives: parseRunOns(entry.uros) } : {}),
     ...(parseIdioms(entry.dros).length > 0 ? { idioms: parseIdioms(entry.dros) } : {}),
   };
@@ -582,15 +626,13 @@ async function definedRunOnEntries(data: unknown, query: string): Promise<Dictio
       if (dro.gram === "phrasal verb") {
         // Same position counting as the sense ids the Dictionary page and Reading derive.
         const parentEntries = exactHeadwordEntries(await fetchLearnersData(parent.toLowerCase()), parent).map(normalizeEntry);
-        const counts = new Map<string, number>();
+        const counters = newIdCounters();
         const meanings: DictionaryMeaning[] = [];
         for (const entry of parentEntries) {
-          for (const meaning of entry.meanings) {
-            const group = `${entry.word.toLowerCase().split(" ").join("-")}:${entry.partOfSpeech}`;
-            const position = (counts.get(group) ?? 0) + 1;
-            counts.set(group, position);
+          const group = `${entry.word.toLowerCase().split(" ").join("-")}:${entry.partOfSpeech}`;
+          for (const { meaning, id } of placeMeanings(entry, group, group, counters)) {
             if (meaning.phrase !== label) continue;
-            const own: DictionaryMeaning = { ...meaning, id: `mw:${group}:${position}` };
+            const own: DictionaryMeaning = { ...meaning, id };
             delete own.phrase;
             delete own.phraseType;
             meanings.push(own);
@@ -655,7 +697,16 @@ export async function lookupDictionaryForm(
       continue;
     }
     const entries = await entriesForForm(data, form);
-    if (entries.length > 0) return { entries, collocations: [] };
+    if (entries.length > 0) {
+      // Hyphen and space are the same headword key, so a spaced unit ("catch up") exactly matches a hyphenated compound
+      // ("catch-up", a noun) and used to return ONLY that, losing the unit's own senses (the phrasal verb defined under
+      // "catch"). MW states both, so both are returned: the unit's senses first, the compound after them.
+      if (form.includes(" ") && entries.every((entry) => entry.word.includes("-"))) {
+        const runOns = await definedRunOnEntries(data, form);
+        if (runOns.length > 0) return { entries: [...(await enrichDictionaryEntries(runOns)), ...entries], collocations: [] };
+      }
+      return { entries, collocations: [] };
+    }
     // An explicit phrase selection that is a defined run-on ("rather than") of another entry.
     const runOns = await definedRunOnEntries(data, form);
     // Defined run-ons are exact senses too: they take the same exact-sense Vietnamese path as ordinary senses
@@ -688,6 +739,12 @@ export interface UnitEvidence {
   mentioned: string[];
   /** How MW defines each `defined` unit: whether it is a phrasal verb, and its definitions as MW words them. */
   definitions: Record<string, { phrasalVerb: boolean; glosses: string[] }>;
+  /**
+   * Spaced spelling variants MW itself lists for a DEFINED entry (`vrs`: "per cent" under "percent", "colour scheme"
+   * under "color scheme"), mapped to that entry's headword. MW states they are the same lexical item written
+   * differently, so a variant in the sentence is the headword's surface form; the words are not independent.
+   */
+  variants: Record<string, string>;
   /** The word's OWN senses: the short definitions of its entries (and its lemmas'). Phrases are not included. */
   ownGlosses: string[];
   /** Example sentences of the word's OWN senses (the entry's senses; idioms and run-ons are not included). */
@@ -697,10 +754,11 @@ export interface UnitEvidence {
 export async function lookupUnitEvidence(surface: string): Promise<UnitEvidence> {
   const form = stripPossessive(surface.trim().toLowerCase());
   const data = await fetchLearnersData(form);
-  if (isSuggestionList(data)) return { lemmas: [], defined: [], mentioned: [], definitions: {}, ownGlosses: [], ownExamples: [] };
+  if (isSuggestionList(data)) return { lemmas: [], defined: [], mentioned: [], definitions: {}, variants: {}, ownGlosses: [], ownExamples: [] };
 
   const defined = new Set<string>();
   const definitions: UnitEvidence["definitions"] = {};
+  const variants: UnitEvidence["variants"] = {};
   const stems = new Set<string>();
   for (const raw of Array.isArray(data) ? data : [data]) {
     if (!isMerriamEntry(raw)) continue;
@@ -708,6 +766,18 @@ export async function lookupUnitEvidence(surface: string): Promise<UnitEvidence>
     if (headword.includes(" ") && asArray(raw.def).length > 0) {
       defined.add(headword);
       definitions[headword] ??= { phrasalVerb: false, glosses: asArray((raw as unknown as Json).shortdef).filter((d): d is string => typeof d === "string").map(cleanDefinition) };
+    }
+    // A spaced spelling variant of an entry MW defines: the variant is that entry's own surface form.
+    if (asArray(raw.def).length > 0) {
+      const headword = headwordKey(cleanHeadword(raw));
+      for (const variant of asArray((raw as unknown as Json).vrs)) {
+        const text = isPlainObject(variant) && typeof variant.va === "string" ? variant.va : "";
+        for (const form of runOnForms(text)) {
+          if (!form.includes(" ") || form === headword || !/^[a-z' ]+$/.test(form)) continue;
+          variants[form] = headword;
+          definitions[headword] ??= { phrasalVerb: false, glosses: asArray((raw as unknown as Json).shortdef).filter((d): d is string => typeof d === "string").map(cleanDefinition) };
+        }
+      }
     }
     for (const dro of asArray(raw.dros)) {
       if (!isPlainObject(dro) || typeof dro.drp !== "string" || asArray(dro.def).length === 0) continue;
@@ -735,8 +805,9 @@ export async function lookupUnitEvidence(surface: string): Promise<UnitEvidence>
   return {
     lemmas,
     defined: Array.from(defined),
-    mentioned: Array.from(stems).filter((phrase) => !defined.has(phrase)),
+    mentioned: Array.from(stems).filter((phrase) => !defined.has(phrase) && !(phrase in variants)),
     definitions,
+    variants,
     ownGlosses,
     ownExamples,
   };

@@ -96,7 +96,7 @@ Code: `src/lib/reading/questions.ts` (model and state), `src/data/cities-congest
   - Changing a still-wrong answer **alone never unlocks the reveal**: the question keeps its needs-review block and the answer stays hidden.
   - Reviewing that question's evidence (`Review in reading`) is what unlocks the reveal. A still-wrong check after the evidence was reviewed reveals the correct answer and one short explanation, and the question is then locked.
   - There is no third attempt, and attempts are never shown as scores.
-- **Result states.** Confirmed correct = green + a non-colour label (`✓ Correct answer` on the option). After a reveal, the learner's wrong choice = restrained red + `× Your answer`, and the correct option is green + `✓ Correct answer`. The whole question is never red. The labels have Vietnamese support when it is on.
+- **Result states (colour contract).** Neutral = unchecked, ordinary and selected-not-graded (never green). Amber = `Take another look` (answer not revealed; it must not imply which answer is wrong). Green = confirmed correct only (`✓ Correct answer`; a correct typed answer is a green field). Red = a confirmed wrong learner answer **after** reveal: a restrained light-red option or typed-answer field with `× Your answer` (an empty answer shows nothing); never for uncertainty, evidence review, Not Given review or the vocabulary chooser. The correct option is green + `✓ Correct answer`. The whole question card is never red. Vietnamese labels follow the same state colour; Vietnamese translation text stays secondary.
 - **Revealed explanation.** A choice question already shows its correct option, so it is not repeated: a concise **`Why?`** block gives the short explanation. A typed (sentence-completion) answer also restates `Answer: …`. Q2 accepts exactly the authored answers (`ran alongside` / `run alongside`), deterministically, with no fuzzy matching.
 
 ### Evidence review
@@ -118,16 +118,23 @@ Code: `src/lib/reading/questions.ts` (model and state), `src/data/cities-congest
 
 Not decided or not built: more passages, dynamic questions or explanations, learner-facing difficulty, analytics, a Review route.
 
-## 8. Next (not implemented): selective contextual support
+## 8. Selective contextual support (POC)
 
-The `cities-congestion` investigation found substantial chooser friction: of 31 representative content-word encounters only 6 resolved directly and 25 opened the uncertain-sense chooser, most of them not genuinely ambiguous to a human reader. The direction to test next is **selective authored contextual support, not exhaustive mapping**. Nothing here is implemented.
+The `cities-congestion` investigation found substantial chooser friction: of 31 representative content-word encounters only 6 resolved directly and 25 opened the uncertain-sense chooser, most of them not genuinely ambiguous to a human reader. Exhaustive mapping of every content word was **rejected** as manual dictionary curation. The approach under test is **selective authored contextual support**. It is a **proof of concept, not a frozen production rule**.
 
-Durable constraints:
-- **Exact sense remains the learning unit.** Contextual support must point to a real exact dictionary sense. It never creates a fake sense or a parallel saved-meaning model.
-- A passage mapping holds only a reference (the existing sentence/word anchor and the exact sense id, plus a staleness check). It does **not** duplicate the source definition, the canonical form or Vietnamese support; those stay attached to the exact sense.
-- Short glosses stay **sense-keyed and reusable** (the existing `shortGloss` / sense-keyed gloss data), not per encounter.
-- **No runtime AI** contextual explanation.
-- **Genuine ambiguity stays honest.** Do not pretend certainty; unsupported encounters fall back to the existing resolver and chooser.
-- Question evidence regions and manual content QA may **prioritize which encounters receive author review**. This is authoring-time QA, never a diagnosis of the learner's vocabulary.
-- **Do not map every content word.** Exhaustive mapping is manual dictionary curation and is rejected.
-- The first POC is only a few representative encounters, not the whole passage.
+**What exists.** A passage-level `contextSupport` list (`src/lib/reading/context-support.ts`, data in `src/data/cities-congestion.ts`). Each entry is a pointer: the exact sentence, the word position, a real exact sense id, and a fingerprint of the English source definition the editor validated. On a plain click of that exact encounter, if the referenced sense is still returned by the source with the same definition, the panel shows the normal confident `Meaning here` and Add saves that exact sense through the existing path. Otherwise (no mapping, missing sense, changed definition, a larger-unit target) the existing resolver/chooser runs unchanged. Check: `npm run test:context-support`, plus the browser checks in `check:reading-questions`.
+
+**Rule.** A mapping may bypass the chooser **only when a human editor can confidently validate ONE real exact sense** from the sentence. Genuine ambiguity stays honest and keeps the chooser. UX convenience never overrides semantic honesty.
+
+**Proof cases (the only ones).**
+- `attractive` → `mw:attractive:adjective:2` (making driving more appealing; sense 1 is physical appearance).
+- `relief` mapping REMOVED (final audit, 2026-11-12): "the relief rarely lasts" fits both `relief:1` (a pleasant feeling someone has when something unpleasant stops) and `relief:2` (the reducing of something unpleasant); no editor can confidently validate one, so it uses the runtime chooser (both senses reachable). It is now a negative control.
+- `alternative` → `mw:alternative:noun:1`, reusing the existing short gloss "another choice".
+- Negative control: `alongside` has no mapping (several MW senses remain plausible).
+
+**Durable constraints.**
+- **Exact sense remains the learning unit.** Support points to a real exact sense; it never creates a fake sense or a parallel saved-meaning model.
+- A mapping holds no source definition, canonical form, source/provider or Vietnamese; those stay attached to the exact sense. Short glosses stay **sense-keyed and reusable** (`PRACTICE_GLOSSES`), never per encounter, and never presented as dictionary text.
+- **No runtime AI** contextual explanation. Unsupported encounters fall back to the existing flow.
+- Question evidence regions and manual content QA may **prioritize which encounters receive author review** (authoring-time QA, never a diagnosis of the learner's vocabulary).
+- **Do not map every content word, and do not add mappings without evidence from this POC.**

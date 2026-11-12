@@ -13,7 +13,11 @@ async (page) => {
     const word = decodeURIComponent(url.pathname.split("/").pop());
     if (url.searchParams.get("family") === "1") return route.fulfill({ json: { family: [] } });
     if (url.searchParams.get("wikt") === "1") return route.fulfill({ json: stubs.__wikt[word] ?? { notFound: true, word, suggestions: [] } });
-    if (url.searchParams.get("units") === "1") return route.fulfill({ json: { units: stubs.__units[`${url.searchParams.get("sentence")}|${url.searchParams.get("index")}`] ?? [] } });
+    if (url.searchParams.get("units") === "1") {
+      const at = `${url.searchParams.get("sentence")}|${url.searchParams.get("index")}`;
+      // An explicit selection (&end=) is answered like the production route: the exact-span unit carries `selectionSupported`.
+      return route.fulfill({ json: { units: (url.searchParams.has("end") ? stubs.__units[`${at}|${url.searchParams.get("end")}`] : undefined) ?? stubs.__units[at] ?? [] } });
+    }
     return route.fulfill({ json: stubs[word] ?? { notFound: true, word, suggestions: [] } });
   });
   await page.evaluate(() => localStorage.clear());
@@ -64,6 +68,16 @@ async (page) => {
   const addCount = () => page.locator("aside button", { hasText: "Add this meaning" }).count();
   const origin = new URL(page.url()).origin;
 
+  // Uncertainty semantics (Batches 2D/2E). Wordly says it is NOT sure, offers possible dictionary meanings, and asks no
+  // graded question (there is no answer key). These assert the semantics, not every character of the copy.
+  const UNSURE = /isn[’']t sure which meaning/i;
+  const isUnsure = (text, word) => UNSURE.test(text) && text.includes("“" + word + "”") && /possible meanings/i.test(text) && !/which meaning fits/i.test(text) && !text.includes("Meaning here");
+  // The learner's own pick is neutral: "Your choice", never `Meaning here` (which says Wordly resolved it), and it says
+  // Wordly could not confirm it from the sentence.
+  const isLearnerChoice = (text) => text.includes("Your choice") && !text.includes("Meaning here") && /couldn.t tell from the sentence/i.test(text);
+  // No success/error semantics: the learner-choice surface is not tinted green or red and is not the primary (resolved) surface.
+  const choiceIsNeutral = () => page.evaluate(() => { const el = document.querySelector("aside [data-sense-origin='learner-selected']"); if (!el) return false; const [r, g, b] = (getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || []).map(Number); const tinted = (g > r + 20 && g > b + 20) || (r > g + 20 && r > b + 20); return !tinted && !/green|red|primary|success|destructive/.test(el.className); });
+
   const S2 = "raise demand for air conditioning";
   const S3 = "limited green space";
   const GREATER = "becoming a greater challenge";
@@ -73,8 +87,8 @@ async (page) => {
 
   // A. A standalone uncertain word (`greater`: no lexical unit around it) asks the learner; nothing is called "likely".
   await clickWord("greater", GREATER);
-  text = await panel("Which meaning fits");
-  check("A standalone `greater` asks about the word the learner clicked", text.includes("Which meaning fits “greater” here?") && text.includes("Choose the meaning you meant in this sentence."), text);
+  text = await panel("isn’t sure which meaning");
+  check("A standalone `greater`: Wordly says it is not sure about the word the learner clicked and offers possible dictionary meanings (no graded question)", isUnsure(text, "greater"), text);
   check("A no candidate is called the likely meaning, and no example is shown for an unconfirmed sense", !text.includes("Likely meaning here") && !text.includes("Meaning here") && !text.includes("Another example") && !text.includes("all creatures great and small"), text);
   check("A no save button before a meaning is chosen; 2-4 real senses plus a Dictionary path", (await addCount()) === 0 && (await choiceCount()) >= 2 && (await choiceCount()) <= 4 && text.includes("Dictionary"), String(await choiceCount()));
   check("A the Reading sentence is not repeated in the panel (it is visible beside it)", !text.includes(SENTENCE_FRAGMENT) && !text.includes("In this reading"), text);
@@ -82,8 +96,9 @@ async (page) => {
 
   // B. Choose a real sense -> normal exact-sense presentation -> Add through the existing save path.
   await page.locator("aside .grid button", { hasText: "Very large in amount or extent" }).click();
-  text = await panel("Meaning here");
-  check("B choosing a meaning shows `Meaning here` with Add, `great · adjective`, and no incompatible example", text.includes("Meaning here") && text.includes("great · adjective") && (await addCount()) === 1 && !text.includes("all creatures great and small") && !text.includes("Another example"), text);
+  text = await panel("Your choice");
+  check("B choosing a meaning shows the learner's neutral `Your choice` (NOT `Meaning here`) with Add, `great · adjective`, the chosen sense, and no incompatible example", isLearnerChoice(text) && text.includes("great · adjective") && text.includes("Very large in amount or extent") && (await addCount()) === 1 && !text.includes("all creatures great and small") && !text.includes("Another example"), text);
+  check("B the learner-selected state uses no success/error styling", await choiceIsNeutral(), "tinted or primary surface");
   await page.locator("aside button", { hasText: "Add this meaning" }).click();
   await page.waitForTimeout(300);
   check("B the saved meaning is the exact chosen dictionary sense (stable id)", (await saved()).includes("mw:great:adjective:2"), JSON.stringify(await saved()));
@@ -93,7 +108,7 @@ async (page) => {
   await closePanel();
   await clickWord("conditioning", S2);
   text = await panel("air conditioning");
-  check("C click `conditioning` promotes the verified unit `air conditioning` (no `Check` step)", (await heading()) === "air conditioning" && !text.includes("Check “") && !text.includes("Which meaning fits"), text);
+  check("C click `conditioning` promotes the verified unit `air conditioning` (no `Check` step)", (await heading()) === "air conditioning" && !text.includes("Check “") && !UNSURE.test(text), text);
   check("C it shows the unit's meaning with Add, not irrelevant standalone senses", /cool/i.test(text) && text.includes("Meaning here") && (await addCount()) === 1 && !text.includes("To train or influence"), text);
   check("C minimum explanation: no repeated sentence, no example", !text.includes("raise demand for air") && !text.includes("In this reading") && !text.includes("Another example"), text);
   check("C the standalone word is a secondary action (`Just one word`)", text.includes("Just one word:") && (await page.locator("aside button", { hasText: /^conditioning$/ }).count()) === 1, text);
@@ -103,8 +118,8 @@ async (page) => {
   const idsAfterUnit = await saved();
   check("C the saved identity is the MW exact sense, not the curated duplicate", idsAfterUnit.includes("mw:air-conditioning:noun:1") && !idsAfterUnit.some((id) => id.startsWith("reading:phrase:")), JSON.stringify(idsAfterUnit));
   await page.locator("aside button", { hasText: /^conditioning$/ }).click();
-  text = await panel("Which meaning fits");
-  check("C `Just one word: conditioning` opens the standalone senses of the word, and does not re-promote", text.includes("Which meaning fits “conditioning” here?") && text.includes("train or influence") && !/cool/i.test(text), text);
+  text = await panel("isn’t sure which meaning");
+  check("C `Just one word: conditioning` opens the standalone senses of the word, and does not re-promote", isUnsure(text, "conditioning") && text.includes("train or influence") && !/cool/i.test(text), text);
 
   // C2. Asymmetry: the same unit, a different constituent. `air` is accurate on its own, so it stays `air`.
   await closePanel();
@@ -119,21 +134,19 @@ async (page) => {
   await panel("air conditioning");
   check("D drag-selecting `air conditioning` still looks up the phrase", (await heading()) === "air conditioning", await heading());
 
-  // E. A confident single word keeps the simple flow (no question, no extra step).
+  // E. A genuinely context-resolved lookup keeps the simple flow (no question, no extra step). Run on the ai-and-learning
+  // page below: `limited` used to stand here, but since Batch 2D it is uncertain (it won only through part-of-speech cues).
   await closePanel();
-  await clickWord("limited", S3);
-  text = await panel("Add this meaning");
-  check("E a confident lookup shows its meaning directly with Add", text.includes("Add this meaning") && !text.includes("Which meaning fits") && !text.includes("Check “"), text);
 
   // I. `green space` (Wiktionary fallback unit). Click `green`: the learner asked about `green`, so it stays primary and the unit is offered.
   await closePanel();
   await clickWord("green", S3);
   text = await panel("Also here:");
-  check("I click `green` stays the single word and is explained as itself (standalone senses), not replaced by `green space`", (await heading()) === "green" && text.includes("Which meaning fits “green” here?") && text.includes("color of growing grass"), text);
+  check("I click `green` stays the single word and is explained as itself (standalone senses), not replaced by `green space`", (await heading()) === "green" && isUnsure(text, "green") && text.includes("color of growing grass"), text);
   check("I the larger unit is a secondary offer: `Also here: green space` (no `Check`)", text.includes("Also here:") && (await page.locator("aside button", { hasText: /^green space$/ }).count()) === 1 && !text.includes("Check “"), text);
   await page.locator("aside button", { hasText: /^green space$/ }).click();
   text = await panel("greenspace");
-  check("I choosing the offered unit shows it with its short gloss and Wiktionary entry, and no standalone color senses", (await heading()) === "green space" && text.includes("greenspace · noun") && text.includes("Open land in a city, such as a park, that is not built on") && !text.includes("undeveloped landscape") && !text.includes("Having the color") && !text.includes("Which meaning fits"), text);
+  check("I choosing the offered unit shows it with its short gloss and Wiktionary entry, and no standalone color senses", (await heading()) === "green space" && text.includes("greenspace · noun") && text.includes("Open land in a city, such as a park, that is not built on") && !text.includes("undeveloped landscape") && !text.includes("Having the color") && !UNSURE.test(text), text);
   check("I attribution stays with the definition: `Source: Wiktionary · CC BY-SA 4.0`", text.includes("Source: Wiktionary · CC BY-SA 4.0") && (await page.locator('aside a[href="https://en.wiktionary.org/wiki/greenspace"]').count()) === 1 && (await page.locator('aside a[href*="creativecommons.org/licenses/by-sa/4.0"]').count()) === 1, text);
   check("I no repeated sentence, no example, no Merriam-Webster Dictionary link for a Wiktionary sense", !text.includes("neighbourhoods with limited") && !text.includes("In this reading") && !text.includes("Another example") && (await page.locator('aside a[href^="/dictionary"]').count()) === 0, text);
   check("I the standalone words are one tap away (`Just one word`)", text.includes("Just one word:") && (await page.locator("aside button", { hasText: /^green$/ }).count()) === 1, text);
@@ -143,12 +156,15 @@ async (page) => {
   check("I saved: Wiktionary id, canonical word, encountered form, POS, VERBATIM source gloss and full provenance", /^wikt:greenspace:noun:[0-9a-f]{8}$/.test(gsSaved?.id ?? "") && gsSaved.sourceWord === "green space" && gsSaved.partOfSpeech === "noun" && gsSaved.definition.startsWith("An area of undeveloped landscape") && gsSaved.source?.provider === "wiktionary" && gsSaved.source.entry === "greenspace" && gsSaved.source.license === "CC BY-SA 4.0", JSON.stringify(gsSaved));
   const gsId = gsSaved?.id;
   await page.locator("aside button", { hasText: /^green$/ }).click();
-  text = await panel("Which meaning fits");
-  check("I `Just one word: green` gives the standalone MW senses (color etc.) on request", text.includes("Which meaning fits “green” here?") && text.includes("color of growing grass"), text);
+  text = await panel("isn’t sure which meaning");
+  check("I `Just one word: green` gives the standalone MW senses (color etc.) on request", isUnsure(text, "green") && text.includes("color of growing grass"), text);
   await closePanel();
   await dragWords("green", "space", S3);
-  text = await panel("greenspace · noun");
-  check("I dragging `green space` reaches the same Wiktionary unit (already saved) with the surface kept", (await heading()) === "green space" && text.includes("greenspace · noun") && text.includes("Source: Wiktionary"), text);
+  // AMENDED (approved 2026-11-12, selection-claim repair): an exact-span dictionary match proves the unit EXISTS, not that this sentence
+  // instantiates it, and selecting adds no confidence. The unit stays directly reachable with its exact sense and attribution, but it is
+  // a chooser (never `Meaning here`); the learner's pick is learner-selected.
+  text = await panel("isn’t sure which meaning “green space”");
+  check("I dragging `green space` reaches the Wiktionary unit directly (surface kept, its exact sense and attribution available) but does NOT claim it: a chooser, no `Meaning here`", (await heading()) === "green space" && isUnsure(text, "green space") && text.includes("Open land in a city, such as a park, that is not built on") && text.includes("Source: Wiktionary · CC BY-SA 4.0") && !text.includes("Meaning here") && !text.includes("undeveloped landscape") && (await page.locator('aside a[href="https://en.wiktionary.org/wiki/greenspace"]').count()) >= 1, text);
 
   // I1b. Click `space`: standalone `space`, and the same offer.
   await closePanel();
@@ -160,21 +176,22 @@ async (page) => {
   await closePanel();
   await clickWord("roofs", "Green roofs may also help");
   text = await panel("Also here:");
-  check("I2 click `roofs` is explained as the single word `roofs` (its own `roof` senses)", (await heading()) === "roofs" && text.includes("Which meaning fits “roofs” here?") && text.includes("The cover or top of a building"), text);
+  check("I2 click `roofs` is explained as the single word `roofs` (its own `roof` senses)", (await heading()) === "roofs" && isUnsure(text, "roofs") && text.includes("The cover or top of a building"), text);
   check("I2 the three `green roof` senses are NOT shown before the learner chooses the unit; `Also here: green roofs` is", !text.includes("solar panels") && !text.includes("rainwater") && text.includes("Also here:") && (await page.locator("aside button", { hasText: /^green roofs$/ }).count()) === 1, text);
   await page.locator("aside .grid button", { hasText: "The cover or top of a building" }).click();
-  text = await panel("Meaning here");
+  text = await panel("Your choice");
+  check("I2 choosing a meaning of the standalone word is the learner's `Your choice`, not `Meaning here`, and shows the chosen sense", isLearnerChoice(text) && text.includes("The cover or top of a building") && (await choiceIsNeutral()), text);
   await page.locator("aside button", { hasText: "Add this meaning" }).click();
   await page.waitForTimeout(300);
   const roofSaved = (await savedItems()).find((w) => w.word === "roof");
   check("I2 SAVE: the standalone click saves the standalone sense (`roof`, `mw:roof:noun:1`, encountered `Green roofs` form kept as `roofs`), not `green roof`", roofSaved?.id === "mw:roof:noun:1" && roofSaved.sourceWord.toLowerCase() === "roofs" && !roofSaved.source, JSON.stringify(roofSaved));
   await page.locator("aside button", { hasText: /^green roofs$/ }).click();
-  text = await panel("Which meaning fits");
-  check("I2 choosing the offered unit asks which meaning of THAT unit fits (three concise senses, Wiktionary attribution)", (await heading()) === "green roofs" && text.includes("Which meaning fits “green roofs” here?") && (await choiceCount()) === 3 && text.includes("A roof covered with plants") && text.includes("A roof with solar panels or other energy collectors") && text.includes("A roof designed to collect rainwater") && !text.includes("which is covered with soil") && text.includes("Source: Wiktionary"), text);
+  text = await panel("isn’t sure which meaning");
+  check("I2 choosing the offered unit asks which meaning of THAT unit fits (three concise senses, Wiktionary attribution)", (await heading()) === "green roofs" && isUnsure(text, "green roofs") && (await choiceCount()) === 3 && text.includes("A roof covered with plants") && text.includes("A roof with solar panels or other energy collectors") && text.includes("A roof designed to collect rainwater") && !text.includes("which is covered with soil") && text.includes("Source: Wiktionary"), text);
   check("I2 not silently #1: no Add and no `Meaning here` before choosing", (await addCount()) === 0 && !text.includes("Meaning here"), text);
   await page.locator("aside .grid button", { hasText: "covered with plants" }).click();
-  text = await panel("Meaning here");
-  check("I2 choosing one shows `green roof · noun` with the short gloss; encountered `green roofs` kept", (await heading()) === "green roofs" && text.includes("green roof · noun") && text.includes("A roof covered with plants"), text);
+  text = await panel("Your choice");
+  check("I2 choosing one shows the learner's `Your choice` (not `Meaning here`) with `green roof · noun` and the short gloss; encountered `green roofs` kept", isLearnerChoice(text) && (await heading()) === "green roofs" && text.includes("green roof · noun") && text.includes("A roof covered with plants") && (await choiceIsNeutral()), text);
   await page.locator("aside button", { hasText: "Add this meaning" }).click();
   await page.waitForTimeout(300);
   const grSaved = (await savedItems()).find((w) => w.word === "green roof");
@@ -187,7 +204,7 @@ async (page) => {
   check("I2 VI: the chosen `green roof` sense shows ITS Vietnamese under the English short gloss; the Wiktionary attribution stays with the English", text.includes("A roof covered with plants") && text.includes("VI«a roof of a house or other building which is covered with soil") && text.indexOf("A roof covered with plants") < text.indexOf("VI«") && text.includes("Source: Wiktionary") && !text.includes("solar hot water collectors"), text);
   check("I2 VI: English is primary (listed first and not smaller than the Vietnamese support line)", viSizes && viSizes.order === "en-first" && viSizes.en >= viSizes.vi, JSON.stringify(viSizes));
   await page.locator("aside button", { hasText: "Choose a different meaning" }).click();
-  text = await panel("Which meaning fits");
+  text = await panel("isn’t sure which meaning");
   const viLines = await page.locator('aside .grid p[lang="vi"]').allInnerTexts();
   check("I2 VI: each of the three `green roof` senses shows its OWN Vietnamese in the chooser (no two senses share one)", viLines.length === 3 && new Set(viLines).size === 3 && viLines.some((l) => l.includes("which is covered with soil")) && viLines.some((l) => l.includes("on which solar panels")) && viLines.some((l) => l.includes("designed to collect rainfall")), JSON.stringify(viLines));
   await page.locator('button[aria-label^="Vietnamese support"]:visible').first().click();
@@ -273,11 +290,24 @@ async (page) => {
   // H. `taken place` (AI passage): MW unit promoted from either word; surface as written, canonical `take place`.
   await page.goto(`${origin}/reading/ai-and-learning`);
   await page.waitForSelector("[data-reading-word]");
+  // E. A genuinely context-resolved lookup bypasses the chooser and shows `Meaning here` directly with Add.
+  // `tools` (`as AI tools become easier to access`) qualifies because the resolver has POSITIVE SENSE EVIDENCE for one
+  // sense: the lookup has 9 candidate senses of one part-of-speech group, `tool` noun sense 3 ("Something that helps to get or
+  // achieve something") reaches the evidence threshold (>= 2) with a margin of >= 2 over every other sense. It is not a sole
+  // candidate (nothing was outranked by part-of-speech cues alone), not a larger unit, and not authored (this passage has no
+  // Context Support), so it measures runtime resolver confidence.
+  await clickWord("tools", "AI tools become easier");
+  text = await panel("Meaning here");
+  check("E a context-resolved lookup (`tools`, real sense evidence) shows `Meaning here` directly with Add, no chooser and no learner-choice label", (await heading()) === "tools" && text.includes("Meaning here") && text.includes("Add this meaning") && !UNSURE.test(text) && !text.includes("Your choice") && !text.includes("Check “"), text);
+  await page.locator("aside button", { hasText: "Add this meaning" }).click();
+  await page.waitForTimeout(300);
+  check("E saving it keeps the exact resolver-chosen sense (`mw:tool:noun:3`)", (await saved()).includes("mw:tool:noun:3"), JSON.stringify(await saved()));
+  await closePanel();
   await page.evaluate(() => localStorage.clear());
   const S4 = "learning has taken place";
   await clickWord("taken", S4);
   text = await panel("take place");
-  check("H click `taken` promotes `taken place` directly: surface as written, dictionary form `take place · phrase`, no standalone senses, no `Check`", (await heading()) === "taken place" && text.includes("take place · phrase") && !text.includes("Check “") && !text.includes("Which meaning fits"), text);
+  check("H click `taken` promotes `taken place` directly: surface as written, dictionary form `take place · phrase`, no standalone senses, no `Check`", (await heading()) === "taken place" && text.includes("take place · phrase") && !text.includes("Check “") && !UNSURE.test(text), text);
   check("H the meaning is short and shown with Add; no sentence repeat, no example", text.includes("To happen") && (await addCount()) === 1 && !text.includes("more learning has taken") && !text.includes("Another example"), text);
   check("H the standalone word is secondary (`Just one word`)", text.includes("Just one word:") && (await page.locator("aside button", { hasText: /^taken$/ }).count()) === 1, text);
   await closePanel();

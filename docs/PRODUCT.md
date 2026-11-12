@@ -176,6 +176,8 @@ Product/content reasoning does not require a code change. Keep implementation sc
 
 ## Documentation Authority
 
+- `SOURCE_OF_TRUTH.md` is the concise CURRENT-state handoff and is read first; it summarizes and links, it does not replace the documents below.
+
 - `PRODUCT.md` is authoritative for product intent, current baseline, MVP priorities, and current versus future scope.
 - `DICTIONARY.md`, `MY_WORDS.md`, `LEARNING.md`, `LOOKUP.md`, and `READING.md` are authoritative for feature-specific behavior within this scope.
 - `DESIGN.md` is authoritative for visual and interaction principles only; it must not silently introduce product requirements.

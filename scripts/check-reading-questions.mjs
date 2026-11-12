@@ -29,7 +29,7 @@ try {
 register(pathToFileURL(resolve(ROOT, "scripts/ts-loader.mjs")));
 delete process.env.ANTHROPIC_API_KEY;
 process.env.MERRIAM_WEBSTER_API_KEY = "fixture";
-const fixtures = { ...JSON.parse(readFileSync(resolve(ROOT, "benchmarks/lexical/mw-raw.json"), "utf8")), ...JSON.parse(readFileSync(resolve(ROOT, "benchmarks/lexical/mw-units.json"), "utf8")), ...JSON.parse(readFileSync(resolve(ROOT, "benchmarks/semantic-target/mw-captures.json"), "utf8")) };
+const fixtures = { ...JSON.parse(readFileSync(resolve(ROOT, "benchmarks/lexical/mw-raw.json"), "utf8")), ...JSON.parse(readFileSync(resolve(ROOT, "benchmarks/lexical/mw-units.json"), "utf8")), ...JSON.parse(readFileSync(resolve(ROOT, "benchmarks/semantic-target/mw-captures.json"), "utf8")), ...JSON.parse(readFileSync(resolve(ROOT, "benchmarks/context-support/mw-captures.json"), "utf8")) };
 globalThis.fetch = async (url) => {
   const u = String(url);
   if (!u.includes("dictionaryapi.com/api/v3/references/learners/json/")) return new Response("[]", { status: 200 });
@@ -39,7 +39,7 @@ globalThis.fetch = async (url) => {
 };
 const { lookupDictionaryForm } = await import(pathToFileURL(resolve(ROOT, "src/lib/dictionary/mw.ts")).href);
 const stubs = {};
-for (const word of ["space"]) stubs[word] = await lookupDictionaryForm(word);
+for (const word of ["space", "attractive", "relief", "alternative", "alongside"]) stubs[word] = await lookupDictionaryForm(word);
 
 const snippet = readFileSync(resolve(ROOT, "scripts/reading-questions.playwright.js"), "utf8").replace("const stubs = __STUBS__;", () => `const stubs = ${JSON.stringify(stubs)};`);
 const snippetPath = resolve(tmpdir(), "wordly-reading-questions.playwright.js");

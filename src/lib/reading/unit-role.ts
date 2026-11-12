@@ -25,6 +25,9 @@ import type { LexicalUnit, RoleBasis, UnitRole } from "./lexical-unit";
  *         without the idiom, so the word can represent itself here.
  *   6. otherwise -> PRIMARY (nothing in the word's own senses accounts for the unit).
  *
+ * A separate boundary (`withinCapability`, applied at discovery) demotes anything these rules would promote that Wordly
+ * cannot tell apart from ordinary compositional syntax: it is offered, not claimed.
+ *
  * Only 2 (explicit MW metadata) and 6 can promote. 6 is promotion by ABSENCE of any adequacy evidence, so it
  * is the part to distrust. Its failure modes, stated plainly:
  *   - a unit whose definition is worded with different vocabulary from the word's own senses is treated as
@@ -41,6 +44,8 @@ export interface RoleInput {
   /** The clicked word as written plus the dictionary lemma(s) it normalises to, lowercase. */
   clickedWords: readonly string[];
   phrasalVerb: boolean;
+  /** MW lists the surface as a spelling variant of a SINGLE-word headword: the words are one word, not independent. */
+  spellingVariant?: boolean;
   /** The unit's definitions, as its own source words them. */
   unitGlosses: readonly string[];
   /** The clicked word's OWN senses (phrases excluded), as the dictionary words them. */
@@ -101,11 +106,51 @@ function literalUseAttested(input: RoleInput): boolean {
   });
 }
 
+/**
+ * The prepositions the audit (2026-11-12) covered: in, on, to, for, by, of, from, plus their close relatives. Adverbial
+ * particles (out, up, down, off, away, back, over, through, around, along, across) are deliberately NOT here: the audit
+ * found no evidence that units ending in them are ambiguous, and `point out` / `build up` are verified positives.
+ */
+const PREPOSITIONS = new Set(
+  "in on at by for with from to into onto about upon of within without against between among".split(" ")
+);
+
+/**
+ * RUNTIME CAPABILITY BOUNDARY, not a claim about the unit. MW proves a unit exists; it does not prove THIS sentence
+ * instantiates it, and for a unit ending in a preposition the same words in the same order are also ordinary verb (or
+ * noun) + prepositional phrase ("traffic grew on the roads", "they live in the suburbs"). MW carries no syntactic
+ * frame for its units and its own examples are too sparse to match a sentence's frame (audit 2026-11-12), so with the
+ * evidence Wordly has it cannot distinguish the two readings. It therefore never claims such a candidate as the
+ * primary target: the clicked word stays primary and the unit is offered ("Also here"). Legitimate units in this class
+ * (`lead to`, `look for`, `depend on`) are demoted exactly like false matches; they remain discoverable and reachable.
+ * Other classes are left to the final audit rather than guessed.
+ */
+export function instantiationUndecidable(unit: Pick<LexicalUnit, "surface"> & { canonical?: string }): boolean {
+  const last = (text: string | undefined) => (text ?? "").toLowerCase().split(" ").filter(Boolean).pop() ?? "";
+  return PREPOSITIONS.has(last(unit.canonical)) || PREPOSITIONS.has(last(unit.surface));
+}
+
+/**
+ * The ONE place the boundary is applied: where discovery assigns a role to a candidate. Anything the rules would
+ * promote that Wordly cannot tell apart from ordinary syntax is demoted to an offer; everything already secondary keeps
+ * its own basis. A spelling variant is orthographic identity (one word written with a space), not an ambiguous word
+ * sequence, so it is exempt. `decideUnitRole` itself is unchanged: it is the evidence rules, this is the boundary.
+ */
+export function withinCapability(unit: Pick<LexicalUnit, "surface"> & { canonical?: string }, decision: { role: UnitRole; basis: RoleBasis }): { role: UnitRole; basis: RoleBasis } {
+  if (decision.role === "primary" && decision.basis !== "spelling-variant" && instantiationUndecidable(unit)) {
+    return { role: "secondary", basis: "instantiation-undecidable" };
+  }
+  return decision;
+}
+
 export function decideUnitRole(input: RoleInput): { role: UnitRole; basis: RoleBasis } {
   const primary = (basis: RoleBasis) => ({ role: "primary" as const, basis });
   const secondary = (basis: RoleBasis) => ({ role: "secondary" as const, basis });
 
   if (input.unit.tier !== "defined") return secondary("weak-evidence");
+  // MW itself says these words are ONE word written with a space ("per cent" = "percent"). The clicked piece is not an
+  // independent word with its own meaning here, so its standalone senses cannot represent the occurrence.
+  if (input.spellingVariant) return primary("spelling-variant");
   if (input.phrasalVerb) return primary("phrasal-verb");
 
   const words = input.unit.surface.toLowerCase().split(" ").filter(Boolean);

@@ -15,12 +15,13 @@ export function useLexicalUnits(selection: WordSelection | null) {
   const surface = selection?.surface;
   const sentence = selection?.sentence;
   const index = selection?.span[0];
-  const key = surface === undefined ? null : `${sentence}|${index}`;
+  const end = selection?.span[1];
+  const key = surface === undefined ? null : `${sentence}|${index}|${end}`;
 
   useEffect(() => {
     if (key === null || surface === undefined || sentence === undefined || index === undefined) return;
     const controller = new AbortController();
-    fetch(`/api/dictionary/${encodeURIComponent(surface)}?units=1&index=${index}&sentence=${encodeURIComponent(sentence)}`, { signal: controller.signal })
+    fetch(`/api/dictionary/${encodeURIComponent(surface)}?units=1&index=${index}${end !== undefined && end > index ? `&end=${end}` : ""}&sentence=${encodeURIComponent(sentence)}`, { signal: controller.signal })
       .then((response) => response.json())
       .then((data: { units?: LexicalUnit[] }) => (Array.isArray(data.units) ? data.units : []))
       .catch(() => [] as LexicalUnit[])
@@ -28,7 +29,7 @@ export function useLexicalUnits(selection: WordSelection | null) {
         if (!controller.signal.aborted) setLoaded({ key, units });
       });
     return () => controller.abort();
-  }, [key, surface, sentence, index]);
+  }, [key, surface, sentence, index, end]);
 
   const ready = key !== null && loaded?.key === key;
   return { loading: key !== null && !ready, units: ready ? loaded.units : [] };

@@ -1,15 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, X } from "lucide-react";
 import type { DerivedFormMatch } from "@/lib/dictionary/mw";
 import type { ReadingSense } from "@/lib/reading/context-sense";
 import { exampleForEncounter } from "@/lib/reading/example-fit";
 import type { PhraseSuggestion } from "@/lib/reading/phrase-assist";
-import { senseChoices } from "@/lib/reading/sense-choices";
+import { choiceWindow, MAX_SENSE_CHOICES, MORE_SENSE_CHOICES, rankedChoices } from "@/lib/reading/sense-choices";
 import { SourceNote } from "@/components/source-note";
-import { exampleHelps, readingGloss, shortDefinition } from "@/lib/reading/session";
+import { exampleHelps, readingGloss, shortDefinition, type SenseOrigin } from "@/lib/reading/session";
 import { spanWords } from "@/lib/reading/sentence";
 import type { WordSelection } from "./use-contextual-sense";
 import { AddButton, MeaningLines, type Language } from "./prototype-ui";
@@ -22,6 +22,8 @@ export interface LookupUnit {
   sense: ReadingSense;
   alternatives: ReadingSense[];
   usage?: string;
+  /** Why Wordly offers this sense. Absent for curated content. A learner's pick is never "context-resolved". */
+  origin?: SenseOrigin;
 }
 
 type PanelProps = {
@@ -35,7 +37,7 @@ type PanelProps = {
   loading: boolean;
   savedIds: string[];
   language: Language;
-  onAdd: (sense?: ReadingSense, alternatives?: ReadingSense[]) => void;
+  onAdd: (sense?: ReadingSense, alternatives?: ReadingSense[], origin?: SenseOrigin) => void;
   /** Verified phrases around a single clicked word, offered as an explicit choice. */
   phraseSuggestions?: PhraseSuggestion[];
   /** The learner chose a suggested phrase: look that exact span up. */
@@ -114,7 +116,7 @@ export function ContextPanel({ selection, unit, uncertainCandidates = [], uncert
     return (
       <div className="rounded-xl border border-border bg-surface p-6">
         <div className="flex items-start justify-between gap-3"><h2 className="text-2xl font-semibold tracking-tight capitalize">{selection.surface}</h2>{closeButton}</div>
-        <p className="mt-5 text-support text-muted-foreground">{loading ? "Looking up this word…" : isPhrase ? `No dictionary entry found for “${selection.surface}”.` : "No dictionary entry found for this word."}</p>
+        <p className="mt-5 text-support text-muted-foreground">{loading ? "Looking up this word…" : isPhrase ? (phraseSuggestions.length > 0 ? `Wordly can’t tell whether “${selection.surface}” is one dictionary expression in this sentence.` : `No dictionary entry found for “${selection.surface}”.`) : "No dictionary entry found for this word."}</p>
         {!loading && isPhrase && <JustOneWord selection={selection} onPickWord={onPickWord} />}
         {!loading && <PhraseSuggestions suggestions={phraseSuggestions} onPick={onPickSpan} />}
       </div>
@@ -181,21 +183,32 @@ function PhraseSuggestions({ suggestions, onPick }: { suggestions: PhraseSuggest
 }
 
 /**
- * The resolver could not tell which sense fits. Nothing is presented as the answer and nothing can
- * be saved until the learner picks one real dictionary sense; then it is shown exactly like a
- * confident meaning and saved through the same path.
+ * The resolver could not tell which sense fits. Nothing is presented as the answer and nothing can be saved until
+ * the learner picks one real dictionary sense. The pick is the LEARNER's: it is shown as their choice (never as
+ * `Meaning here`, which is reserved for a context-resolved or authored sense), it keeps the unresolved lookup
+ * visible, and it is saved with origin "learner-selected". There is no answer key, so nothing is graded.
+ *
+ * Every candidate the resolver kept is reachable: the first few are shown, the rest appear on request.
  */
-function UncertainSenseChooser({ selection, candidates, idiom, phraseSuggestions, savedIds, language, onAdd, onPickSpan, onPickWord, onClose }: { selection: WordSelection; candidates: ReadingSense[]; idiom?: string; phraseSuggestions: PhraseSuggestion[]; savedIds: string[]; language: Language; onAdd: (sense?: ReadingSense, alternatives?: ReadingSense[]) => void; onPickSpan: (suggestion: PhraseSuggestion) => void; onPickWord: (wordIndex: number) => void; onClose: () => void }) {
+function UncertainSenseChooser({ selection, candidates, idiom, phraseSuggestions, savedIds, language, onAdd, onPickSpan, onPickWord, onClose }: { selection: WordSelection; candidates: ReadingSense[]; idiom?: string; phraseSuggestions: PhraseSuggestion[]; savedIds: string[]; language: Language; onAdd: (sense?: ReadingSense, alternatives?: ReadingSense[], origin?: SenseOrigin) => void; onPickSpan: (suggestion: PhraseSuggestion) => void; onPickWord: (wordIndex: number) => void; onClose: () => void }) {
   const [chosenId, setChosenId] = useState<string | null>(null);
   const chosen = candidates.find((sense) => sense.id === chosenId) ?? null;
-  const choices = senseChoices(candidates);
-  const showIdentity = new Set(choices.map((item) => item.partOfSpeech)).size > 1 || new Set(choices.map((item) => item.lemma)).size > 1;
+  const [reveals, setReveals] = useState(0);
+  const listRef = useRef<HTMLDivElement>(null);
+  const { shown: choices, remaining, next } = choiceWindow(candidates, reveals);
+  // After "Show more meanings" focus moves to the first meaning that appeared, so the button disappearing (when
+  // nothing is left) never drops keyboard focus to the page.
+  useEffect(() => {
+    if (reveals === 0) return;
+    listRef.current?.querySelectorAll<HTMLButtonElement>("button")[MAX_SENSE_CHOICES + (reveals - 1) * MORE_SENSE_CHOICES]?.focus();
+  }, [reveals]);
+  const showIdentity = new Set(rankedChoices(candidates).map((item) => item.partOfSpeech)).size > 1 || new Set(rankedChoices(candidates).map((item) => item.lemma)).size > 1;
   const dictionaryWord = candidates[0]?.lemma ?? selection.surface;
   const lead = candidates[0];
   // A sense from the fallback source has no Merriam-Webster Dictionary page: link its own source page instead.
   const dictionaryLink = lead?.source
     ? <a href={lead.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-control font-medium text-primary hover:underline">View on Wiktionary</a>
-    : <Link href={`/dictionary?word=${encodeURIComponent(dictionaryWord)}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-control font-medium text-primary hover:underline">{candidates.length > choices.length ? "More meanings in Dictionary" : "Open in Dictionary"}</Link>;
+    : <Link href={`/dictionary?word=${encodeURIComponent(dictionaryWord)}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-control font-medium text-primary hover:underline">Open in Dictionary</Link>;
   const closeButton = <button onClick={onClose} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-subtle" aria-label="Close meanings"><X size={18} /></button>;
 
   if (candidates.length === 0) return null;
@@ -209,13 +222,15 @@ function UncertainSenseChooser({ selection, candidates, idiom, phraseSuggestions
         </div>
         {closeButton}
       </div>
-      <div className="mt-5 rounded-lg bg-primary-subtle p-4">
-        <p className="text-metadata font-semibold text-primary">Meaning here</p>
+      {/* The learner's pick, in a neutral surface: not the `Meaning here` look, which says Wordly resolved it. */}
+      <div className="mt-5 rounded-lg border border-border bg-surface-subtle p-4" data-sense-origin="learner-selected">
+        <p className="text-metadata font-semibold text-muted-foreground">Your choice</p>
         <div className="mt-2"><MeaningLines definition={chosen.definition} definitionVi={chosen.definitionVi} gloss={readingGloss(chosen).text} language={language} size="panel" /></div>
         <SourceNote source={chosen.source} className="mt-2" />
+        <p className="mt-3 text-metadata leading-5 text-muted-foreground">Wordly couldn’t tell from the sentence which meaning is used, so this is the one you picked.</p>
       </div>
       <ReadingExample selection={selection} sense={chosen} />
-      <AddButton saved={savedIds.includes(chosen.id)} label="Add this meaning" onClick={() => onAdd(chosen, candidates.filter((sense) => sense.id !== chosen.id))} className="mt-6 w-full" />
+      <AddButton saved={savedIds.includes(chosen.id)} label="Add this meaning" onClick={() => onAdd(chosen, candidates.filter((sense) => sense.id !== chosen.id), "learner-selected")} className="mt-6 w-full" />
       <PhraseSuggestions suggestions={phraseSuggestions} onPick={onPickSpan} />
       <JustOneWord selection={selection} onPickWord={onPickWord} />
       <div className="mt-3 flex flex-wrap items-center gap-x-4">
@@ -232,11 +247,11 @@ function UncertainSenseChooser({ selection, candidates, idiom, phraseSuggestions
         {closeButton}
       </div>
       {idiom && <p className="mt-4 text-support leading-6 text-muted-foreground">Part of the phrase “{idiom}”, which has its own meaning. These are meanings of “{selection.surface}” on its own.</p>}
-      <p className="mt-5 font-semibold">Which meaning fits “{selection.surface}” here?</p>
-      <p className="mt-1 text-support text-muted-foreground">Choose the meaning you meant in this sentence.</p>
+      <p className="mt-5 font-semibold">Wordly isn’t sure which meaning “{selection.surface}” has here.</p>
+      <p className="mt-1 text-support text-muted-foreground">Possible meanings from the dictionary. Pick the one you mean.</p>
       {/* A larger unit that did not replace the click is offered here; choosing it stays the learner's action. */}
       <PhraseSuggestions suggestions={phraseSuggestions} onPick={onPickSpan} />
-      <div className="mt-4 grid gap-2">
+      <div ref={listRef} className="mt-4 grid gap-2">
         {choices.map((sense) => (
           <button key={sense.id} type="button" onClick={() => setChosenId(sense.id)} className="rounded-lg border border-border bg-background p-3 text-left transition-colors hover:border-border-strong">
             <p className="text-support leading-6">{readingGloss(sense).text}</p>
@@ -245,6 +260,11 @@ function UncertainSenseChooser({ selection, candidates, idiom, phraseSuggestions
           </button>
         ))}
       </div>
+      {remaining > 0 && (
+        <button type="button" onClick={() => setReveals((count) => count + 1)} className="mt-2 inline-flex min-h-11 items-center text-control font-medium text-primary hover:underline">
+          Show {next} more meaning{next === 1 ? "" : "s"}{remaining > next ? ` (${remaining} not shown)` : ""}
+        </button>
+      )}
       <SourceNote source={choices.find((sense) => sense.source)?.source} className="mt-2" />
       <JustOneWord selection={selection} onPickWord={onPickWord} />
       <div className="mt-2">{dictionaryLink}</div>
