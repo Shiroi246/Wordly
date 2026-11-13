@@ -16,6 +16,7 @@
     "bench:sense:live": "node scripts/sense-benchmark.mjs --live",
     "test:lexical": "node scripts/lexical-regression.mjs",
     "test:fallback": "node scripts/lexical-fallback-check.mjs",
+    "test:availability": "node scripts/meaning-availability-check.mjs",
     "test:units": "node scripts/lexical-units-check.mjs",
     "test:wikt": "node scripts/wiktionary-fallback-check.mjs",
     "test:promotion": "node scripts/lexical-promotion-check.mjs",

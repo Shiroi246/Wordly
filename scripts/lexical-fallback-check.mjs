@@ -180,8 +180,8 @@ import { readdirSync, statSync } from "node:fs";
 const walk = (dir) => readdirSync(dir).flatMap((n) => { const p = resolve(dir, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const sources = walk(resolve(ROOT, "src")).filter((p) => /\.(ts|tsx)$/.test(p));
 const NEW = ["lexical-lookup", "lexical-candidate", "dictionary/wiktionary"];
-const importers = sources.filter((p) => !/lib[\\/]dictionary[\\/](lexical-lookup|lexical-candidate|wiktionary)\.ts$/.test(p) && NEW.some((n) => readFileSync(p, "utf8").includes(n)));
-check("12 nothing in the app (components, pages, routes, Reading, Practice) imports the new modules", importers.length === 0, importers.join());
+const importers = sources.filter((p) => !/lib[\\/]dictionary[\\/](lexical-lookup|lexical-candidate|wiktionary|fallback-wiktionary)\.ts$/.test(p) && NEW.some((n) => readFileSync(p, "utf8").includes(n)));
+check("12 only the server Dictionary API route imports the new modules (Reading meaning availability POC); no component, page or Reading/Practice module does", importers.length === 1 && /app[\\/]api[\\/]dictionary[\\/]\[word\][\\/]route\.ts$/.test(importers[0]), importers.join());
 const flagUsers = sources.filter((p) => readFileSync(p, "utf8").includes("WORDLY_WIKTAPI_FALLBACK"));
 check("12 the flag is read only in the server lookup module and has no NEXT_PUBLIC prefix", flagUsers.length === 1 && /lexical-lookup\.ts$/.test(flagUsers[0]) && !readFileSync(flagUsers[0], "utf8").includes("NEXT_PUBLIC_WORDLY"), flagUsers.join());
 

@@ -92,7 +92,14 @@ async function fallbackLookup(query: string, timeoutMs: number | undefined): Pro
  */
 export async function lookupLexicalCandidates(query: string, deps: LexicalLookupDeps = {}): Promise<LexicalLookupResult> {
   const mwLookup = deps.mwLookup ?? lookupDictionaryForm;
-  const mwResult = await mwLookup(query);
+  return lookupLexicalCandidatesFromMw(query, await mwLookup(query), deps);
+}
+
+/**
+ * The same decision for a caller that already holds the MW result (Reading's form lookup), so MW is not asked twice.
+ * MW usable -> MW candidates and Wiktionary is never called. Otherwise the gap fallback, exactly as above.
+ */
+export async function lookupLexicalCandidatesFromMw(query: string, mwResult: DictionaryLookupResult, deps: LexicalLookupDeps = {}): Promise<LexicalLookupResult> {
   const outcome = classifyMw(mwResult);
 
   if (outcome === "usable" && "entries" in mwResult) {

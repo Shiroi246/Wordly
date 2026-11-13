@@ -17,7 +17,8 @@ import {
 
 import { getWordFamily } from "@/lib/dictionary/word-family";
 import { discoverLexicalUnits, discoverSelectionUnits } from "@/lib/dictionary/lexical-units";
-import { lookupFallbackEntries } from "@/lib/dictionary/fallback-wiktionary";
+import { entriesFromWiktionaryCandidates, lookupFallbackEntries } from "@/lib/dictionary/fallback-wiktionary";
+import { lookupLexicalCandidatesFromMw } from "@/lib/dictionary/lexical-lookup";
 
 export async function GET(
   request: Request,
@@ -59,7 +60,18 @@ export async function GET(
 
     // ?form=1 resolves an inflected form from running text (Reading) to its lemma.
     if (new URL(request.url).searchParams.get("form") === "1") {
-      return NextResponse.json(await lookupDictionaryForm(word));
+      const formResult = await lookupDictionaryForm(word);
+      // Meaning availability: MW recognises the form (or nothing) but gives no meaning of its own. Only then is the
+      // gap fallback tried (flag-gated, cached, bounded by its own timeout); a usable MW result never reaches it, and
+      // a no-result, timeout or outage leaves the MW answer exactly as it was.
+      if ("notFound" in formResult) {
+        const gap = await lookupLexicalCandidatesFromMw(word, formResult).catch(() => null);
+        if (gap?.status === "found" && gap.provider === "wiktionary") {
+          const entries = await entriesFromWiktionaryCandidates(gap.candidates);
+          if (entries.length > 0) return NextResponse.json({ entries, collocations: [], meaningAvailability: "wiktionary-gap" });
+        }
+      }
+      return NextResponse.json(formResult);
     }
 
 // ?enrich=1 returns the slower AI enrichment for an entry the client already has.

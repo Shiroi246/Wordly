@@ -21,6 +21,8 @@ import type { SenseSource } from "@/types/dictionary";
 import { WIKTIONARY_SUBSET } from "@/data/lexical-sources/wiktionary-subset";
 import { WIKTIONARY_SHORT_GLOSSES } from "@/data/lexical-sources/wiktionary-short-glosses";
 import { enrichDictionaryEntries } from "./enrichment";
+import type { LexicalCandidate } from "./lexical-candidate";
+import { wiktionaryUrl } from "./wiktionary";
 import type { DictionaryEntry, DictionaryMeaning } from "./mw";
 
 // --- shape of the subset (a whitelist of Wiktextract fields) ---------------------------------
@@ -144,6 +146,38 @@ export function createWiktionaryFallback(subset: WiktionarySubset = WIKTIONARY_S
 }
 
 export const WIKTIONARY_FALLBACK: FallbackSource = createWiktionaryFallback();
+
+/** Provider POS name back to the Wiktextract code, so a live sense gets the same id a subset entry for it would. */
+const POS_CODE: Record<string, string> = { adjective: "adj", adverb: "adv", preposition: "prep", conjunction: "conj", pronoun: "pron", interjection: "intj", determiner: "det", numeral: "num", "proper noun": "name", "prepositional phrase": "prep_phrase" };
+
+/**
+ * Entries for senses a LIVE Wiktionary lookup returned for an MW gap (see `lexical-lookup.ts`). Identity is the same
+ * deterministic scheme as the bounded subset: wikt:{headword}:{pos}:{hash of the normalised source gloss}, via
+ * `wiktionarySenseIds`. The gloss stays the verbatim source gloss, never rewritten; attribution is the same as the
+ * subset's. Availability only: nothing here says which sense the sentence uses. Vietnamese is added through the
+ * usual exact-sense enrichment, attached to each sense separately.
+ */
+export async function entriesFromWiktionaryCandidates(candidates: LexicalCandidate[]): Promise<DictionaryEntry[]> {
+  const groups = new Map<string, WiktionaryEntry>();
+  const displayPos = new Map<WiktionaryEntry, string>();
+  for (const c of candidates) {
+    const pos = POS_CODE[c.partOfSpeech] ?? c.partOfSpeech;
+    const key = `${c.headword.toLowerCase()}|${pos}`;
+    const group = groups.get(key) ?? { word: c.headword, pos, url: wiktionaryUrl(c.headword), kaikki: "", forms: [], senses: [] };
+    group.senses.push({ glosses: [c.definition] });
+    groups.set(key, group);
+    displayPos.set(group, c.partOfSpeech);
+  }
+  const entries = [...groups.values()].map((entry): DictionaryEntry => {
+    const ids = wiktionarySenseIds(entry);
+    const source: SenseSource = { provider: "wiktionary", entry: entry.word, url: entry.url, license: WIKTIONARY_SUBSET.source.license, licenseUrl: WIKTIONARY_SUBSET.source.licenseUrl };
+    const meanings: DictionaryMeaning[] = entry.senses
+      .filter((sense) => ids.has(sense))
+      .map((sense) => ({ id: ids.get(sense)!, source, definition: glossOf(sense), examples: [] }));
+    return { word: entry.word, partOfSpeech: displayPos.get(entry) ?? entry.pos, pronunciation: null, audio: null, inflections: [], meanings };
+  }).filter((entry) => entry.meanings.length > 0);
+  return enrichDictionaryEntries(entries, "wiktionary");
+}
 
 /**
  * The fallback entry for a canonical unit WITH Vietnamese learning support, through the same exact-sense
