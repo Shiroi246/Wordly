@@ -103,7 +103,7 @@ export function ChooseMeaningExercise({
                             : ""}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p>{learnerGloss(choice.id, choice.definition)}</p>
+                        <p>{learnerGloss(choice.id, choice.definition, { source: choice.senseSource })}</p>
                         {isCorrect &&
                           outcome === "incorrect" &&
                           language === "VI" &&
@@ -174,7 +174,7 @@ export function ChooseMeaningExercise({
                   onChange={() => setSelectedChoice(choice.id)}
                   className="mt-1 h-5 w-5 shrink-0 accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 />
-                <span className="min-w-0">{learnerGloss(choice.id, choice.definition)}</span>
+                <span className="min-w-0">{learnerGloss(choice.id, choice.definition, { source: choice.senseSource })}</span>
               </label>
             ))}
           </fieldset>

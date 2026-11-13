@@ -57,6 +57,8 @@ export interface MeaningChoice {
   definition: string;
   isCorrect: boolean;
   source: "saved-meaning";
+  /** External-source provenance of the saved sense (e.g. Wiktionary); lets the gloss policy keep its definition verbatim. */
+  senseSource?: SavedWordItem["source"];
 }
 
 const EXERCISE_TYPES: PracticeExerciseType[] = [
@@ -710,12 +712,14 @@ export function getMeaningChoices(
     definition: choiceDefinition(candidate, wordingIndex),
     isCorrect: false,
     source: "saved-meaning",
+    ...(candidate.source ? { senseSource: candidate.source } : {}),
   }));
   const correctChoice: MeaningChoice = {
     id: meaning.id,
     definition: choiceDefinition(meaning, wordingIndex),
     isCorrect: true,
     source: "saved-meaning",
+    ...(meaning.source ? { senseSource: meaning.source } : {}),
   };
 
   // Correct answer position is stable per meaning and wording index.

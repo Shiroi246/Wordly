@@ -20,6 +20,7 @@
     "test:units": "node scripts/lexical-units-check.mjs",
     "test:wikt": "node scripts/wiktionary-fallback-check.mjs",
     "test:promotion": "node scripts/lexical-promotion-check.mjs",
+    "test:learner-gloss": "node scripts/learner-gloss-check.mjs",
     "test:practice-surface": "node scripts/practice-surface-check.mjs",
     "test:practice-day0": "node scripts/practice-day0-check.mjs",
     "test:vi": "node scripts/vi-exact-sense-check.mjs",

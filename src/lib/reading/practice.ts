@@ -113,7 +113,7 @@ export function normalizeAnswer(text: string): string {
 /** The short gloss without the word itself, so it cannot give the answer away. */
 function maskedGloss(meaning: SessionMeaning): string {
   const stem = escapeRegExp(meaning.word.split(" ")[0]);
-  return learnerGloss(meaning.id, meaning.definition).replace(new RegExp(`\\b${stem}\\w*`, "gi"), BLANK);
+  return learnerGloss(meaning.id, meaning.definition, meaning).replace(new RegExp(`\\b${stem}\\w*`, "gi"), BLANK);
 }
 
 function acceptedAnswers(meaning: SessionMeaning, extra: string[] = []): string[] {
@@ -129,18 +129,18 @@ function distractorGlosses(meaning: SessionMeaning, all: SessionMeaning[], corre
   const samePos = (pos: string) => pos === meaning.partOfSpeech;
   const savedOthers = all.filter((other) => other.id !== meaning.id);
   const candidates = [
-    ...savedOthers.filter((other) => samePos(other.partOfSpeech)).map((other) => learnerGloss(other.id, other.definition)),
-    ...savedOthers.filter((other) => !samePos(other.partOfSpeech)).map((other) => learnerGloss(other.id, other.definition)),
-    ...meaning.otherSenses.filter((sense) => samePos(sense.partOfSpeech)).map((sense) => learnerGloss(sense.id, sense.definition)),
+    ...savedOthers.filter((other) => samePos(other.partOfSpeech)).map((other) => learnerGloss(other.id, other.definition, other)),
+    ...savedOthers.filter((other) => !samePos(other.partOfSpeech)).map((other) => learnerGloss(other.id, other.definition, other)),
+    ...meaning.otherSenses.filter((sense) => samePos(sense.partOfSpeech)).map((sense) => learnerGloss(sense.id, sense.definition, sense)),
     ...urbanWords.filter((word) => samePos(word.partOfSpeech)).map((word) => learnerGloss(word.id, word.definition)),
-    ...meaning.otherSenses.filter((sense) => !samePos(sense.partOfSpeech)).map((sense) => learnerGloss(sense.id, sense.definition)),
+    ...meaning.otherSenses.filter((sense) => !samePos(sense.partOfSpeech)).map((sense) => learnerGloss(sense.id, sense.definition, sense)),
     ...urbanWords.filter((word) => !samePos(word.partOfSpeech)).map((word) => learnerGloss(word.id, word.definition)),
   ];
   return candidates.filter((gloss, i) => gloss !== correct && candidates.indexOf(gloss) === i).slice(0, 2);
 }
 
 export function buildTask(kind: TaskKind, meaning: SessionMeaning, all: SessionMeaning[]): PracticeTask {
-  const gloss = learnerGloss(meaning.id, meaning.definition);
+  const gloss = learnerGloss(meaning.id, meaning.definition, meaning);
   const common = { meaning, gloss, example: reinforcingExample(meaning.id) };
 
   if (kind === "sentence-use") {

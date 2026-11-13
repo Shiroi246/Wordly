@@ -196,7 +196,7 @@ export function PracticeComplete({ meanings, results, eyebrow, language, setLang
           {meanings.map((meaning) => (
             <li key={meaning.id} className="px-5 py-4">
               <p className="font-semibold">{meaning.word} <span className="font-normal italic text-muted-foreground">{meaning.partOfSpeech}</span>{missed.has(meaning.id) && <span className="ml-2 text-metadata font-normal text-muted-foreground">· missed this time</span>}</p>
-              <p className={`mt-1 text-support ${language === "VI" && meaning.definitionVi ? "text-vi" : "text-muted-foreground"}`}>{language === "VI" && meaning.definitionVi ? meaning.definitionVi : learnerGloss(meaning.id, meaning.definition)}</p>
+              <p className={`mt-1 text-support ${language === "VI" && meaning.definitionVi ? "text-vi" : "text-muted-foreground"}`}>{language === "VI" && meaning.definitionVi ? meaning.definitionVi : learnerGloss(meaning.id, meaning.definition, meaning)}</p>
             </li>
           ))}
         </ul>

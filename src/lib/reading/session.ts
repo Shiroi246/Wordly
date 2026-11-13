@@ -51,7 +51,9 @@ export interface SessionMeaning {
   /** Set for a sense not from Merriam-Webster; kept with the definition for attribution. */
   source?: SenseSource;
   /** This word's other senses (with their own ids), used as fair wrong answers. */
-  otherSenses: { id: string; definition: string; partOfSpeech: string }[];
+  otherSenses: { id: string; definition: string; partOfSpeech: string; source?: SenseSource; shortGloss?: string }[];
+  /** Wordly-authored short gloss of this exact sense, when the lookup carried one (highest gloss priority). */
+  shortGloss?: string;
   /** How Wordly came to offer this sense (see `SenseOrigin`). Absent for curated content. */
   origin?: SenseOrigin;
 }
@@ -71,9 +73,11 @@ export const GLOSS_MAX_LENGTH = 70;
  * "(such as …)" asides, and only if the result stays short and clear. If it
  * doesn't, the dictionary wording is used as is.
  */
-export function learnerGloss(senseId: string, definition: string): string {
-  const curated = PRACTICE_GLOSSES[senseId]?.gloss ?? WIKTIONARY_SHORT_GLOSSES[senseId];
-  if (curated) return curated;
+export function learnerGloss(senseId: string, definition: string, sense: { shortGloss?: string; source?: unknown } = {}): string {
+  return resolveLearnerGloss({ id: senseId, definition, ...sense }, practiceShortening).text;
+}
+
+function practiceShortening(definition: string): string {
   const trimmed = shortDefinition(definition)
     .replace(/\s*\(such as[^)]*\)/gi, "")
     .replace(/\((something or someone|someone or something|something|someone)\)/gi, "$1")
@@ -81,6 +85,27 @@ export function learnerGloss(senseId: string, definition: string): string {
     .trim();
   if (trimmed.length === 0 || trimmed.length > GLOSS_MAX_LENGTH) return shortDefinition(definition);
   return /^[A-Z][a-z]/.test(trimmed) ? trimmed.charAt(0).toLowerCase() + trimmed.slice(1) : trimmed;
+}
+
+/**
+ * THE shared policy for the learner-facing English wording of one exact sense (Reading and Practice both use it).
+ * Semantic wording only: no examples, Vietnamese, attribution, provenance or task logic.
+ *
+ * 1. the sense's own explicit `shortGloss`;
+ * 2. the curated `PRACTICE_GLOSSES` gloss for this exact sense id;
+ * 3. the curated `WIKTIONARY_SHORT_GLOSSES` gloss for this exact sense id;
+ * 4. source-safe fallback: a sense from an external source (`source` set, e.g. Wiktionary) keeps its source
+ *    definition VERBATIM; an MW/internal definition goes through `mwFallback` (each surface's existing shortening).
+ *
+ * `text` is the curated wording as authored (lowercase); callers own display casing. `controlled` is true for 1-3.
+ */
+export function resolveLearnerGloss(
+  sense: { id: string; definition: string; shortGloss?: string; source?: unknown },
+  mwFallback: (definition: string) => string = shortDefinition,
+): { text: string; controlled: boolean } {
+  const curated = sense.shortGloss ?? PRACTICE_GLOSSES[sense.id]?.gloss ?? WIKTIONARY_SHORT_GLOSSES[sense.id];
+  if (curated) return { text: curated, controlled: true };
+  return { text: sense.source ? sense.definition : mwFallback(sense.definition), controlled: false };
 }
 
 /**
@@ -94,9 +119,8 @@ export function learnerGloss(senseId: string, definition: string): string {
  * `controlled` is true for 1: such a gloss is already clear, so no example is needed to explain it.
  */
 export function readingGloss(sense: { id: string; definition: string; shortGloss?: string; source?: unknown }): { text: string; controlled: boolean } {
-  const curated = sense.shortGloss ?? PRACTICE_GLOSSES[sense.id]?.gloss ?? WIKTIONARY_SHORT_GLOSSES[sense.id];
-  if (curated) return { text: curated.charAt(0).toUpperCase() + curated.slice(1), controlled: true };
-  return { text: sense.source ? sense.definition : shortDefinition(sense.definition), controlled: false };
+  const gloss = resolveLearnerGloss(sense);
+  return gloss.controlled ? { text: gloss.text.charAt(0).toUpperCase() + gloss.text.slice(1), controlled: true } : gloss;
 }
 
 /**
@@ -133,7 +157,8 @@ export function sessionMeaningFor(target: { sentence: string; span: WordSpan }, 
     span: target.span,
     usage,
     ...(sense.source ? { source: sense.source } : {}),
-    otherSenses: alternatives.map((other) => ({ id: other.id, definition: other.definition, partOfSpeech: other.partOfSpeech })),
+    ...(sense.shortGloss ? { shortGloss: sense.shortGloss } : {}),
+    otherSenses: alternatives.map((other) => ({ id: other.id, definition: other.definition, partOfSpeech: other.partOfSpeech, ...(other.source ? { source: other.source } : {}), ...(other.shortGloss ? { shortGloss: other.shortGloss } : {}) })),
     ...(origin ? { origin } : {}),
   };
 }
