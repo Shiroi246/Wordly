@@ -19,4 +19,9 @@ export const WIKTIONARY_SHORT_GLOSSES: Record<string, string> = {
   "wikt:green-roof:noun:8af7b089": "a roof designed to collect rainwater",
   // heat island
   "wikt:heat-island:noun:a5d2ed43": "an area that is hotter than the places around it",
+  // Exact-sense enrichment POC: live fallback senses whose source definition is correct but derivationally circular.
+  // Deliberately NOT enriched: wikt:densely:adv:cd8e1d47 ("In a dense manner.") is too broad to gloss safely.
+  "wikt:availability:noun:a61ddbe8": "the state of being free, ready, or possible to get or use",
+  "wikt:efficiently:adv:7c9d7cef": "in a way that gets good results without wasting time or effort",
+  "wikt:independently:adv:0506322a": "without depending on or being controlled by someone or something else",
 };

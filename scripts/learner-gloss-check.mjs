@@ -89,5 +89,36 @@ check("6 legacy saved item (no source): still works, MW shortening applies, no s
 // 7. provenance/source metadata is untouched by gloss resolution
 check("7 saved item and choice keep the same source object, definition and id after gloss resolution", ex.saved.source === ex.meaning.source && ex.saved.source?.provider === "wiktionary" && ex.saved.definition === longDef && ex.saved.id === "wikt:test:noun:00000000" && ex.choice.senseSource === ex.saved.source && ex.choice.definition === longDef && !("shortGloss" in ex.saved) && !("source" in mw.saved));
 
+// 8. Exact-sense enrichment POC: three circular live Wiktionary senses (content approved by the owner; this checks wiring only).
+const { wiktionarySenseIds } = await import(href("src/lib/dictionary/fallback-wiktionary.ts"));
+const POC = [
+  { word: "availability", pos: "noun", def: "The quality of being available.", id: "wikt:availability:noun:a61ddbe8", gloss: "the state of being free, ready, or possible to get or use", surface: "availability" },
+  { word: "efficiently", pos: "adv", def: "In an efficient manner.", id: "wikt:efficiently:adv:7c9d7cef", gloss: "in a way that gets good results without wasting time or effort", surface: "Efficiently" },
+  { word: "independently", pos: "adv", def: "In an independent manner.", id: "wikt:independently:adv:0506322a", gloss: "without depending on or being controlled by someone or something else", surface: "independently" },
+];
+const idFor = (word, pos, def) => [...wiktionarySenseIds({ word, pos, url: "", kaikki: "", forms: [], senses: [{ glosses: [def] }] }).values()][0];
+for (const p of POC) {
+  const WSRC = { ...WIKT, entry: p.word, url: `https://en.wiktionary.org/wiki/${p.word}` };
+  check(`8 ${p.word}: production id derivation still yields the approved id`, idFor(p.word, p.pos, p.def) === p.id, idFor(p.word, p.pos, p.def));
+  check(`8 ${p.word}: gloss is the approved wording, keyed by the exact id`, WIKTIONARY_SHORT_GLOSSES[p.id] === p.gloss);
+  const sentence = `${p.surface} matters here.`;
+  const meaning = ses.sessionMeaningFor({ sentence, span: [0, 0] }, { id: p.id, lemma: p.word, partOfSpeech: p.pos, definition: p.def, source: WSRC }, [], undefined, "learner-selected");
+  const saved = ses.savedItemFor(meaning, "2026-01-01T00:00:00.000Z");
+  const choice = ps.getMeaningChoices(saved, [], 0).find((c) => c.isCorrect);
+  const reading = ses.readingGloss({ id: p.id, definition: p.def, source: WSRC }).text;
+  const practice = prac.buildTask("word-to-meaning", meaning, [meaning]).gloss;
+  const main = ses.learnerGloss(choice.id, choice.definition, { source: choice.senseSource });
+  check(`8 ${p.word}: Reading, Day 0 Practice and main /practice resolve the SAME approved gloss`, lc(reading) === p.gloss && practice === p.gloss && main === p.gloss, JSON.stringify([reading, practice, main]));
+  check(`8 ${p.word}: save keeps verbatim source definition, exact id, provenance and encountered form (no gloss stored)`, saved.definition === p.def && saved.id === p.id && saved.source?.provider === "wiktionary" && /CC BY-SA/.test(saved.source.license) && saved.sourceWord === p.surface && saved.word === p.word && !("shortGloss" in saved) && meaning.definition === p.def);
+  check(`8 ${p.word}: gloss availability creates no contextual confidence (stays learner-selected; an unmarked save has no origin)`, saved.senseOrigin === "learner-selected" && ses.isLearnerSelected(saved) && !("senseOrigin" in ses.savedItemFor(ses.sessionMeaningFor({ sentence, span: [0, 0] }, { id: p.id, lemma: p.word, partOfSpeech: p.pos, definition: p.def, source: WSRC }, []), "2026-01-01T00:00:00.000Z")));
+}
+// negative controls
+const dId = "wikt:densely:adv:cd8e1d47";
+check("8 densely: derivation unchanged and NO curated gloss (negative control)", idFor("densely", "adv", "In a dense manner.") === dId && !(dId in WIKTIONARY_SHORT_GLOSSES));
+const dense = surfaces({ id: dId, definition: "In a dense manner.", source: WIKT });
+check("8 densely: Reading, Practice and main Practice fall back safely to the verbatim source definition", dense.reading === "In a dense manner." && dense.practice === "In a dense manner." && dense.main === "In a dense manner.", JSON.stringify([dense.reading, dense.practice, dense.main]));
+check("8 exactly the approved POC ids were added beyond the original five", Object.keys(WIKTIONARY_SHORT_GLOSSES).length === 8 && ["environmental", "disproportionately", "generative", "commuters"].every((w) => !Object.keys(WIKTIONARY_SHORT_GLOSSES).some((k) => k.startsWith(`wikt:${w}:`))));
+check("8 an unrelated curated MW sense is unchanged", lc(mw.reading) === lc(PRACTICE_GLOSSES[mwId].gloss) && mw.practice === PRACTICE_GLOSSES[mwId].gloss && mw.main === PRACTICE_GLOSSES[mwId].gloss);
+
 console.log(failures ? `\n${failures} FAILED` : "\nall passed");
 process.exit(failures ? 1 : 0);
