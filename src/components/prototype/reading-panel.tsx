@@ -7,7 +7,7 @@ import type { DerivedFormMatch } from "@/lib/dictionary/mw";
 import type { ReadingSense } from "@/lib/reading/context-sense";
 import { exampleForEncounter } from "@/lib/reading/example-fit";
 import type { PhraseSuggestion } from "@/lib/reading/phrase-assist";
-import { choiceWindow, MAX_SENSE_CHOICES, MORE_SENSE_CHOICES, rankedChoices } from "@/lib/reading/sense-choices";
+import { groupByPhrase, MAX_SENSE_CHOICES, MORE_SENSE_CHOICES, organizeChoices, rankedChoices, windowOf } from "@/lib/reading/sense-choices";
 import { SourceNote } from "@/components/source-note";
 import { exampleHelps, readingGloss, shortDefinition, type SenseOrigin } from "@/lib/reading/session";
 import { spanWords } from "@/lib/reading/sentence";
@@ -195,14 +195,20 @@ function UncertainSenseChooser({ selection, candidates, idiom, phraseSuggestions
   const chosen = candidates.find((sense) => sense.id === chosenId) ?? null;
   const [reveals, setReveals] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
-  const { shown: choices, remaining, next } = choiceWindow(candidates, reveals);
+  const [showExpressions, setShowExpressions] = useState(false);
+  const [showOtherUses, setShowOtherUses] = useState(false);
+  const [otherReveals, setOtherReveals] = useState<Record<string, number>>({});
+  // A standalone word's own meanings are listed apart from senses filed under a phrasal verb / expression; nothing is dropped.
+  const { plain, otherUses, expressions } = organizeChoices(candidates, spanWords(selection.sentence, selection.span).length < 2);
+  const { shown: choices, remaining, next } = windowOf(plain, reveals);
+  const expressionGroups = groupByPhrase(expressions);
   // After "Show more meanings" focus moves to the first meaning that appeared, so the button disappearing (when
   // nothing is left) never drops keyboard focus to the page.
   useEffect(() => {
     if (reveals === 0) return;
     listRef.current?.querySelectorAll<HTMLButtonElement>("button")[MAX_SENSE_CHOICES + (reveals - 1) * MORE_SENSE_CHOICES]?.focus();
   }, [reveals]);
-  const showIdentity = new Set(rankedChoices(candidates).map((item) => item.partOfSpeech)).size > 1 || new Set(rankedChoices(candidates).map((item) => item.lemma)).size > 1;
+  const showIdentity = new Set(plain.map((item) => item.partOfSpeech)).size > 1 || new Set(plain.map((item) => item.lemma)).size > 1;
   const dictionaryWord = candidates[0]?.lemma ?? selection.surface;
   const lead = candidates[0];
   // A sense from the fallback source has no Merriam-Webster Dictionary page: link its own source page instead.
@@ -265,7 +271,65 @@ function UncertainSenseChooser({ selection, candidates, idiom, phraseSuggestions
           Show {next} more meaning{next === 1 ? "" : "s"}{remaining > next ? ` (${remaining} not shown)` : ""}
         </button>
       )}
-      <SourceNote source={choices.find((sense) => sense.source)?.source} className="mt-2" />
+      {otherUses.length > 0 && (
+        <div className="mt-2">
+          <button type="button" onClick={() => setShowOtherUses((open) => !open)} aria-expanded={showOtherUses} className="inline-flex min-h-11 items-center text-control font-medium text-muted-foreground hover:text-foreground">
+            {showOtherUses ? "Hide" : "Show"} other uses ({otherUses.reduce((total, group) => total + group.senses.length, 0)})
+          </button>
+          {showOtherUses && (
+            <div data-other-uses className="mt-1 grid gap-3">
+              <p className="text-metadata font-semibold text-muted-foreground">Other uses</p>
+              {otherUses.map((group) => {
+                const window = windowOf(group.senses, otherReveals[group.key] ?? 0);
+                return (
+                  <div key={group.key}>
+                    <p className="text-metadata italic text-muted-foreground">{otherUses.some((item) => item.lemma !== group.lemma) || group.lemma !== plain[0]?.lemma ? `${group.lemma} · ` : ""}{group.partOfSpeech}</p>
+                    <div className="mt-1 grid gap-2">
+                      {window.shown.map((sense) => (
+                        <button key={sense.id} type="button" onClick={() => setChosenId(sense.id)} className="rounded-lg border border-border bg-background p-3 text-left transition-colors hover:border-border-strong">
+                          <p className="text-support leading-6">{readingGloss(sense).text}</p>
+                          {language === "VI" && sense.definitionVi && <p lang="vi" className="mt-1 text-support text-vi">{sense.definitionVi}</p>}
+                        </button>
+                      ))}
+                    </div>
+                    {window.remaining > 0 && (
+                      <button type="button" onClick={() => setOtherReveals((current) => ({ ...current, [group.key]: (current[group.key] ?? 0) + 1 }))} className="mt-1 inline-flex min-h-11 items-center text-control font-medium text-primary hover:underline">
+                        Show {window.next} more {group.partOfSpeech} meaning{window.next === 1 ? "" : "s"}{window.remaining > window.next ? ` (${window.remaining} not shown)` : ""}
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+      {expressions.length > 0 && (
+        <div className="mt-2">
+          <button type="button" onClick={() => setShowExpressions((open) => !open)} aria-expanded={showExpressions} className="inline-flex min-h-11 items-center text-control font-medium text-muted-foreground hover:text-foreground">
+            {showExpressions ? "Hide" : "Show"} expressions with “{dictionaryWord}” ({expressions.length})
+          </button>
+          {showExpressions && (
+            <div data-expressions className="mt-1 grid gap-3">
+              <p className="text-metadata font-semibold text-muted-foreground">Expressions with “{dictionaryWord}”</p>
+              {expressionGroups.map((group) => (
+                <div key={group.phrase}>
+                  <p className="text-metadata italic text-muted-foreground">{group.phrase}</p>
+                  <div className="mt-1 grid gap-2">
+                    {group.senses.map((sense) => (
+                      <button key={sense.id} type="button" onClick={() => setChosenId(sense.id)} className="rounded-lg border border-border bg-background p-3 text-left transition-colors hover:border-border-strong">
+                        <p className="text-support leading-6">{readingGloss(sense).text}</p>
+                        {language === "VI" && sense.definitionVi && <p lang="vi" className="mt-1 text-support text-vi">{sense.definitionVi}</p>}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+      <SourceNote source={[...choices, ...otherUses.flatMap((group) => group.senses), ...expressions].find((sense) => sense.source)?.source} className="mt-2" />
       <JustOneWord selection={selection} onPickWord={onPickWord} />
       <div className="mt-2">{dictionaryLink}</div>
     </div>

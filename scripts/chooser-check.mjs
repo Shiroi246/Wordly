@@ -69,6 +69,52 @@ check("rankedChoices keeps the favoured group first and drops nothing", (() => {
   return sc.rankedChoices(mixed).map((s) => s.id).join() === "a,c,b";
 })());
 
+// ---- A2. Reading Meaning Organization POC: plain meanings vs phrase-labelled senses (presentation only) ---------------
+{
+  const mix = [
+    { id: "p1", lemma: "keep", partOfSpeech: "verb", definition: "plain 1" },
+    { id: "x1", lemma: "keep", partOfSpeech: "verb", definition: "up 1", phrase: "keep up" },
+    { id: "p2", lemma: "keep", partOfSpeech: "verb", definition: "plain 2" },
+    { id: "x2", lemma: "keep", partOfSpeech: "verb", definition: "on 1", phrase: "keep on" },
+    { id: "x3", lemma: "keep", partOfSpeech: "verb", definition: "up 2", phrase: "keep up" },
+    { id: "n1", lemma: "keep", partOfSpeech: "noun", definition: "plain noun" },
+  ];
+  const o = sc.organizeChoices(mix, true);
+  check("organize: plain list is the preferred-POS own meanings only, in ranked order; the other POS is Other uses", o.plain.map((x) => x.id).join() === "p1,p2" && o.otherUses.length === 1 && o.otherUses[0].partOfSpeech === "noun" && o.otherUses[0].senses.map((x) => x.id).join() === "n1");
+  check("organize: expressions hold every phrase-labelled sense; plain + other uses + expressions is exactly the candidate set", o.expressions.map((x) => x.id).join() === "x1,x2,x3" && (() => { const all = [...o.plain, ...o.otherUses.flatMap((g) => g.senses), ...o.expressions].map((x) => x.id); return all.length === mix.length && new Set(all).size === mix.length && mix.every((x) => all.includes(x.id)); })());
+  check("organize: expressions are grouped by their own phrase label", JSON.stringify(sc.groupByPhrase(o.expressions).map((g) => [g.phrase, g.senses.map((x) => x.id)])) === JSON.stringify([["keep up", ["x1", "x3"]], ["keep on", ["x2"]]]));
+  check("organize: Show-more counts only the preferred group (2 senses: nothing to reveal)", sc.windowOf(o.plain).remaining === 0 && sc.windowOf(o.plain).shown.length === 2);
+  const many = [...Array.from({ length: 6 }, (_, i) => ({ id: "q" + i, lemma: "keep", partOfSpeech: "verb", definition: "d" })), ...Array.from({ length: 40 }, (_, i) => ({ id: "e" + i, lemma: "keep", partOfSpeech: "verb", definition: "d", phrase: "keep up" }))];
+  const om = sc.organizeChoices(many, true);
+  check("organize: 46 candidates = 6 plain (4 shown, 2 more) + 40 expressions, all reachable", om.plain.length === 6 && om.expressions.length === 40 && sc.windowOf(om.plain).remaining === 2 && sc.windowOf(om.plain, 1).remaining === 0);
+  check("organize: a multi-word target is NOT split (whole list, own meanings)", (() => { const unit = [{ id: "u1", lemma: "keep up", partOfSpeech: "phrase", definition: "a", phrase: "keep up" }, { id: "u2", lemma: "keep up", partOfSpeech: "phrase", definition: "b" }]; const r = sc.organizeChoices(unit, true); return r.expressions.length === 0 && r.otherUses.length === 0 && r.plain.length === 2; })());
+  check("organize: a multi-word selection span is NOT split", sc.organizeChoices(mix, false).expressions.length === 0 && sc.organizeChoices(mix, false).plain.length === mix.length && sc.organizeChoices(mix, false).otherUses.length === 0);
+  check("organize: no plain sense -> falls back to the whole list (never an empty Meanings)", (() => { const onlyX = mix.filter((x) => x.phrase); const r = sc.organizeChoices(onlyX, true); return r.plain.length === onlyX.length && r.expressions.length === 0; })());
+  check("organize: no phrase-labelled sense and one POS -> unchanged, no Other uses", sc.organizeChoices(fake(5), true).expressions.length === 0 && sc.organizeChoices(fake(5), true).otherUses.length === 0 && sc.organizeChoices(fake(5), true).plain.length === 5);
+  {
+    // POS organization: a presentation priority. A wrong preferred POS must cost navigation only, never a meaning.
+    const pos = [
+      ...Array.from({ length: 3 }, (_, i) => ({ id: "v" + i, lemma: "charge", partOfSpeech: "verb", definition: "v" })),
+      ...Array.from({ length: 11 }, (_, i) => ({ id: "n" + i, lemma: "charge", partOfSpeech: "noun", definition: "n" })),
+      { id: "v3", lemma: "charge", partOfSpeech: "verb", definition: "v" },
+      { id: "x0", lemma: "charge", partOfSpeech: "verb", definition: "x", phrase: "charge up" },
+    ];
+    const r = sc.organizeChoices(pos, true);
+    check("POS: the lead POS group is first; relative rank inside each group is preserved", r.plain.map((x) => x.id).join() === "v0,v1,v2,v3" && r.otherUses[0].senses.map((x) => x.id).join() === Array.from({ length: 11 }, (_, i) => "n" + i).join());
+    check("POS: grouping never changes the candidate set (every sense reachable exactly once)", (() => { const all = [...r.plain, ...r.otherUses.flatMap((g) => g.senses), ...r.expressions].map((x) => x.id); return all.length === pos.length && new Set(all).size === pos.length; })());
+    check("POS: the other group is fully reachable through its own Show more", (() => { const g = r.otherUses[0].senses; let k = 0; while (sc.windowOf(g, k).remaining > 0) k++; return k === 1 && sc.windowOf(g, k).shown.length === 11; })());
+    check("POS: expression grouping is independent of POS grouping", r.expressions.map((x) => x.id).join() === "x0");
+    const wrong = sc.organizeChoices([{ id: "lv", lemma: "leave", partOfSpeech: "verb", definition: "d" }, { id: "ln", lemma: "leave", partOfSpeech: "noun", definition: "d" }], true);
+    check("POS: a wrong preferred POS still leaves the other-POS sense reachable (Other uses)", wrong.plain.map((x) => x.id).join() === "lv" && wrong.otherUses[0].senses.map((x) => x.id).join() === "ln");
+    check("POS: a single-POS lookup shows no Other uses", sc.organizeChoices(pos.filter((x) => x.partOfSpeech === "verb" && !x.phrase), true).otherUses.length === 0);
+  }
+  const keepSentence = "People keep records of what happens in the city every year.";
+  const real = await uncertain("keep", keepSentence);
+  if (real.status === "uncertain") {
+    const ro = sc.organizeChoices(real.candidates, true);
+    check("organize (real MW keep): every retained candidate is in plain, other uses or expressions", ro.plain.length + ro.otherUses.reduce((n, g) => n + g.senses.length, 0) + ro.expressions.length === real.candidates.length && ro.expressions.every((x) => x.phrase) && ro.plain.every((x) => !x.phrase) && ro.expressions.length > 0);
+  } else check("organize (real MW keep): lookup was not uncertain here (resolver untouched)", true);
+}
 // Real chooser data: the cases the audit found, through the generic mechanism (no word-specific code).
 const counts = await uncertain("counts", "What counts is where different groups live, whether they own cars, and whether they have a good bus or train service to switch to.");
 const charges = await uncertain("charges", "Charges also tempt people to look for ways round them.");
@@ -107,8 +153,8 @@ const lf = (text) => text.split("\r\n").join("\n");
 const panel = lf(readFileSync(resolve(ROOT, "src/components/prototype/reading-panel.tsx"), "utf8"));
 const from = panel.indexOf("function UncertainSenseChooser");
 const chooser = panel.slice(from, panel.indexOf("/** Secondary, reference-only relatives", from));
-const chosenView = chooser.slice(chooser.indexOf("if (chosen) return ("), chooser.lastIndexOf("  return ("));
-const listView = chooser.slice(chooser.lastIndexOf("  return ("));
+const chosenView = chooser.slice(chooser.indexOf("if (chosen) return ("), chooser.lastIndexOf(String.fromCharCode(10) + "  return ("));
+const listView = chooser.slice(chooser.lastIndexOf(String.fromCharCode(10) + "  return ("));
 check("7. the learner-selected state is not the `Meaning here` look or label", chosenView.length > 0 && !/>\s*Meaning here\s*</.test(chosenView) && !chosenView.includes("primary-subtle") && chosenView.includes("Your choice") && chosenView.includes('data-sense-origin="learner-selected"'));
 check("7. the learner-selected state says Wordly could not confirm it (the unresolved lookup stays visible)", /couldn’t tell from the sentence/.test(chosenView));
 check("7. saving a pick passes origin `learner-selected`", chosenView.includes("onAdd(chosen, ") && chosenView.includes('"learner-selected")'));
@@ -116,7 +162,7 @@ check("7. the way back to the other candidates stays", chosenView.includes("Choo
 check("uncertain wording is a neutral `Meanings` list, not a graded question or a Wordly-is-unsure prompt", !chooser.includes("Which meaning fits") && listView.includes(">Meanings</p>") && !/isn’t sure|Pick the one you mean|Possible meanings from the dictionary/.test(listView) && !listView.includes(">Meaning here<"));
 check("no-definition form: shortened copy, no invented meaning", panel.includes("Listed under “{derived.parent.word}”; no separate definition is available.") && !panel.includes("gives it no separate meaning"));
 check("10. uncertainty uses no success or error colour", !/(?:text|bg|border|ring)-(?:green|red|emerald|rose|success|destructive|danger|error|warning)/.test(chooser));
-check("4. the chooser can reveal the remaining meanings (every candidate reachable)", listView.includes("choiceWindow") === false && chooser.includes("choiceWindow(candidates, reveals)") && /Show \{next\} more meaning/.test(listView) && chooser.includes("setReveals"));
+check("4. the chooser can reveal the remaining meanings (every candidate reachable)", listView.includes("choiceWindow") === false && chooser.includes("windowOf(plain, reveals)") && /Show \{next\} more meaning/.test(listView) && chooser.includes("setReveals"));
 check("4. the Dictionary link no longer stands in for hidden meanings", !panel.includes("More meanings in Dictionary"));
 check("9. the resolver-confirmed panel still says `Meaning here`", /Meaning here<\/p>[\s\S]{0,400}sense\.definition/.test(panel.slice(panel.indexOf("const { sense, alternatives } = unit;"))));
 
@@ -126,5 +172,6 @@ check("8. authored Context Support stays authored (not demoted, not called conte
 check("9. a resolver-confirmed lookup stays context-resolved", /sense: outcome\.primary, alternatives: outcome\.alternatives, origin: "context-resolved"/.test(session));
 check("8. addMeaning keeps the pick's own origin before the lookup's", /chosenOrigin \?\? unit\?\.origin/.test(session));
 
+check("panel: Other uses and Expressions are separate collapsed reference sections outside the Meanings window", chooser.includes("organizeChoices(candidates,") && chooser.includes("data-other-uses") && chooser.includes("data-expressions") && chooser.includes("showOtherUses") && chooser.includes("showExpressions") && chooser.includes("windowOf(plain, reveals)"));
 console.log(`\nchooser: ${pass} passed, ${fail} failed`);
 process.exit(fail === 0 ? 0 : 1);
