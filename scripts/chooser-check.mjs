@@ -173,5 +173,18 @@ check("9. a resolver-confirmed lookup stays context-resolved", /sense: outcome\.
 check("8. addMeaning keeps the pick's own origin before the lookup's", /chosenOrigin \?\? unit\?\.origin/.test(session));
 
 check("panel: Other uses and Expressions are separate collapsed reference sections outside the Meanings window", chooser.includes("organizeChoices(candidates,") && chooser.includes("data-other-uses") && chooser.includes("data-expressions") && chooser.includes("showOtherUses") && chooser.includes("showExpressions") && chooser.includes("windowOf(plain, reveals)"));
-console.log(`\nchooser: ${pass} passed, ${fail} failed`);
+// ---- E. Single Unresolved Meaning POC: the singular state is decided by the FULL retained candidate count ----------------
+{
+  const at = chooser.indexOf("if (candidates.length === 1) {");
+  const single = at < 0 ? "" : chooser.slice(at, chooser.indexOf("\n  return (", at));
+  check("single: the state is keyed on the full candidates array, not a window/group/plain length", at > 0 && !/(?:choices|plain|shown|otherUses|expressions)\.length === 1/.test(chooser) && chooser.indexOf("organizeChoices(candidates,") < at);
+  check("single: neutral `Meaning` + Add, no chooser/`Your choice`/`Meaning here`/not-sure note/change link", />Meaning<\/p>/.test(single) && single.includes('label="Add this meaning"') && !/Your choice|Meaning here|Meanings<|couldn’t tell|Choose a different meaning|setChosenId/.test(single));
+  check("single: Add saves the exact candidate as learner-selected with no alternatives", single.includes('onAdd(only, [], "learner-selected")'));
+  // Organization still reports every sense for these shapes, so none may enter the singular state (candidates.length >= 2).
+  const oneOther = sc.organizeChoices([{ id: "a", lemma: "x", partOfSpeech: "verb", definition: "d" }, { id: "b", lemma: "x", partOfSpeech: "noun", definition: "d" }], true);
+  check("single: one preferred-POS meaning + Other uses is a 2-candidate lookup (plain length 1 is not singular)", oneOther.plain.length === 1 && oneOther.otherUses.length === 1);
+  const oneExpr = sc.organizeChoices([{ id: "a", lemma: "x", partOfSpeech: "verb", definition: "d" }, { id: "b", lemma: "x", partOfSpeech: "verb", definition: "d", phrase: "x up" }], true);
+  check("single: one plain meaning + expression is a 2-candidate lookup (plain length 1 is not singular)", oneExpr.plain.length === 1 && oneExpr.expressions.length === 1);
+}
+console.log(`\nchooser:${pass} passed, ${fail} failed`);
 process.exit(fail === 0 ? 0 : 1);

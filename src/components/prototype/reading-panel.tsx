@@ -9,7 +9,7 @@ import { exampleForEncounter } from "@/lib/reading/example-fit";
 import type { PhraseSuggestion } from "@/lib/reading/phrase-assist";
 import { groupByPhrase, MAX_SENSE_CHOICES, MORE_SENSE_CHOICES, organizeChoices, rankedChoices, windowOf } from "@/lib/reading/sense-choices";
 import { SourceNote } from "@/components/source-note";
-import { exampleHelps, readingGloss, shortDefinition, type SenseOrigin } from "@/lib/reading/session";
+import { readingGloss, shortDefinition, type SenseOrigin } from "@/lib/reading/session";
 import { spanWords } from "@/lib/reading/sentence";
 import type { WordSelection } from "./use-contextual-sense";
 import { AddButton, MeaningLines, type Language } from "./prototype-ui";
@@ -48,18 +48,17 @@ type PanelProps = {
 };
 
 /**
- * Minimum explanation. The Reading sentence is already visible beside the panel, so it is not repeated.
- * An example appears only when it helps: the meaning is a long gloss (a controlled short gloss, or any
- * gloss that is already short, is clear on its own) AND the example fits the form met ("greater" vs
- * "all creatures great and small"). Nothing is generated to fill the slot.
+ * A dictionary example demonstrates how the displayed exact sense is used. The Reading sentence is already visible beside
+ * the panel, so it is not repeated. It shows only for the one active sense, and only when `exampleForEncounter` accepts
+ * the sense's own source example (not the Reading sentence; contains the encountered form when that differs from the
+ * lemma). Gloss length or a controlled gloss does not matter. Nothing is generated to fill the slot.
  */
 function ReadingExample({ selection, sense }: { selection: WordSelection; sense: ReadingSense }) {
-  if (!exampleHelps(readingGloss(sense))) return null;
   const example = exampleForEncounter(sense, selection.surface, selection.sentence);
   if (example === null) return null;
   return (
     <div className="mt-4">
-      <p className="text-metadata font-semibold text-muted-foreground">Another example</p>
+      <p className="text-metadata font-semibold text-muted-foreground">Example</p>
       <p className="mt-1 text-support leading-6 italic text-foreground">{example}</p>
     </div>
   );
@@ -246,13 +245,42 @@ function UncertainSenseChooser({ selection, candidates, idiom, phraseSuggestions
     </div>
   );
 
+  // Exactly one retained candidate (the FULL set, not a visible window or group): there is no choice to make, so show it
+  // as a neutral dictionary `Meaning`. One candidate is not contextual confidence (never `Meaning here`); the learner's
+  // explicit Add is what establishes the sense, so it is saved as "learner-selected".
+  if (candidates.length === 1) {
+    const only = candidates[0];
+    return (
+      <div className="rounded-xl border border-border bg-surface p-6" data-single-unresolved>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight capitalize">{selection.surface}</h2>
+            <p className="mt-1 text-metadata italic text-muted-foreground">{only.lemma !== selection.surface.toLowerCase() ? `${only.lemma} · ` : ""}{only.partOfSpeech}</p>
+          </div>
+          {closeButton}
+        </div>
+        {idiom && <p className="mt-4 text-support leading-6 text-muted-foreground">Part of the phrase “{idiom}”, which has its own meaning. This is a meaning of “{selection.surface}” on its own.</p>}
+        <div className="mt-5 rounded-lg border border-border bg-surface-subtle p-4">
+          <p className="text-metadata font-semibold text-muted-foreground">Meaning</p>
+          <div className="mt-2"><MeaningLines definition={only.definition} definitionVi={only.definitionVi} gloss={readingGloss(only).text} language={language} size="panel" /></div>
+          <SourceNote source={only.source} className="mt-2" />
+        </div>
+        <ReadingExample selection={selection} sense={only} />
+        <AddButton saved={savedIds.includes(only.id)} label="Add this meaning" onClick={() => onAdd(only, [], "learner-selected")} className="mt-6 w-full" />
+        <PhraseSuggestions suggestions={phraseSuggestions} onPick={onPickSpan} />
+        <JustOneWord selection={selection} onPickWord={onPickWord} />
+        <div className="mt-3 flex flex-wrap items-center gap-x-4">{dictionaryLink}</div>
+      </div>
+    );
+  }
+
   return (
     <div className="rounded-xl border border-border bg-surface p-6">
       <div className="flex items-start justify-between gap-3">
         <h2 className="text-2xl font-semibold tracking-tight capitalize">{selection.surface}</h2>
         {closeButton}
       </div>
-      {idiom && <p className="mt-4 text-support leading-6 text-muted-foreground">Part of the phrase “{idiom}”, which has its own meaning. These are meanings of “{selection.surface}” on its own.</p>}
+      {idiom &&<p className="mt-4 text-support leading-6 text-muted-foreground">Part of the phrase “{idiom}”, which has its own meaning. These are meanings of “{selection.surface}” on its own.</p>}
       {/* A neutral dictionary-style list: the first candidate is not presented as certified for this sentence. */}
       <p className="mt-5 text-metadata font-semibold text-muted-foreground">Meanings</p>
       {/* A larger unit that did not replace the click is offered here; choosing it stays the learner's action. */}

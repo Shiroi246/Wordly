@@ -71,7 +71,8 @@ async (page) => {
   // Uncertainty semantics (Batches 2D/2E). Wordly says it is NOT sure, offers possible dictionary meanings, and asks no
   // graded question (there is no answer key). These assert the semantics, not every character of the copy.
   const UNSURE = /(^|\n)Meanings(\n|$)/; // the neutral chooser label (case-sensitive: "Show more meanings" is not it)
-  const isUnsure = (text, word) => UNSURE.test(text) && !/isn.t sure which meaning|pick the one you mean/i.test(text) && !/which meaning fits/i.test(text) && !text.includes("Meaning here");
+  const SINGLE = /(^|\n)Meaning(\n|$)/; // the neutral single-candidate label (one retained sense, no chooser)
+  const isUnsure =(text, word) => UNSURE.test(text) && !/isn.t sure which meaning|pick the one you mean/i.test(text) && !/which meaning fits/i.test(text) && !text.includes("Meaning here");
   // The learner's own pick is neutral: "Your choice", never `Meaning here` (which says Wordly resolved it), and it says
   // Wordly could not confirm it from the sentence.
   const isLearnerChoice = (text) => text.includes("Your choice") && !text.includes("Meaning here") && /couldn.t tell from the sentence/i.test(text);
@@ -89,7 +90,7 @@ async (page) => {
   await clickWord("greater", GREATER);
   text = await panel("Meanings");
   check("A standalone `greater`: Wordly says it is not sure about the word the learner clicked and offers possible dictionary meanings (no graded question)", isUnsure(text, "greater"), text);
-  check("A no candidate is called the likely meaning, and no example is shown for an unconfirmed sense", !text.includes("Likely meaning here") && !text.includes("Meaning here") && !text.includes("Another example") && !text.includes("all creatures great and small"), text);
+  check("A no candidate is called the likely meaning, and no example is shown for an unconfirmed sense", !text.includes("Likely meaning here") && !text.includes("Meaning here") && !text.includes("Example") && !text.includes("all creatures great and small"), text);
   check("A no save button before a meaning is chosen; 2-4 real senses plus a Dictionary path", (await addCount()) === 0 && (await choiceCount()) >= 2 && (await choiceCount()) <= 4 && text.includes("Dictionary"), String(await choiceCount()));
   check("A the Reading sentence is not repeated in the panel (it is visible beside it)", !text.includes(SENTENCE_FRAGMENT) && !text.includes("In this reading"), text);
   check("A the underline stays on the clicked word (no bold, no fill)", await page.evaluate(() => { const el = [...document.querySelectorAll("[data-reading-word]")].find((t) => t.textContent.trim() === "greater" && t.className.includes("underline")); if (!el) return false; const s = getComputedStyle(el); return s.fontWeight === "400" && s.backgroundColor === "rgba(0, 0, 0, 0)"; }), "active word styled differently");
@@ -97,7 +98,7 @@ async (page) => {
   // B. Choose a real sense -> normal exact-sense presentation -> Add through the existing save path.
   await page.locator("aside .grid button", { hasText: "Very large in amount or extent" }).click();
   text = await panel("Your choice");
-  check("B choosing a meaning shows the learner's neutral `Your choice` (NOT `Meaning here`) with Add, `great · adjective`, the chosen sense, and no incompatible example", isLearnerChoice(text) && text.includes("great · adjective") && text.includes("Very large in amount or extent") && (await addCount()) === 1 && !text.includes("all creatures great and small") && !text.includes("Another example"), text);
+  check("B choosing a meaning shows the learner's neutral `Your choice` (NOT `Meaning here`) with Add, `great · adjective`, the chosen sense, and no incompatible example", isLearnerChoice(text) && text.includes("great · adjective") && text.includes("Very large in amount or extent") && (await addCount()) === 1 && !text.includes("all creatures great and small") && !text.includes("Example"), text);
   check("B the learner-selected state uses no success/error styling", await choiceIsNeutral(), "tinted or primary surface");
   await page.locator("aside button", { hasText: "Add this meaning" }).click();
   await page.waitForTimeout(300);
@@ -110,7 +111,7 @@ async (page) => {
   text = await panel("air conditioning");
   check("C click `conditioning` promotes the verified unit `air conditioning` (no `Check` step)", (await heading()) === "air conditioning" && !text.includes("Check “") && !UNSURE.test(text), text);
   check("C it shows the unit's meaning with Add, not irrelevant standalone senses", /cool/i.test(text) && text.includes("Meaning here") && (await addCount()) === 1 && !text.includes("To train or influence"), text);
-  check("C minimum explanation: no repeated sentence, no example", !text.includes("raise demand for air") && !text.includes("In this reading") && !text.includes("Another example"), text);
+  check("C minimum explanation: no repeated sentence, no example", !text.includes("raise demand for air") && !text.includes("In this reading") && !text.includes("Example"), text);
   check("C the standalone word is a secondary action (`Just one word`)", text.includes("Just one word:") && (await page.locator("aside button", { hasText: /^conditioning$/ }).count()) === 1, text);
   check("C the underline covers the whole unit (both words)", await page.evaluate(() => [...document.querySelectorAll("[data-reading-word]")].filter((t) => t.className.includes("underline") && ["air", "conditioning"].includes(t.textContent.trim().toLowerCase())).length) >= 2, "unit not underlined");
   await page.locator("aside button", { hasText: "Add this meaning" }).click();
@@ -148,7 +149,7 @@ async (page) => {
   text = await panel("greenspace");
   check("I choosing the offered unit shows it with its short gloss and Wiktionary entry, and no standalone color senses", (await heading()) === "green space" && text.includes("greenspace · noun") && text.includes("Open land in a city, such as a park, that is not built on") && !text.includes("undeveloped landscape") && !text.includes("Having the color") && !UNSURE.test(text), text);
   check("I attribution stays with the definition: `Source: Wiktionary · CC BY-SA 4.0`", text.includes("Source: Wiktionary · CC BY-SA 4.0") && (await page.locator('aside a[href="https://en.wiktionary.org/wiki/greenspace"]').count()) === 1 && (await page.locator('aside a[href*="creativecommons.org/licenses/by-sa/4.0"]').count()) === 1, text);
-  check("I no repeated sentence, no example, no Merriam-Webster Dictionary link for a Wiktionary sense", !text.includes("neighbourhoods with limited") && !text.includes("In this reading") && !text.includes("Another example") && (await page.locator('aside a[href^="/dictionary"]').count()) === 0, text);
+  check("I no repeated sentence, no example, no Merriam-Webster Dictionary link for a Wiktionary sense", !text.includes("neighbourhoods with limited") && !text.includes("In this reading") && !text.includes("Example") && (await page.locator('aside a[href^="/dictionary"]').count()) === 0, text);
   check("I the standalone words are one tap away (`Just one word`)", text.includes("Just one word:") && (await page.locator("aside button", { hasText: /^green$/ }).count()) === 1, text);
   await page.locator("aside button", { hasText: "Add this meaning" }).click();
   await page.waitForTimeout(300);
@@ -164,7 +165,7 @@ async (page) => {
   // instantiates it, and selecting adds no confidence. The unit stays directly reachable with its exact sense and attribution, but it is
   // a chooser (never `Meaning here`); the learner's pick is learner-selected.
   text = await panel("Meanings");
-  check("I dragging `green space` reaches the Wiktionary unit directly (surface kept, its exact sense and attribution available) but does NOT claim it: a chooser, no `Meaning here`", (await heading()) === "green space" && isUnsure(text, "green space") && text.includes("Open land in a city, such as a park, that is not built on") && text.includes("Source: Wiktionary · CC BY-SA 4.0") && !text.includes("Meaning here") && !text.includes("undeveloped landscape") && (await page.locator('aside a[href="https://en.wiktionary.org/wiki/greenspace"]').count()) >= 1, text);
+  check("I dragging `green space` reaches the Wiktionary unit directly (surface kept, its exact sense and attribution available) but does NOT claim it: its one retained sense shows as the neutral `Meaning` (no list, no `Your choice`, no `Meaning here`)", (await heading()) === "green space" && SINGLE.test(text) && !UNSURE.test(text) && !text.includes("Your choice") && text.includes("Open land in a city, such as a park, that is not built on") && text.includes("Source: Wiktionary · CC BY-SA 4.0") && !text.includes("Meaning here") && !text.includes("undeveloped landscape") && (await page.locator('aside a[href="https://en.wiktionary.org/wiki/greenspace"]').count()) >= 1, text);
 
   // I1b. Click `space`: standalone `space`, and the same offer.
   await closePanel();
@@ -308,7 +309,7 @@ async (page) => {
   await clickWord("taken", S4);
   text = await panel("take place");
   check("H click `taken` promotes `taken place` directly: surface as written, dictionary form `take place · phrase`, no standalone senses, no `Check`", (await heading()) === "taken place" && text.includes("take place · phrase") && !text.includes("Check “") && !UNSURE.test(text), text);
-  check("H the meaning is short and shown with Add; no sentence repeat, no example", text.includes("To happen") && (await addCount()) === 1 && !text.includes("more learning has taken") && !text.includes("Another example"), text);
+  check("H the meaning is short and shown with Add; no sentence repeat, no example", text.includes("To happen") && (await addCount()) === 1 && !text.includes("more learning has taken") && !text.includes("Example"), text);
   check("H the standalone word is secondary (`Just one word`)", text.includes("Just one word:") && (await page.locator("aside button", { hasText: /^taken$/ }).count()) === 1, text);
   await closePanel();
   await clickWord("place", S4);

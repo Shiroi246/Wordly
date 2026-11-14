@@ -123,15 +123,6 @@ export function readingGloss(sense: { id: string; definition: string; shortGloss
   return gloss.controlled ? { text: gloss.text.charAt(0).toUpperCase() + gloss.text.slice(1), controlled: true } : gloss;
 }
 
-/**
- * Whether an example is worth showing next to this meaning. A controlled short gloss, or any gloss that is
- * already one short line, is clear on its own, so an example would only add reading. An example is for a
- * long gloss that needs one. (It must also fit the form met: see `exampleForEncounter`.)
- */
-export function exampleHelps(gloss: { text: string; controlled: boolean }): boolean {
-  return !gloss.controlled && gloss.text.length > GLOSS_MAX_LENGTH;
-}
-
 /** A short sentence reinforcing the sense after an answer, when one is curated. */
 export function reinforcingExample(senseId: string): string | undefined {
   return PRACTICE_GLOSSES[senseId]?.example;

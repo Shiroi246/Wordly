@@ -32,6 +32,7 @@ const { promotableUnit, promotedTarget } = await import(href("src/lib/reading/un
 const { decideUnitRole, meaningOf, glossHead } = await import(href("src/lib/reading/unit-role.ts"));
 const { phraseSuggestions } = await import(href("src/lib/reading/phrase-assist.ts"));
 const ses = await import(href("src/lib/reading/session.ts"));
+const fit = await import(href("src/lib/reading/example-fit.ts"));
 const { WIKTIONARY_SUBSET } = await import(href("src/data/lexical-sources/wiktionary-subset.ts"));
 const { WIKTIONARY_SHORT_GLOSSES } = await import(href("src/data/lexical-sources/wiktionary-short-glosses.ts"));
 
@@ -196,7 +197,11 @@ check("9 exact sense ids are the derived source ids; short glosses did not chang
 check("9 each fallback sense keeps its Wiktionary provenance next to the short gloss", roofSenses.every((s) => s.shortGloss && s.source?.provider === "wiktionary" && s.source.entry === "green roof" && s.source.license === "CC BY-SA 4.0"));
 check("9 the short gloss is a separate field and is not the source text", roofSenses.every((s) => s.shortGloss !== s.definition && s.shortGloss.length < s.definition.length && s.definition.length > 0));
 check("9 short glosses keep the senses distinct (three different glosses)", new Set(roofSenses.map((s) => s.shortGloss)).size === 3);
-const allIds = new Set(WIKTIONARY_SUBSET.entries.flatMap((e) => [...fb.wiktionarySenseIds(e).values()]));
+// Live-gap glosses are keyed by the deterministic id of a WiktAPI sense (not a subset entry): exactly these are approved
+// (f577694). Any other key that is not a current subset sense id is still stale and fails.
+const APPROVED_LIVE_GAP_GLOSS_IDS = new Set(["wikt:availability:noun:a61ddbe8", "wikt:efficiently:adv:7c9d7cef", "wikt:independently:adv:0506322a"]);
+const allIds = new Set([...WIKTIONARY_SUBSET.entries.flatMap((e) => [...fb.wiktionarySenseIds(e).values()]), ...APPROVED_LIVE_GAP_GLOSS_IDS]);
+check("9 the approved live-gap gloss ids each have a curated gloss, and the densely negative control has none", [...APPROVED_LIVE_GAP_GLOSS_IDS].every((id) => id in WIKTIONARY_SHORT_GLOSSES) && !("wikt:densely:adv:cd8e1d47" in WIKTIONARY_SHORT_GLOSSES));
 check("9 no stale short-gloss key: every authored gloss belongs to a current source sense id", Object.keys(WIKTIONARY_SHORT_GLOSSES).every((id) => allIds.has(id)), Object.keys(WIKTIONARY_SHORT_GLOSSES).filter((id) => !allIds.has(id)).join());
 const g = ses.readingGloss(roofSenses[0]);
 check("9 Reading shows the controlled short gloss (capitalised), marked controlled", g.controlled && g.text === "A roof covered with plants", JSON.stringify(g));
@@ -207,11 +212,13 @@ check("9 an existing controlled Practice gloss is reused for the same exact MW s
 check("9 Practice reuses the same short gloss for the same exact fallback sense (learnerGloss), the saved definition stays full", ses.learnerGloss(roofSenses[0].id, roofSenses[0].definition) === "a roof covered with plants" && roofSenses[0].definition.startsWith("A roof of a house"));
 
 // ---- 10. context and examples ------------------------------------------------------------------------------------------------------------
-check("10 a controlled short gloss needs no example", ses.exampleHelps(ses.readingGloss(roofSenses[0])) === false);
-check("10 a short one-line gloss needs no example", ses.exampleHelps({ text: "To happen", controlled: false }) === false);
-check("10 a long gloss may use an example", ses.exampleHelps({ text: "x".repeat(ses.GLOSS_MAX_LENGTH + 1), controlled: false }) === true);
-check("10 the fallback senses never get an example (their subset has none, and glosses are controlled)", roofSenses.every((s) => !s.example && !ses.exampleHelps(ses.readingGloss(s))));
+// Amended policy: an example demonstrates the exact sense, so a short or controlled gloss no longer suppresses it. The
+// gate is exampleForEncounter alone (sentence duplication and encountered-form compatibility stay).
+check("10 a controlled short gloss does NOT suppress a compatible exact-sense example", ses.readingGloss(roofSenses[0]).controlled && fit.exampleForEncounter({ lemma: "roof", example: "A green roof cools the building." }, "roof", "Other sentence.") === "A green roof cools the building.");
+check("10 the fallback subset senses carry no example, so none is shown (nothing generated)", roofSenses.every((s) => !s.example));
+check("10 exampleHelps is gone: display depends on exampleForEncounter only", typeof ses.exampleHelps === "undefined");
 const panel = readFileSync(resolve(ROOT, "src/components/prototype/reading-panel.tsx"), "utf8");
+check("10 ReadingExample is gated by exampleForEncounter, labelled Example, not Another example", panel.includes("exampleForEncounter(sense, selection.surface, selection.sentence)") && panel.includes(">Example</p>") && !panel.includes("Another example") && !panel.includes("exampleHelps"));
 check("10 the panel no longer repeats the Reading sentence (no 'In this reading', no highlighted sentence)", !panel.includes("In this reading") && !panel.includes("HighlightedSentence"));
 
 console.log(`\n${passes} passed, ${failures} failed`);

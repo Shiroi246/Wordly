@@ -1,5 +1,5 @@
 /**
- * Whether a dictionary example may be shown as "Another example" for what the learner met.
+ * Whether a dictionary example may be shown as "Example" for what the learner met.
  *
  * The dictionary example belongs to the headword's sense, not to the form in the Reading. For an
  * inflected or comparative form ("greater" under "great") an example that never uses that form

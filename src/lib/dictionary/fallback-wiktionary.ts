@@ -160,11 +160,16 @@ const POS_CODE: Record<string, string> = { adjective: "adj", adverb: "adv", prep
 export async function entriesFromWiktionaryCandidates(candidates: LexicalCandidate[]): Promise<DictionaryEntry[]> {
   const groups = new Map<string, WiktionaryEntry>();
   const displayPos = new Map<WiktionaryEntry, string>();
+  const exampleOf = new Map<object, string>();
   for (const c of candidates) {
     const pos = POS_CODE[c.partOfSpeech] ?? c.partOfSpeech;
     const key = `${c.headword.toLowerCase()}|${pos}`;
     const group = groups.get(key) ?? { word: c.headword, pos, url: wiktionaryUrl(c.headword), kaikki: "", forms: [], senses: [] };
-    group.senses.push({ glosses: [c.definition] });
+    // The sense object is the identity `wiktionarySenseIds` keys on; its source example travels with it, so an example
+    // can never be aligned by headword or move to a sibling sense.
+    const sense = { glosses: [c.definition] };
+    group.senses.push(sense);
+    if (c.example?.trim()) exampleOf.set(sense, c.example.trim());
     groups.set(key, group);
     displayPos.set(group, c.partOfSpeech);
   }
@@ -173,7 +178,7 @@ export async function entriesFromWiktionaryCandidates(candidates: LexicalCandida
     const source: SenseSource = { provider: "wiktionary", entry: entry.word, url: entry.url, license: WIKTIONARY_SUBSET.source.license, licenseUrl: WIKTIONARY_SUBSET.source.licenseUrl };
     const meanings: DictionaryMeaning[] = entry.senses
       .filter((sense) => ids.has(sense))
-      .map((sense) => ({ id: ids.get(sense)!, source, definition: glossOf(sense), examples: [] }));
+      .map((sense) => ({ id: ids.get(sense)!, source, definition: glossOf(sense), examples: exampleOf.has(sense) ? [exampleOf.get(sense)!] : [] }));
     return { word: entry.word, partOfSpeech: displayPos.get(entry) ?? entry.pos, pronunciation: null, audio: null, inflections: [], meanings };
   }).filter((entry) => entry.meanings.length > 0);
   return enrichDictionaryEntries(entries, "wiktionary");

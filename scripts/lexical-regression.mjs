@@ -220,7 +220,7 @@ const greaterSentence = "As cities grow, keeping urban areas comfortable during 
 const greaterRes = await reading("greater", greaterSentence);
 const greaterTop = topSense(greaterRes.outcome);
 check("L morphology", `"greater" still resolves to great · adjective with a size/degree sense candidate (no regression)`, greaterTop?.lemma === "great" && greaterTop.partOfSpeech === "adjective" && candidateIds(greaterRes.outcome).includes("mw:great:adjective:2"), JSON.stringify(candidateIds(greaterRes.outcome)));
-check("L example", `"greater": the lemma example "all creatures great and small" is NOT offered as Another example`, greaterTop?.example === "all creatures great and small" && exampleForEncounter(greaterTop, "greater", greaterSentence) === null);
+check("L example", `"greater": the lemma example "all creatures great and small" is NOT offered as Example`, greaterTop?.example === "all creatures great and small" && exampleForEncounter(greaterTop, "greater", greaterSentence) === null);
 check("L example", `the headword form itself keeps its example ("great")`, exampleForEncounter({ lemma: "great", example: "all creatures great and small" }, "great", "It was a great day.") === "all creatures great and small");
 check("L example", `an example that uses the encountered form is kept ("greater")`, exampleForEncounter({ lemma: "great", example: "A greater effort is needed." }, "greater", greaterSentence) === "A greater effort is needed.");
 check("L example", `whole-word match only: "limited" is not satisfied by "unlimited"`, exampleForEncounter({ lemma: "limit", example: "unlimited access" }, "limited", "x") === null && exampleForEncounter({ lemma: "limit", example: "a limited supply" }, "limited", "x") === "a limited supply");
