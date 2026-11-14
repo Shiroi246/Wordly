@@ -44,8 +44,12 @@ check("Day 2 unchanged: still one task per meaning and still delayed recall (mea
 
 const session = readFileSync(resolve(ROOT, "src/components/prototype/reading-session.tsx"), "utf8");
 const stages = readFileSync(resolve(ROOT, "src/components/prototype/learning-stages.tsx"), "utf8");
-check("Reading session: Selection continues directly to Practice", /onContinue=\{\(\) => setStep\("practice"\)\}/.test(session) && !/onContinue=\{\(\) => setStep\("understand"\)\}/.test(session));
-check("Reading session: Practice back goes to Selection, not Understand", /<PracticeStep tasks=\{tasks\}[^\n]*onBack=\{\(\) => setStep\("select"\)\}/.test(session));
+const flat = session.replace(/\s+/g, " ");
+const begin = flat.slice(flat.indexOf("const beginPractice"), flat.indexOf("const beginPractice") + 90);
+check("Reading session: beginPractice sends every saved meaning straight to Day 0 Practice (no Selection hop, no Understand, no minimum count)", begin.includes('setActive(savedIds); setStep("practice");') && !begin.includes('"select"') && !begin.includes('"understand"') && !flat.includes("beginSelection"));
+check("Reading session: both Reading CTAs use beginPractice; no saved meanings still finishes", flat.includes("onPractice={beginPractice}") && flat.includes('savedItems.length === 0 ? () => { setSelection(null); setStep("finished"); } : beginPractice'));
+check("Reading session: Practice back returns to Questions if they were opened, otherwise Reading (never the obsolete Selection)", flat.includes('const backFromPractice = () => setStep(questionsOpened ? "questions" : "read");') && flat.includes("<PracticeStep tasks={tasks} {...shell} onBack={backFromPractice}"));
+check("Selection component remains in code (kept for experimentation), unused by this flow", flat.includes("function Selection("));
 check("Understand code still exists (not deleted, not redesigned)", /export function UnderstandStep/.test(stages) && /step === "understand"/.test(session) && /UnderstandStep/.test(session));
 check("Day 2 entry is unchanged (done → day2 via onStartDay2)", /onStartDay2=\{\(\) => setStep\("day2"\)\}/.test(session));
 

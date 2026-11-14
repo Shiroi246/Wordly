@@ -213,10 +213,13 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
     return () => window.clearTimeout(timer);
   }, [recentAnchor]);
 
-  const beginSelection = () => {
+  // Every meaning saved in this Reading goes straight into Day 0 Practice: pressing `Add this meaning` was the learner's
+  // decision, so the old selection hop is bypassed here (the Selection step stays in code, unused by this flow).
+  const beginPractice = () => {
     setActive(savedIds);
-    setStep("select");
+    setStep("practice");
   };
+  const backFromPractice = () => setStep(questionsOpened ? "questions" : "read");
 
   // --- Reading Questions: Reading <-> Questions, evidence review ---
   const clearLookup = () => { setSelection(null); setStandaloneKey(null); window.getSelection()?.removeAllRanges(); };
@@ -330,7 +333,7 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
   if (step === "day2" && day2Tasks.length) return <PracticeStep label="Day 2 Review" tasks={day2Tasks} {...shell} onBack={() => setStep("done")} onDone={(finished) => { recordMisses(finished); setDay2Results(finished); setStep("day2-done"); }} />;
   if (step === "done") return <PracticeComplete meanings={activeMeanings} results={results} {...shell} onBackToReading={startOver} onStartDay2={() => setStep("day2")} />;
   if (step === "understand" && activeMeanings.length) return <UnderstandStep meanings={activeMeanings} {...shell} onBack={() => setStep("select")} onDone={() => setStep("practice")} />;
-  if (step === "practice" && tasks.length) return <PracticeStep tasks={tasks} {...shell} onBack={() => setStep("select")} onDone={(finished) => { recordMisses(finished); setResults(finished); setStep("done"); }} />;
+  if (step === "practice" && tasks.length) return <PracticeStep tasks={tasks} {...shell} onBack={backFromPractice} onDone={(finished) => { recordMisses(finished); setResults(finished); setStep("done"); }} />;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -372,7 +375,7 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
             ) : (
               <div className="mt-9 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
                 <p className="text-support text-muted-foreground">{savedItems.length} {savedItems.length === 1 ? "meaning" : "meanings"} saved from this reading</p>
-                <PrimaryButton onClick={savedItems.length === 0 ? () => { setSelection(null); setStep("finished"); } : beginSelection}>{savedItems.length === 0 ? "Finish reading" : "Continue"} <ArrowRight size={17} /></PrimaryButton>
+                <PrimaryButton onClick={savedItems.length === 0 ? () => { setSelection(null); setStep("finished"); } : beginPractice}>{savedItems.length === 0 ? "Finish reading" : "Continue"} <ArrowRight size={17} /></PrimaryButton>
               </div>
             )}
           </article>
@@ -397,7 +400,7 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
                   reviewingId={reviewingId}
                   onReview={reviewInReading}
                   savedCount={savedItems.length}
-                  onPractice={beginSelection}
+                  onPractice={beginPractice}
                 />
               </div>
             )}

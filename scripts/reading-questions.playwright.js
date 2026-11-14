@@ -5,6 +5,8 @@ async (page) => {
   const stubs = __STUBS__;
   const results = [];
   const check = (name, pass, detail = "") => results.push(`${pass ? "PASS" : "FAIL"}  ${name}${pass ? "" : "  -> " + detail}`);
+  const UNRESOLVED_LIST = new RegExp("(^|\n)Meanings(\n|$)"); // the neutral unresolved label (case-sensitive: "Show other uses" is not it)
+  const SINGLE_LABEL = new RegExp("(^|\n)Meaning(\n|$)"); // the single-candidate label: these controls retain several senses
   const wait = (ms) => page.waitForTimeout(ms);
 
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -105,10 +107,10 @@ async (page) => {
     await closePanel();
   }
   const alongText = await openWord("alongside", "ran alongside busy transit lines");
-  check("C alongside (negative control): Wordly says it is not sure and offers possible meanings, no false 'Meaning here'", /isn[’']t sure which meaning/i.test(alongText) && /possible meanings/i.test(alongText) && !/which meaning fits/i.test(alongText) && !alongText.includes("Meaning here"), alongText.slice(0, 200));
+  check("C alongside (negative control): unresolved neutral `Meanings` list (no false 'Meaning here', no resolved or chosen state, no single-meaning label)", UNRESOLVED_LIST.test(alongText) && !/isn.t sure which meaning|pick the one you mean|which meaning fits/i.test(alongText) && !alongText.includes("Meaning here") && !alongText.includes("Your choice") && !SINGLE_LABEL.test(alongText) && (await page.locator("aside button", { hasText: /Along or close at the side/ }).count()) === 1, alongText.slice(0, 200));
   await closePanel();
   const relText = await openWord("relief", "the relief rarely lasts");
-  check("C relief (negative control, mapping removed): Wordly says it is not sure and offers possible meanings, no false 'Meaning here'", /isn[’']t sure which meaning/i.test(relText) && /possible meanings/i.test(relText) && !/which meaning fits/i.test(relText) && !relText.includes("Meaning here"), relText.slice(0, 200));
+  check("C relief (negative control, mapping removed): unresolved neutral `Meanings` list (no false 'Meaning here', no resolved or chosen state, no single-meaning label)", UNRESOLVED_LIST.test(relText) && !/isn.t sure which meaning|pick the one you mean|which meaning fits/i.test(relText) && !relText.includes("Meaning here") && !relText.includes("Your choice") && !SINGLE_LABEL.test(relText), relText.slice(0, 200));
   check("C relief: both plausible senses stay reachable (the feeling, and the reducing of something unpleasant)", /pleasant and relaxed feeling/i.test(relText) && /an easing of a problem/i.test(relText), relText.slice(0, 400));
   check("C alongside/relief: nothing was selected or saved silently", (await saved()).length === 2 && !(await saved()).some((x) => x.startsWith("mw:relief")) && !(await saved()).some((x) => x.startsWith("mw:alongside")));
   await closePanel();
@@ -193,7 +195,7 @@ async (page) => {
   await wait(900);
   const before = JSON.stringify(await statuses());
   const reliefText = await openWord("relief", "the relief rarely lasts");
-  check("C evidence review: relief is an honest chooser (no authored mapping), and the evidence mark and way back stay", !reliefText.includes("Meaning here") && /isn[’']t sure which meaning/i.test(reliefText) && (await markedParagraphs()).length === 1 && (await page.getByRole("button", { name: "Back to questions" }).count()) === 1, reliefText.slice(0, 160));
+  check("C evidence review: relief is an honest unresolved `Meanings` list (no authored mapping), and the evidence mark and way back stay", UNRESOLVED_LIST.test(reliefText) && !/isn.t sure which meaning|pick the one you mean|which meaning fits/i.test(reliefText) && !reliefText.includes("Meaning here") && !reliefText.includes("Your choice") && !SINGLE_LABEL.test(reliefText) && (await markedParagraphs()).length === 1 && (await page.getByRole("button", { name: "Back to questions" }).count()) === 1, reliefText.slice(0, 160));
   check("C evidence review: looking up a supported word changed no question state and saved nothing", JSON.stringify(await statuses()) === before && (await saved()).length === 1);
   await closePanel();
   await clickByText("Back to questions");
@@ -234,15 +236,10 @@ async (page) => {
 
   // Practice enters the existing, unchanged Day 0 flow.
   await clickByText("Practice 1 meaning");
-  await page.waitForSelector("text=Choose what to learn now");
-  const pool = await pageText();
-  check("D13 'Practice N meanings' enters the existing Day 0 selection with the one saved meaning", pool.includes("Choose what to learn now") && /space/i.test(pool) && pool.includes("1 selected"), pool.slice(0, 300));
-  await clickByText("Start learning");
   await page.waitForSelector("text=Which meaning did you save?");
-  check("D13 then Day 0 Practice directly (Understand bypassed, Practice POC 1)", /space/i.test(await pageText()) && !/Understand/.test(await pageText()));
+  const pool = await pageText();
+  check("D13 'Practice N meanings' goes directly to Day 0 Practice for the one saved meaning (no selection screen; Understand bypassed)", /space/i.test(pool) && !pool.includes("Choose what to learn now") && !pool.includes("Start learning") && !/Understand/.test(pool), pool.slice(0, 300));
   await page.locator("header button").first().click();
-  await page.waitForSelector("text=Choose what to learn now");
-  await page.getByRole("button", { name: "Back to reading" }).click();
   await page.waitForSelector("[data-question-id]");
   check("D13 going back from Day 0 lands on the questions with their state kept (not reset)", (await page.locator("[data-question-id]").count()) === 5 && (await status(Q.fair)) === "revealed" && (await status(Q.cycling)) === "correct" && (await saved()).length === 1, JSON.stringify(await statuses()));
 

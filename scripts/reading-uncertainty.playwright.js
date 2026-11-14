@@ -226,12 +226,10 @@ async (page) => {
   // I4. Reading -> Practice (Understand bypassed) -> My Words -> Practice with the saved fallback sense.
   await page.locator("main button", { hasText: "Continue" }).first().click();
   await page.waitForTimeout(300);
-  // The session holds every meaning saved above; learn only the fallback sense so Practice shows it first.
-  for (const other of ["great", "air-conditioning", "roof", "green roof"]) await page.locator("main button", { hasText: other }).first().click();
-  await page.locator("main button", { hasText: "Start learning" }).click();
+  // Every meaning saved above goes straight into Day 0 Practice (no selection screen).
   await page.waitForTimeout(400);
   const understand = await page.locator("main").innerText();
-  check("I4 Day 0 Practice (Understand bypassed, Practice POC 1) goes straight to the same saved sense's word question; attribution is checked in My Words below", understand.includes("greenspace") && !understand.includes("Understand"), understand.slice(0, 300));
+  check("I4 Continue goes straight to Day 0 Practice (no selection screen, Understand bypassed, Practice POC 1) with a word question; the fallback sense's attribution is checked in My Words below", understand.includes("Which meaning did you save?") && !understand.includes("Choose what to learn now") && !understand.includes("Start learning") && !understand.includes("Understand"), understand.slice(0, 300));
   await page.goto(`${origin}/my-words`);
   await page.waitForTimeout(500);
   const myWords = await page.locator("main").innerText();
