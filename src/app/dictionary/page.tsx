@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { Navbar, LAST_DICTIONARY_KEY } from "@/components/navbar";
 import { SearchBar } from "@/components/dictionary/search-bar";
@@ -304,9 +305,12 @@ return response.json() as Promise<ApiDictionaryLookupResult>;
         </section>
 
         {key === "" ? (
-          <p className="text-sm text-muted-foreground">
-            Search for an English word to see its meanings.
-          </p>
+          <section aria-label="Start a dictionary lookup" className="mx-auto max-w-sm space-y-4 py-10 text-center sm:py-14">
+            <Image src="/illustrations/word-meaning-empty.svg" width={160} height={112} alt="" aria-hidden="true" className="mx-auto" />
+            <p className="text-support text-muted-foreground">
+              Search for an English word to see its meanings.
+            </p>
+          </section>
         ) : wiktExact ? (
           wiktEntries ? (
             wiktHasExact ? (

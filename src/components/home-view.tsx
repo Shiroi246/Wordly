@@ -12,26 +12,36 @@ export function HomeView() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       <Navbar language={language} onLanguageChange={setLanguage} />
-      <main className="flex-1 mx-auto w-full max-w-3xl px-4 sm:px-6 py-6 sm:py-10 space-y-10">
-        <section className="space-y-2">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Learn the words you meet</h1>
-          <p className="text-support text-muted-foreground">Check exact meanings, learn words in context, and practise them over time.</p>
+      <main className="flex-1 mx-auto w-full max-w-3xl px-4 sm:px-6 py-8 sm:py-12">
+        <section className="space-y-4">
+          <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_12rem] sm:items-end sm:gap-8">
+            <h1 className="max-w-[20ch] text-page-title font-semibold tracking-tight sm:text-4xl">
+              Understand the words you <mark className="bg-primary-subtle px-1 text-primary">meet</mark>
+            </h1>
+            <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-3 border-l-2 border-primary/40 pl-3 sm:block sm:space-y-1 sm:pb-1 sm:pl-4">
+              <dt className="text-control font-medium">meet <span className="font-normal italic text-muted-foreground">verb</span></dt>
+              <dd className="text-support text-text-secondary">to encounter or come across something</dd>
+            </dl>
+          </div>
+          <p className="max-w-xl text-support text-muted-foreground">Build your vocabulary for IELTS through reading and clear English definitions. Save the meanings you need and practise them over time.</p>
         </section>
-        <section aria-labelledby="home-lookup" className="space-y-3">
+        <section aria-labelledby="home-lookup" className="mt-6 space-y-3 sm:mt-8">
           <h2 id="home-lookup" className="text-lg font-semibold text-foreground">Look up a word</h2>
           <SearchBar />
         </section>
-        <section aria-labelledby="home-reading" className="space-y-3">
-          <div className="flex items-end justify-between gap-4">
+        <section aria-labelledby="home-reading" className="mt-10 border-t border-border pt-7 sm:mt-12 sm:pt-8">
+          <div className="mb-2 flex items-center justify-between gap-4">
             <h2 id="home-reading" className="text-lg font-semibold text-foreground">Learn from Reading</h2>
-            <Link href="/reading" className="text-control font-medium text-primary hover:underline">View all →</Link>
+            <Link href="/reading" className="inline-flex min-h-11 shrink-0 items-center text-control font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">View all →</Link>
           </div>
-          <div className="grid gap-3">
+          <div className="divide-y divide-border">
             {readingPassages.slice(0, 3).map((passage) => (
-              <Link key={passage.slug} href={`/reading/${passage.slug}`} className="block rounded-md border border-border bg-surface p-5 transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
-                <p className="text-metadata text-muted-foreground">{passage.type} · {passage.topic}</p>
-                <p className="mt-1 text-body font-semibold text-foreground">{passage.title}</p>
-                <p className="mt-3 text-control font-medium text-primary">Start reading →</p>
+              <Link key={passage.slug} href={`/reading/${passage.slug}`} className="group flex items-center gap-4 py-5 transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <div className="grid flex-1 gap-1.5 sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-6">
+                  <p className="text-body font-semibold text-foreground group-hover:text-primary">{passage.title}</p>
+                  <p className="text-metadata text-muted-foreground sm:order-first"><span className="sm:block">{passage.topic}</span><span className="sm:hidden"> · </span><span className="sm:block">{passage.type}</span></p>
+                </div>
+                <span aria-hidden="true" className="shrink-0 text-primary">→</span>
               </Link>
             ))}
           </div>

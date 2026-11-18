@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, Trash2 } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { useSavedWords } from "@/lib/guest-storage";
@@ -102,22 +103,30 @@ export default function MyWordsPage() {
             aria-label="Empty vocabulary list"
             className="py-16 text-center space-y-4 max-w-md mx-auto"
           >
+            <Image
+              src="/illustrations/saved-meaning-empty.svg"
+              width={173}
+              height={125}
+              alt=""
+              aria-hidden="true"
+              className="mx-auto"
+            />
             <div className="space-y-1.5">
               <h2 className="text-lg font-semibold text-foreground">
                 No saved words yet
               </h2>
               <p className="text-support text-muted-foreground leading-relaxed">
-                Explore the dictionary and choose the specific meanings you want to save.
+                Start a reading, look up words as you go, and save the meanings you want to learn.
               </p>
             </div>
 
             <div className="pt-2">
               <Link
-                href="/dictionary"
+                href="/reading"
                 className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-surface-control px-4 py-2 text-control font-medium text-foreground hover:bg-surface-subtle transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 <ArrowLeft className="h-4 w-4" />
-                <span>Go to Dictionary</span>
+                <span>Go to Reading</span>
               </Link>
             </div>
           </section>

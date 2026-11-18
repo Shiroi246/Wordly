@@ -31,16 +31,24 @@ export function SearchBar({ initialWord = "" }: SearchBarProps) {
         <Search className="absolute left-3.5 h-4 w-4 text-muted-foreground pointer-events-none" />
         <input
           id="dictionary-search"
-          type="text"
+          type="search"
+          enterKeyHint="search"
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Search any English word..."
-          className="min-h-12 w-full rounded-md border border-border bg-surface-control py-2.5 pl-10 pr-4 text-body text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 transition-colors"
+          placeholder="English word..."
+          className="min-h-12 w-full rounded-md border border-border bg-surface-control py-2.5 pl-10 pr-24 text-body text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 transition-colors"
         />
+        <button
+          type="submit"
+          disabled={!searchTerm.trim()}
+          className="absolute right-0 min-h-12 rounded-r-md px-4 text-control font-medium text-primary hover:bg-primary-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-default disabled:text-muted-foreground disabled:hover:bg-transparent"
+        >
+          Search
+        </button>
       </div>
     </form>
   );

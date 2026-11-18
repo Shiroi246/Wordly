@@ -30,6 +30,8 @@ Learning evidence, topic/difficulty metadata, or lightweight organization may be
 
 ## Core Interactions
 
+- **Empty state:** `Go to Reading` opens `/reading`, where learners can encounter and intentionally save meanings. Dictionary remains available through navigation.
+
 - **Dictionary continuity:** Clicking a saved headword opens the corresponding Dictionary word and exact meaning. Do not hide this primary navigation action in an overflow menu.
 - **Quick Practice:** The learner can start a short Practice session from their saved meanings without manually selecting words.
 - **Practice selected:** When meaning selection is available, offer **Practice selected** as a clear primary action for the selection. Also allow quick practice without manual selection.
