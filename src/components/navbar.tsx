@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useBillingDemo } from "@/components/billing-demo-provider";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import { LanguageMode } from "@/types/dictionary";
@@ -22,6 +23,7 @@ interface NavbarProps {
 }
 
 export function Navbar({ language, onLanguageChange }: NavbarProps) {
+  const demoEnabled = useBillingDemo();
   const pathname = usePathname();
 
   const isHomeActive = pathname === "/";
@@ -50,6 +52,8 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
             Wordly
           </Link>
           <div className="flex items-center gap-2 sm:hidden">
+            {demoEnabled && <Link href="/plans" className={`inline-flex min-h-11 items-center px-2 text-control text-primary ${pathname === "/plans" ? "font-semibold underline underline-offset-4" : ""}`} aria-current={pathname === "/plans" ? "page" : undefined}>Plus</Link>}
+            <Link href="/account" className="inline-flex min-h-11 items-center px-2 text-control text-primary">Account</Link>
             <LanguageToggle
               language={language}
               onLanguageChange={onLanguageChange}
@@ -110,6 +114,8 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
         </div>
 
         <div className="hidden items-center gap-3 sm:flex sm:gap-4">
+            {demoEnabled && <Link href="/plans" className={`inline-flex min-h-11 items-center text-control text-primary ${pathname === "/plans" ? "font-semibold underline underline-offset-4" : ""}`} aria-current={pathname === "/plans" ? "page" : undefined}>Plus</Link>}
+          <Link href="/account" className="inline-flex min-h-11 items-center text-control text-primary" aria-current={pathname === "/account" ? "page" : undefined}>Account</Link>
           <LanguageToggle
             language={language}
             onLanguageChange={onLanguageChange}

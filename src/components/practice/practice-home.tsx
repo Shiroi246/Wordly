@@ -2,6 +2,9 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { LanguageMode, SavedWordItem } from "@/types/dictionary";
+import { ACTIVE_POOL_SIZE } from "@/data/practice-session";
+import { isReviewReady, nextReviewDate } from "@/lib/review-schedule";
+import { useReviewClock } from "@/components/use-review-clock";
 
 interface PracticeHomeProps {
   language: LanguageMode;
@@ -16,6 +19,9 @@ export function PracticeHome({
   savedMeanings,
   onStart,
 }: PracticeHomeProps) {
+  const now = useReviewClock();
+  const readyCount = savedMeanings.filter(item => isReviewReady(item, now)).length;
+  const nextDate = nextReviewDate(savedMeanings);
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       <Navbar language={language} onLanguageChange={onLanguageChange} />
@@ -32,25 +38,26 @@ export function PracticeHome({
                 Save a meaning to start Practice.
               </p>
               <Link
-                href="/dictionary"
+                href="/reading"
                 className="inline-flex min-h-12 items-center gap-2 rounded-md border border-border bg-surface-control px-5 text-control font-medium text-foreground transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Go to Dictionary
+                Go to Reading
               </Link>
             </div>
           ) : (
             <div className="space-y-5">
               <p className="text-support text-muted-foreground">
-                {savedMeanings.length}{" "}
-                {savedMeanings.length === 1 ? "meaning" : "meanings"} ready
+                {readyCount > 0
+                  ? `${readyCount} ${readyCount === 1 ? "meaning is" : "meanings are"} ready. Up to ${ACTIVE_POOL_SIZE} in each round.`
+                  : `You're up to date.${nextDate ? ` Next review: ${new Date(nextDate).toLocaleString(language === "VI" ? "vi-VN" : "en-GB", { dateStyle: "medium", timeStyle: "short" })}.` : ""}`}
               </p>
               <button
                 type="button"
                 onClick={onStart}
                 className="inline-flex min-h-12 items-center rounded-md bg-primary px-5 text-control font-medium text-white transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                Start practice
+                {readyCount > 0 ? "Start practice" : "Extra practice"}
               </button>
             </div>
           )}

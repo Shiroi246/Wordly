@@ -129,8 +129,8 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
     // Selective Context Support: an editor validated this exact encounter against one real sense, so show it as the
     // confident meaning instead of the chooser. Only for the plain clicked word, only while the mapping is current;
     // otherwise (no mapping, stale mapping, a larger unit) the normal resolver flow below is unchanged.
-    const senses = outcome.status === "resolved" ? [outcome.primary, ...outcome.alternatives] : outcome.candidates;
-    const supported = validatedContextSense(passage.contextSupport, target, senses);
+    // Authored evidence validates against the full current source inventory, before resolver POS ranking.
+    const supported = validatedContextSense(passage.contextSupport, target, lookup.senses);
     if (supported) unit = { sense: supported.sense, alternatives: supported.others, origin: "authored" };
     else if (outcome.status === "resolved") unit = { sense: outcome.primary, alternatives: outcome.alternatives, origin: "context-resolved" };
   }
@@ -143,8 +143,9 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
     if (!sense || savedIds.includes(sense.id)) return;
     // A pick from an unresolved candidate set arrives with its own origin ("learner-selected"); otherwise the lookup's.
     const meaning = sessionMeaningFor(target, sense, alternatives, unit?.usage, chosenOrigin ?? unit?.origin);
-    setSavedItems((items) => [...items, meaning]);
-    saveWord(savedItemFor(meaning, new Date().toISOString()));
+    if (saveWord(savedItemFor(meaning, new Date().toISOString()))) {
+      setSavedItems((items) => [...items, meaning]);
+    }
   };
 
   const pickWord = (wordIndex: number) => {
@@ -285,7 +286,7 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
   }, [inQuestions, reviewingId]);
 
   // Mobile lookup bottom sheet: keep the tapped word and its sentence visible above the sheet. Desktop is untouched.
-  const lookupAnchorId = inQuestions ? selection?.anchorId : undefined;
+  const lookupAnchorId = selection?.anchorId;
   useEffect(() => {
     if (!lookupAnchorId) return;
     const sheet = asideRef.current;
@@ -339,7 +340,7 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
     <div className="min-h-screen bg-background text-foreground">
       <PrototypeHeader {...shell} />
       {step === "read" || inQuestions ? (
-        <main className={inQuestions ? `mx-auto grid max-w-6xl gap-8 px-4 ${target ? "pb-[70vh]" : "pb-28"} pt-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:pb-8` : "mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:py-12"}>
+        <main className={inQuestions ? `mx-auto grid max-w-6xl gap-8 px-4 ${target ? "pb-[70vh]" : "pb-28"} pt-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:pb-8` : `mx-auto grid max-w-6xl gap-8 px-4 pt-8 ${target ? "pb-[70vh]" : "pb-8"} sm:px-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:py-12`}>
           {inQuestions && reviewingQuestion && (
             // Evidence review: one clear way back. Fixed to the bottom on narrow screens, a banner above the panes on desktop.
             <div ref={evidenceRegionRef} tabIndex={-1} role="region" aria-label="Evidence review" className="fixed inset-x-0 bottom-0 z-20 flex flex-wrap items-center justify-between gap-3 border-t border-border bg-surface px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] lg:static lg:col-span-2 lg:rounded-xl lg:border lg:px-5 lg:shadow-none">
@@ -356,7 +357,7 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
             </nav>
           )}
           <article className={`rounded-xl border border-border bg-surface p-6 sm:p-9 ${inQuestions ? `${pane === "questions" ? "hidden lg:block" : ""} lg:overflow-y-auto ${reviewingQuestion ? "lg:max-h-[calc(100vh-14rem)]" : "lg:max-h-[calc(100vh-8rem)]"}` : ""}`}>
-            <div className="flex flex-wrap items-center gap-2 text-metadata text-muted-foreground"><span className="rounded-full bg-primary-subtle px-2.5 py-1 font-semibold text-primary">IELTS Reading</span><span>{passage.topic}</span></div>
+            <div className="flex flex-wrap items-center gap-2 text-metadata text-muted-foreground"><span className="rounded-full bg-primary-subtle px-2.5 py-1 font-semibold text-primary">{passage.type}</span><span>{passage.topic}</span></div>
             <h1 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">{passage.title}</h1>
             <p className="mt-3 max-w-2xl text-support text-muted-foreground">Read naturally. Tap a word, or select a phrase, when you want to check it.</p>
             <div className="prototype-reading mt-8 space-y-5 text-[1.08rem] leading-8">{passage.paragraphs.map((paragraph, pIndex) => <ClickableParagraph key={pIndex} text={paragraph} paragraphIndex={pIndex} selectedSelection={target} recentAnchor={recentAnchor} marked={inQuestions && evidence?.paragraph === pIndex} onWord={startLookup} />)}</div>
@@ -379,8 +380,8 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
               </div>
             )}
           </article>
-          <aside ref={asideRef} className={`lg:sticky lg:top-8 lg:self-start ${inQuestions ? `${target ? "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-30 max-lg:max-h-[65vh] max-lg:overflow-y-auto max-lg:border-t max-lg:border-border max-lg:bg-background max-lg:p-3 max-lg:shadow-[0_-4px_12px_rgba(0,0,0,0.08)]" : ""} lg:overflow-y-auto ${reviewingQuestion ? "lg:max-h-[calc(100vh-14rem)]" : "lg:max-h-[calc(100vh-8rem)]"}` : ""}`}>
-            {target ? <ContextPanel key={`${target.surface}|${target.wordIndex}|${target.sentence}`} selection={target} unit={unit} uncertainCandidates={uncertainCandidates} uncertainIdiom={showDictionary && outcome?.status === "uncertain" ? outcome.idiom : undefined} derived={showDictionary ? lookup.derived : null} phraseSuggestions={suggestions} loading={resolving} savedIds={savedIds} language={language} onAdd={addMeaning} onPickSpan={pickSpan} onPickWord={pickWord} onClose={closeLookup} /> : (
+          <aside ref={asideRef} className={`lg:sticky lg:top-8 lg:self-start ${target ? "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-30 max-lg:max-h-[65vh] max-lg:overflow-y-auto max-lg:border-t max-lg:border-border max-lg:bg-background max-lg:p-3 max-lg:shadow-[0_-4px_12px_rgba(0,0,0,0.08)]" : ""} ${inQuestions ? `lg:overflow-y-auto ${reviewingQuestion ? "lg:max-h-[calc(100vh-14rem)]" : "lg:max-h-[calc(100vh-8rem)]"}` : ""}`}>
+            {target ? <ContextPanel key={`${target.surface}|${target.wordIndex}|${target.sentence}`} selection={target} unit={unit} uncertainCandidates={uncertainCandidates} uncertainIdiom={showDictionary && outcome?.status === "uncertain" ? outcome.idiom : undefined} derived={showDictionary ? lookup.derived : null} phraseSuggestions={suggestions} loading={resolving} error={lookup.error} onRetry={lookup.retry} savedIds={savedIds} language={language} onAdd={addMeaning} onPickSpan={pickSpan} onPickWord={pickWord} onClose={closeLookup} /> : (
               inQuestions ? null : <p className="text-support text-muted-foreground">Tap a word, or select a phrase, to check its meaning.</p>
             )}
             {inQuestions && (

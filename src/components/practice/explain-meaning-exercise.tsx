@@ -37,7 +37,7 @@ export function ExplainMeaningExercise({
             {context}
           </blockquote>
         )}
-        <h2 className="text-question font-semibold text-foreground">
+        <h2 id="practice-prompt" className="text-question font-semibold text-foreground">
           {context
             ? (isLearnerSelected(item) ? `What did you take “${getContextAnswer(item) ?? item.word}” to mean in this sentence? Explain it in your own words.` : `What does “${getContextAnswer(item) ?? item.word}” mean in this sentence? Explain it in your own words.`)
             : "Explain this meaning in your own words."}
@@ -51,6 +51,7 @@ export function ExplainMeaningExercise({
           </p>
         )}
         <textarea
+          aria-labelledby="practice-prompt"
           value={response}
           onChange={(e) => setResponse(e.target.value)}
           className="min-h-32 w-full rounded-lg border border-border bg-surface-control px-4 py-3 text-body leading-relaxed text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"

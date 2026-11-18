@@ -1,0 +1,393 @@
+{
+  "allows": {
+    "entries": [
+      {
+        "word": "allow",
+        "partOfSpeech": "verb",
+        "pronunciation": "əˈlaʊ",
+        "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/a/allow001.mp3",
+        "grammar": "+ obj",
+        "inflections": [
+          "allows",
+          "allowed",
+          "allowing"
+        ],
+        "meanings": [
+          {
+            "definition": "to permit (something): to regard or treat (something) as acceptable",
+            "examples": [
+              "a religion that does not allow divorce",
+              "They don't allow smoking in this hotel.",
+              "I want to change my schedule, but my boss won't allow it."
+            ],
+            "definitionVi": "cho phép (điều gì đó); coi hoặc xử lý điều gì đó là có thể chấp nhận được",
+            "synonyms": [
+              "permit"
+            ]
+          },
+          {
+            "definition": "to permit (someone) to have or do something",
+            "examples": [
+              "He allowed her to leave. [=he let her leave]",
+              "My boss wouldn't allow me to change my schedule.",
+              "They don't allow people to smoke in this hotel."
+            ],
+            "grammar": "used in the phrase allow me to make a polite offer to help someone",
+            "definitionVi": "cho phép (ai đó) có hoặc làm điều gì đó",
+            "synonyms": [
+              "let"
+            ]
+          },
+          {
+            "definition": "to permit (someone) to go or come in, out, etc.",
+            "examples": [
+              "Women were not allowed in/into the club.",
+              "The hospital doesn't allow visitors after 8 p.m.",
+              "Those children are too young to be allowed (to go) out at night."
+            ],
+            "definitionVi": "cho phép (ai đó) vào, ra hoặc đi đến nơi nào đó",
+            "synonyms": [
+              "let in"
+            ]
+          },
+          {
+            "definition": "to make it possible for someone or something to have or do something",
+            "examples": [
+              "Her experience allows her to handle difficult situations easily. [=she can handle difficult situations easily because of her experience]",
+              "Her schedule doesn't allow her any time to run errands.",
+              "The system allows you to transfer data easily from one computer to another."
+            ],
+            "definitionVi": "làm cho ai đó hoặc điều gì đó có thể có hoặc làm điều gì đó",
+            "synonyms": [
+              "enable"
+            ]
+          },
+          {
+            "definition": "to make it possible for something to happen",
+            "examples": [
+              "Occasional gaps allow passage through the mountains.",
+              "a password that allows access to the system",
+              "The system allows the easy transfer of data from one computer to another. = The system allows data to be transferred easily from one computer to another."
+            ],
+            "definitionVi": "làm cho điều gì đó có thể xảy ra",
+            "synonyms": [
+              "enable"
+            ]
+          },
+          {
+            "definition": "to fail to prevent something or someone from being, becoming, or doing something",
+            "examples": [
+              "They allowed the garden to become overgrown with weeds.",
+              "These conditions should never have been allowed to develop.",
+              "I was surprised to see that she had allowed herself to become so fat. [=that she had become so fat]"
+            ],
+            "definitionVi": "không ngăn được ai đó hoặc điều gì đó trở thành, trở nên hoặc làm điều gì đó",
+            "synonyms": []
+          },
+          {
+            "definition": "to include (a quantity of time, money, etc.) as an appropriate amount",
+            "examples": [
+              "When you're planning your day you should allow an hour for lunch.",
+              "Their parents allowed five dollars for each child as spending money.",
+              "We need to allow (ourselves) enough time to get the job done properly."
+            ],
+            "definitionVi": "dành ra (một khoảng thời gian, số tiền, v.v.) như một lượng phù hợp",
+            "synonyms": [
+              "set aside"
+            ]
+          },
+          {
+            "definition": "to accept (something)",
+            "examples": [
+              "The judge decided to allow the evidence."
+            ],
+            "definitionVi": "chấp nhận (điều gì đó)",
+            "synonyms": [
+              "accept"
+            ]
+          },
+          {
+            "definition": "to admit (something)",
+            "examples": [
+              "His job played a more important part in his life than his biographer allows."
+            ],
+            "grammar": "usually + that or (US, informal) as how",
+            "definitionVi": "thừa nhận (điều gì đó)",
+            "synonyms": [
+              "admit"
+            ]
+          },
+          {
+            "definition": "to let an opposing team or player have or score (a goal, a hit, etc.)",
+            "examples": [
+              "The pitcher allowed five hits and three runs in the first two innings.",
+              "allow a goal",
+              "The defense has not allowed a touchdown in the past three games."
+            ],
+            "definitionVi": "để đối phương ghi được (bàn thắng, cú đánh, v.v.)",
+            "synonyms": [
+              "concede"
+            ]
+          },
+          {
+            "definition": "to think about or plan for (something that will or might happen in the future)",
+            "examples": [
+              "When purchasing property, the company should allow for possible future growth/expansion."
+            ],
+            "phrase": "allow for",
+            "phraseType": "phrasal verb",
+            "definitionVi": "tính đến, dự liệu cho điều gì đó có thể xảy ra trong tương lai",
+            "synonyms": []
+          },
+          {
+            "definition": "to consider (something) when you make a calculation",
+            "examples": [
+              "The total distance, allowing for detours, is about 10 miles.",
+              "If you allow for inflation, he's actually earning less money now than he was 10 years ago. [=the value of the money he earns now is less than that of the money he earned 10 years ago because of inflation]"
+            ],
+            "phrase": "allow for",
+            "phraseType": "phrasal verb",
+            "definitionVi": "tính đến điều gì đó khi thực hiện một phép tính",
+            "synonyms": [
+              "make allowance for"
+            ]
+          },
+          {
+            "definition": "to make (something) possible",
+            "examples": [
+              "The design of the system allows for [=allows, permits] easy upgrades."
+            ],
+            "phrase": "allow for",
+            "phraseType": "phrasal verb",
+            "definitionVi": "làm cho điều gì đó có thể xảy ra",
+            "synonyms": [
+              "make room for"
+            ]
+          },
+          {
+            "definition": "to make (something) possible",
+            "examples": [
+              "The evidence allows of [=allows, permits] two possible interpretations."
+            ],
+            "phrase": "allow of",
+            "phraseType": "phrasal verb",
+            "definitionVi": "làm cho điều gì đó có thể xảy ra",
+            "synonyms": []
+          }
+        ],
+        "derivatives": [
+          {
+            "word": "allowable",
+            "partOfSpeech": "adjective",
+            "pronunciation": "əˈlawəbəl",
+            "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/a/allowa01.mp3",
+            "examples": [
+              "allowable behavior"
+            ]
+          }
+        ],
+        "formMatch": true
+      }
+    ],
+    "collocations": []
+  },
+  "affordable": {
+    "entries": [
+      {
+        "word": "affordable",
+        "partOfSpeech": "adjective",
+        "pronunciation": null,
+        "audio": null,
+        "inflections": [],
+        "meanings": [
+          {
+            "id": "wikt:affordable:adj:b36fb967",
+            "source": {
+              "provider": "wiktionary",
+              "entry": "affordable",
+              "url": "https://en.wiktionary.org/wiki/affordable",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            "definition": "Able to be afforded; inexpensive or reasonably priced.",
+            "examples": [
+              "an affordable vacation in the local area"
+            ],
+            "definitionVi": "Có thể chi trả được; không đắt, giá cả hợp lý.",
+            "synonyms": [
+              "inexpensive",
+              "reasonably priced"
+            ]
+          }
+        ]
+      }
+    ],
+    "collocations": [],
+    "meaningAvailability": "wiktionary-gap"
+  },
+  "contributes": {
+    "entries": [
+      {
+        "word": "contribute",
+        "partOfSpeech": "verb",
+        "pronunciation": "kənˈtrɪbjuːt",
+        "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/c/contri01.mp3",
+        "inflections": [
+          "contributes",
+          "contributed",
+          "contributing"
+        ],
+        "meanings": [
+          {
+            "definition": "to give (something, such as money, goods, or time) to help a person, group, cause, or organization",
+            "examples": [
+              "He contributed [=donated] 100 dollars to the charity.",
+              "The volunteers contributed their time towards cleaning up the city.",
+              "She contributed [=added] little to the discussion."
+            ],
+            "grammar": "usually + to or toward",
+            "definitionVi": "đóng góp, cho đi (tiền, hàng hóa, thời gian...) để giúp đỡ một người, nhóm, mục đích hoặc tổ chức",
+            "synonyms": [
+              "donate",
+              "give"
+            ]
+          },
+          {
+            "definition": "to help to cause something to happen",
+            "examples": [
+              "In order for the team to win, everyone has to contribute."
+            ],
+            "grammar": "usually + to",
+            "definitionVi": "góp phần gây ra hoặc làm cho điều gì đó xảy ra",
+            "synonyms": []
+          },
+          {
+            "definition": "to write (something, such as a story, poem, or essay) for a magazine",
+            "examples": [
+              "He contributed many poems to the magazine.",
+              "Ten scientists contributed to the special edition of the journal."
+            ],
+            "definitionVi": "viết (truyện, thơ, bài luận...) để đăng trên tạp chí",
+            "synonyms": [
+              "write"
+            ]
+          }
+        ],
+        "derivatives": [
+          {
+            "word": "contributing",
+            "partOfSpeech": "adjective",
+            "pronunciation": null,
+            "audio": null,
+            "examples": [
+              "The coach's positive attitude was a contributing factor to/in the team's success. [=the coach's positive attitude was a reason for the team's success]",
+              "She has been a contributing writer/editor for the magazine for 10 years."
+            ]
+          },
+          {
+            "word": "contributor",
+            "partOfSpeech": "noun",
+            "grammar": "count",
+            "pronunciation": "kənˈtrɪbjətɚ",
+            "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/c/contre06.mp3",
+            "examples": [
+              "She is a regular/frequent contributor to the magazine.",
+              "a list of contributors who have donated more than one thousand dollars"
+            ]
+          }
+        ],
+        "formMatch": true
+      }
+    ],
+    "collocations": []
+  },
+  "long-term": {
+    "entries": [
+      {
+        "word": "long term",
+        "partOfSpeech": "noun",
+        "pronunciation": null,
+        "audio": null,
+        "inflections": [],
+        "meanings": [
+          {
+            "definition": "a long period of time after the beginning of something",
+            "examples": [],
+            "definitionVi": "khoảng thời gian dài sau khi một việc nào đó bắt đầu",
+            "synonyms": []
+          }
+        ],
+        "idioms": [
+          "the long term"
+        ],
+        "formMatch": true
+      },
+      {
+        "word": "long-term",
+        "partOfSpeech": "adjective",
+        "pronunciation": "ˈlɑːŋˈtɚm",
+        "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/l/longte01.mp3",
+        "inflections": [],
+        "meanings": [
+          {
+            "definition": "lasting for, relating to, or involving a long period of time",
+            "examples": [
+              "The long-term effects of the medication are not known.",
+              "The company has a long-term plan/strategy for success.",
+              "His long-term memory is still okay, but his short-term memory is failing. [=he is still able to remember things that happened long ago but it is difficult for him to remember things that happened recently]"
+            ],
+            "definitionVi": "kéo dài trong một khoảng thời gian dài; liên quan đến hoặc bao gồm một khoảng thời gian dài",
+            "synonyms": [
+              "lasting",
+              "extended"
+            ]
+          }
+        ],
+        "formMatch": true
+      },
+      {
+        "word": "long term",
+        "partOfSpeech": "noun",
+        "pronunciation": null,
+        "audio": null,
+        "inflections": [],
+        "meanings": [
+          {
+            "definition": "a long period of time after the beginning of something",
+            "examples": [],
+            "definitionVi": "khoảng thời gian dài sau khi một việc nào đó bắt đầu",
+            "synonyms": []
+          }
+        ],
+        "idioms": [
+          "the long term"
+        ],
+        "formMatch": true
+      },
+      {
+        "word": "long-term",
+        "partOfSpeech": "adjective",
+        "pronunciation": "ˈlɑːŋˈtɚm",
+        "audio": "https://media.merriam-webster.com/audio/prons/en/us/mp3/l/longte01.mp3",
+        "inflections": [],
+        "meanings": [
+          {
+            "definition": "lasting for, relating to, or involving a long period of time",
+            "examples": [
+              "The long-term effects of the medication are not known.",
+              "The company has a long-term plan/strategy for success.",
+              "His long-term memory is still okay, but his short-term memory is failing. [=he is still able to remember things that happened long ago but it is difficult for him to remember things that happened recently]"
+            ],
+            "definitionVi": "kéo dài trong một khoảng thời gian dài; liên quan đến hoặc bao gồm một khoảng thời gian dài",
+            "synonyms": [
+              "lasting",
+              "extended"
+            ]
+          }
+        ],
+        "formMatch": true
+      }
+    ],
+    "collocations": []
+  }
+}

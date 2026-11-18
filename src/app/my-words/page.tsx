@@ -10,6 +10,9 @@ import { useLanguage } from "@/components/language-provider";
 import { SourceNote } from "@/components/source-note";
 import { groupDictionaryLinks } from "@/lib/my-words-links";
 import type { SavedWordItem } from "@/types/dictionary";
+import { ACTIVE_POOL_SIZE } from "@/data/practice-session";
+import { isReviewReady } from "@/lib/review-schedule";
+import { useReviewClock } from "@/components/use-review-clock";
 
 interface MeaningGroup {
   key: string;
@@ -51,6 +54,8 @@ export default function MyWordsPage() {
   const { savedWords, removeWord, count } = useSavedWords();
   const groups = useMemo(() => groupSavedMeanings(savedWords), [savedWords]);
   const countLabel = count === 1 ? "1 meaning" : `${count} meanings`;
+  const now = useReviewClock();
+  const readyCount = savedWords.filter(item => isReviewReady(item, now)).length;
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
@@ -88,10 +93,10 @@ export default function MyWordsPage() {
             </div>
             {count > 0 && (
               <Link
-                href="/practice?start=1"
+                href={readyCount > 0 ? "/practice?start=1" : "/practice"}
                 className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-control font-semibold text-white transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                Practice {countLabel}
+                {readyCount > 0 ? `Practice ${Math.min(readyCount, ACTIVE_POOL_SIZE)} ${readyCount === 1 ? "meaning" : "meanings"}` : "Review schedule"}
               </Link>
             )}
           </div>
@@ -215,7 +220,7 @@ export default function MyWordsPage() {
                         type="button"
                         onClick={() => removeWord(item.id)}
                         aria-label={`Remove ${item.word} (${item.partOfSpeech}) meaning: ${item.definition}`}
-                        className="inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-md border border-border bg-transparent px-2.5 text-metadata font-medium text-muted-foreground transition-colors hover:border-danger/40 hover:bg-danger-subtle hover:text-danger focus-visible:border-danger/40 focus-visible:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger focus-visible:ring-offset-2 cursor-pointer"
+                        className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border border-border bg-transparent px-2.5 text-metadata font-medium text-muted-foreground transition-colors hover:border-danger/40 hover:bg-danger-subtle hover:text-danger focus-visible:border-danger/40 focus-visible:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger focus-visible:ring-offset-2 cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         Remove

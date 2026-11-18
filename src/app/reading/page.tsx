@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { useLanguage } from "@/components/language-provider";
 import { readingPassages } from "@/data/reading-passages";
+import { PersonalReadings } from "@/components/personal-readings";
 
 export default function ReadingLibraryPage() {
   const { language, setLanguage } = useLanguage();
@@ -22,6 +23,7 @@ export default function ReadingLibraryPage() {
             </Link>
           ))}
         </div>
+        <PersonalReadings />
       </main>
     </div>
   );

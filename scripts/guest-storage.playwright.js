@@ -1,0 +1,70 @@
+async (page) => {
+  const base = new URL(page.url()).origin;
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const key = 'wordly_saved_words';
+  await page.evaluate((key) => localStorage.removeItem(key), key);
+  await page.goto(`${base}/dictionary?word=substantial`);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const add = () => page.getByRole('button', { name: /^Add substantial/ }).first();
+  await add().waitFor();
+  const addTarget = await add().boundingBox();
+  assert(addTarget.width >= 44 && addTarget.height >= 44, 'Add touch target');
+  await page.evaluate(() => {
+    window.originalStorageSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'wordly_saved_words') throw new DOMException('Quota exceeded', 'QuotaExceededError');
+      return window.originalStorageSetItem.call(this, key, value);
+    };
+  });
+  await add().click();
+  await page.getByRole('alert').filter({ hasText: 'could not be saved' }).waitFor();
+  assert(await add().isEnabled(), 'Failed save must remain addable');
+  assert(await page.evaluate((key) => localStorage.getItem(key) === null, key), 'Failed save must not persist');
+  await page.screenshot({ path: '.playwright-cli/storage-failed-mobile.png', fullPage: true, caret: 'initial' });
+  await page.evaluate(() => { Storage.prototype.setItem = window.originalStorageSetItem; });
+  await add().click();
+  await page.getByRole('button', { name: /substantial .*meaning is saved/ }).first().waitFor();
+  await page.getByRole('alert').filter({ hasText: 'could not be saved' }).waitFor({ state: 'hidden' });
+  const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), key);
+  assert(saved.length === 1, 'One exact meaning saved');
+  await page.getByRole('link', { name: 'My Words', exact: true }).click();
+  await page.getByRole('button', { name: /^Remove substantial/ }).waitFor();
+  const removeTarget = await page.getByRole('button', { name: /^Remove substantial/ }).boundingBox();
+  assert(removeTarget.width >= 44 && removeTarget.height >= 44, 'Remove touch target');
+  await page.reload();
+  await page.getByRole('button', { name: /^Remove substantial/ }).waitFor();
+  await page.getByRole('link', { name: 'Practice 1 meaning' }).click();
+  await page.waitForURL('**/practice');
+  assert((await page.locator('main').innerText()).length > 30, 'One-meaning practice renders');
+  await page.goto(`${base}/my-words`);
+  await page.getByRole('button', { name: /^Remove substantial/ }).click();
+  await page.getByRole('heading', { name: 'No saved words yet' }).waitFor();
+  await page.evaluate((key) => localStorage.setItem(key, '[null]'), key);
+  await page.reload();
+  await page.getByRole('alert').filter({ hasText: 'left untouched' }).waitFor();
+  assert(await page.evaluate((key) => localStorage.getItem(key), key) === '[null]', 'Corrupt data preserved');
+  await page.evaluate((key) => localStorage.removeItem(key), key);
+  await page.reload();
+  await page.goto(base);
+  await page.getByRole('searchbox', { name: 'Search any English word' }).fill(' substantial ');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await page.waitForURL('**/dictionary?word=substantial');
+  await page.getByRole('button', { name: 'Vietnamese support off' }).click();
+  await page.getByRole('link', { name: 'My Words', exact: true }).click();
+  assert(await page.getByRole('button', { name: 'Vietnamese support on' }).isVisible(), 'VI persists across navigation');
+  await page.reload();
+  assert(await page.getByRole('button', { name: 'Vietnamese support off' }).isVisible(), 'Reload resets VI');
+  await page.goto(base);
+  const overflows = [];
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    overflows.push({ width, overflow: await page.evaluate(() => document.documentElement.scrollWidth > innerWidth) });
+    assert(!overflows.at(-1).overflow, `Homepage overflow at ${width}px`);
+    await page.screenshot({ path: `.playwright-cli/home-after-${width}.png`, fullPage: true, caret: 'initial' });
+  }
+  await page.screenshot({ path: '.playwright-cli/home-desktop.png', fullPage: true, caret: 'initial' });
+  assert(errors.length === 0, errors.join('\n'));
+  return { storage: 'pass', oneMeaningPractice: 'pass', addTarget, removeTarget, overflows, errors };
+}

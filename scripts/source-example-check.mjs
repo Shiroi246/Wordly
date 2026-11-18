@@ -88,7 +88,7 @@ check("9 accepts an example containing the encountered form", fit.exampleForEnco
   check("R5 no example -> renders nothing (no empty Example section)", re.includes("if (example === null) return null;"));
   check("R label is Example", re.includes(">Example</p>") && !panel.includes("Another example"));
   const uses = [...panel.matchAll(/<ReadingExample selection=\{selection\} sense=\{(\w+)\}/g)].map((m) => m[1]);
-  check("R6 ReadingExample is used only for the active sense (resolved, chosen, singular), never inside the chooser list", uses.join() === "sense,chosen,only");
+  check("R6 each readable definition uses only its own source example (row, resolved, singular)", uses.join() === "sense,sense,only");
   const g = { lemma: "w", example: "Both teams worked out the answers independently." };
   check("R3 the Reading sentence itself is rejected even with a short gloss", fit.exampleForEncounter(g, "w", "Both teams worked out the answers independently.") === null);
   check("R1/R2 a compatible example shows for a controlled short gloss and for an uncurated short gloss", fit.exampleForEncounter(g, "w", "Other.") === g.example && ses.readingGloss({ id: "mw:pollution:noun:1", definition: "x" }).controlled && !ses.readingGloss({ id: "wikt:zz:adv:00000000", definition: "Short.", source: { provider: "wiktionary" } }).controlled);

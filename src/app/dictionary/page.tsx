@@ -19,6 +19,7 @@ import { WordConnections } from "@/components/dictionary/word-connections";
 import { Synonyms } from "@/components/dictionary/synonyms";
 import { MOCK_WORD_ENTRY } from "@/data/mock-word";
 import { addSavedWordDefinitionVi, useSavedWords } from "@/lib/guest-storage";
+import { getStorageOwner } from "@/lib/account/storage";
 import { useLanguage } from "@/components/language-provider";
 import type { DictionaryEntry } from "@/lib/dictionary/mw";
 import type { WordFamilyItem } from "@/lib/dictionary/word-family";
@@ -274,6 +275,7 @@ return response.json() as Promise<ApiDictionaryLookupResult>;
     // Not aborted on navigation: it writes to the module cache by key, and a
     // meaning saved before it returns should still receive its Vietnamese text.
     enrichingKeys.add(key);
+    const enrichmentOwner = getStorageOwner();
     fetch(`/api/dictionary/${encodeURIComponent(key)}?enrich=1`)
       .then((response) => {
         if (!response.ok) throw new Error(`Enrichment failed: ${response.status}`);
@@ -285,7 +287,7 @@ return response.json() as Promise<ApiDictionaryLookupResult>;
         const enriched = applyEnrichment(current, entries);
         entryCache.set(key, enriched);
         enrichedKeys.add(key);
-        enrichSavedMeanings(enriched);
+        if (getStorageOwner() === enrichmentOwner) enrichSavedMeanings(enriched);
         setEnrichmentVersion((n) => n + 1);
       })
       .catch(() => {

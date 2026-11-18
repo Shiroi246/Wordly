@@ -153,18 +153,19 @@ const lf = (text) => text.split("\r\n").join("\n");
 const panel = lf(readFileSync(resolve(ROOT, "src/components/prototype/reading-panel.tsx"), "utf8"));
 const from = panel.indexOf("function UncertainSenseChooser");
 const chooser = panel.slice(from, panel.indexOf("/** Secondary, reference-only relatives", from));
-const chosenView = chooser.slice(chooser.indexOf("if (chosen) return ("), chooser.lastIndexOf(String.fromCharCode(10) + "  return ("));
 const listView = chooser.slice(chooser.lastIndexOf(String.fromCharCode(10) + "  return ("));
-check("7. the learner-selected state is not the `Meaning here` look or label", chosenView.length > 0 && !/>\s*Meaning here\s*</.test(chosenView) && !chosenView.includes("primary-subtle") && chosenView.includes("Your choice") && chosenView.includes('data-sense-origin="learner-selected"'));
-check("7. the learner-selected state says Wordly could not confirm it (the unresolved lookup stays visible)", /couldn’t tell from the sentence/.test(chosenView));
-check("7. saving a pick passes origin `learner-selected`", chosenView.includes("onAdd(chosen, ") && chosenView.includes('"learner-selected")'));
-check("7. the way back to the other candidates stays", chosenView.includes("Choose a different meaning"));
+const row = panel.slice(panel.indexOf("function DictionaryMeaning"), panel.indexOf("export interface LookupUnit"));
+check("7. definitions are readable immediately, without a chosen state", !chooser.includes("setChosenId") && listView.includes("<DictionaryMeaning") && row.includes("readingGloss(sense).text"));
+check("7. each definition has its own explicit Add and neutral provenance", row.includes('label="Add this meaning"') && row.includes('data-sense-origin="learner-selected"') && !row.includes("Meaning here") && !row.includes("primary-subtle"));
+check("7. all three candidate groups save the exact sense as learner-selected", (chooser.match(/onAdd\(sense, candidates\.filter\(\(other\) => other\.id !== sense\.id\), "learner-selected"\)/g) || []).length === 3);
+check("7. saving leaves the other candidates visible", !chooser.includes("if (chosen)") && !chooser.includes("Your choice"));
+check("heading: canonical form does not erase the encountered surface", panel.includes("In the reading: “{selection.surface}”") && chooser.includes("word={headingWord}"));
 check("uncertain wording is a neutral `Meanings` list, not a graded question or a Wordly-is-unsure prompt", !chooser.includes("Which meaning fits") && listView.includes(">Meanings</p>") && !/isn’t sure|Pick the one you mean|Possible meanings from the dictionary/.test(listView) && !listView.includes(">Meaning here<"));
 check("no-definition form: shortened copy, no invented meaning", panel.includes("Listed under “{derived.parent.word}”; no separate definition is available.") && !panel.includes("gives it no separate meaning"));
 check("10. uncertainty uses no success or error colour", !/(?:text|bg|border|ring)-(?:green|red|emerald|rose|success|destructive|danger|error|warning)/.test(chooser));
 check("4. the chooser can reveal the remaining meanings (every candidate reachable)", listView.includes("choiceWindow") === false && chooser.includes("windowOf(plain, reveals)") && /Show \{next\} more meaning/.test(listView) && chooser.includes("setReveals"));
 check("4. the Dictionary link no longer stands in for hidden meanings", !panel.includes("More meanings in Dictionary"));
-check("9. the resolver-confirmed panel still says `Meaning here`", /Meaning here<\/p>[\s\S]{0,400}sense\.definition/.test(panel.slice(panel.indexOf("const { sense, alternatives } = unit;"))));
+check("9. the resolver-confirmed panel still says `Meaning here`", /Meaning here<\/p>[\s\S]{0,400}sense\.definition/.test(panel.slice(panel.indexOf("const { sense } = unit;"))));
 
 // ---- D. origins at the Reading boundary ---------------------------------------------------------------------------
 const session = lf(readFileSync(resolve(ROOT, "src/components/prototype/reading-session.tsx"), "utf8"));

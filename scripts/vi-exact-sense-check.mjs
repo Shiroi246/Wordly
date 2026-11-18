@@ -177,7 +177,7 @@ const lines = readFileSync(resolve(ROOT, "src/components/prototype/prototype-ui.
 const meaningLines = lines.slice(lines.indexOf("export function MeaningLines"), lines.indexOf("export function MeaningLines") + 900);
 check("9 EN is the first, larger line; VI follows in the established smaller `text-vi` style", meaningLines.indexOf("<p className={lead}>") !== -1 && meaningLines.indexOf("<p className={lead}>") < meaningLines.indexOf('lang="vi"') && /text-support text-vi/.test(meaningLines));
 const panel = readFileSync(resolve(ROOT, "src/components/prototype/reading-panel.tsx"), "utf8").replace(/\r\n/g, "\n");
-check("9 the Wiktionary attribution is attached to the English definition block, not to the Vietnamese", /<MeaningLines definition=\{sense\.definition\}[^\n]*\/><\/div>\n\s*<SourceNote source=\{sense\.source\}/.test(panel));
+check("9 the Wiktionary attribution is attached to the English definition block, not to the Vietnamese", /<MeaningLines definition=\{sense\.definition\}[^\n]*\/><\/div>\n\s*<ReadingSource source=\{sense\.source\}/.test(panel));
 const sourceNote = readFileSync(resolve(ROOT, "src/components/source-note.tsx"), "utf8");
 check("9 the attribution text names Wiktionary and the license only (it does not claim the Vietnamese)", /Wiktionary/.test(sourceNote) && !/vietnam|\bVI\b/i.test(sourceNote.replace(/lang="vi"/g, "")));
 

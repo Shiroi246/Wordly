@@ -157,7 +157,7 @@ export function PracticeShell({
               id="exit-practice-desc"
               className="mt-2 text-support text-muted-foreground"
             >
-              Your progress in this practice session will be lost.
+              Your completed answers are saved. You can start a new round when you return.
             </p>
             <div className="mt-5 flex justify-end gap-3">
               <button

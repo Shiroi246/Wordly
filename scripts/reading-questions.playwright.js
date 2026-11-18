@@ -65,14 +65,14 @@ async (page) => {
     return ((await page.locator("aside h2").first().textContent({ timeout: 200 }).catch(() => "")) || "").trim().toLowerCase() || "(no panel)";
   };
   const saveCurrent = async () => {
-    // A resolved sense saves directly; an uncertain one asks the learner to choose one real sense first.
+    const fallback = page.locator("aside details[data-dictionary-meanings]:not([open]) > summary");
+    if (await fallback.count()) await fallback.click();
+    // Save the first displayed exact meaning directly; no intermediate chooser.
     for (let i = 0; i < 30; i++) {
       if ((await page.locator("aside button", { hasText: "Add this meaning" }).count()) > 0) break;
-      const choice = page.locator('aside .grid button:not([role="radio"])').first();
-      if ((await choice.count()) > 0) { await choice.click(); await wait(200); }
       await wait(150);
     }
-    await page.locator("aside button", { hasText: "Add this meaning" }).click();
+    await page.locator("aside button", { hasText: "Add this meaning" }).first().click();
     await wait(250);
   };
   const closePanel = async () => { await page.locator('aside button[aria-label^="Close"]').click().catch(() => {}); await wait(300); };
@@ -95,19 +95,32 @@ async (page) => {
 
   // ---- Selective Context Support POC (attractive, alternative validated; alongside and relief are negative controls: relief's mapping was removed in the final audit, 2026-11-12) ----------------
   const panelText = () => page.locator("aside").innerText();
-  const openWord = async (word, sentence) => { await clickWord(word, sentence); await panelHeading(word); await wait(400); return panelText(); };
+  const openWord = async (word, sentence) => { await clickWord(word, sentence); await panelHeading(word); await wait(400); const fallback=page.locator("aside details[data-dictionary-meanings]:not([open]) > summary"); if(await fallback.count()) await fallback.click(); return panelText(); };
   const addDirect = async () => { await page.locator("aside button", { hasText: "Add this meaning" }).first().click(); await wait(300); };
   const SUPPORTED = [["attractive", "Faster journeys make driving more attractive", "mw:attractive:adjective:2", "Appealing; having qualities people like"], ["alternative", "gave drivers a realistic alternative", "mw:alternative:noun:1", "Another choice"]];
   for (const [word, sentence, id, gloss] of SUPPORTED) {
     const text = await openWord(word, sentence);
     check("C " + word + ": no chooser; 'Meaning here' with the sense's short gloss", text.includes("Meaning here") && !/isn[’']t sure which meaning/i.test(text) && text.includes(gloss), text.slice(0, 200));
-    check("C " + word + ": the other meanings stay reachable", (await page.locator("aside button", { hasText: /Choose another meaning/i }).count()) > 0);
+    check("C " + word + ": the other meanings stay reachable", (await page.locator("aside a", { hasText: /Open in Dictionary/i }).count()) > 0);
+    if (word === "attractive") {
+      await page.evaluate(() => {
+        window.wordlyOriginalSetItem = Storage.prototype.setItem;
+        Storage.prototype.setItem = function (key, value) {
+          if (key === "wordly_saved_words") throw new DOMException("Full", "QuotaExceededError");
+          return window.wordlyOriginalSetItem.call(this, key, value);
+        };
+      });
+      await addDirect();
+      check("C failed save: no stored meaning and Add stays available", !(await saved()).includes(id) && await page.locator("aside button", { hasText: "Add this meaning" }).first().isEnabled());
+      check("C failed save: storage error is visible", await page.getByRole("alert").filter({ hasText: "could not be saved" }).isVisible());
+      await page.evaluate(() => { Storage.prototype.setItem = window.wordlyOriginalSetItem; });
+    }
     await addDirect();
     check("C " + word + ": Add saves exactly " + id + ", with no second confirmation", (await saved()).includes(id), JSON.stringify(await saved()));
     await closePanel();
   }
   const alongText = await openWord("alongside", "ran alongside busy transit lines");
-  check("C alongside (negative control): unresolved neutral `Meanings` list (no false 'Meaning here', no resolved or chosen state, no single-meaning label)", UNRESOLVED_LIST.test(alongText) && !/isn.t sure which meaning|pick the one you mean|which meaning fits/i.test(alongText) && !alongText.includes("Meaning here") && !alongText.includes("Your choice") && !SINGLE_LABEL.test(alongText) && (await page.locator("aside button", { hasText: /Along or close at the side/ }).count()) === 1, alongText.slice(0, 200));
+  check("C alongside (negative control): unresolved neutral `Meanings` list (no false 'Meaning here', no resolved or chosen state, no single-meaning label)", UNRESOLVED_LIST.test(alongText) && !/isn.t sure which meaning|pick the one you mean|which meaning fits/i.test(alongText) && !alongText.includes("Meaning here") && !alongText.includes("Your choice") && !SINGLE_LABEL.test(alongText) && (await page.locator("aside [data-reading-sense]", { hasText: /Along or close at the side/ }).count()) === 1, alongText.slice(0, 200));
   await closePanel();
   const relText = await openWord("relief", "the relief rarely lasts");
   check("C relief (negative control, mapping removed): unresolved neutral `Meanings` list (no false 'Meaning here', no resolved or chosen state, no single-meaning label)", UNRESOLVED_LIST.test(relText) && !/isn.t sure which meaning|pick the one you mean|which meaning fits/i.test(relText) && !relText.includes("Meaning here") && !relText.includes("Your choice") && !SINGLE_LABEL.test(relText), relText.slice(0, 200));

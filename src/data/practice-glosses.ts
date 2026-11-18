@@ -33,6 +33,10 @@ export const PRACTICE_GLOSSES: Record<string, PracticeGloss> = {
   "prototype:phrase:congestion-charge": { gloss: "a fee to drive into a busy area", example: "Drivers pay a congestion charge in the centre." },
   "prototype:phrase:travel-habits": { gloss: "the usual ways someone travels", example: "Residents may not change their travel habits." },
 
+  // Task-verified exact senses for the urban transport passage.
+  "mw:allow:verb:4": { gloss: "make it possible for someone or something to do something" },
+  "wikt:affordable:adj:b36fb967": { gloss: "not too expensive; reasonably priced" },
+
   // Dictionary senses
   "mw:pollution:noun:1": { gloss: "harmful contamination of the environment", example: "Air pollution is a problem in many cities." },
   "mw:pollution:noun:2": { gloss: "harmful substances in air, water, or land" },

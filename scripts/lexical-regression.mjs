@@ -243,7 +243,7 @@ check("M choices", `"green": uncertain, with a short list (2-${MAX_SENSE_CHOICES
 check("M choices", `a chosen sense keeps its real stable id and its own definition (the existing save path takes it as is)`, greenChoices.every((s) => /^mw:green:(adjective|noun):\d+$/.test(s.id) && s.definition.length > 0));
 const panelSource = readFileSync(resolve(ROOT, "src/components/prototype/reading-panel.tsx"), "utf8");
 check("M panel", `Reading never labels a dictionary-order candidate "Likely meaning here"`, !panelSource.includes("Likely meaning here"));
-check("M panel", `the uncertain state is a neutral Meanings list, lets the learner pick, and has no save button before a meaning is chosen`, panelSource.includes(">Meanings</p>") && !panelSource.includes("isn’t sure which meaning") && /if \(chosen\) return \(/.test(panelSource) && panelSource.indexOf(">Meanings</p>") > panelSource.indexOf('label="Add this meaning" onClick={() => onAdd(chosen'));
+check("M panel", `unresolved dictionary definitions are optional, readable without a chooser and saved by exact sense`, panelSource.includes("data-dictionary-meanings") && panelSource.includes(">Meanings</p>") && !panelSource.includes("if (chosen)") && panelSource.includes('onAdd(sense, candidates.filter((other) => other.id !== sense.id), "learner-selected")'));
 
 // Phrase assist: the click stays the token; the phrase is only a verified suggestion with its own span.
 // (Neighbour lookups and inflection are covered by `npm run test:units`; here only already-captured words are used.)

@@ -13,7 +13,7 @@ import { ExplainMeaningExercise } from "@/components/practice/explain-meaning-ex
 import { RecallWordExercise } from "@/components/practice/recall-word-exercise";
 import {
   advancePracticePass,
-  createPracticeSession,
+  createPracticeRound,
   continuePracticeAfterReview,
   getAttemptEffect,
   getNextPracticePrompt,
@@ -25,6 +25,7 @@ import {
   recordPracticeAttempt,
 } from "@/data/practice-session";
 import { updateSavedWordLearning, useSavedWords } from "@/lib/guest-storage";
+import { isReviewReady, scheduleReview } from "@/lib/review-schedule";
 
 type PracticeState = "home" | "question" | "quick-review" | "complete";
 
@@ -48,15 +49,18 @@ function PracticeFlow() {
   const [autoStarted, setAutoStarted] = useState(false);
   const [practiceState, setPracticeState] = useState<PracticeState>("home");
   const [session, setSession] = useState<PracticeSession | null>(null);
+  const [completedRoundIds, setCompletedRoundIds] = useState<string[]>([]);
   const [currentPrompt, setCurrentPrompt] = useState<PracticePrompt | null>(
     null
   );
 
-  const startPractice = useCallback(() => {
-    const initialSession = createPracticeSession(savedWords);
+  const startPractice = useCallback((completedIds: string[] = []) => {
+    const ready = savedWords.filter(item => isReviewReady(item));
+    const initialSession = createPracticeRound(ready.length ? ready : savedWords, completedIds);
     const next = getNextPracticePrompt(initialSession);
     if (!next) return;
 
+    setCompletedRoundIds(completedIds);
     setSession(next.session);
     setCurrentPrompt(next.prompt);
     setPracticeState("question");
@@ -93,14 +97,16 @@ function PracticeFlow() {
       outcome
     );
     if (effect === "clear") {
-      updateSavedWordLearning(currentPrompt.meaningId, {
+      if (!updateSavedWordLearning(currentPrompt.meaningId, {
+        ...scheduleReview(savedWords.find(item => item.id === currentPrompt.meaningId) ?? currentPrompt.meaning, true),
         hasPracticed: true,
         needsAnotherLook: false,
-      });
+      })) return;
     } else if (effect === "miss") {
-      updateSavedWordLearning(currentPrompt.meaningId, {
+      if (!updateSavedWordLearning(currentPrompt.meaningId, {
+        ...scheduleReview(savedWords.find(item => item.id === currentPrompt.meaningId) ?? currentPrompt.meaning, false),
         needsAnotherLook: true,
-      });
+      })) return;
     }
 
     const nextSession = advancePracticePass(
@@ -216,6 +222,8 @@ function PracticeFlow() {
     const meaningCount = new Set(
       session.attempts.map((attempt) => attempt.meaningId)
     ).size;
+    const completedIds = [...new Set([...completedRoundIds, ...session.allMeaningIds])];
+    const remainingCount = savedWords.filter(item => isReviewReady(item) && !completedIds.includes(item.id)).length;
 
     return (
       <PracticeComplete
@@ -223,7 +231,8 @@ function PracticeFlow() {
         onLanguageChange={setLanguage}
         meaningCount={meaningCount}
         needsFuturePracticeCount={getSessionOutstandingCount(session)}
-        onPracticeAgain={startPractice}
+        remainingCount={remainingCount}
+        onPracticeAgain={() => startPractice(remainingCount > 0 ? completedIds : [])}
       />
     );
   }
@@ -233,7 +242,7 @@ function PracticeFlow() {
       language={language}
       onLanguageChange={setLanguage}
       savedMeanings={savedWords}
-      onStart={startPractice}
+      onStart={() => startPractice()}
     />
   );
 }

@@ -1,0 +1,53 @@
+async (page) => {
+  const base=new URL(page.url()).origin;
+  await page.unrouteAll({behavior:'wait'});
+  const assert=(ok,label)=>{if(!ok)throw new Error(label);};
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.route('**/api/dictionary/**',route=>route.fulfill({json:{notFound:true,units:[],family:[]}}));
+  const bodies=[];
+  await page.route('**/api/context-explanation',route=>{
+    const body=route.request().postDataJSON();bodies.push(body);
+    return route.fulfill({json:{target:'bank',status:'explained',explanation:bodies.length===1?'Land beside a river':'A financial institution for keeping money'}});
+  });
+  const sentence='The bank beside the river is opposite the bank where I keep my money.';
+  await page.evaluate(sentence=>{localStorage.setItem('wordly_personal_passages',JSON.stringify([{id:'repeat',title:'Two banks',text:sentence,createdAt:'2026-01-01'}]));},sentence);
+  await page.setViewportSize({width:1280,height:900});
+  await page.goto(`${base}/reading/personal?id=repeat`);
+  const banks=page.locator('[data-reading-word]').filter({hasText:/^bank$/i});
+  await banks.nth(0).click();await page.getByRole('button',{name:'Explain in context',exact:true}).click();
+  await page.getByText('Land beside a river',{exact:true}).waitFor();
+  await banks.nth(1).click();await page.getByRole('button',{name:'Explain in context',exact:true}).waitFor();
+  assert(await page.getByText('Land beside a river',{exact:true}).count()===0,'Repeated target must not inherit first answer');
+  await page.getByRole('button',{name:'Explain in context',exact:true}).click();
+  await page.getByText('A financial institution for keeping money',{exact:true}).waitFor();
+  assert(bodies[0].targetStart===sentence.indexOf('bank')&&bodies[1].targetStart===sentence.lastIndexOf('bank'),'Exact selected occurrence reaches server');
+  await page.goto(`${base}/reading/import`);
+  await page.evaluate(()=>{
+    const original=File.prototype.text;
+    File.prototype.text=function(){const file=this;return new Promise(resolve=>{window.releaseFile=async()=>resolve(await original.call(file));});};
+  });
+  await page.getByLabel('Open a text file').setInputFiles({name:'slow.txt',mimeType:'text/plain',buffer:Buffer.from('Old file content should never overwrite the new manual passage.')});
+  assert(await page.getByRole('button',{name:'Reading file…',exact:true}).isDisabled(),'Save blocked during file read');
+  await page.getByLabel('Title',{exact:true}).fill('Manual title');
+  await page.getByLabel('Passage',{exact:true}).fill('My manually typed passage must be preserved after the file finishes.');
+  await page.evaluate(()=>window.releaseFile());
+  assert(await page.getByLabel('Title',{exact:true}).inputValue()==='Manual title','Manual title preserved');
+  assert((await page.getByRole('textbox',{name:'Passage',exact:true}).inputValue()).startsWith('My manually'),'Slow file cannot overwrite typed text');
+  const item={id:'qa:quota',word:'bank',partOfSpeech:'noun',definition:'Land beside a river.',dateAdded:'2026-01-01'};
+  await page.evaluate(item=>localStorage.setItem('wordly_saved_words',JSON.stringify([item])),item);
+  await page.goto(`${base}/practice?start=1`);
+  await page.getByLabel('Type the word',{exact:true}).fill('bank');
+  await page.getByRole('button',{name:'Check',exact:true}).click();
+  await page.evaluate(()=>{window.originalSet=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key==='wordly_saved_words')throw new DOMException('Full','QuotaExceededError');return window.originalSet.call(this,key,value);};});
+  await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.getByRole('alert').filter({hasText:'could not be saved'}).waitFor();
+  assert(await page.getByRole('button',{name:'Continue',exact:true}).isVisible(),'Failed persistence leaves answer retryable');
+  assert(await page.getByRole('heading',{name:'Round complete'}).count()===0,'No false completion after failed save');
+  assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('wordly_saved_words'))[0].reviewDueAt===undefined),'Failed write did not schedule review');
+  await page.evaluate(()=>{Storage.prototype.setItem=window.originalSet;});
+  await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.getByRole('heading',{name:'Round complete',exact:true}).waitFor();
+  assert(await page.evaluate(()=>Boolean(JSON.parse(localStorage.getItem('wordly_saved_words'))[0].reviewDueAt)),'Retry persists schedule');
+  assert(errors.length===0,errors.join('\n'));
+  return {result:'PASS',repeatedTarget:'correct offsets, no stale answer',fileRace:'manual content preserved',storage:'quota failure blocks advancement; retry succeeds',errors};
+}

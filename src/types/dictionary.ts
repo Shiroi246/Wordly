@@ -74,4 +74,7 @@ export interface SavedWordItem {
   // Learning state. Absent is treated as false; never required.
   hasPracticed?: boolean;
   needsAnotherLook?: boolean;
+  reviewDueAt?: string;
+  lastReviewedAt?: string;
+  reviewStep?: number;
 }

@@ -18,6 +18,7 @@ export interface ClaudeTextRequest {
   system: string;
   user: string;
   maxTokens: number;
+  thinking?: "disabled" | "between_tools";
 }
 
 interface MessagesResponse {
@@ -26,7 +27,7 @@ interface MessagesResponse {
 }
 
 export function isAnthropicConfigured(): boolean {
-  return Boolean(process.env.ANTHROPIC_API_KEY);
+  return process.env.WORDLY_PUBLIC_BETA !== "1" && Boolean(process.env.ANTHROPIC_API_KEY);
 }
 
 /**
@@ -41,9 +42,10 @@ export async function requestClaudeText({
   system,
   user,
   maxTokens,
+  thinking = "disabled",
 }: ClaudeTextRequest): Promise<string> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) {
+  if (!apiKey || !isAnthropicConfigured()) {
     throw new Error("Anthropic API is not configured.");
   }
 
@@ -57,7 +59,7 @@ export async function requestClaudeText({
     body: JSON.stringify({
       model,
       max_tokens: maxTokens,
-      thinking: { type: "disabled" },
+      thinking: { type: thinking },
       system,
       messages: [{ role: "user", content: user }],
     }),

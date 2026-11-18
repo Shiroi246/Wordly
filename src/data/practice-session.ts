@@ -247,6 +247,23 @@ export function createPracticeSession(
   };
 }
 
+/** A short round; completed round ids are excluded only while continuing this visit. */
+export function createPracticeRound(
+  meanings: SavedWordItem[],
+  completedIds: readonly string[] = [],
+  random: () => number = Math.random
+): PracticeSession {
+  const session = createPracticeSession(meanings, random);
+  const completed = new Set(completedIds);
+  const ids = session.allMeaningIds.filter(id => !completed.has(id)).slice(0, ACTIVE_POOL_SIZE);
+  return {
+    ...session,
+    allMeaningIds: ids,
+    currentPassMeaningIds: ids,
+    waitingMeaningIds: [],
+  };
+}
+
 function getEligibleExerciseTypes(
   meaning: SavedWordItem,
   savedMeanings: readonly SavedWordItem[]

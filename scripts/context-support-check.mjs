@@ -95,7 +95,7 @@ for (const item of support) {
   check(`3 ${item.surface}: the chooser is skipped (a unit is shown) and the other senses stay reachable as alternatives`, hit.others.length === e.senses.length - 1 && !hit.others.some((s) => s.id === item.senseId));
 }
 const session = src("src/components/prototype/reading-session.tsx");
-check("3 the session applies it only after the clicked target is established, and falls back to the resolver outcome", /validatedContextSense\(passage\.contextSupport, target, senses\)/.test(session) && /else if \((?:lookup\.)?outcome\.status === "resolved"\)/.test(session));
+check("3 the session applies it only after the clicked target is established, and falls back to the resolver outcome", /validatedContextSense\(passage\.contextSupport, target, lookup\.senses\)/.test(session) && /else if \((?:lookup\.)?outcome\.status === "resolved"\)/.test(session));
 check("3 Context Support does not read Questions state: question state, review and pane never feed the choice of sense", !/validatedContextSense\([^)]*(question|review|pane)/i.test(session));
 
 // ---- 4. save: the exact sense through the existing path --------------------------------------------------------------------------

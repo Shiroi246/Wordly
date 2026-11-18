@@ -20,6 +20,18 @@ The same sense identity must remain consistent through:
 
 A task, example, or feedback item must not silently switch to another sense of the same word.
 
+## Main Practice — short rounds (2026-11-17)
+
+Following user approval, `/practice` now offers at most five exact saved meanings per round (one meaning is sufficient). Existing review/new/normal priority and task eligibility remain unchanged. The full saved collection remains available for real distractors; only the round's selected meanings become questions or count toward progress.
+
+Completion is an explicit stopping point. `Practice next N meanings` starts another round only on request and excludes meanings from completed rounds during the current visit, including misses. Misses retain their learning flags for future practice. Once all meanings have been encountered, `Practice again` deliberately starts a fresh selection. Round history is in memory: exiting/reloading starts a new selection, while existing learning flags persist. No new scheduler or mastery claim is introduced. Reading Day 0 and Day 2 are unchanged.
+
+Checks: `node scripts/practice-session-check.mjs` (including 5/5/3 rounds and bounded misses), and `scripts/practice-rounds.playwright.js` against the built app (5 then 1, no repeats, persistent outcomes, exit, empty state, mobile layout).
+
+### Basic due-date scheduling (authorized follow-up)
+
+Main Practice now schedules exact saved meanings after eligible retrieval: initial success in two days, subsequent due successes at 4/7/14/30-day intervals; miss/reveal in one day. Early extra practice cannot advance the interval. New or legacy meanings without dates are ready immediately. Normal rounds select ready items; when nothing is due the learner sees the next review date and can explicitly choose Extra practice. Dates persist locally, with no background notifications or mastery claims. This supersedes the short-round paragraph's earlier no-scheduler statement. See `docs/LOCAL_MVP_EXTENSION.md` for boundaries and tests.
+
 ## Day 0 — Current POC (Practice POC 1: Clean First Retrieval)
 
 Current Reading-session flow:

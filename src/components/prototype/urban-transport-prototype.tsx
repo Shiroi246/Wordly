@@ -67,8 +67,9 @@ export function UrbanTransportPrototype() {
       usage: unit?.usage,
       otherSenses: alternatives.map((other) => ({ id: other.id, definition: other.definition, partOfSpeech: other.partOfSpeech })),
     };
-    setSavedItems((items) => [...items, meaning]);
-    saveWord({ id: meaning.id, word: meaning.word, partOfSpeech: meaning.partOfSpeech, definition: meaning.definition, ...(meaning.definitionVi ? { definitionVi: meaning.definitionVi } : {}), example: meaning.sentence, dateAdded: new Date().toISOString(), sourceWord: clickedForm(meaning) });
+    if (saveWord({ id: meaning.id, word: meaning.word, partOfSpeech: meaning.partOfSpeech, definition: meaning.definition, ...(meaning.definitionVi ? { definitionVi: meaning.definitionVi } : {}), example: meaning.sentence, dateAdded: new Date().toISOString(), sourceWord: clickedForm(meaning) })) {
+      setSavedItems((items) => [...items, meaning]);
+    }
   };
 
   const pickWord = (wordIndex: number) => {

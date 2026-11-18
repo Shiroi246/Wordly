@@ -3,6 +3,8 @@ import { citiesCongestion } from "@/data/cities-congestion";
 import type { ContextSupport } from "@/lib/reading/context-support";
 import type { ReadingQuestion } from "@/lib/reading/questions";
 
+import { urbanTransportContext } from "@/data/urban-transport-context";
+
 export interface ReadingPassage {
   slug: string;
   title: string;
@@ -27,6 +29,7 @@ export const readingPassages: ReadingPassage[] = [
     estimatedMinutes: 3,
     paragraphs: urbanParagraphs,
     curatedWords: urbanWords,
+    contextSupport: urbanTransportContext,
     sourceNotes: ["Existing Wordly prototype passage."],
   },
   {
