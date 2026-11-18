@@ -1,4 +1,4 @@
-import { WordEntry } from "@/types/dictionary";
+import type { WordEntry } from "@/types/dictionary";
 
 export const MOCK_WORD_ENTRY: WordEntry = {
   word: "substantial",

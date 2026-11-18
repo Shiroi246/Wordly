@@ -16,7 +16,7 @@ Users can search for an English word.
 
 Dictionary entries should support multiple meanings (senses).
 
-The Dictionary is Merriam-Webster-based. The bounded Wiktionary fallback described in `docs/LOOKUP.md` exists only for Reading source gaps; Dictionary is not a merged MW + Wiktionary search product.
+The Dictionary is Merriam-Webster-first, with Wiktionary used only for MW meaning gaps; provider inventories are never merged. Ordinary search asks MW; only if MW has no usable independent meaning (not found, or an undefined derived form) does it try the existing flag-gated Wiktionary gap lookup (`WORDLY_WIKTAPI_FALLBACK`, default OFF), and a usable result renders as a normal Dictionary entry that keeps its `wikt:` exact-sense ids and attribution and stays out of MW-only enrichment. A provider failure is not shown as "no entry". A saved Wiktionary meaning opened from My Words (`meaning=wikt:...`) is hydrated from Wiktionary alone.
 
 Do not collapse all meanings into one generic definition.
 

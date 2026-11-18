@@ -7,6 +7,7 @@ import { Navbar } from "@/components/navbar";
 import { useSavedWords } from "@/lib/guest-storage";
 import { useLanguage } from "@/components/language-provider";
 import { SourceNote } from "@/components/source-note";
+import { groupDictionaryLinks } from "@/lib/my-words-links";
 import type { SavedWordItem } from "@/types/dictionary";
 
 interface MeaningGroup {
@@ -122,18 +123,16 @@ export default function MyWordsPage() {
           </section>
         ) : (
           <section aria-label="Saved meanings list" className="space-y-9">
-            {groups.map((group) => (
+            {groups.map((group) => {
+              const links = groupDictionaryLinks(group);
+              return (
               <article key={group.key} className="space-y-2">
                 <div className="flex items-baseline gap-2">
                   <h2 className="text-section-heading font-semibold text-foreground">
                     <Link
-                      // Meanings from another source have no Merriam-Webster Dictionary page: open the source's own entry.
-                      href={
-                        group.meanings.every((item) => item.source)
-                          ? group.meanings[0].source!.url
-                          : { pathname: "/dictionary", query: { word: group.word } }
-                      }
-                      {...(group.meanings.every((item) => item.source) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      // Wordly navigation whatever the source: one saved meaning opens that exact meaning; several stay word-level.
+                      // An external source URL appears only in the source attribution.
+                      href={{ pathname: "/dictionary", query: links.heading }}
                       className="underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary focus-visible:text-primary focus-visible:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                     >
                       {capitalizeFirst(group.word)}
@@ -171,7 +170,17 @@ export default function MyWordsPage() {
                           </span>
                         ) : null}
                         <p className="text-body text-foreground leading-relaxed">
-                          {item.definition}
+                          {links.meaningRoutes[item.id] ? (
+                            // Several meanings of one word: each opens its own exact Dictionary meaning.
+                            <Link
+                              href={{ pathname: "/dictionary", query: links.meaningRoutes[item.id] }}
+                              className="underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary focus-visible:text-primary focus-visible:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                            >
+                              {item.definition}
+                            </Link>
+                          ) : (
+                            item.definition
+                          )}
                         </p>
                         {item.source && (
                           <>
@@ -206,7 +215,8 @@ export default function MyWordsPage() {
                   ))}
                 </ul>
               </article>
-            ))}
+              );
+            })}
           </section>
         )}
       </main>

@@ -7,6 +7,7 @@ import { Navbar, LAST_DICTIONARY_KEY } from "@/components/navbar";
 import { SearchBar } from "@/components/dictionary/search-bar";
 import { WordHeader } from "@/components/dictionary/word-header";
 import { MeaningItem } from "@/components/dictionary/meaning-item";
+import { SavedSourceRecovery } from "@/components/dictionary/saved-source-recovery";
 import {
   ApiEntry,
   capitalizeFirst,
@@ -18,6 +19,7 @@ import { Synonyms } from "@/components/dictionary/synonyms";
 import { MOCK_WORD_ENTRY } from "@/data/mock-word";
 import { addSavedWordDefinitionVi, useSavedWords } from "@/lib/guest-storage";
 import { useLanguage } from "@/components/language-provider";
+import type { DictionaryEntry } from "@/lib/dictionary/mw";
 import type { WordFamilyItem } from "@/lib/dictionary/word-family";
 import type {
   DictionaryFound,
@@ -40,6 +42,13 @@ const entryCache = new Map<
 >();
 // Words whose AI enrichment (VI definition, synonyms) is already merged in,
 // and words whose enrichment request is still running.
+// Session-only cache of exact-source (Wiktionary) hydrations for saved Wiktionary meanings, keyed by lowercase word.
+// Separate from `entryCache`: the two providers are never mixed.
+const wiktEntryCache = new Map<string, DictionaryEntry[]>();
+// Ordinary-search results that came from the Wiktionary gap lookup (MW had no usable meaning). Kept apart from
+// `entryCache` so they can never enter MW-only enrichment or be mistaken for an MW entry.
+const wiktGapCache = new Map<string, DictionaryEntry[]>();
+type WiktState = { key: string; attempt: number; status: "ready" | "unavailable" };
 const enrichedKeys = new Set<string>();
 const enrichingKeys = new Set<string>();
 
@@ -110,7 +119,11 @@ function Dictionary() {
   const word = searchParams.get("word")?.trim() ?? "";
   const meaningId = searchParams.get("meaning");
   const key = word.toLowerCase();
-  const isFixture = key === MOCK_WORD_ENTRY.word.toLowerCase();
+  // An exact saved Wiktionary meaning (`meaning=wikt:...`) is hydrated from Wiktionary alone: no Merriam-Webster lookup
+  // starts, and it takes precedence over the preview fixture. Ordinary search never takes this path.
+  const wiktExact = meaningId !== null && meaningId.startsWith("wikt:");
+  const isFixture = !wiktExact && key === MOCK_WORD_ENTRY.word.toLowerCase();
+  const [wiktState, setWiktState] = useState<WiktState | null>(null);
   const [lookup, setLookup] = useState<LookupState | null>(null);
   const [attempt, setAttempt] = useState(0);
   // Bumped when enrichment lands in the module-level cache, to re-render.
@@ -120,6 +133,12 @@ function Dictionary() {
   const savedIdsSet = useMemo(() => {
     return new Set(savedWords.map((w) => w.id));
   }, [savedWords]);
+
+  const wiktEntries = wiktExact && key ? wiktEntryCache.get(key) : undefined;
+  // The deterministic id must exist in the current provider entry before it is treated as the same exact sense.
+  const wiktHasExact = wiktEntries?.some((entry) => entry.meanings.some((meaning) => meaning.id === meaningId)) ?? false;
+  const savedExternal = wiktExact ? savedWords.find((w) => w.id === meaningId) : undefined;
+  const currentWikt = wiktState?.key === key && wiktState.attempt === attempt ? wiktState : undefined;
 
   const wordData = MOCK_WORD_ENTRY;
   const wordTags = Array.from(
@@ -136,10 +155,11 @@ function Dictionary() {
     new Set(wordData.meanings.flatMap((meaning) => meaning.collocations ?? []))
   );
 
-  const cachedEntries = key && !isFixture ? entryCache.get(key) : undefined;
+  const cachedEntries = key && !isFixture && !wiktExact ? entryCache.get(key) : undefined;
+  const gapEntries = key && !isFixture && !wiktExact ? wiktGapCache.get(key) : undefined;
   const currentLookup =
     lookup?.key === key && lookup.attempt === attempt ? lookup : undefined;
-  const isLoading = key !== "" && !isFixture && !cachedEntries && !currentLookup;
+  const isLoading = key !== "" && !isFixture && !wiktExact && !cachedEntries && !gapEntries && !currentLookup;
 
   const apiMeaningSelected =
     !isFixture && meaningId !== null && cachedEntries !== undefined;
@@ -173,7 +193,7 @@ function Dictionary() {
   }, [selectedMeaning]);
 
   useEffect(() => {
-    if (!key || isFixture || entryCache.has(key)) return;
+    if (!key || isFixture || wiktExact || entryCache.has(key) || wiktGapCache.has(key)) return;
 
     const controller = new AbortController();
     fetch(`/api/dictionary/${encodeURIComponent(key)}`, {
@@ -186,8 +206,12 @@ return response.json() as Promise<ApiDictionaryLookupResult>;
       .then((result) => {
         if (controller.signal.aborted) return;
         if ("entries" in result && result.entries.length > 0) {
-          entryCache.set(key, result);
+          if ((result as { meaningAvailability?: string }).meaningAvailability === "wiktionary-gap") wiktGapCache.set(key, result.entries);
+          else entryCache.set(key, result);
           setLookup({ key, attempt, status: "ok" });
+        } else if ("fallbackUnavailable" in result) {
+          // MW had no usable meaning and the fallback provider failed: not proof that the word has no entry.
+          setLookup({ key, attempt, status: "error" });
         } else {
           setLookup({
             key,
@@ -204,7 +228,34 @@ return response.json() as Promise<ApiDictionaryLookupResult>;
       });
 
     return () => controller.abort();
-  }, [key, isFixture, attempt]);
+  }, [key, isFixture, wiktExact, attempt]);
+
+  // Exact saved Wiktionary meaning: ask the dedicated source-specific route, never the ordinary MW-first lookup.
+  useEffect(() => {
+    if (!key || !wiktExact || wiktEntryCache.has(key)) return;
+    const controller = new AbortController();
+    fetch(`/api/dictionary/${encodeURIComponent(key)}?source=wiktionary`, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
+        return response.json() as Promise<{ entries?: DictionaryEntry[]; sourceUnavailable?: true; notFound?: true }>;
+      })
+      .then((result) => {
+        if (controller.signal.aborted) return;
+        if (result.sourceUnavailable) return setWiktState({ key, attempt, status: "unavailable" });
+        // The provider answered: cache what it has (possibly nothing) so a missing exact id reads as stale, not as loading.
+        wiktEntryCache.set(key, result.entries ?? []);
+        setWiktState({ key, attempt, status: "ready" });
+      })
+      .catch(() => {
+        if (controller.signal.aborted) return;
+        setWiktState({ key, attempt, status: "unavailable" });
+      });
+    return () => controller.abort();
+  }, [key, wiktExact, attempt]);
+
+  useEffect(() => {
+    if (wiktHasExact) document.getElementById(`meaning-${meaningId}`)?.scrollIntoView({ block: "center" });
+  }, [wiktHasExact, meaningId]);
 
   // Core entry renders first; Vietnamese definitions and synonyms follow.
   const hasEntry = cachedEntries !== undefined;
@@ -256,6 +307,26 @@ return response.json() as Promise<ApiDictionaryLookupResult>;
           <p className="text-sm text-muted-foreground">
             Search for an English word to see its meanings.
           </p>
+        ) : wiktExact ? (
+          wiktEntries ? (
+            wiktHasExact ? (
+              <ApiEntry
+                entries={wiktEntries}
+                collocations={[]}
+                wordFamily={[]}
+                savedIds={savedIdsSet}
+                selectedMeaningId={meaningId}
+                language={language}
+                onAdd={saveWord}
+              />
+            ) : (
+              <SavedSourceRecovery state="stale" word={word} item={savedExternal} language={language} />
+            )
+          ) : currentWikt?.status === "unavailable" ? (
+            <SavedSourceRecovery state="unavailable" word={word} item={savedExternal} language={language} onRetry={() => setAttempt((count) => count + 1)} />
+          ) : (
+            <LookupSkeleton word={word} />
+          )
         ) : isFixture ? (
           requestedMeaningUnavailable ? (
             <p className="text-sm text-muted-foreground" role="status">
@@ -308,6 +379,16 @@ return response.json() as Promise<ApiDictionaryLookupResult>;
             entries={cachedEntries.entries}
             collocations={cachedEntries.collocations}
             wordFamily={cachedEntries.wordFamily}
+            savedIds={savedIdsSet}
+            selectedMeaningId={meaningId}
+            language={language}
+            onAdd={saveWord}
+          />
+        ) : gapEntries ? (
+          <ApiEntry
+            entries={gapEntries}
+            collocations={[]}
+            wordFamily={[]}
             savedIds={savedIdsSet}
             selectedMeaningId={meaningId}
             language={language}

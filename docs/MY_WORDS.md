@@ -66,4 +66,6 @@ Detailed evidence storage, scheduling, and spaced repetition are future capabili
 
 Learners should be able to save meanings locally and get value from My Words without an account. Exact guest capacity and sign-in prompt behavior remain open.
 
+Local saves are confirmed only after browser storage accepts the write. If storage is blocked, full, or contains unreadable data, show an error and do not overwrite it with an empty list. Reading must not mark a failed save as added or include it in that session's Practice. Existing valid saved items keep their exact-sense ids and fields. Regression check: `node scripts/guest-storage-check.mjs`; browser check: `scripts/guest-storage.playwright.js` through the installed Playwright CLI against a local dev server in an isolated browser session.
+
 Authentication, cloud storage, cross-device sync, and guest-data migration are future infrastructure considerations, not MVP requirements.

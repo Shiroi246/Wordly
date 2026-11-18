@@ -42,7 +42,11 @@
     "test:variants": "node scripts/variant-units-check.mjs",
     "test:boundary": "node scripts/target-boundary-check.mjs",
     "test:pos": "node scripts/pos-contradiction-check.mjs",
-    "test:selection-claim": "node scripts/selection-claim-check.mjs"
+    "test:selection-claim": "node scripts/selection-claim-check.mjs",
+    "test:my-words-links": "node scripts/my-words-links-check.mjs",
+    "test:wikt-hydration": "node scripts/wikt-hydration-check.mjs",
+    "test:dictionary-gloss": "node scripts/dictionary-gloss-check.mjs",
+    "qa:definitions": "node scripts/definition-qa-report.mjs"
   },
   "keywords": [],
   "author": "",

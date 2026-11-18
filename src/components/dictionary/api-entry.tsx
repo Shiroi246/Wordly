@@ -9,6 +9,8 @@ import type { DictionaryEntry, DictionaryMeaning } from "@/lib/dictionary/mw";
 import type { LanguageMode, SavedWordItem } from "@/types/dictionary";
 import type { WordFamilyItem } from "@/lib/dictionary/word-family";
 import { newIdCounters, placeMeanings } from "@/lib/dictionary/note-senses";
+import { SourceNote } from "@/components/source-note";
+import { dictionaryLearnerGloss } from "@/lib/reading/session";
 
 interface ApiEntryProps {
   entries: DictionaryEntry[];
@@ -100,6 +102,9 @@ export function ApiEntry({
               // Stable per word + part of speech + position; the definition
               // text itself is stored on the saved item.
               const definition = capitalizeFirst(meaning.definition);
+              // The shared exact-sense learner gloss (the one Reading and Practice use), when a distinct, authored one
+              // exists for this exact id. The source definition stays the saved/source truth and stays visible.
+              const learnerGloss = dictionaryLearnerGloss({ id, definition: meaning.definition, shortGloss: meaning.shortGloss, source: meaning.source });
               const example = meaning.examples[0];
 
               const startsPhrase =
@@ -134,7 +139,7 @@ export function ApiEntry({
 
                       <div className="min-w-0">
                         <p className="text-body font-medium leading-relaxed text-foreground">
-                          {definition}
+                          {learnerGloss ?? definition}
                         </p>
 
                         {language === "VI" && meaning.definitionVi && (
@@ -151,6 +156,9 @@ export function ApiEntry({
                           </div>
                         )}
 
+                        {/* A sense from another source carries small secondary attribution (nothing is shown for MW). */}
+                        <SourceNote source={meaning.source} className="mt-3" />
+
                         {meaning.usageNotes &&
                           meaning.usageNotes.length > 0 && (
                             <div className="mt-3 space-y-1 text-metadata leading-relaxed text-muted-foreground/80">
@@ -159,32 +167,6 @@ export function ApiEntry({
                               ))}
                             </div>
                           )}
-
-                        {meaning.synonyms && meaning.synonyms.length > 0 && (
-                          <p className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-support">
-                            <span className="text-metadata text-muted-foreground">
-                              Synonyms
-                            </span>
-                            {meaning.synonyms.map((synonym, index) => (
-                              <Fragment key={synonym}>
-                                {index > 0 && (
-                                  <span
-                                    aria-hidden="true"
-                                    className="text-muted-foreground"
-                                  >
-                                    ·
-                                  </span>
-                                )}
-                                <Link
-                                  href={`/dictionary?word=${encodeURIComponent(synonym)}`}
-                                  className="font-medium text-foreground underline-offset-4 hover:underline"
-                                >
-                                  {synonym}
-                                </Link>
-                              </Fragment>
-                            ))}
-                          </p>
-                        )}
                       </div>
 
                       <div className="flex justify-end">
@@ -203,6 +185,8 @@ export function ApiEntry({
                                 ? { definitionVi: meaning.definitionVi }
                                 : {}),
                               ...(example ? { example } : {}),
+                              // Exact-sense provenance travels with the saved item (My Words attribution).
+                              ...(meaning.source ? { source: meaning.source } : {}),
                               dateAdded: new Date().toISOString(),
                             })
                           }

@@ -19,6 +19,7 @@ import { getWordFamily } from "@/lib/dictionary/word-family";
 import { discoverLexicalUnits, discoverSelectionUnits } from "@/lib/dictionary/lexical-units";
 import { entriesFromWiktionaryCandidates, lookupFallbackEntries } from "@/lib/dictionary/fallback-wiktionary";
 import { lookupLexicalCandidatesFromMw } from "@/lib/dictionary/lexical-lookup";
+import { lookupWiktionary } from "@/lib/dictionary/wiktionary";
 
 export async function GET(
   request: Request,
@@ -58,6 +59,17 @@ export async function GET(
       return NextResponse.json(entries.length > 0 ? { entries, collocations: [] } : { notFound: true, word, suggestions: [] });
     }
 
+    // ?source=wiktionary hydrates one exact saved Wiktionary meaning (My Words -> Dictionary). It is source-specific, not
+    // gap discovery: Merriam-Webster is never asked and the provider is not chosen again. It does not depend on the
+    // bounded subset or on the fallback flag (the learner already saved the sense). A provider that cannot be reached
+    // is reported as such (never as "no entry"); the client checks that the requested exact id exists in the result.
+    if (new URL(request.url).searchParams.get("source") === "wiktionary") {
+      const lookup = await lookupWiktionary(word);
+      if (lookup.status === "failed") return NextResponse.json({ sourceUnavailable: true });
+      const entries = lookup.status === "found" ? await entriesFromWiktionaryCandidates(lookup.candidates) : [];
+      return NextResponse.json(entries.length > 0 ? { entries, collocations: [] } : { notFound: true, word, suggestions: [] });
+    }
+
     // ?form=1 resolves an inflected form from running text (Reading) to its lemma.
     if (new URL(request.url).searchParams.get("form") === "1") {
       const formResult = await lookupDictionaryForm(word);
@@ -70,6 +82,7 @@ export async function GET(
           const entries = await entriesFromWiktionaryCandidates(gap.candidates);
           if (entries.length > 0) return NextResponse.json({ entries, collocations: [], meaningAvailability: "wiktionary-gap" });
         }
+        if (gap?.status === "fallback-failed") return NextResponse.json({ ...formResult, fallbackUnavailable: true });
       }
       return NextResponse.json(formResult);
     }
@@ -82,6 +95,19 @@ export async function GET(
     }
 
 const result = await lookupDictionaryWord(word);
+
+// Dictionary is MW-first. Only when MW has no usable independent meaning (not found, or an undefined run-on such as
+// `efficiently`) is the existing, flag-gated gap lookup tried; MW usable never reaches it. A Wiktionary result is returned
+// as its own entries (never merged with MW) and marked, so the client keeps it out of MW-only enrichment. A provider
+// failure is reported as such, not as "no entry". With the flag OFF (the default) or no result, the MW answer is unchanged.
+if ("notFound" in result) {
+  const gap = await lookupLexicalCandidatesFromMw(word, result).catch(() => null);
+  if (gap?.status === "found" && gap.provider === "wiktionary") {
+    const entries = await entriesFromWiktionaryCandidates(gap.candidates);
+    if (entries.length > 0) return NextResponse.json({ entries, collocations: [], meaningAvailability: "wiktionary-gap" });
+  }
+  if (gap?.status === "fallback-failed") return NextResponse.json({ ...result, fallbackUnavailable: true });
+}
 
 if ("entries" in result && result.entries.length > 0) {
   return NextResponse.json({

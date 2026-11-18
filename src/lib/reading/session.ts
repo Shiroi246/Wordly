@@ -116,6 +116,22 @@ export function resolveLearnerGloss(
 }
 
 /**
+ * The learner gloss the Dictionary may lead with for one exact sense, or `null` when the source definition should stand
+ * alone. It is the SAME shared resolution Reading and Practice use (`resolveLearnerGloss`: the sense's own `shortGloss`,
+ * then the curated exact-sense gloss), and only a CONTROLLED (authored) gloss counts: the mechanical fallback that merely
+ * trims a source definition is not a learner gloss, so a sense without one stays exactly as the source wrote it. A gloss
+ * that restates the source definition (ignoring case, spacing and a final full stop) is not distinct and is dropped, so
+ * the same text is never shown twice. The source definition itself is never changed here.
+ */
+export function dictionaryLearnerGloss(sense: { id: string; definition: string; shortGloss?: string; source?: unknown }): string | null {
+  const gloss = resolveLearnerGloss(sense);
+  if (!gloss.controlled) return null;
+  const plain = (text: string) => text.toLowerCase().replace(/\s+/g, " ").replace(/[.\s]+$/, "").trim();
+  if (plain(gloss.text) === plain(sense.definition)) return null;
+  return gloss.text.charAt(0).toUpperCase() + gloss.text.slice(1);
+}
+
+/**
  * The meaning Reading shows for an exact sense: the shortest accurate wording that is already controlled.
  * Presentation only; the sense id and the source definition are never changed.
  *
