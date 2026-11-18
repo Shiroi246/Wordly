@@ -22,6 +22,8 @@ A task, example, or feedback item must not silently switch to another sense of t
 
 ## Main Practice — short rounds (2026-11-17)
 
+2026-11-19: an explicitly requested, separately gated test-first trial now implements whole-round multiple choice, x/y feedback, then explanation/example with AI formative feedback. See `docs/PRACTICE_TEST_FIRST.md`. It is local-only pending semantic/provider evaluation; it does not replace the default flow or change review dates.
+
 Following user approval, `/practice` now offers at most five exact saved meanings per round (one meaning is sufficient). Existing review/new/normal priority and task eligibility remain unchanged. The full saved collection remains available for real distractors; only the round's selected meanings become questions or count toward progress.
 
 Completion is an explicit stopping point. `Practice next N meanings` starts another round only on request and excludes meanings from completed rounds during the current visit, including misses. Misses retain their learning flags for future practice. Once all meanings have been encountered, `Practice again` deliberately starts a fresh selection. Round history is in memory: exiting/reloading starts a new selection, while existing learning flags persist. No new scheduler or mastery claim is introduced. Reading Day 0 and Day 2 are unchanged.

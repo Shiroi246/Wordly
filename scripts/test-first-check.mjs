@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import { register } from 'node:module';
+register(new URL('./ts-loader.mjs', import.meta.url));
+const { readMeaning, parseQuestion, parseFeedback } = await import('../src/lib/practice/test-first.ts');
+const { POST } = await import('../src/app/api/practice-feedback/route.ts');
+const m = { id: 'mw:affordable:1', word: 'affordable', partOfSpeech: 'adjective', definition: 'Not too expensive to pay for.', dateAdded: '', senseOrigin: 'learner-selected', email: 'private@example.test', reviewStep: 4 };
+assert.equal(readMeaning(null), null);
+assert.equal(readMeaning({ ...m, definition: '' }), null);
+assert.equal(readMeaning({ ...m, word: 'a'.repeat(121) }), null);
+assert.equal(readMeaning(m).email, undefined);
+assert.equal(readMeaning(m).reviewStep, undefined);
+assert.equal(readMeaning(m).senseOrigin, 'learner-selected');
+const raw = { meaningId: m.id, context: 'The affordable ticket fits my small budget.', distractors: ['Easy to find in shops.', 'Worth a high price.', 'Free for everyone.'] };
+for (let position = 0; position < 4; position++) {
+  const q = parseQuestion(JSON.stringify(raw), m, position);
+  assert.equal(q.choices[position], m.definition);
+  assert.equal(q.meaning, m);
+  assert.equal(q.choices.length, 4);
+}
+assert.equal(parseQuestion(JSON.stringify({ ...raw, meaningId: 'another-sense' }), m, 0), null);
+assert.equal(parseQuestion(JSON.stringify({ ...raw, distractors: [...raw.distractors.slice(0, 2), m.definition] }), m, 0), null);
+assert.equal(parseQuestion(JSON.stringify({ ...raw, distractors: ['Same', 'same!', 'Other'] }), m, 0), null);
+assert.equal(parseQuestion('not json', m, 0), null);
+for (const verdict of ['correct', 'almost', 'different-meaning', 'unclear']) assert.equal(parseFeedback(JSON.stringify({ meaningId: m.id, verdict, feedback: 'A specific explanation.' }), m.id).verdict, verdict);
+assert.equal(parseFeedback(JSON.stringify({ meaningId: m.id, verdict: 'mastered', feedback: 'Perfect' }), m.id), null);
+assert.equal(parseFeedback(JSON.stringify({ meaningId: 'other', verdict: 'correct', feedback: 'OK' }), m.id), null);
+assert.equal(parseFeedback('{}', m.id), null);
+// No live requests. A fake key must never escape the deployment gates.
+process.env.ANTHROPIC_API_KEY = 'test-never-send';
+process.env.WORDLY_PRACTICE_AI = '1';
+const req = () => new Request('http://localhost/api/practice-feedback', { method: 'POST', headers: { origin: 'http://localhost' }, body: '{}' });
+process.env.WORDLY_PUBLIC_BETA = '1'; assert.equal((await POST(req())).status, 503);
+delete process.env.WORDLY_PUBLIC_BETA;
+process.env.VERCEL = '1'; assert.equal((await POST(req())).status, 503);
+delete process.env.VERCEL;
+process.env.NODE_ENV = 'production'; assert.equal((await POST(req())).status, 503);
+process.env.NODE_ENV = 'development';
+assert.equal((await POST(new Request('http://localhost/api/practice-feedback', { method: 'POST', headers: { origin: 'http://evil.test' }, body: '{}' }))).status, 403);
+assert.equal((await POST(req())).status, 400);
+console.log('PASS: exact-sense identity, input minimization, choices, verdict validation, production/beta/origin gates. No AI calls made.');

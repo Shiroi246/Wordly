@@ -8,6 +8,8 @@ Read this first. It is the short, current handoff. It states what is true **now*
 
 ## 1. Product
 
+Test-first Practice trial (2026-11-19): `/practice/test-first` adds a gated local experiment: multiple choice → whole-round results → own explanation/example → AI feedback. It preserves exact saved sense identities and never updates learning schedules. Public-beta/production/Vercel AI calls are blocked pending model evaluation and production quotas. See `docs/PRACTICE_TEST_FIRST.md`; the existing default Practice is unchanged.
+
 Free public-beta preparation (2026-11-18): `WORDLY_PUBLIC_BETA=1` disables billing UI/routes and paid AI transport; `/help` and support links explain actual data handling. This is local preparation, not a public launch. Hosting, external-user SMTP, live SQL isolation and deployed end-to-end checks remain gates. See `docs/PUBLIC_BETA.md` for deployment variables and verification status.
 
 Billing sandbox (2026-11-18): user cannot yet link a matching merchant bank account and explicitly approved proceeding with a simulated paid flow. `/plans` now previews Free/Plus, illustrative prices/allowances and server-owned simulated order transitions. It is local-only, flag-gated and completely separate from actual learning/AI access. No real QR, payment, subscription, refund or entitlement is created. Details and tests: `docs/BILLING_DEMO.md`. Account setup has since been completed by the user, who confirmed the same saved meanings appear after signing in from a second browser; earlier database-pending notes below are historical. Live SQL isolation and external-user email delivery still need independent verification.

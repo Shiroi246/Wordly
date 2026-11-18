@@ -59,6 +59,7 @@ export function PracticeHome({
               >
                 {readyCount > 0 ? "Start practice" : "Extra practice"}
               </button>
+              {process.env.NEXT_PUBLIC_WORDLY_TEST_FIRST === "1" && <div><Link href="/practice/test-first" className="inline-flex min-h-12 items-center text-primary underline">Try multiple choice + your own words</Link></div>}
             </div>
           )}
         </section>
