@@ -4,6 +4,7 @@ import type { SenseOrigin, SavedWordItem, SenseSource } from "@/types/dictionary
 import type { ReadingSense } from "./context-sense";
 import type { WordSpan } from "./sentence";
 import { splitAtSpan } from "./sentence";
+import { exampleForEncounter } from "./example-fit";
 
 /**
  * One exact meaning the learner saved from this Reading, kept with the sentence
@@ -56,6 +57,12 @@ export interface SessionMeaning {
   shortGloss?: string;
   /** How Wordly came to offer this sense (see `SenseOrigin`). Absent for curated content. */
   origin?: SenseOrigin;
+  /**
+   * This exact sense's own dictionary example, kept in memory for Practice feedback only. Present only when
+   * `exampleForEncounter` accepted it for the encounter. Never the Reading sentence and never persisted: the saved
+   * item's `example` stays the encountered sentence.
+   */
+  sourceExample?: string;
 }
 
 /** The part of a dictionary definition before any ": " gloss, for quick reading. */
@@ -123,9 +130,12 @@ export function readingGloss(sense: { id: string; definition: string; shortGloss
   return gloss.controlled ? { text: gloss.text.charAt(0).toUpperCase() + gloss.text.slice(1), controlled: true } : gloss;
 }
 
-/** A short sentence reinforcing the sense after an answer, when one is curated. */
-export function reinforcingExample(senseId: string): string | undefined {
-  return PRACTICE_GLOSSES[senseId]?.example;
+/**
+ * A short sentence reinforcing the sense after an answer: the curated exact-sense example first (controlled learning
+ * content), otherwise the exact sense's compatible source example carried by the session meaning. Never generated.
+ */
+export function reinforcingExample(senseId: string, sourceExample?: string): string | undefined {
+  return PRACTICE_GLOSSES[senseId]?.example ?? sourceExample;
 }
 
 export function clickedForm(meaning: SessionMeaning): string {
@@ -138,6 +148,9 @@ export function clickedForm(meaning: SessionMeaning): string {
  * the Reading consume this; nothing downstream re-interprets the clicked surface.
  */
 export function sessionMeaningFor(target: { sentence: string; span: WordSpan }, sense: ReadingSense, alternatives: readonly ReadingSense[], usage?: string, origin?: SenseOrigin): SessionMeaning {
+  // The same compatibility policy Reading display uses: the sense's own example, not the Reading sentence, and it must
+  // contain the encountered form when that differs from the lemma.
+  const sourceExample = exampleForEncounter(sense, splitAtSpan(target.sentence, target.span).hit, target.sentence);
   return {
     id: sense.id,
     word: sense.lemma,
@@ -151,6 +164,7 @@ export function sessionMeaningFor(target: { sentence: string; span: WordSpan }, 
     ...(sense.shortGloss ? { shortGloss: sense.shortGloss } : {}),
     otherSenses: alternatives.map((other) => ({ id: other.id, definition: other.definition, partOfSpeech: other.partOfSpeech, ...(other.source ? { source: other.source } : {}), ...(other.shortGloss ? { shortGloss: other.shortGloss } : {}) })),
     ...(origin ? { origin } : {}),
+    ...(sourceExample ? { sourceExample } : {}),
   };
 }
 

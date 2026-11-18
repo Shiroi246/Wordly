@@ -141,7 +141,7 @@ function distractorGlosses(meaning: SessionMeaning, all: SessionMeaning[], corre
 
 export function buildTask(kind: TaskKind, meaning: SessionMeaning, all: SessionMeaning[]): PracticeTask {
   const gloss = learnerGloss(meaning.id, meaning.definition, meaning);
-  const common = { meaning, gloss, example: reinforcingExample(meaning.id) };
+  const common = { meaning, gloss, example: reinforcingExample(meaning.id, meaning.sourceExample) };
 
   if (kind === "sentence-use") {
     return { kind, meaning, gloss, example: SENTENCE_USE[meaning.id]?.example };
