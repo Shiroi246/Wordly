@@ -5,6 +5,7 @@ import { BillingDemoProvider } from "@/components/billing-demo-provider";
 import { LanguageProvider } from "@/components/language-provider";
 import { StorageNotice } from "@/components/storage-notice";
 import { AccountProvider } from "@/components/account-provider";
+import { ReadingSessionMemory } from "@/components/reading-session-memory";
 import { SiteFooter } from "@/components/site-footer";
 import { PublicBetaProvider } from "@/components/public-beta-provider";
 import "./globals.css";
@@ -28,9 +29,11 @@ export default async function RootLayout({
           <BillingDemoProvider enabled={demoEnabled}>
           <PublicBetaProvider enabled={process.env.WORDLY_PUBLIC_BETA === "1"}>
           <AccountProvider>
+          <ReadingSessionMemory>
           <StorageNotice />
           {children}
           <SiteFooter />
+          </ReadingSessionMemory>
           </AccountProvider>
           </PublicBetaProvider>
           </BillingDemoProvider>

@@ -41,7 +41,8 @@ const { lookupDictionaryForm } = await import(pathToFileURL(resolve(ROOT, "src/l
 const stubs = {};
 for (const word of ["space", "attractive", "relief", "alternative", "alongside"]) stubs[word] = await lookupDictionaryForm(word);
 
-const snippet = readFileSync(resolve(ROOT, "scripts/reading-questions.playwright.js"), "utf8").replace("const stubs = __STUBS__;", () => `const stubs = ${JSON.stringify(stubs)};`);
+const suite = process.argv.includes("--continuity") ? "reading-continuity" : "reading-questions";
+const snippet = readFileSync(resolve(ROOT, `scripts/${suite}.playwright.js`), "utf8").replace("const stubs = __STUBS__;", () => `const stubs = ${JSON.stringify(stubs)};`);
 const snippetPath = resolve(tmpdir(), "wordly-reading-questions.playwright.js");
 writeFileSync(snippetPath, snippet);
 

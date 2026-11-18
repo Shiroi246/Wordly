@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { useReadingSessionValue } from "@/components/reading-session-memory";
 import { useLanguage } from "@/components/language-provider";
 import { saveWord } from "@/lib/guest-storage";
 import type { ReadingPassage } from "@/data/reading-passages";
@@ -27,31 +28,41 @@ import { useLexicalUnits } from "./use-lexical-units";
 type Step = "read" | "questions" | "finished" | "select" | "understand" | "practice" | "done" | "day2" | "day2-done";
 
 export function ReadingSession({ passage }: { passage: ReadingPassage }) {
+  return <ReadingSessionContent key={passage.slug} passage={passage} />;
+}
+
+function ReadingSessionContent({ passage }: { passage: ReadingPassage }) {
   const { language, setLanguage } = useLanguage();
-  const [step, setStep] = useState<Step>("read");
+  const sessionKey = passage.slug;
+  const [step, setStep] = useReadingSessionValue<Step>(`${sessionKey}:step`, () => "read");
   // What the learner clicked or selected. The unit actually looked up is `target`, derived below.
   const [selection, setSelection] = useState<WordSelection | null>(null);
   // The click for which the learner asked for the single word, so a larger unit is not promoted again.
   const [standaloneKey, setStandaloneKey] = useState<string | null>(null);
   const [recentAnchor, setRecentAnchor] = useState<string | null>(null);
   // Only meanings saved from this Reading enter this session; My Words is never read back in.
-  const [savedItems, setSavedItems] = useState<SessionMeaning[]>([]);
-  const [active, setActive] = useState<string[]>([]);
-  const [results, setResults] = useState<TaskResult[]>([]);
-  const [day2Results, setDay2Results] = useState<TaskResult[]>([]);
+  const [savedItems, setSavedItems] = useReadingSessionValue<SessionMeaning[]>(`${sessionKey}:saved`, () => []);
+  const [active, setActive] = useReadingSessionValue<string[]>(`${sessionKey}:active`, () => []);
+  const [results, setResults] = useReadingSessionValue<TaskResult[]>(`${sessionKey}:results`, () => []);
+  const [day2Results, setDay2Results] = useReadingSessionValue<TaskResult[]>(`${sessionKey}:day2`, () => []);
 
   // Reading Questions (optional per passage). Question state lives here so it survives lookups, switching between
   // Reading and Questions, and evidence review. It never touches savedItems: questions create no vocabulary.
   const questions = useMemo(() => passage.questions ?? [], [passage.questions]);
   const hasQuestions = questions.length > 0;
-  const [questionState, setQuestionState] = useState(() => createQuestionState(questions));
-  const [questionsOpened, setQuestionsOpened] = useState(false);
+  const [questionState, setQuestionState] = useReadingSessionValue(`${sessionKey}:questions`, () => createQuestionState(questions));
+  const [questionsOpened, setQuestionsOpened] = useReadingSessionValue(`${sessionKey}:opened`, () => false);
   // Below the desktop breakpoint Reading and Questions are two panes of one state; on desktop both are visible.
-  const [pane, setPane] = useState<"reading" | "questions">("reading");
-  const [reviewingId, setReviewingId] = useState<string | null>(null);
-  const [viOverride, setViOverride] = useState<boolean | null>(null);
+  const [pane, setPane] = useReadingSessionValue<"reading" | "questions">(`${sessionKey}:pane`, () => "reading");
+  const [reviewingId, setReviewingId] = useReadingSessionValue<string | null>(`${sessionKey}:reviewing`, () => null);
+  const [viOverride, setViOverride] = useReadingSessionValue<boolean | null>(`${sessionKey}:vi`, () => null);
   const viQuestions = viOverride ?? language === "VI";
-  const paneScroll = useRef({ reading: 0, questions: 0 });
+  const [cachedPosition] = useReadingSessionValue(`${sessionKey}:position`, () => ({ visited: false, window: 0, article: 0, aside: 0, panes: { reading: 0, questions: 0 } }));
+  const position = useRef(cachedPosition);
+  const [returning] = useState(() => cachedPosition.visited);
+  const restoring = useRef(returning);
+  const paneScroll = useRef(cachedPosition.panes);
+  const articleRef = useRef<HTMLElement>(null);
   const asideRef = useRef<HTMLElement>(null);
   const asideScroll = useRef(0);
   const evidenceRegionRef = useRef<HTMLDivElement>(null);
@@ -217,6 +228,9 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
   // Every meaning saved in this Reading goes straight into Day 0 Practice: pressing `Add this meaning` was the learner's
   // decision, so the old selection hop is bypassed here (the Selection step stays in code, unused by this flow).
   const beginPractice = () => {
+    position.current.window = window.scrollY;
+    position.current.article = articleRef.current?.scrollTop ?? 0;
+    position.current.aside = asideRef.current?.scrollTop ?? 0;
     setActive(savedIds);
     setStep("practice");
   };
@@ -272,15 +286,15 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
     });
   };
 
-  // On narrow screens the panes swap: restore each pane's own scroll position.
+  // On narrow screens the panes swap: restore each pane's own scroll position.current.
   useEffect(() => {
-    if (!inQuestions || reviewingId) return;
+    if (restoring.current || !inQuestions || reviewingId) return;
     window.scrollTo(0, paneScroll.current[pane]);
   }, [pane, inQuestions, reviewingId]);
 
   // Evidence review: move focus to the review region (its text names the question), without scrolling.
   useEffect(() => {
-    if (!inQuestions || !reviewingId) return;
+    if (restoring.current || !inQuestions || !reviewingId) return;
     const frame = requestAnimationFrame(() => evidenceRegionRef.current?.focus({ preventScroll: true }));
     return () => cancelAnimationFrame(frame);
   }, [inQuestions, reviewingId]);
@@ -315,10 +329,59 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
 
   // Evidence review: bring the marked paragraph into view (the passage scrolls on desktop, the page on mobile).
   useEffect(() => {
-    if (!inQuestions || !evidence) return;
+    if (restoring.current || !inQuestions || !evidence) return;
     const frame = requestAnimationFrame(() => document.getElementById(`reading-paragraph-${evidence.paragraph}`)?.scrollIntoView({ block: "start", behavior: "smooth" }));
     return () => cancelAnimationFrame(frame);
   }, [inQuestions, evidence?.questionId, evidence?.paragraph]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Route roundtrips restore Reading, not an asynchronously re-resolved lookup panel.
+  // Keep nested desktop pane positions as well as the mobile document position.
+  useLayoutEffect(() => {
+    position.current.visited = true;
+    const restore = () => {
+      if (!returning || (step !== "read" && step !== "questions")) return;
+      window.scrollTo({ top: position.current.window, behavior: "instant" });
+      if (articleRef.current) articleRef.current.scrollTop = position.current.article;
+      if (asideRef.current) asideRef.current.scrollTop = position.current.aside;
+    };
+    restore();
+    // Next also restores document scroll during navigation. Restore nested panes after that,
+    // before the next paint; do not record its temporary heading scroll as the learner's position.
+    const frame = requestAnimationFrame(() => { restore(); restoring.current = false; });
+    return () => cancelAnimationFrame(frame);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useLayoutEffect(() => {
+    if (step !== "read" && step !== "questions") return;
+    const remember = () => {
+      if (restoring.current || !articleRef.current) return;
+      position.current.window = window.scrollY;
+      position.current.article = articleRef.current?.scrollTop ?? 0;
+      position.current.aside = selection ? asideScroll.current : asideRef.current?.scrollTop ?? 0;
+    };
+    document.addEventListener("scroll", remember, true);
+    return () => document.removeEventListener("scroll", remember, true);
+  }, [step, position, selection]);
+
+  const previousStep = useRef(step);
+  useLayoutEffect(() => {
+    const previous = previousStep.current;
+    previousStep.current = step;
+    if (previous === step) return;
+    if (step === "read" || step === "questions") {
+      if (previous === "read" || previous === "questions") return;
+      restoring.current = true;
+      requestAnimationFrame(() => { restoring.current = false; });
+      window.scrollTo({ top: position.current.window, behavior: "instant" });
+      if (articleRef.current) articleRef.current.scrollTop = position.current.article;
+      if (asideRef.current) asideRef.current.scrollTop = position.current.aside;
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    const heading = document.querySelector<HTMLElement>("main h1");
+    heading?.setAttribute("tabindex", "-1");
+    heading?.focus({ preventScroll: true });
+  }, [step, position]);
 
   const toggleActive = (id: string) => setActive((items) => items.includes(id) ? items.filter((x) => x !== id) : [...items, id]);
 
@@ -326,6 +389,9 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
 
   if (step === "finished") return <ReadingFinished {...shell} onReadAgain={() => { setSelection(null); setStep("read"); }} />;
   const startOver = () => {
+    position.current.window = 0; position.current.article = 0; position.current.aside = 0;
+    paneScroll.current.reading = 0; paneScroll.current.questions = 0;
+    setStandaloneKey(null); setRecentAnchor(null);
     setSavedItems([]); setSelection(null); setActive([]); setResults([]); setDay2Results([]);
     setQuestionState(createQuestionState(questions)); setQuestionsOpened(false); setReviewingId(null); setPane("reading"); setViOverride(null);
     setStep("read");
@@ -356,7 +422,7 @@ export function ReadingSession({ passage }: { passage: ReadingPassage }) {
               ))}
             </nav>
           )}
-          <article className={`rounded-xl border border-border bg-surface p-6 sm:p-9 ${inQuestions ? `${pane === "questions" ? "hidden lg:block" : ""} lg:overflow-y-auto ${reviewingQuestion ? "lg:max-h-[calc(100vh-14rem)]" : "lg:max-h-[calc(100vh-8rem)]"}` : ""}`}>
+          <article ref={articleRef} className={`rounded-xl border border-border bg-surface p-6 sm:p-9 ${inQuestions ? `${pane === "questions" ? "hidden lg:block" : ""} lg:overflow-y-auto ${reviewingQuestion ? "lg:max-h-[calc(100vh-14rem)]" : "lg:max-h-[calc(100vh-8rem)]"}` : ""}`}>
             <div className="flex flex-wrap items-center gap-2 text-metadata text-muted-foreground"><span className="rounded-full bg-primary-subtle px-2.5 py-1 font-semibold text-primary">{passage.type}</span><span>{passage.topic}</span></div>
             <h1 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">{passage.title}</h1>
             <p className="mt-3 max-w-2xl text-support text-muted-foreground">Read naturally. Tap a word, or select a phrase, when you want to check it.</p>

@@ -183,7 +183,7 @@ export function ContextPanel({ selection, unit, uncertainCandidates = [], uncert
       <AddButton saved={savedIds.includes(sense.id)} label="Add this meaning" onClick={() => onAdd()} className="mt-6 w-full" />
       <PhraseSuggestions suggestions={phraseSuggestions} onPick={onPickSpan} />
       <JustOneWord selection={selection} onPickWord={onPickWord} />
-      {!sense.source && <Link href={`/dictionary?word=${encodeURIComponent(sense.lemma)}`} className="mt-3 inline-flex min-h-11 items-center text-control font-medium text-primary hover:underline">Open in Dictionary</Link>}
+      {!sense.source && <Link href={{ pathname: "/dictionary", query: { word: sense.lemma, ...((unit.origin === "authored" || unit.origin === "context-resolved") ? { meaning: sense.id } : {}) } }} className="mt-3 inline-flex min-h-11 items-center text-control font-medium text-primary hover:underline">Open in Dictionary</Link>}
     </div>
   );
 }
