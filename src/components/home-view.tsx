@@ -25,6 +25,23 @@ export function HomeView() {
           </div>
           <p className="max-w-xl text-support text-muted-foreground">Build your vocabulary for IELTS through reading and clear English definitions. Save the meanings you need and practise them over time.</p>
         </section>
+        <section aria-labelledby="home-start" className="mt-6 space-y-4 rounded-lg border border-border bg-surface p-5">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+            <h2 id="home-start" className="text-lg font-semibold">{language === "VI" ? "Mới dùng? Bắt đầu với một nghĩa." : "New here? Start with one meaning."}</h2>
+            <button type="button" onClick={() => setLanguage(language === "VI" ? "EN" : "VI")} className="min-h-11 text-support text-primary underline">{language === "VI" ? "Guide in English" : "Hướng dẫn tiếng Việt"}</button>
+          </div>
+          <ol className="list-decimal space-y-2 pl-5 text-support">
+            <li>{language === "VI" ? "Tra một từ, hoặc mở bài đọc rồi chạm vào từ muốn tìm hiểu." : "Look up a word, or open a reading and tap a word."}</li>
+            <li>{language === "VI" ? "Đọc các nghĩa và ví dụ. Bấm Add cạnh đúng nghĩa bạn muốn học." : "Read the meanings and examples. Select Add beside the meaning you want to learn."}</li>
+            <li>{language === "VI" ? "Mở My Words → Practice để luyện nhớ lại. Chỉ cần lưu một nghĩa là bắt đầu được." : "Open My Words → Practice to recall what you saved. One meaning is enough to start."}</li>
+          </ol>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/dictionary?word=substantial" className="inline-flex min-h-12 items-center justify-center rounded-md bg-primary px-4 text-control font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">{language === "VI" ? "Thử tra “substantial”" : "Try looking up “substantial”"}</Link>
+            <Link href="/reading" className="inline-flex min-h-12 items-center justify-center rounded-md border border-border px-4 text-control font-medium text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">{language === "VI" ? "Bắt đầu bằng bài đọc" : "Start with a reading"}</Link>
+          </div>
+          <p className="text-support text-muted-foreground">{language === "VI" ? "Không cần đăng nhập để thử. Tra từ chưa tự lưu; bạn chọn nghĩa cần học." : "Try without signing in. Looking up a word does not save it; you choose what to learn."}</p>
+          <Link href="/my-words" className="inline-flex min-h-11 items-center text-support text-primary underline">{language === "VI" ? "Đã lưu từ? Mở My Words để học tiếp" : "Already saved something? Continue in My Words"}</Link>
+        </section>
         <section aria-labelledby="home-lookup" className="mt-6 space-y-3 sm:mt-8">
           <h2 id="home-lookup" className="text-lg font-semibold text-foreground">Look up a word</h2>
           <SearchBar />

@@ -22,6 +22,8 @@ A task, example, or feedback item must not silently switch to another sense of t
 
 ## Main Practice — short rounds (2026-11-17)
 
+2026-11-19 research follow-up: the test-first trial adds optional meaning support with helped-attempt tracking, one bounded second recall pass including correct items, and a return to existing scheduled Practice. Evidence and untested hypotheses: `docs/PRACTICE_LEARNING_RESEARCH.md`. Scheduling and default Practice are unchanged.
+
 2026-11-19: an explicitly requested, separately gated test-first trial now implements whole-round multiple choice, x/y feedback, then explanation/example with AI formative feedback. See `docs/PRACTICE_TEST_FIRST.md`. It is local-only pending semantic/provider evaluation; it does not replace the default flow or change review dates.
 
 Following user approval, `/practice` now offers at most five exact saved meanings per round (one meaning is sufficient). Existing review/new/normal priority and task eligibility remain unchanged. The full saved collection remains available for real distractors; only the round's selected meanings become questions or count toward progress.

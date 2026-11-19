@@ -24,6 +24,8 @@ async (page) => {
   await page.getByText(`Correct meaning: ${meaning.definition}`, { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Explain the meanings' }).click();
   const answer = page.getByRole('textbox');
+  await page.getByRole('button', { name: 'Show saved meaning' }).click();
+  await page.getByText('Read it, then explain it differently or make your own example. This attempt used help.', { exact: true }).waitFor();
   await answer.fill('It is affordable.');
   await page.getByRole('button', { name: 'Get AI feedback' }).click();
   await page.getByText('AI feedback: Not enough detail yet', { exact: true }).waitFor();
@@ -43,6 +45,17 @@ async (page) => {
   }
   await page.getByRole('button', { name: 'Finish round' }).click();
   await page.getByRole('heading', { name: 'Practice complete' }).waitFor();
+  await page.getByText(/1 attempts used the saved meaning for help/).waitFor();
+  await page.getByRole('button', { name: 'Recall once more', exact: true }).click();
+  await page.getByRole('heading', { name: 'Recall once more', exact: true }).waitFor();
+  assert(await answer.inputValue() === '', 'Recall must not prefill the previous response');
+  assert(await page.locator('#meaning-help').count() === 0, 'Recall does not reveal the definition');
+  await answer.fill('The ticket is cheap enough for my small budget.');
+  await page.getByRole('button', { name: 'Get AI feedback' }).click();
+  await page.getByRole('button', { name: 'Finish round' }).click();
+  await page.getByRole('heading', { name: 'Practice complete' }).waitFor();
+  assert(await page.getByRole('button', { name: 'Recall once more', exact: true }).count() === 0, 'Recall is bounded to one extra pass');
+  await page.getByRole('link', { name: 'Go to scheduled practice', exact: true }).waitFor();
   assert(await page.evaluate(() => localStorage.getItem('wordly_saved_words')) === JSON.stringify([meaning]), 'No schedule or saved meaning mutation');
   const six = Array.from({ length: 6 }, (_, i) => ({ ...meaning, id: `qa:affordable:${i}` }));
   await page.evaluate(items => localStorage.setItem('wordly_saved_words', JSON.stringify(items)), six);
@@ -67,5 +80,5 @@ async (page) => {
   await page.reload();
   await page.getByRole('link', { name: 'Go to Reading' }).waitFor();
   assert(errors.length === 0, errors.join('\n'));
-  return 'PASS: single meaning, five then one, cancel, required choice, result, unclear/revise, API error/retry, responsive layout, unchanged storage, empty library. AI responses mocked.';
+  return 'PASS: single meaning, five then one, cancel, required choice, result, unclear/revise, API error/retry, hint tracking, bounded recall with cleared answers/help, review link, responsive layout, unchanged storage, empty library. AI responses mocked.';
 }

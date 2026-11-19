@@ -8,6 +8,10 @@ Read this first. It is the short, current handoff. It states what is true **now*
 
 ## 1. Product
 
+First-use guidance (2026-11-19): Home now explains lookup/read → explicitly Add one meaning → My Words → Practice, with a working link to the existing `substantial` fixture and a separate Reading entry. EN/VI help uses the existing session language state. No auto-save, login gate, mandatory tour or changed learning flow. Browser checks covered mobile/desktop and explicit save-to-Practice navigation; this does not establish live dictionary API availability.
+
+Research application (2026-11-19): the test-first trial now offers a meaning reference with helped-attempt tracking, one optional repeated recall pass, and an explicit return to scheduled Practice. See `docs/PRACTICE_LEARNING_RESEARCH.md` for research, decisions and limits; no new review algorithm or production activation.
+
 Test-first Practice trial (2026-11-19): `/practice/test-first` adds a gated local experiment: multiple choice → whole-round results → own explanation/example → AI feedback. It preserves exact saved sense identities and never updates learning schedules. Public-beta/production/Vercel AI calls are blocked pending model evaluation and production quotas. See `docs/PRACTICE_TEST_FIRST.md`; the existing default Practice is unchanged.
 
 Free public-beta preparation (2026-11-18): `WORDLY_PUBLIC_BETA=1` disables billing UI/routes and paid AI transport; `/help` and support links explain actual data handling. This is local preparation, not a public launch. Hosting, external-user SMTP, live SQL isolation and deployed end-to-end checks remain gates. See `docs/PUBLIC_BETA.md` for deployment variables and verification status.

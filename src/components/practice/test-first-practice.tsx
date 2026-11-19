@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Navbar } from "@/components/navbar";
 import { useLanguage } from "@/components/language-provider";
 import { useSavedWords } from "@/lib/guest-storage";
-import { isReviewReady } from "@/lib/review-schedule";
+import { isReviewReady, nextReviewDate } from "@/lib/review-schedule";
 import { SourceNote } from "@/components/source-note";
 import type { Feedback, QuizItem } from "@/lib/practice/test-first";
 
@@ -29,7 +29,9 @@ export function TestFirstPractice() {
   const [index, setIndex] = useState(0);
   const [response, setResponse] = useState("");
   const [feedback, setFeedback] = useState<Feedback | null>(null);
-  const [reviews, setReviews] = useState<Array<{ answer: string; feedback: Feedback | null }>>([]);
+  const [reviews, setReviews] = useState<Array<{ answer: string; feedback: Feedback | null; helped: boolean }>>([]);
+  const [recalling, setRecalling] = useState(false);
+  const [helped, setHelped] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [seen, setSeen] = useState<string[]>([]);
@@ -38,8 +40,10 @@ export function TestFirstPractice() {
   useEffect(() => () => controller.current?.abort(), []);
   useEffect(() => { heading.current?.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }, [stage, index]);
   const remaining = savedWords.filter(m => !seen.includes(m.id));
-  const current = items[index];
+  // A different starting item avoids immediately repeating the last explanation.
+  const current = items[recalling && items.length > 2 ? (index + 1) % items.length : index];
   const score = items.filter((q, i) => answers[i] === q.correctIndex).length;
+  const nextDue = nextReviewDate(savedWords);
 
   async function startRound(reset = false) {
     if (controller.current) return;
@@ -57,7 +61,7 @@ export function TestFirstPractice() {
         questions.push({ ...q, meaning }); // Preserve local exact sense and attribution.
       }
       if (abort.signal.aborted) return;
-      setItems(questions); setAnswers(Array(questions.length).fill(-1)); setReviews([]); setIndex(0);
+      setItems(questions); setAnswers(Array(questions.length).fill(-1)); setReviews([]); setIndex(0); setRecalling(false); setHelped(false);
       if (reset) setSeen([]);
       setStage("quiz");
     } catch (e) {
@@ -75,18 +79,21 @@ export function TestFirstPractice() {
     finally { if (controller.current === abort) controller.current = null; if (!abort.signal.aborted) setBusy(false); }
   }
   function nextExplanation() {
-    setReviews(previous => [...previous, { answer: response, feedback }]); setResponse(""); setFeedback(null); setError("");
+    setReviews(previous => [...previous, { answer: response, feedback, helped }]); setResponse(""); setFeedback(null); setError(""); setHelped(false);
     if (index + 1 < items.length) setIndex(index + 1);
     else { setSeen(previous => [...new Set([...previous, ...items.map(q => q.meaning.id)])]); setStage("complete"); }
   }
   function cancel() {
     controller.current?.abort(); controller.current = null; setBusy(false); setError(""); setStage("home");
   }
+  function recallAgain() {
+    setRecalling(true); setIndex(0); setResponse(""); setFeedback(null); setError(""); setHelped(false); setStage("explain");
+  }
   return <div className="min-h-screen bg-background text-foreground">
     <Navbar language={language} onLanguageChange={setLanguage} />
     <main className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6 sm:py-12">
       <div className="flex items-center justify-between gap-4"><Link href="/practice" className="text-primary underline">Back to Practice</Link>{stage !== "home" && <button onClick={cancel} className="min-h-12 text-primary underline">End round</button>}</div>
-      <h1 ref={heading} tabIndex={-1} className="text-page-title font-semibold tracking-tight outline-none">{stage === "results" ? "Your answers" : stage === "explain" ? "Put it in your own words" : stage === "complete" ? "Practice complete" : "Try first, then explain"}</h1>
+      <h1 ref={heading} tabIndex={-1} className="text-page-title font-semibold tracking-tight outline-none">{stage === "results" ? "Your answers" : stage === "explain" ? recalling ? "Recall once more" : "Put it in your own words" : stage === "complete" ? "Practice complete" : "Try first, then explain"}</h1>
       {error && <p role="alert" className="text-danger">{error}</p>}
       {stage === "home" && <div className="space-y-5">
         <p>Choose meanings first, review your answers, then explain each meaning or give an example.</p>
@@ -112,13 +119,22 @@ export function TestFirstPractice() {
         <h2 className="text-learning-target font-semibold">{current.meaning.word} <span className="text-support font-normal italic">{current.meaning.partOfSpeech}</span></h2>
         <blockquote className="border-l-2 border-border-strong pl-4">{current.context}</blockquote>
         <label htmlFor="own-words" className="block text-question">Explain the meaning in your own words, or write an example that clearly shows it. Simple English is fine.</label>
+        <p className="text-support text-muted-foreground">{recalling ? "Try to recall before looking at the meaning. A correct answer earlier is worth practising again." : "Try a different situation from the example above — something from your life or an imagined situation. No personal details are needed."}</p>
+        {!feedback && <div className="space-y-2"><button type="button" className="min-h-12 text-primary underline" aria-expanded={helped} aria-controls="meaning-help" onClick={() => setHelped(true)}>Show saved meaning</button>{helped && <div id="meaning-help" className="space-y-2 rounded-lg border border-border p-4"><p>{current.meaning.definition}</p><SourceNote source={current.meaning.source} /><p className="text-support text-muted-foreground">Read it, then explain it differently or make your own example. This attempt used help.</p></div>}</div>}
         <textarea id="own-words" value={response} maxLength={1800} disabled={busy || Boolean(feedback)} onChange={e => setResponse(e.target.value)} className="min-h-36 w-full rounded-lg border border-border bg-surface p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" />
         {!feedback && <button className={button} disabled={!response.trim() || busy} onClick={checkAnswer}>{busy ? "Checking…" : "Get AI feedback"}</button>}
         {feedback && <div role="status" className="space-y-3 rounded-lg border border-border bg-surface p-5"><h3 className="font-semibold">AI feedback: {labels[feedback.verdict]}</h3><p>{feedback.feedback}</p><p className="text-support">Saved meaning: {current.meaning.definition}</p><SourceNote source={current.meaning.source} /><p className="text-support text-muted-foreground">AI can make mistakes. This feedback does not change your review schedule.</p></div>}
         {feedback && <div className="flex flex-wrap gap-4"><button className={button} onClick={nextExplanation}>{index + 1 === items.length ? "Finish round" : "Next meaning"}</button><button className="min-h-12 text-primary underline" onClick={() => setFeedback(null)}>Revise my answer</button></div>}
         {error && !busy && !feedback && <button className="min-h-12 text-primary underline" onClick={nextExplanation}>Continue without AI feedback</button>}
       </section>}
-      {stage === "complete" && <section className="space-y-5"><p>You completed {items.length} saved meanings. Quiz: {score}/{items.length} correct.</p><p className="text-support text-muted-foreground">{reviews.filter(r => r.feedback).length} responses received AI feedback. Try recalling these meanings again on another day.</p>{remaining.length > 0 && <button className={button} onClick={() => startRound()}>Practice next {Math.min(5, remaining.length)} meanings</button>}<div><Link href="/my-words" className="text-primary underline">Back to My Words</Link></div></section>}
+      {stage === "complete" && <section className="space-y-5">
+        <p>You completed {items.length} saved meanings. Quiz: {score}/{items.length} correct.</p>
+        <p className="text-support text-muted-foreground">{reviews.filter(r => r.feedback).length} responses received AI feedback. {reviews.filter(r => r.helped).length} attempts used the saved meaning for help. Neither score proves long-term recall.</p>
+        {!recalling && <div className="space-y-3"><p>{items.length === 1 ? "You can try recalling once more now, or take a break and return on another day." : "You have worked through the meanings. Try recalling them once more without the definitions, including the ones you got right."}</p><button className={button} onClick={recallAgain}>Recall once more</button></div>}
+        <div className="space-y-2 border-t border-border pt-5"><h2 className="font-semibold">Come back after a break</h2><p>Spread practice across different days. Before reading the answer, try to recall it and make another example.</p><p className="text-support text-muted-foreground">{nextDue ? `Earliest date in your existing review schedule: ${new Date(nextDue).toLocaleDateString("en-GB")}.` : "Use regular Practice to start a review schedule for your saved meanings."} This trial does not change those dates.</p><Link href="/practice" className="inline-flex min-h-12 items-center text-primary underline">Go to scheduled practice</Link></div>
+        {remaining.length > 0 && <button className={button} onClick={() => startRound()}>Practice next {Math.min(5, remaining.length)} meanings</button>}
+        <div><Link href="/my-words" className="text-primary underline">Back to My Words</Link></div>
+      </section>}
     </main>
   </div>;
 }

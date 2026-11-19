@@ -10,6 +10,8 @@ The API deliberately rejects Vercel, production builds and public-beta mode. It 
 
 ## Behavior
 
+Research follow-up: `docs/PRACTICE_LEARNING_RESEARCH.md` records sources and limits. The explanation step encourages a different example and offers a saved-meaning reference, recording helped attempts in session memory. Completion offers one optional additional recall pass (previous answers/help cleared), then a link to the existing scheduled Practice. No AI result changes review dates.
+
 - One to five explicitly saved meanings per round; prefer due items, then needs-another-look and new items. Further rounds exclude completed ids during the visit. Reload starts a fresh visit.
 - Three AI-authored distractors and a new example, with the saved source definition inserted verbatim as the answer. The server never lets AI replace the correct sense/definition. A failed question aborts preparation honestly; there are no fabricated fallback questions.
 - Generated examples/distractors are experimental: structural validation is NOT semantic validation. Semantically equivalent distractors or a mismatched example remain a risk until human evaluation. Do not roll out this trial on the strength of the offline checks alone.
