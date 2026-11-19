@@ -1,11 +1,8 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { browserFetch } from "@/lib/browser-fetch";
 
 let client: SupabaseClient | undefined;
-const boundedFetch: typeof fetch = (input, init) => {
-  const inherited = init?.signal ?? (input instanceof Request ? input.signal : undefined);
-  const timeout = AbortSignal.timeout(15_000);
-  return fetch(input, { ...init, signal: inherited ? AbortSignal.any([inherited, timeout]) : timeout });
-};
+const boundedFetch: typeof fetch = (input, init) => browserFetch(input, init);
 export function getAccountClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;

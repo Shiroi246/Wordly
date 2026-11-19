@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { browserFetch } from "@/lib/browser-fetch";
 import type { ReadingPassage } from "@/data/reading-passages";
 import type { WordSelection } from "./use-contextual-sense";
 import type { ReadingSense } from "@/lib/reading/context-sense";
@@ -39,7 +40,7 @@ export function usePersonalSense(passage: ReadingPassage, target: WordSelection 
           if (session) headers.Authorization = `Bearer ${session.access_token}`;
         }
         if (getStorageEpoch() !== epoch) throw new Error("Account changed.");
-        const response = await fetch("/api/passage-sense", { method: "POST", headers, body: JSON.stringify({ surface, sentence, wordIndex, paragraph, sentenceOffset, inventory }), signal: AbortSignal.timeout(60000) });
+        const response = await browserFetch("/api/passage-sense", { method: "POST", headers, body: JSON.stringify({ surface, sentence, wordIndex, paragraph, sentenceOffset, inventory }) }, 60000);
         const body = await response.json();
         if (!response.ok) throw new Error(body.error ?? "Could not check this meaning.");
         if (body.inventory !== inventory) throw new Error("Dictionary meanings changed. Reopen the word to try again.");

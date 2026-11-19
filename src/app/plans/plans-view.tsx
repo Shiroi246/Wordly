@@ -5,6 +5,7 @@ import { Navbar } from "@/components/navbar";
 import { useLanguage } from "@/components/language-provider";
 import { useAccount } from "@/components/account-provider";
 import { getAccountClient } from "@/lib/account/client";
+import { browserFetch } from "@/lib/browser-fetch";
 import { getStorageOwner } from "@/lib/account/storage";
 import { DEMO_LIMITS, DEMO_PLUS, type DemoAction, type DemoSnapshot } from "@/lib/billing/demo";
 
@@ -30,7 +31,7 @@ export default function PlansPage() {
       const { data: auth, error: authError } = await getAccountClient().auth.getSession();
       if (authError || !auth.session || auth.session.user.id !== id) throw new Error("Sign in again to continue.");
       if (controller.signal.aborted || getStorageOwner() !== id) return;
-      const response = await fetch("/api/billing-demo", { method: action ? "POST" : "GET", headers: { Authorization: `Bearer ${auth.session.access_token}`, ...(action ? { "Content-Type": "application/json" } : {}) }, ...(action ? { body: JSON.stringify({ action, ...(orderId ? { orderId } : {}) }) } : {}), signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15_000)]) });
+      const response = await browserFetch("/api/billing-demo", { method: action ? "POST" : "GET", headers: { Authorization: `Bearer ${auth.session.access_token}`, ...(action ? { "Content-Type": "application/json" } : {}) }, ...(action ? { body: JSON.stringify({ action, ...(orderId ? { orderId } : {}) }) } : {}), signal: controller.signal });
       const result = await response.json();
       if (controller.signal.aborted || getStorageOwner() !== id) return;
       if (!response.ok) throw new Error(result.error || "Could not load the checkout demo.");

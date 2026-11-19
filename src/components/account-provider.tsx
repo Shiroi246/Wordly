@@ -23,6 +23,7 @@ async function readCloud(id: string, client: SupabaseClient): Promise<CloudAccou
 }
 export function AccountProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
+  const [startupDelayed, setStartupDelayed] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [recovery, setRecovery] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
@@ -31,10 +32,13 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   const busy = useRef<number | null>(null);
   useEffect(() => {
     let alive = true;
+    // Never unlock guest storage while the account identity is still unknown.
+    const deadline = setTimeout(() => { if (alive) setStartupDelayed(true); }, 15_000);
     try {
       const client = getAccountClient();
       const { data } = client.auth.onAuthStateChange((event, session) => {
         if (!alive) return;
+        clearTimeout(deadline);
         const next = session?.user ?? null;
         if (getStorageOwner() !== (next?.id ?? null)) {
           epoch.current++; busy.current = null;
@@ -45,8 +49,9 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         setUser(next); setReady(true);
       });
       // onAuthStateChange emits INITIAL_SESSION; no network call inside its callback.
-      return () => { alive = false; data.subscription.unsubscribe(); };
+      return () => { alive = false; clearTimeout(deadline); data.subscription.unsubscribe(); };
     } catch {
+      clearTimeout(deadline);
       queueMicrotask(() => { if (alive) { setStorageOwner(null); setReady(true); } });
       return () => { alive = false; };
     }
@@ -111,7 +116,11 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     finally { if (busy.current === version) busy.current = null; }
   };
   return <AccountContext.Provider value={{ user, recovery, finishRecovery: () => setRecovery(false), status, error, sync, useCloud }}>
-    {!ready ? <p className="p-6 text-muted-foreground" role="status">Opening Wordly…</p> : <div key={user?.id ?? "guest"}>
+    {!ready ? <div className="p-6 text-muted-foreground" role="status">
+      <p>{startupDelayed ? "Wordly could not finish opening. Please reload and try again." : "Opening Wordly…"}</p>
+      {startupDelayed && <button type="button" className="mt-3 min-h-11 text-primary underline" onClick={() => window.location.reload()}>Reload Wordly</button>}
+      <noscript>JavaScript must be enabled to open Wordly.</noscript>
+    </div> : <div key={user?.id ?? "guest"}>
       {user && (status === "error" || status === "conflict" || status === "pending") && <div role="status" className="border-b border-border bg-surface px-4 py-2 text-support">{status === "pending" ? "Changes saved on this browser. Sync pending." : error} <Link href="/account" className="text-primary underline">Account & sync</Link></div>}
       {children}
     </div>}
