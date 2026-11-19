@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useAccount } from "@/components/account-provider";
 import { useBillingDemo } from "@/components/billing-demo-provider";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
@@ -53,7 +54,7 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
           </Link>
           <div className="flex items-center gap-2 sm:hidden">
             {demoEnabled && <Link href="/plans" className={`inline-flex min-h-11 items-center px-2 text-control text-primary ${pathname === "/plans" ? "font-semibold underline underline-offset-4" : ""}`} aria-current={pathname === "/plans" ? "page" : undefined}>Plus</Link>}
-            <Link href="/account" className="inline-flex min-h-11 items-center px-2 text-control text-primary">Account</Link>
+            <AccountLink active={pathname === "/account"} />
             <LanguageToggle
               language={language}
               onLanguageChange={onLanguageChange}
@@ -115,7 +116,7 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
 
         <div className="hidden items-center gap-3 sm:flex sm:gap-4">
             {demoEnabled && <Link href="/plans" className={`inline-flex min-h-11 items-center text-control text-primary ${pathname === "/plans" ? "font-semibold underline underline-offset-4" : ""}`} aria-current={pathname === "/plans" ? "page" : undefined}>Plus</Link>}
-          <Link href="/account" className="inline-flex min-h-11 items-center text-control text-primary" aria-current={pathname === "/account" ? "page" : undefined}>Account</Link>
+          <AccountLink active={pathname === "/account"} />
           <LanguageToggle
             language={language}
             onLanguageChange={onLanguageChange}
@@ -123,6 +124,16 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
         </div>
       </div>
     </header>
+  );
+}
+
+function AccountLink({ active }: { active: boolean }) {
+  const { user } = useAccount();
+  return (
+    <Link href="/account" aria-current={active ? "page" : undefined} className="inline-flex min-h-11 shrink-0 flex-col justify-center text-control text-primary">
+      <span>{user ? "My account" : "Sign in"}</span>
+      {user && <span className="text-xs text-muted-foreground">Signed in</span>}
+    </Link>
   );
 }
 
