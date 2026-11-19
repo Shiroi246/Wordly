@@ -1,0 +1,2398 @@
+{
+  "passage": "e71a03c7",
+  "model": "claude-sonnet-5-5",
+  "selections": [
+    {
+      "sentence": "When traffic builds up, the first idea for many city leaders is simple: build more road. ",
+      "wordIndex": 0,
+      "surface": "when",
+      "senseId": "mw:when:conjunction:n1",
+      "definition": "Used to say what happens, is true, or can be done in a particular situation",
+      "inventory": "3c58c8dd"
+    },
+    {
+      "sentence": "When traffic builds up, the first idea for many city leaders is simple: build more road. ",
+      "wordIndex": 1,
+      "surface": "traffic",
+      "senseId": "mw:traffic:noun:1",
+      "definition": "All the vehicles driving along a certain road or in a certain area",
+      "inventory": "1fa0f567"
+    },
+    {
+      "sentence": "When traffic builds up, the first idea for many city leaders is simple: build more road. ",
+      "wordIndex": 2,
+      "surface": "builds",
+      "senseId": "mw:build:verb:4",
+      "definition": "To grow or increase to a high point, level, number, etc.",
+      "inventory": "0dadff3d"
+    },
+    {
+      "sentence": "When traffic builds up, the first idea for many city leaders is simple: build more road. ",
+      "wordIndex": 4,
+      "surface": "the",
+      "senseId": "mw:the:definite article:1",
+      "definition": "Used to indicate a person or thing that has already been mentioned or seen or is clearly understood from the situation",
+      "inventory": "6b91baf4"
+    },
+    {
+      "sentence": "When traffic builds up, the first idea for many city leaders is simple: build more road. ",
+      "wordIndex": 5,
+      "surface": "first",
+      "senseId": "mw:first:adjective:1",
+      "definition": "Coming before all others in time, order, or importance",
+      "inventory": "d0cf8168"
+    },
+    {
+      "sentence": "When traffic builds up, the first idea for many city leaders is simple: build more road. ",
+      "wordIndex": 6,
+      "surface": "idea",
+      "senseId": "mw:idea:noun:1",
+      "definition": "A thought, plan, or suggestion about what to do",
+      "inventory": "5f915236"
+    },
+    {
+      "sentence": "When traffic builds up, the first idea for many city leaders is simple: build more road. ",
+      "wordIndex": 8,
+      "surface": "many",
+      "senseId": "mw:many:adjective:1",
+      "definition": "Used to refer to a large number of things or people often used in negative statements",
+      "inventory": "54108545"
+    },
+    {
+      "sentence": "When traffic builds up, the first idea for many city leaders is simple: build more road. ",
+      "wordIndex": 10,
+      "surface": "leaders",
+      "senseId": "mw:leader:noun:4",
+      "definition": "A powerful person who controls or influences what other people do: a person who leads a group, organization, country, etc.",
+      "inventory": "852b45f8"
+    },
+    {
+      "sentence": "When traffic builds up, the first idea for many city leaders is simple: build more road. ",
+      "wordIndex": 12,
+      "surface": "simple",
+      "senseId": "mw:simple:adjective:1",
+      "definition": "Not hard to understand or do",
+      "inventory": "2edb3e88"
+    },
+    {
+      "sentence": "When traffic builds up, the first idea for many city leaders is simple: build more road. ",
+      "wordIndex": 14,
+      "surface": "more",
+      "senseId": "mw:more:adjective:2",
+      "definition": "Extra or additional",
+      "inventory": "1d0262c0"
+    },
+    {
+      "sentence": "When traffic builds up, the first idea for many city leaders is simple: build more road. ",
+      "wordIndex": 15,
+      "surface": "road",
+      "senseId": "mw:road:noun:1",
+      "definition": "A hard flat surface for vehicles, people, and animals to travel on",
+      "inventory": "91a00e00"
+    },
+    {
+      "sentence": "Wider streets and new highways seem to offer extra space for everyone. ",
+      "wordIndex": 0,
+      "surface": "wider",
+      "senseId": "mw:wide:adjective:1",
+      "definition": "Extending a great distance from one side to the other: not narrow opposite narrow",
+      "inventory": "393bd35d"
+    },
+    {
+      "sentence": "Wider streets and new highways seem to offer extra space for everyone. ",
+      "wordIndex": 1,
+      "surface": "streets",
+      "senseId": "mw:street:noun:1",
+      "definition": "A road in a city or town that has houses or other buildings on one or both sides",
+      "inventory": "7d6abc9a"
+    },
+    {
+      "sentence": "Wider streets and new highways seem to offer extra space for everyone. ",
+      "wordIndex": 2,
+      "surface": "and",
+      "senseId": "mw:and:conjunction:n1",
+      "definition": "Used to join words or groups of words",
+      "inventory": "a43ac462"
+    },
+    {
+      "sentence": "Wider streets and new highways seem to offer extra space for everyone. ",
+      "wordIndex": 3,
+      "surface": "new",
+      "senseId": "mw:new:adjective:1",
+      "definition": "Not old: recently born, built, or created",
+      "inventory": "382f4e68"
+    },
+    {
+      "sentence": "Wider streets and new highways seem to offer extra space for everyone. ",
+      "wordIndex": 5,
+      "surface": "seem",
+      "senseId": "mw:seem:verb:1",
+      "definition": "To appear to be something or to do something: to have a quality, appearance, etc., that shows or suggests a particular characteristic, feeling, etc.",
+      "inventory": "3100b315"
+    },
+    {
+      "sentence": "Wider streets and new highways seem to offer extra space for everyone. ",
+      "wordIndex": 7,
+      "surface": "offer",
+      "senseId": "mw:offer:verb:3",
+      "definition": "To make (something) available: to provide or supply (something)",
+      "inventory": "3013a2f2"
+    },
+    {
+      "sentence": "Wider streets and new highways seem to offer extra space for everyone. ",
+      "wordIndex": 9,
+      "surface": "space",
+      "senseId": "mw:space:noun:1",
+      "definition": "The amount of an area, room, surface, etc., that is empty or available for use",
+      "inventory": "b6b52420"
+    },
+    {
+      "sentence": "Yet the evidence suggests that the relief rarely lasts. ",
+      "wordIndex": 0,
+      "surface": "yet",
+      "senseId": "mw:yet:conjunction:1",
+      "definition": "Used to introduce a statement that adds something to a previous statement and usually contrasts with it in some way",
+      "inventory": "90c4ac9d"
+    },
+    {
+      "sentence": "Yet the evidence suggests that the relief rarely lasts. ",
+      "wordIndex": 2,
+      "surface": "evidence",
+      "senseId": "mw:evidence:noun:1",
+      "definition": "Something which shows that something else exists or is true",
+      "inventory": "4f22d532"
+    },
+    {
+      "sentence": "Yet the evidence suggests that the relief rarely lasts. ",
+      "wordIndex": 1,
+      "surface": "the",
+      "senseId": "mw:the:definite article:1",
+      "definition": "Used to indicate a person or thing that has already been mentioned or seen or is clearly understood from the situation",
+      "inventory": "6b91baf4"
+    },
+    {
+      "sentence": "Yet the evidence suggests that the relief rarely lasts. ",
+      "wordIndex": 3,
+      "surface": "suggests",
+      "senseId": "mw:suggest:verb:3",
+      "definition": "To show that (something) is likely or true: to indicate (something) usually without showing it in a direct or certain way",
+      "inventory": "eb9a4520"
+    },
+    {
+      "sentence": "Yet the evidence suggests that the relief rarely lasts. ",
+      "wordIndex": 4,
+      "surface": "that",
+      "senseId": "mw:that:conjunction:1",
+      "definition": "Used to introduce a clause that is the subject or object of a verb",
+      "inventory": "bf802aad"
+    },
+    {
+      "sentence": "Yet the evidence suggests that the relief rarely lasts. ",
+      "wordIndex": 8,
+      "surface": "lasts",
+      "senseId": "mw:last:verb:1",
+      "definition": "To continue in time",
+      "inventory": "76475f3a"
+    },
+    {
+      "sentence": "Faster journeys make driving more attractive, so more people take to the road, and some families move farther from work because the trip now looks manageable. ",
+      "wordIndex": 0,
+      "surface": "faster",
+      "senseId": "mw:fast:adjective:2",
+      "definition": "Happening quickly: taking a short amount of time",
+      "inventory": "f4de7a3b"
+    },
+    {
+      "sentence": "Faster journeys make driving more attractive, so more people take to the road, and some families move farther from work because the trip now looks manageable. ",
+      "wordIndex": 1,
+      "surface": "journeys",
+      "senseId": "mw:journey:noun:1",
+      "definition": "An act of traveling from one place to another: trip",
+      "inventory": "3c3d9417"
+    },
+    {
+      "sentence": "Faster journeys make driving more attractive, so more people take to the road, and some families move farther from work because the trip now looks manageable. ",
+      "wordIndex": 3,
+      "surface": "driving",
+      "senseId": "mw:driving:noun:1",
+      "definition": "The act of operating a vehicle",
+      "inventory": "d30c06d0"
+    },
+    {
+      "sentence": "Faster journeys make driving more attractive, so more people take to the road, and some families move farther from work because the trip now looks manageable. ",
+      "wordIndex": 2,
+      "surface": "make",
+      "senseId": "mw:make:verb:7",
+      "definition": "To cause (something or someone) to have a specified quality, feeling, etc.",
+      "inventory": "f0dd4ce1"
+    },
+    {
+      "sentence": "Faster journeys make driving more attractive, so more people take to the road, and some families move farther from work because the trip now looks manageable. ",
+      "wordIndex": 6,
+      "surface": "so",
+      "senseId": "mw:so:conjunction:1",
+      "definition": "For that reason: and therefore",
+      "inventory": "538c0cee"
+    },
+    {
+      "sentence": "Faster journeys make driving more attractive, so more people take to the road, and some families move farther from work because the trip now looks manageable. ",
+      "wordIndex": 5,
+      "surface": "attractive",
+      "senseId": "mw:attractive:adjective:2",
+      "definition": "Having a feature or quality that people like",
+      "inventory": "fd5b336e"
+    },
+    {
+      "sentence": "Faster journeys make driving more attractive, so more people take to the road, and some families move farther from work because the trip now looks manageable. ",
+      "wordIndex": 12,
+      "surface": "road",
+      "senseId": "mw:road:noun:1",
+      "definition": "A hard flat surface for vehicles, people, and animals to travel on",
+      "inventory": "91a00e00"
+    },
+    {
+      "sentence": "Faster journeys make driving more attractive, so more people take to the road, and some families move farther from work because the trip now looks manageable. ",
+      "wordIndex": 16,
+      "surface": "move",
+      "senseId": "mw:move:verb:8",
+      "definition": "To go to a different place to live",
+      "inventory": "cd63a645"
+    },
+    {
+      "sentence": "Faster journeys make driving more attractive, so more people take to the road, and some families move farther from work because the trip now looks manageable. ",
+      "wordIndex": 15,
+      "surface": "families",
+      "senseId": "mw:family:noun:1",
+      "definition": "A group of people who are related to each other",
+      "inventory": "d3e8a703"
+    },
+    {
+      "sentence": "Faster journeys make driving more attractive, so more people take to the road, and some families move farther from work because the trip now looks manageable. ",
+      "wordIndex": 17,
+      "surface": "farther",
+      "senseId": "mw:farther:adverb:1",
+      "definition": "To or at a more distant place or time or a more advanced point: further",
+      "inventory": "530c24c2"
+    },
+    {
+      "sentence": "Faster journeys make driving more attractive, so more people take to the road, and some families move farther from work because the trip now looks manageable. ",
+      "wordIndex": 22,
+      "surface": "trip",
+      "senseId": "mw:trip:noun:1",
+      "definition": "A journey to a place",
+      "inventory": "f0c0f4e7"
+    },
+    {
+      "sentence": "Faster journeys make driving more attractive, so more people take to the road, and some families move farther from work because the trip now looks manageable. ",
+      "wordIndex": 19,
+      "surface": "work",
+      "senseId": "mw:work:noun:2",
+      "definition": "The place where you do your job",
+      "inventory": "1df5c28e"
+    },
+    {
+      "sentence": "Faster journeys make driving more attractive, so more people take to the road, and some families move farther from work because the trip now looks manageable. ",
+      "wordIndex": 23,
+      "surface": "now",
+      "senseId": "mw:now:adverb:3",
+      "definition": "In the present situation",
+      "inventory": "6c9feb62"
+    },
+    {
+      "sentence": "Faster journeys make driving more attractive, so more people take to the road, and some families move farther from work because the trip now looks manageable. ",
+      "wordIndex": 24,
+      "surface": "looks",
+      "senseId": "mw:look:verb:2",
+      "definition": "To seem to be something especially because of appearance",
+      "inventory": "bcbc8987"
+    },
+    {
+      "sentence": "After a few years the new lanes are full again, and the city has more roads, more cars and much the same delays.",
+      "wordIndex": 0,
+      "surface": "after",
+      "senseId": "mw:after:preposition:1",
+      "definition": "At a time following (something or someone): later than (something or someone)",
+      "inventory": "8b9c30e9"
+    },
+    {
+      "sentence": "After a few years the new lanes are full again, and the city has more roads, more cars and much the same delays.",
+      "wordIndex": 2,
+      "surface": "few",
+      "senseId": "mw:few:adjective:2",
+      "definition": "Not many but some",
+      "inventory": "34322f88"
+    },
+    {
+      "sentence": "After a few years the new lanes are full again, and the city has more roads, more cars and much the same delays.",
+      "wordIndex": 3,
+      "surface": "years",
+      "senseId": "mw:year:noun:1",
+      "definition": "A unit of time that is equal to 12 months or 365 or sometimes 366 days",
+      "inventory": "7f74b53f"
+    },
+    {
+      "sentence": "After a few years the new lanes are full again, and the city has more roads, more cars and much the same delays.",
+      "wordIndex": 6,
+      "surface": "lanes",
+      "senseId": "mw:lane:noun:2",
+      "definition": "A part of road that is marked by painted lines and that is for a single line of vehicles",
+      "inventory": "5ee1a267"
+    },
+    {
+      "sentence": "After a few years the new lanes are full again, and the city has more roads, more cars and much the same delays.",
+      "wordIndex": 8,
+      "surface": "full",
+      "senseId": "mw:full:adjective:1",
+      "definition": "Containing or holding as much or as many as possible",
+      "inventory": "6495ad90"
+    },
+    {
+      "sentence": "After a few years the new lanes are full again, and the city has more roads, more cars and much the same delays.",
+      "wordIndex": 7,
+      "surface": "are",
+      "senseId": "mw:be:verb:n3",
+      "definition": "Used to indicate the condition of a person or thing",
+      "inventory": "bd79b0ac"
+    },
+    {
+      "sentence": "After a few years the new lanes are full again, and the city has more roads, more cars and much the same delays.",
+      "wordIndex": 9,
+      "surface": "again",
+      "senseId": "mw:again:adverb:1",
+      "definition": "For another time: one more time",
+      "inventory": "52149da8"
+    },
+    {
+      "sentence": "After a few years the new lanes are full again, and the city has more roads, more cars and much the same delays.",
+      "wordIndex": 12,
+      "surface": "city",
+      "senseId": "mw:city:noun:1",
+      "definition": "A place where people live that is larger or more important than a town: an area where many people live and work",
+      "inventory": "c8c7f96d"
+    },
+    {
+      "sentence": "After a few years the new lanes are full again, and the city has more roads, more cars and much the same delays.",
+      "wordIndex": 13,
+      "surface": "has",
+      "senseId": "mw:have:verb:1",
+      "definition": "To own, use, or hold (something)",
+      "inventory": "c7d56178"
+    },
+    {
+      "sentence": "After a few years the new lanes are full again, and the city has more roads, more cars and much the same delays.",
+      "wordIndex": 15,
+      "surface": "roads",
+      "senseId": "mw:road:noun:1",
+      "definition": "A hard flat surface for vehicles, people, and animals to travel on",
+      "inventory": "91a00e00"
+    },
+    {
+      "sentence": "After a few years the new lanes are full again, and the city has more roads, more cars and much the same delays.",
+      "wordIndex": 17,
+      "surface": "cars",
+      "senseId": "mw:car:noun:1",
+      "definition": "A vehicle that has four wheels and an engine and that is used for carrying passengers on roads",
+      "inventory": "bbaed86a"
+    },
+    {
+      "sentence": "After a few years the new lanes are full again, and the city has more roads, more cars and much the same delays.",
+      "wordIndex": 19,
+      "surface": "much",
+      "senseId": "mw:much:adverb:5",
+      "definition": "Very nearly",
+      "inventory": "0507c0fb"
+    },
+    {
+      "sentence": "After a few years the new lanes are full again, and the city has more roads, more cars and much the same delays.",
+      "wordIndex": 22,
+      "surface": "delays",
+      "senseId": "mw:delay:noun:1",
+      "definition": "A situation in which something happens later than it should",
+      "inventory": "fa6aade2"
+    },
+    {
+      "sentence": "For this reason, many researchers argue that cities should reduce how much people drive and give them something else to use. ",
+      "wordIndex": 0,
+      "surface": "for",
+      "senseId": "mw:for:preposition:4",
+      "definition": "Because of (something)",
+      "inventory": "a053111d"
+    },
+    {
+      "sentence": "For this reason, many researchers argue that cities should reduce how much people drive and give them something else to use. ",
+      "wordIndex": 1,
+      "surface": "this",
+      "senseId": "mw:this:adjective:n1",
+      "definition": "Used to indicate the person, thing, or idea that is present or near in place, time, or thought or that has just been mentioned",
+      "inventory": "d716e2d3"
+    },
+    {
+      "sentence": "For this reason, many researchers argue that cities should reduce how much people drive and give them something else to use. ",
+      "wordIndex": 2,
+      "surface": "reason",
+      "senseId": "mw:reason:noun:1",
+      "definition": "A statement or fact that explains why something is the way it is, why someone does, thinks, or says something, or why someone behaves a certain way",
+      "inventory": "66134c9a"
+    },
+    {
+      "sentence": "For this reason, many researchers argue that cities should reduce how much people drive and give them something else to use. ",
+      "wordIndex": 3,
+      "surface": "many",
+      "senseId": "mw:many:adjective:1",
+      "definition": "Used to refer to a large number of things or people often used in negative statements",
+      "inventory": "54108545"
+    },
+    {
+      "sentence": "For this reason, many researchers argue that cities should reduce how much people drive and give them something else to use. ",
+      "wordIndex": 5,
+      "surface": "argue",
+      "senseId": "mw:argue:verb:1",
+      "definition": "To give reasons for or against something: to say or write things in order to change someone's opinion about what is true, what should be done, etc.",
+      "inventory": "094fcc15"
+    },
+    {
+      "sentence": "For this reason, many researchers argue that cities should reduce how much people drive and give them something else to use. ",
+      "wordIndex": 8,
+      "surface": "should",
+      "senseId": "mw:should:verb:1",
+      "definition": "Used to say or suggest that something is the proper, reasonable, or best thing to do",
+      "inventory": "e0477516"
+    },
+    {
+      "sentence": "For this reason, many researchers argue that cities should reduce how much people drive and give them something else to use. ",
+      "wordIndex": 9,
+      "surface": "reduce",
+      "senseId": "mw:reduce:verb:1",
+      "definition": "To make (something) smaller in size, amount, number, etc.: decrease",
+      "inventory": "d6656f43"
+    },
+    {
+      "sentence": "For this reason, many researchers argue that cities should reduce how much people drive and give them something else to use. ",
+      "wordIndex": 12,
+      "surface": "people",
+      "senseId": "mw:people:noun:2",
+      "definition": "Human beings as a group: all or most people",
+      "inventory": "df31c14f"
+    },
+    {
+      "sentence": "For this reason, many researchers argue that cities should reduce how much people drive and give them something else to use. ",
+      "wordIndex": 13,
+      "surface": "drive",
+      "senseId": "mw:drive:verb:3",
+      "definition": "To travel in a car",
+      "inventory": "65e1a1fd"
+    },
+    {
+      "sentence": "For this reason, many researchers argue that cities should reduce how much people drive and give them something else to use. ",
+      "wordIndex": 15,
+      "surface": "give",
+      "senseId": "mw:give:verb:4",
+      "definition": "To provide someone with (something wanted or needed): to allow someone to have (something wanted or needed)",
+      "inventory": "8ec659c7"
+    },
+    {
+      "sentence": "For this reason, many researchers argue that cities should reduce how much people drive and give them something else to use. ",
+      "wordIndex": 16,
+      "surface": "them",
+      "senseId": "mw:them:pronoun:n1",
+      "definition": "Used to refer to certain people, animals, or things as the objects of a verb or preposition",
+      "inventory": "0fe16a21"
+    },
+    {
+      "sentence": "For this reason, many researchers argue that cities should reduce how much people drive and give them something else to use. ",
+      "wordIndex": 18,
+      "surface": "else",
+      "senseId": "mw:else:adjective:1",
+      "definition": "Used to refer to a different or additional person or thing",
+      "inventory": "b8f1d1f0"
+    },
+    {
+      "sentence": "For this reason, many researchers argue that cities should reduce how much people drive and give them something else to use. ",
+      "wordIndex": 20,
+      "surface": "use",
+      "senseId": "mw:use:verb:1",
+      "definition": "To do something with (an object, machine, person, method, etc.) in order to accomplish a task, do an activity, etc.",
+      "inventory": "b5fe62c8"
+    },
+    {
+      "sentence": "One unplanned test of the second half of that idea took place in Los Angeles in 2003, when transit workers went on strike and buses and trains stopped running. ",
+      "wordIndex": 5,
+      "surface": "second",
+      "senseId": "mw:second:adjective:1",
+      "definition": "Occupying the number two position in a series",
+      "inventory": "0fdd13a0"
+    },
+    {
+      "sentence": "One unplanned test of the second half of that idea took place in Los Angeles in 2003, when transit workers went on strike and buses and trains stopped running. ",
+      "wordIndex": 6,
+      "surface": "half",
+      "senseId": "mw:half:noun:1",
+      "definition": "One of two equal or nearly equal parts into which something can be divided",
+      "inventory": "d36d33f1"
+    },
+    {
+      "sentence": "One unplanned test of the second half of that idea took place in Los Angeles in 2003, when transit workers went on strike and buses and trains stopped running. ",
+      "wordIndex": 8,
+      "surface": "that",
+      "senseId": "mw:that:adjective:n1",
+      "definition": "Used to indicate which person, thing, or idea is being shown, pointed to, or mentioned",
+      "inventory": "bf802aad"
+    },
+    {
+      "sentence": "One unplanned test of the second half of that idea took place in Los Angeles in 2003, when transit workers went on strike and buses and trains stopped running. ",
+      "wordIndex": 9,
+      "surface": "idea",
+      "senseId": "mw:idea:noun:1",
+      "definition": "A thought, plan, or suggestion about what to do",
+      "inventory": "5f915236"
+    },
+    {
+      "sentence": "One unplanned test of the second half of that idea took place in Los Angeles in 2003, when transit workers went on strike and buses and trains stopped running. ",
+      "wordIndex": 16,
+      "surface": "when",
+      "senseId": "mw:when:adverb:3",
+      "definition": "At or during which time",
+      "inventory": "3c58c8dd"
+    },
+    {
+      "sentence": "One unplanned test of the second half of that idea took place in Los Angeles in 2003, when transit workers went on strike and buses and trains stopped running. ",
+      "wordIndex": 17,
+      "surface": "transit",
+      "senseId": "mw:transit:noun:2",
+      "definition": "Mass transit",
+      "inventory": "07886a03"
+    },
+    {
+      "sentence": "One unplanned test of the second half of that idea took place in Los Angeles in 2003, when transit workers went on strike and buses and trains stopped running. ",
+      "wordIndex": 18,
+      "surface": "workers",
+      "senseId": "mw:worker:noun:1",
+      "definition": "A person who does a particular job to earn money",
+      "inventory": "757dbf62"
+    },
+    {
+      "sentence": "One unplanned test of the second half of that idea took place in Los Angeles in 2003, when transit workers went on strike and buses and trains stopped running. ",
+      "wordIndex": 21,
+      "surface": "strike",
+      "senseId": "mw:strike:noun:1",
+      "definition": "A period of time when workers stop work in order to force an employer to agree to their demands",
+      "inventory": "e1880163"
+    },
+    {
+      "sentence": "One unplanned test of the second half of that idea took place in Los Angeles in 2003, when transit workers went on strike and buses and trains stopped running. ",
+      "wordIndex": 23,
+      "surface": "buses",
+      "senseId": "mw:bus:noun:1",
+      "definition": "A large vehicle that is used for carrying passengers especially along a particular route at particular times",
+      "inventory": "9f75fb65"
+    },
+    {
+      "sentence": "One unplanned test of the second half of that idea took place in Los Angeles in 2003, when transit workers went on strike and buses and trains stopped running. ",
+      "wordIndex": 25,
+      "surface": "trains",
+      "senseId": "mw:train:noun:1",
+      "definition": "A group of vehicles that travel on a track and are connected to each other and usually to an engine: a connected group of railroad cars",
+      "inventory": "aba8fd5e"
+    },
+    {
+      "sentence": "Delays on the city's highways rose by almost half. ",
+      "wordIndex": 0,
+      "surface": "delays",
+      "senseId": "mw:delay:noun:2",
+      "definition": "The amount of time that you must wait for something that is late",
+      "inventory": "fa6aade2"
+    },
+    {
+      "sentence": "Delays on the city's highways rose by almost half. ",
+      "wordIndex": 1,
+      "surface": "on",
+      "senseId": "mw:on:preposition:n6",
+      "definition": "Used to indicate the location or position of something or someone",
+      "inventory": "6de2a41e"
+    },
+    {
+      "sentence": "Delays on the city's highways rose by almost half. ",
+      "wordIndex": 2,
+      "surface": "the",
+      "senseId": "mw:the:definite article:1",
+      "definition": "Used to indicate a person or thing that has already been mentioned or seen or is clearly understood from the situation",
+      "inventory": "6b91baf4"
+    },
+    {
+      "sentence": "Delays on the city's highways rose by almost half. ",
+      "wordIndex": 3,
+      "surface": "city's",
+      "senseId": "mw:city:noun:1",
+      "definition": "A place where people live that is larger or more important than a town: an area where many people live and work",
+      "inventory": "c8c7f96d"
+    },
+    {
+      "sentence": "Delays on the city's highways rose by almost half. ",
+      "wordIndex": 5,
+      "surface": "rose",
+      "senseId": "mw:rise:verb:5",
+      "definition": "To increase in amount, number, level, etc.: to become more",
+      "inventory": "ffc2822d"
+    },
+    {
+      "sentence": "Delays on the city's highways rose by almost half. ",
+      "wordIndex": 6,
+      "surface": "by",
+      "senseId": "mw:by:preposition:n15",
+      "definition": "Used to indicate an amount, length, etc.",
+      "inventory": "a21861bf"
+    },
+    {
+      "sentence": "Delays on the city's highways rose by almost half. ",
+      "wordIndex": 8,
+      "surface": "half",
+      "senseId": "mw:half:pronoun:1",
+      "definition": "A number or amount that is equal to one half of a total",
+      "inventory": "d36d33f1"
+    },
+    {
+      "sentence": "They rose most on the roads that ran alongside busy transit lines. ",
+      "wordIndex": 1,
+      "surface": "rose",
+      "senseId": "mw:rise:verb:5",
+      "definition": "To increase in amount, number, level, etc.: to become more",
+      "inventory": "ffc2822d"
+    },
+    {
+      "sentence": "They rose most on the roads that ran alongside busy transit lines. ",
+      "wordIndex": 6,
+      "surface": "that",
+      "senseId": "mw:that:pronoun:5",
+      "definition": "Used to introduce a group of words that limits the meaning of a noun especially to a specific person, place, or thing",
+      "inventory": "bf802aad"
+    },
+    {
+      "sentence": "They rose most on the roads that ran alongside busy transit lines. ",
+      "wordIndex": 9,
+      "surface": "busy",
+      "senseId": "mw:busy:adjective:3",
+      "definition": "Full of people or things",
+      "inventory": "d3050f1c"
+    },
+    {
+      "sentence": "They rose most on the roads that ran alongside busy transit lines. ",
+      "wordIndex": 10,
+      "surface": "transit",
+      "senseId": "mw:transit:noun:2",
+      "definition": "Mass transit",
+      "inventory": "07886a03"
+    },
+    {
+      "sentence": "They rose most on the roads that ran alongside busy transit lines. ",
+      "wordIndex": 11,
+      "surface": "lines",
+      "senseId": "mw:line:noun:26",
+      "definition": "A system used for moving people or things from one place to another",
+      "inventory": "98009828"
+    },
+    {
+      "sentence": "Only a minority of commuters ride public transport, yet those who do keep a large number of cars off crowded roads.",
+      "wordIndex": 0,
+      "surface": "only",
+      "senseId": "mw:only:adverb:1",
+      "definition": "No more than",
+      "inventory": "b89b013f"
+    },
+    {
+      "sentence": "Only a minority of commuters ride public transport, yet those who do keep a large number of cars off crowded roads.",
+      "wordIndex": 2,
+      "surface": "minority",
+      "senseId": "mw:minority:noun:1",
+      "definition": "A number or amount that is less than half of a total",
+      "inventory": "4084fe8f"
+    },
+    {
+      "sentence": "Only a minority of commuters ride public transport, yet those who do keep a large number of cars off crowded roads.",
+      "wordIndex": 5,
+      "surface": "ride",
+      "senseId": "mw:ride:verb:2",
+      "definition": "To travel to a place as a passenger on or in (something that is moving, such as a bus, a train, or an elevator) (chiefly US)",
+      "inventory": "a06628e8"
+    },
+    {
+      "sentence": "Only a minority of commuters ride public transport, yet those who do keep a large number of cars off crowded roads.",
+      "wordIndex": 7,
+      "surface": "transport",
+      "senseId": "mw:transport:noun:4",
+      "definition": "Transportation",
+      "inventory": "ae62f112"
+    },
+    {
+      "sentence": "Only a minority of commuters ride public transport, yet those who do keep a large number of cars off crowded roads.",
+      "wordIndex": 6,
+      "surface": "public",
+      "senseId": "mw:public:adjective:4",
+      "definition": "Able to be used by anyone: open or available to people in general rather than to just a few people",
+      "inventory": "a7270e0f"
+    },
+    {
+      "sentence": "Only a minority of commuters ride public transport, yet those who do keep a large number of cars off crowded roads.",
+      "wordIndex": 8,
+      "surface": "yet",
+      "senseId": "mw:yet:conjunction:1",
+      "definition": "Used to introduce a statement that adds something to a previous statement and usually contrasts with it in some way",
+      "inventory": "90c4ac9d"
+    },
+    {
+      "sentence": "Only a minority of commuters ride public transport, yet those who do keep a large number of cars off crowded roads.",
+      "wordIndex": 9,
+      "surface": "those",
+      "senseId": "mw:that:pronoun:3",
+      "definition": "A particular group of people",
+      "inventory": "bf802aad"
+    },
+    {
+      "sentence": "Only a minority of commuters ride public transport, yet those who do keep a large number of cars off crowded roads.",
+      "wordIndex": 10,
+      "surface": "who",
+      "senseId": "mw:who:pronoun:n3",
+      "definition": "Used after a noun or pronoun to show which group of people you are talking about",
+      "inventory": "e2b76408"
+    },
+    {
+      "sentence": "Only a minority of commuters ride public transport, yet those who do keep a large number of cars off crowded roads.",
+      "wordIndex": 14,
+      "surface": "large",
+      "senseId": "mw:large:adjective:1",
+      "definition": "Great in size or amount: big",
+      "inventory": "53caef2f"
+    },
+    {
+      "sentence": "Only a minority of commuters ride public transport, yet those who do keep a large number of cars off crowded roads.",
+      "wordIndex": 17,
+      "surface": "cars",
+      "senseId": "mw:car:noun:1",
+      "definition": "A vehicle that has four wheels and an engine and that is used for carrying passengers on roads",
+      "inventory": "bbaed86a"
+    },
+    {
+      "sentence": "Only a minority of commuters ride public transport, yet those who do keep a large number of cars off crowded roads.",
+      "wordIndex": 19,
+      "surface": "crowded",
+      "senseId": "mw:crowded:adjective:1",
+      "definition": "Filled with too many people or things",
+      "inventory": "d1ab5289"
+    },
+    {
+      "sentence": "Only a minority of commuters ride public transport, yet those who do keep a large number of cars off crowded roads.",
+      "wordIndex": 18,
+      "surface": "off",
+      "senseId": "mw:off:preposition:n1",
+      "definition": "Used to indicate separation, distance, or removal from someone or something",
+      "inventory": "b3d4f05e"
+    },
+    {
+      "sentence": "Only a minority of commuters ride public transport, yet those who do keep a large number of cars off crowded roads.",
+      "wordIndex": 20,
+      "surface": "roads",
+      "senseId": "mw:road:noun:1",
+      "definition": "A hard flat surface for vehicles, people, and animals to travel on",
+      "inventory": "91a00e00"
+    },
+    {
+      "sentence": "Charging drivers to enter busy areas is the most discussed way of cutting car use. ",
+      "wordIndex": 0,
+      "surface": "charging",
+      "senseId": "mw:charge:verb:11",
+      "definition": "To ask for payment from (a customer, client, etc.)",
+      "inventory": "a8c6ec09"
+    },
+    {
+      "sentence": "Charging drivers to enter busy areas is the most discussed way of cutting car use. ",
+      "wordIndex": 1,
+      "surface": "drivers",
+      "senseId": "mw:driver:noun:1",
+      "definition": "A person who drives a car, truck, etc.",
+      "inventory": "f35528d3"
+    },
+    {
+      "sentence": "Charging drivers to enter busy areas is the most discussed way of cutting car use. ",
+      "wordIndex": 2,
+      "surface": "to",
+      "senseId": "mw:to:preposition:n1",
+      "definition": "Used to indicate that the following verb is in the infinitive form",
+      "inventory": "43734f3e"
+    },
+    {
+      "sentence": "Charging drivers to enter busy areas is the most discussed way of cutting car use. ",
+      "wordIndex": 3,
+      "surface": "enter",
+      "senseId": "mw:enter:verb:1",
+      "definition": "To go or come into (something) opposite exit",
+      "inventory": "092a6dda"
+    },
+    {
+      "sentence": "Charging drivers to enter busy areas is the most discussed way of cutting car use. ",
+      "wordIndex": 4,
+      "surface": "busy",
+      "senseId": "mw:busy:adjective:3",
+      "definition": "Full of people or things",
+      "inventory": "d3050f1c"
+    },
+    {
+      "sentence": "Charging drivers to enter busy areas is the most discussed way of cutting car use. ",
+      "wordIndex": 5,
+      "surface": "areas",
+      "senseId": "mw:area:noun:1",
+      "definition": "A part or section within a larger place: region",
+      "inventory": "61bfd69f"
+    },
+    {
+      "sentence": "Charging drivers to enter busy areas is the most discussed way of cutting car use. ",
+      "wordIndex": 6,
+      "surface": "is",
+      "senseId": "mw:be:verb:n1",
+      "definition": "Used to indicate the identity of a person or thing",
+      "inventory": "b4a85bf7"
+    },
+    {
+      "sentence": "Charging drivers to enter busy areas is the most discussed way of cutting car use. ",
+      "wordIndex": 10,
+      "surface": "way",
+      "senseId": "mw:way:noun:2",
+      "definition": "A method or system that can be used to do something",
+      "inventory": "03e61d2a"
+    },
+    {
+      "sentence": "Charging drivers to enter busy areas is the most discussed way of cutting car use. ",
+      "wordIndex": 9,
+      "surface": "discussed",
+      "senseId": "mw:discuss:verb:1",
+      "definition": "To talk about (something) with another person or group",
+      "inventory": "a8544adb"
+    },
+    {
+      "sentence": "Charging drivers to enter busy areas is the most discussed way of cutting car use. ",
+      "wordIndex": 13,
+      "surface": "car",
+      "senseId": "mw:car:noun:1",
+      "definition": "A vehicle that has four wheels and an engine and that is used for carrying passengers on roads",
+      "inventory": "bbaed86a"
+    },
+    {
+      "sentence": "Charging drivers to enter busy areas is the most discussed way of cutting car use. ",
+      "wordIndex": 12,
+      "surface": "cutting",
+      "senseId": "mw:cut:verb:11",
+      "definition": "To make the amount of (something) smaller: reduce",
+      "inventory": "9a3ed9de"
+    },
+    {
+      "sentence": "Charging drivers to enter busy areas is the most discussed way of cutting car use. ",
+      "wordIndex": 14,
+      "surface": "use",
+      "senseId": "mw:use:noun:1",
+      "definition": "The act of using something",
+      "inventory": "b5fe62c8"
+    },
+    {
+      "sentence": "Singapore, London and Stockholm are among the cities that have tried it, and studies of these schemes found that traffic in the charged areas fell by roughly 6 to 22 per cent. ",
+      "wordIndex": 1,
+      "surface": "london",
+      "senseId": "mw:london::1",
+      "definition": "City in England",
+      "inventory": "05c85931"
+    },
+    {
+      "sentence": "Singapore, London and Stockholm are among the cities that have tried it, and studies of these schemes found that traffic in the charged areas fell by roughly 6 to 22 per cent. ",
+      "wordIndex": 5,
+      "surface": "among",
+      "senseId": "mw:among:preposition:n3",
+      "definition": "Used to say that a person or thing is part of a larger group",
+      "inventory": "3fcddf95"
+    },
+    {
+      "sentence": "Singapore, London and Stockholm are among the cities that have tried it, and studies of these schemes found that traffic in the charged areas fell by roughly 6 to 22 per cent. ",
+      "wordIndex": 10,
+      "surface": "tried",
+      "senseId": "mw:try:verb:2",
+      "definition": "To do or use (something) in order to see if it works or will be successful",
+      "inventory": "f8f13e3d"
+    },
+    {
+      "sentence": "Singapore, London and Stockholm are among the cities that have tried it, and studies of these schemes found that traffic in the charged areas fell by roughly 6 to 22 per cent. ",
+      "wordIndex": 9,
+      "surface": "have",
+      "senseId": "mw:have:verb:n10",
+      "definition": "Used with the past participle to form the perfect tenses of verbs",
+      "inventory": "fb0637d8"
+    },
+    {
+      "sentence": "Singapore, London and Stockholm are among the cities that have tried it, and studies of these schemes found that traffic in the charged areas fell by roughly 6 to 22 per cent. ",
+      "wordIndex": 13,
+      "surface": "studies",
+      "senseId": "mw:study:noun:5",
+      "definition": "A report or publication based on a study",
+      "inventory": "32ccce78"
+    },
+    {
+      "sentence": "Singapore, London and Stockholm are among the cities that have tried it, and studies of these schemes found that traffic in the charged areas fell by roughly 6 to 22 per cent. ",
+      "wordIndex": 16,
+      "surface": "schemes",
+      "senseId": "mw:scheme:noun:2",
+      "definition": "An official plan or program of action",
+      "inventory": "e0f43c16"
+    },
+    {
+      "sentence": "Singapore, London and Stockholm are among the cities that have tried it, and studies of these schemes found that traffic in the charged areas fell by roughly 6 to 22 per cent. ",
+      "wordIndex": 15,
+      "surface": "these",
+      "senseId": "mw:this:adjective:n1",
+      "definition": "Used to indicate the person, thing, or idea that is present or near in place, time, or thought or that has just been mentioned",
+      "inventory": "d716e2d3"
+    },
+    {
+      "sentence": "Singapore, London and Stockholm are among the cities that have tried it, and studies of these schemes found that traffic in the charged areas fell by roughly 6 to 22 per cent. ",
+      "wordIndex": 17,
+      "surface": "found",
+      "senseId": "mw:find:verb:3",
+      "definition": "To discover or learn (something) by studying about it",
+      "inventory": "3b9f097f"
+    },
+    {
+      "sentence": "Singapore, London and Stockholm are among the cities that have tried it, and studies of these schemes found that traffic in the charged areas fell by roughly 6 to 22 per cent. ",
+      "wordIndex": 19,
+      "surface": "traffic",
+      "senseId": "mw:traffic:noun:1",
+      "definition": "All the vehicles driving along a certain road or in a certain area",
+      "inventory": "1fa0f567"
+    },
+    {
+      "sentence": "Singapore, London and Stockholm are among the cities that have tried it, and studies of these schemes found that traffic in the charged areas fell by roughly 6 to 22 per cent. ",
+      "wordIndex": 23,
+      "surface": "areas",
+      "senseId": "mw:area:noun:1",
+      "definition": "A part or section within a larger place: region",
+      "inventory": "61bfd69f"
+    },
+    {
+      "sentence": "Singapore, London and Stockholm are among the cities that have tried it, and studies of these schemes found that traffic in the charged areas fell by roughly 6 to 22 per cent. ",
+      "wordIndex": 24,
+      "surface": "fell",
+      "senseId": "mw:fall:verb:8",
+      "definition": "To become less",
+      "inventory": "bb9609ea"
+    },
+    {
+      "sentence": "Singapore, London and Stockholm are among the cities that have tried it, and studies of these schemes found that traffic in the charged areas fell by roughly 6 to 22 per cent. ",
+      "wordIndex": 25,
+      "surface": "by",
+      "senseId": "mw:by:preposition:n15",
+      "definition": "Used to indicate an amount, length, etc.",
+      "inventory": "a21861bf"
+    },
+    {
+      "sentence": "Singapore, London and Stockholm are among the cities that have tried it, and studies of these schemes found that traffic in the charged areas fell by roughly 6 to 22 per cent. ",
+      "wordIndex": 26,
+      "surface": "roughly",
+      "senseId": "mw:roughly:adverb:1",
+      "definition": "Not exactly but close in number, quality, meaning, etc.",
+      "inventory": "fa17f383"
+    },
+    {
+      "sentence": "Singapore, London and Stockholm are among the cities that have tried it, and studies of these schemes found that traffic in the charged areas fell by roughly 6 to 22 per cent. ",
+      "wordIndex": 27,
+      "surface": "to",
+      "senseId": "mw:to:preposition:n5",
+      "definition": "Used to indicate the limit or range of something",
+      "inventory": "43734f3e"
+    },
+    {
+      "sentence": "Singapore, London and Stockholm are among the cities that have tried it, and studies of these schemes found that traffic in the charged areas fell by roughly 6 to 22 per cent. ",
+      "wordIndex": 28,
+      "surface": "per",
+      "senseId": "mw:per:preposition:1",
+      "definition": "For each",
+      "inventory": "25bfa043"
+    },
+    {
+      "sentence": "However, charging seems to work best when it is not the only change. ",
+      "wordIndex": 2,
+      "surface": "seems",
+      "senseId": "mw:seem:verb:1",
+      "definition": "To appear to be something or to do something: to have a quality, appearance, etc., that shows or suggests a particular characteristic, feeling, etc.",
+      "inventory": "3100b315"
+    },
+    {
+      "sentence": "However, charging seems to work best when it is not the only change. ",
+      "wordIndex": 3,
+      "surface": "to",
+      "senseId": "mw:to:preposition:n1",
+      "definition": "Used to indicate that the following verb is in the infinitive form",
+      "inventory": "43734f3e"
+    },
+    {
+      "sentence": "However, charging seems to work best when it is not the only change. ",
+      "wordIndex": 4,
+      "surface": "work",
+      "senseId": "mw:work:verb:9",
+      "definition": "To have a particular effect or result",
+      "inventory": "1df5c28e"
+    },
+    {
+      "sentence": "However, charging seems to work best when it is not the only change. ",
+      "wordIndex": 5,
+      "surface": "best",
+      "senseId": "mw:best:adverb:1",
+      "definition": "In the best way: in a way that is better than all others: with the most success or benefit",
+      "inventory": "e45849aa"
+    },
+    {
+      "sentence": "However, charging seems to work best when it is not the only change. ",
+      "wordIndex": 6,
+      "surface": "when",
+      "senseId": "mw:when:conjunction:n1",
+      "definition": "Used to say what happens, is true, or can be done in a particular situation",
+      "inventory": "3c58c8dd"
+    },
+    {
+      "sentence": "However, charging seems to work best when it is not the only change. ",
+      "wordIndex": 9,
+      "surface": "not",
+      "senseId": "mw:not:adverb:n1",
+      "definition": "Used to form the negative of modal verbs (such as “should” and “could”) and auxiliary verbs (such as “do” and “have”)",
+      "inventory": "6cacf501"
+    },
+    {
+      "sentence": "However, charging seems to work best when it is not the only change. ",
+      "wordIndex": 10,
+      "surface": "the",
+      "senseId": "mw:the:definite article:1",
+      "definition": "Used to indicate a person or thing that has already been mentioned or seen or is clearly understood from the situation",
+      "inventory": "6b91baf4"
+    },
+    {
+      "sentence": "In several of these cities, public transport was improved at the same time, which gave drivers a realistic alternative. ",
+      "wordIndex": 0,
+      "surface": "in",
+      "senseId": "mw:in:preposition:n17",
+      "definition": "Used to indicate location or position within something",
+      "inventory": "ac5453a0"
+    },
+    {
+      "sentence": "In several of these cities, public transport was improved at the same time, which gave drivers a realistic alternative. ",
+      "wordIndex": 1,
+      "surface": "several",
+      "senseId": "mw:several:pronoun:1",
+      "definition": "More than two but not very many",
+      "inventory": "361abed0"
+    },
+    {
+      "sentence": "In several of these cities, public transport was improved at the same time, which gave drivers a realistic alternative. ",
+      "wordIndex": 3,
+      "surface": "these",
+      "senseId": "mw:this:adjective:n1",
+      "definition": "Used to indicate the person, thing, or idea that is present or near in place, time, or thought or that has just been mentioned",
+      "inventory": "d716e2d3"
+    },
+    {
+      "sentence": "In several of these cities, public transport was improved at the same time, which gave drivers a realistic alternative. ",
+      "wordIndex": 4,
+      "surface": "cities",
+      "senseId": "mw:city:noun:1",
+      "definition": "A place where people live that is larger or more important than a town: an area where many people live and work",
+      "inventory": "c8c7f96d"
+    },
+    {
+      "sentence": "In several of these cities, public transport was improved at the same time, which gave drivers a realistic alternative. ",
+      "wordIndex": 5,
+      "surface": "public",
+      "senseId": "mw:public:adjective:4",
+      "definition": "Able to be used by anyone: open or available to people in general rather than to just a few people",
+      "inventory": "a7270e0f"
+    },
+    {
+      "sentence": "In several of these cities, public transport was improved at the same time, which gave drivers a realistic alternative. ",
+      "wordIndex": 6,
+      "surface": "transport",
+      "senseId": "mw:transport:noun:4",
+      "definition": "Transportation",
+      "inventory": "ae62f112"
+    },
+    {
+      "sentence": "In several of these cities, public transport was improved at the same time, which gave drivers a realistic alternative. ",
+      "wordIndex": 7,
+      "surface": "was",
+      "senseId": "mw:be:verb:n10",
+      "definition": "Used with the past participle of a verb to form passive constructions",
+      "inventory": "b8c02135"
+    },
+    {
+      "sentence": "In several of these cities, public transport was improved at the same time, which gave drivers a realistic alternative. ",
+      "wordIndex": 8,
+      "surface": "improved",
+      "senseId": "mw:improve:verb:1",
+      "definition": "To make (something) better",
+      "inventory": "15be3e56"
+    },
+    {
+      "sentence": "In several of these cities, public transport was improved at the same time, which gave drivers a realistic alternative. ",
+      "wordIndex": 9,
+      "surface": "at",
+      "senseId": "mw:at:preposition:n8",
+      "definition": "Used to indicate an age or time",
+      "inventory": "34b640c8"
+    },
+    {
+      "sentence": "In several of these cities, public transport was improved at the same time, which gave drivers a realistic alternative. ",
+      "wordIndex": 14,
+      "surface": "gave",
+      "senseId": "mw:give:verb:4",
+      "definition": "To provide someone with (something wanted or needed): to allow someone to have (something wanted or needed)",
+      "inventory": "8ec659c7"
+    },
+    {
+      "sentence": "In several of these cities, public transport was improved at the same time, which gave drivers a realistic alternative. ",
+      "wordIndex": 15,
+      "surface": "drivers",
+      "senseId": "mw:driver:noun:1",
+      "definition": "A person who drives a car, truck, etc.",
+      "inventory": "f35528d3"
+    },
+    {
+      "sentence": "In several of these cities, public transport was improved at the same time, which gave drivers a realistic alternative. ",
+      "wordIndex": 13,
+      "surface": "which",
+      "senseId": "mw:which:pronoun:n1",
+      "definition": "Used to introduce an additional statement about something that has already been mentioned",
+      "inventory": "0c995e20"
+    },
+    {
+      "sentence": "In several of these cities, public transport was improved at the same time, which gave drivers a realistic alternative. ",
+      "wordIndex": 17,
+      "surface": "realistic",
+      "senseId": "mw:realistic:adjective:2",
+      "definition": "Based on what is real rather than on what is wanted or hoped for: sensible and appropriate opposite unrealistic",
+      "inventory": "887ae5b4"
+    },
+    {
+      "sentence": "In several of these cities, public transport was improved at the same time, which gave drivers a realistic alternative. ",
+      "wordIndex": 18,
+      "surface": "alternative",
+      "senseId": "mw:alternative:noun:1",
+      "definition": "Something that can be chosen instead of something else: a choice or option",
+      "inventory": "7fb7c8c8"
+    },
+    {
+      "sentence": "Charges also tempt people to look for ways round them. ",
+      "wordIndex": 0,
+      "surface": "charges",
+      "senseId": "mw:charge:noun:4",
+      "definition": "An amount of money that someone asks for in return for providing or doing something: the price charged for something",
+      "inventory": "a8c6ec09"
+    },
+    {
+      "sentence": "Charges also tempt people to look for ways round them. ",
+      "wordIndex": 1,
+      "surface": "also",
+      "senseId": "mw:also:adverb:1",
+      "definition": "In addition",
+      "inventory": "f1550f39"
+    },
+    {
+      "sentence": "Charges also tempt people to look for ways round them. ",
+      "wordIndex": 3,
+      "surface": "people",
+      "senseId": "mw:people:noun:2",
+      "definition": "Human beings as a group: all or most people",
+      "inventory": "df31c14f"
+    },
+    {
+      "sentence": "Charges also tempt people to look for ways round them. ",
+      "wordIndex": 4,
+      "surface": "to",
+      "senseId": "mw:to:preposition:n1",
+      "definition": "Used to indicate that the following verb is in the infinitive form",
+      "inventory": "43734f3e"
+    },
+    {
+      "sentence": "Charges also tempt people to look for ways round them. ",
+      "wordIndex": 7,
+      "surface": "ways",
+      "senseId": "mw:way:noun:2",
+      "definition": "A method or system that can be used to do something",
+      "inventory": "c1e7501c"
+    },
+    {
+      "sentence": "Charges also tempt people to look for ways round them. ",
+      "wordIndex": 8,
+      "surface": "round",
+      "senseId": "mw:round:preposition:1",
+      "definition": "Around",
+      "inventory": "3ddb4b0e"
+    },
+    {
+      "sentence": "Charges also tempt people to look for ways round them. ",
+      "wordIndex": 9,
+      "surface": "them",
+      "senseId": "mw:them:pronoun:n1",
+      "definition": "Used to refer to certain people, animals, or things as the objects of a verb or preposition",
+      "inventory": "0fe16a21"
+    },
+    {
+      "sentence": "In Gothenburg, traffic grew on the roads that circled the charged zone, and in Singapore, more vehicles than before entered just outside the charging hours.",
+      "wordIndex": 2,
+      "surface": "traffic",
+      "senseId": "mw:traffic:noun:1",
+      "definition": "All the vehicles driving along a certain road or in a certain area",
+      "inventory": "1fa0f567"
+    },
+    {
+      "sentence": "In Gothenburg, traffic grew on the roads that circled the charged zone, and in Singapore, more vehicles than before entered just outside the charging hours.",
+      "wordIndex": 3,
+      "surface": "grew",
+      "senseId": "mw:grow:verb:1",
+      "definition": "To become larger: to increase in size, amount, etc.",
+      "inventory": "88ab736e"
+    },
+    {
+      "sentence": "In Gothenburg, traffic grew on the roads that circled the charged zone, and in Singapore, more vehicles than before entered just outside the charging hours.",
+      "wordIndex": 8,
+      "surface": "circled",
+      "senseId": "mw:circle:verb:1",
+      "definition": "To form a circle around (something)",
+      "inventory": "1a1caa60"
+    },
+    {
+      "sentence": "In Gothenburg, traffic grew on the roads that circled the charged zone, and in Singapore, more vehicles than before entered just outside the charging hours.",
+      "wordIndex": 7,
+      "surface": "that",
+      "senseId": "mw:that:pronoun:5",
+      "definition": "Used to introduce a group of words that limits the meaning of a noun especially to a specific person, place, or thing",
+      "inventory": "bf802aad"
+    },
+    {
+      "sentence": "In Gothenburg, traffic grew on the roads that circled the charged zone, and in Singapore, more vehicles than before entered just outside the charging hours.",
+      "wordIndex": 11,
+      "surface": "zone",
+      "senseId": "mw:zone:noun:1",
+      "definition": "An area that is different from other areas in a particular way",
+      "inventory": "855d569d"
+    },
+    {
+      "sentence": "In Gothenburg, traffic grew on the roads that circled the charged zone, and in Singapore, more vehicles than before entered just outside the charging hours.",
+      "wordIndex": 15,
+      "surface": "more",
+      "senseId": "mw:more:adjective:1",
+      "definition": "Greater in amount, number, or size",
+      "inventory": "1d0262c0"
+    },
+    {
+      "sentence": "In Gothenburg, traffic grew on the roads that circled the charged zone, and in Singapore, more vehicles than before entered just outside the charging hours.",
+      "wordIndex": 16,
+      "surface": "vehicles",
+      "senseId": "mw:vehicle:noun:1",
+      "definition": "A machine that is used to carry people or goods from one place to another",
+      "inventory": "d8d7f909"
+    },
+    {
+      "sentence": "In Gothenburg, traffic grew on the roads that circled the charged zone, and in Singapore, more vehicles than before entered just outside the charging hours.",
+      "wordIndex": 19,
+      "surface": "entered",
+      "senseId": "mw:enter:verb:1",
+      "definition": "To go or come into (something) opposite exit",
+      "inventory": "092a6dda"
+    },
+    {
+      "sentence": "In Gothenburg, traffic grew on the roads that circled the charged zone, and in Singapore, more vehicles than before entered just outside the charging hours.",
+      "wordIndex": 18,
+      "surface": "before",
+      "senseId": "mw:before:adverb:1",
+      "definition": "At an earlier time",
+      "inventory": "adf0fd4e"
+    },
+    {
+      "sentence": "In Gothenburg, traffic grew on the roads that circled the charged zone, and in Singapore, more vehicles than before entered just outside the charging hours.",
+      "wordIndex": 24,
+      "surface": "hours",
+      "senseId": "mw:hour:noun:6",
+      "definition": "A time scheduled or used for a particular purpose or activity",
+      "inventory": "b448c952"
+    },
+    {
+      "sentence": "What a city does with the money also matters. ",
+      "wordIndex": 1,
+      "surface": "a",
+      "senseId": "mw:a:indefinite article:n20",
+      "definition": "Used like any to refer in a general way to people or things",
+      "inventory": "df4334e0"
+    },
+    {
+      "sentence": "What a city does with the money also matters. ",
+      "wordIndex": 2,
+      "surface": "city",
+      "senseId": "mw:city:noun:3",
+      "definition": "The government of a city",
+      "inventory": "c8c7f96d"
+    },
+    {
+      "sentence": "What a city does with the money also matters. ",
+      "wordIndex": 3,
+      "surface": "does",
+      "senseId": "mw:do:verb:1",
+      "definition": "To perform (an action or activity)",
+      "inventory": "82e97172"
+    },
+    {
+      "sentence": "What a city does with the money also matters. ",
+      "wordIndex": 6,
+      "surface": "money",
+      "senseId": "mw:money:noun:1",
+      "definition": "Something (such as coins or bills) used as a way to pay for goods and services and to pay people for their work",
+      "inventory": "c0aa1afb"
+    },
+    {
+      "sentence": "What a city does with the money also matters. ",
+      "wordIndex": 8,
+      "surface": "matters",
+      "senseId": "mw:matter:verb:1",
+      "definition": "To be important",
+      "inventory": "48639cd9"
+    },
+    {
+      "sentence": "What a city does with the money also matters. ",
+      "wordIndex": 7,
+      "surface": "also",
+      "senseId": "mw:also:adverb:1",
+      "definition": "In addition",
+      "inventory": "f1550f39"
+    },
+    {
+      "sentence": "Oslo and Bergen both introduced charges, but they spent the income differently. ",
+      "wordIndex": 1,
+      "surface": "and",
+      "senseId": "mw:and:conjunction:n1",
+      "definition": "Used to join words or groups of words",
+      "inventory": "a43ac462"
+    },
+    {
+      "sentence": "Oslo and Bergen both introduced charges, but they spent the income differently. ",
+      "wordIndex": 3,
+      "surface": "both",
+      "senseId": "mw:both:pronoun:1",
+      "definition": "Each one of two things or people",
+      "inventory": "82e6d251"
+    },
+    {
+      "sentence": "Oslo and Bergen both introduced charges, but they spent the income differently. ",
+      "wordIndex": 4,
+      "surface": "introduced",
+      "senseId": "mw:introduce:verb:2",
+      "definition": "To cause (something) to begin to be used for the first time",
+      "inventory": "7f25ba36"
+    },
+    {
+      "sentence": "Oslo and Bergen both introduced charges, but they spent the income differently. ",
+      "wordIndex": 5,
+      "surface": "charges",
+      "senseId": "mw:charge:noun:4",
+      "definition": "An amount of money that someone asks for in return for providing or doing something: the price charged for something",
+      "inventory": "a8c6ec09"
+    },
+    {
+      "sentence": "Oslo and Bergen both introduced charges, but they spent the income differently. ",
+      "wordIndex": 6,
+      "surface": "but",
+      "senseId": "mw:but:conjunction:n1",
+      "definition": "Used to introduce a statement that adds something to a previous statement and usually contrasts with it in some way",
+      "inventory": "75345ac7"
+    },
+    {
+      "sentence": "Oslo and Bergen both introduced charges, but they spent the income differently. ",
+      "wordIndex": 7,
+      "surface": "they",
+      "senseId": "mw:they:pronoun:1",
+      "definition": "Those people, animals, or things",
+      "inventory": "6297128a"
+    },
+    {
+      "sentence": "Oslo and Bergen both introduced charges, but they spent the income differently. ",
+      "wordIndex": 8,
+      "surface": "spent",
+      "senseId": "mw:spend:verb:1",
+      "definition": "To use (money) to pay for something",
+      "inventory": "b64b51b2"
+    },
+    {
+      "sentence": "Oslo and Bergen both introduced charges, but they spent the income differently. ",
+      "wordIndex": 9,
+      "surface": "the",
+      "senseId": "mw:the:definite article:1",
+      "definition": "Used to indicate a person or thing that has already been mentioned or seen or is clearly understood from the situation",
+      "inventory": "6b91baf4"
+    },
+    {
+      "sentence": "Oslo put it into its public transport network, and congestion fell. ",
+      "wordIndex": 3,
+      "surface": "into",
+      "senseId": "mw:into:preposition:1",
+      "definition": "To or toward the inside of (something)",
+      "inventory": "39f0a752"
+    },
+    {
+      "sentence": "Oslo put it into its public transport network, and congestion fell. ",
+      "wordIndex": 4,
+      "surface": "its",
+      "senseId": "mw:its:adjective:1",
+      "definition": "Relating to or belonging to a certain thing, animal, etc.: made or done by a certain thing, animal, etc.",
+      "inventory": "3e56f70a"
+    },
+    {
+      "sentence": "Oslo put it into its public transport network, and congestion fell. ",
+      "wordIndex": 5,
+      "surface": "public",
+      "senseId": "mw:public:adjective:4",
+      "definition": "Able to be used by anyone: open or available to people in general rather than to just a few people",
+      "inventory": "a7270e0f"
+    },
+    {
+      "sentence": "Oslo put it into its public transport network, and congestion fell. ",
+      "wordIndex": 8,
+      "surface": "and",
+      "senseId": "mw:and:conjunction:n6",
+      "definition": "Used to describe an action that occurs after and is caused by another action",
+      "inventory": "a43ac462"
+    },
+    {
+      "sentence": "Oslo put it into its public transport network, and congestion fell. ",
+      "wordIndex": 7,
+      "surface": "network",
+      "senseId": "mw:network:noun:1",
+      "definition": "A system of lines, wires, etc., that are connected to each other",
+      "inventory": "f9e70283"
+    },
+    {
+      "sentence": "Oslo put it into its public transport network, and congestion fell. ",
+      "wordIndex": 6,
+      "surface": "transport",
+      "senseId": "mw:transport:noun:4",
+      "definition": "Transportation",
+      "inventory": "ae62f112"
+    },
+    {
+      "sentence": "Bergen spent it on new roads, and congestion rose. ",
+      "wordIndex": 1,
+      "surface": "spent",
+      "senseId": "mw:spend:verb:1",
+      "definition": "To use (money) to pay for something",
+      "inventory": "b64b51b2"
+    },
+    {
+      "sentence": "Bergen spent it on new roads, and congestion rose. ",
+      "wordIndex": 5,
+      "surface": "roads",
+      "senseId": "mw:road:noun:1",
+      "definition": "A hard flat surface for vehicles, people, and animals to travel on",
+      "inventory": "91a00e00"
+    },
+    {
+      "sentence": "Bergen spent it on new roads, and congestion rose. ",
+      "wordIndex": 4,
+      "surface": "new",
+      "senseId": "mw:new:adjective:1",
+      "definition": "Not old: recently born, built, or created",
+      "inventory": "382f4e68"
+    },
+    {
+      "sentence": "The two cities show that the same tool can lead to opposite results, depending on what it pays for.",
+      "wordIndex": 0,
+      "surface": "the",
+      "senseId": "mw:the:definite article:1",
+      "definition": "Used to indicate a person or thing that has already been mentioned or seen or is clearly understood from the situation",
+      "inventory": "6b91baf4"
+    },
+    {
+      "sentence": "Bergen spent it on new roads, and congestion rose. ",
+      "wordIndex": 6,
+      "surface": "and",
+      "senseId": "mw:and:conjunction:n9",
+      "definition": "Used to start a new sentence or clause that continues or adds to a previous sentence or clause",
+      "inventory": "a43ac462"
+    },
+    {
+      "sentence": "Bergen spent it on new roads, and congestion rose. ",
+      "wordIndex": 8,
+      "surface": "rose",
+      "senseId": "mw:rise:verb:5",
+      "definition": "To increase in amount, number, level, etc.: to become more",
+      "inventory": "ffc2822d"
+    },
+    {
+      "sentence": "The two cities show that the same tool can lead to opposite results, depending on what it pays for.",
+      "wordIndex": 3,
+      "surface": "show",
+      "senseId": "mw:show:verb:2",
+      "definition": "To give information that proves (something)",
+      "inventory": "c032ddd6"
+    },
+    {
+      "sentence": "The two cities show that the same tool can lead to opposite results, depending on what it pays for.",
+      "wordIndex": 2,
+      "surface": "cities",
+      "senseId": "mw:city:noun:1",
+      "definition": "A place where people live that is larger or more important than a town: an area where many people live and work",
+      "inventory": "c8c7f96d"
+    },
+    {
+      "sentence": "The two cities show that the same tool can lead to opposite results, depending on what it pays for.",
+      "wordIndex": 4,
+      "surface": "that",
+      "senseId": "mw:that:conjunction:1",
+      "definition": "Used to introduce a clause that is the subject or object of a verb",
+      "inventory": "bf802aad"
+    },
+    {
+      "sentence": "The two cities show that the same tool can lead to opposite results, depending on what it pays for.",
+      "wordIndex": 7,
+      "surface": "tool",
+      "senseId": "mw:tool:noun:3",
+      "definition": "Something that helps to get or achieve something",
+      "inventory": "6d96efd7"
+    },
+    {
+      "sentence": "The two cities show that the same tool can lead to opposite results, depending on what it pays for.",
+      "wordIndex": 8,
+      "surface": "can",
+      "senseId": "mw:can:verb:n2",
+      "definition": "Used to say that something is or is not possible",
+      "inventory": "8be5880c"
+    },
+    {
+      "sentence": "The two cities show that the same tool can lead to opposite results, depending on what it pays for.",
+      "wordIndex": 11,
+      "surface": "opposite",
+      "senseId": "mw:opposite:adjective:2",
+      "definition": "Completely different",
+      "inventory": "785dc736"
+    },
+    {
+      "sentence": "The two cities show that the same tool can lead to opposite results, depending on what it pays for.",
+      "wordIndex": 12,
+      "surface": "results",
+      "senseId": "mw:result:noun:1",
+      "definition": "Something that is caused by something else that happened or was done before",
+      "inventory": "b8bfed1d"
+    },
+    {
+      "sentence": "The two cities show that the same tool can lead to opposite results, depending on what it pays for.",
+      "wordIndex": 15,
+      "surface": "what",
+      "senseId": "mw:what:pronoun:4",
+      "definition": "The thing or things that",
+      "inventory": "805721c7"
+    },
+    {
+      "sentence": "The two cities show that the same tool can lead to opposite results, depending on what it pays for.",
+      "wordIndex": 17,
+      "surface": "pays",
+      "senseId": "mw:pay:verb:1",
+      "definition": "To give money for goods or services",
+      "inventory": "f4acd939"
+    },
+    {
+      "sentence": "Fairness is harder to settle. ",
+      "wordIndex": 2,
+      "surface": "harder",
+      "senseId": "mw:hard:adjective:2",
+      "definition": "Physically or mentally difficult: not easy",
+      "inventory": "a79cdbfc"
+    },
+    {
+      "sentence": "Fairness is harder to settle. ",
+      "wordIndex": 3,
+      "surface": "to",
+      "senseId": "mw:to:preposition:n1",
+      "definition": "Used to indicate that the following verb is in the infinitive form",
+      "inventory": "43734f3e"
+    },
+    {
+      "sentence": "Fairness is harder to settle. ",
+      "wordIndex": 4,
+      "surface": "settle",
+      "senseId": "mw:settle:verb:2",
+      "definition": "To make a final decision about (something): decide",
+      "inventory": "7558bbfb"
+    },
+    {
+      "sentence": "A review of the research found that most studies see charges as unfair to people on low incomes, who are hit harder by the extra cost. ",
+      "wordIndex": 1,
+      "surface": "review",
+      "senseId": "mw:review:noun:4",
+      "definition": "A class, a book, an article, etc., that studies or describes something (such as events from a particular time): survey",
+      "inventory": "e9b93a08"
+    },
+    {
+      "sentence": "A review of the research found that most studies see charges as unfair to people on low incomes, who are hit harder by the extra cost. ",
+      "wordIndex": 2,
+      "surface": "of",
+      "senseId": "mw:of:preposition:n8",
+      "definition": "Used to indicate the object of an action",
+      "inventory": "f47b9935"
+    },
+    {
+      "sentence": "A review of the research found that most studies see charges as unfair to people on low incomes, who are hit harder by the extra cost. ",
+      "wordIndex": 4,
+      "surface": "research",
+      "senseId": "mw:research:noun:1",
+      "definition": "Careful study that is done to find and report new knowledge about something",
+      "inventory": "ad54e71d"
+    },
+    {
+      "sentence": "A review of the research found that most studies see charges as unfair to people on low incomes, who are hit harder by the extra cost. ",
+      "wordIndex": 5,
+      "surface": "found",
+      "senseId": "mw:find:verb:3",
+      "definition": "To discover or learn (something) by studying about it",
+      "inventory": "3b9f097f"
+    },
+    {
+      "sentence": "A review of the research found that most studies see charges as unfair to people on low incomes, who are hit harder by the extra cost. ",
+      "wordIndex": 6,
+      "surface": "that",
+      "senseId": "mw:that:conjunction:1",
+      "definition": "Used to introduce a clause that is the subject or object of a verb",
+      "inventory": "bf802aad"
+    },
+    {
+      "sentence": "A review of the research found that most studies see charges as unfair to people on low incomes, who are hit harder by the extra cost. ",
+      "wordIndex": 8,
+      "surface": "studies",
+      "senseId": "mw:study:noun:5",
+      "definition": "A report or publication based on a study",
+      "inventory": "32ccce78"
+    },
+    {
+      "sentence": "A review of the research found that most studies see charges as unfair to people on low incomes, who are hit harder by the extra cost. ",
+      "wordIndex": 9,
+      "surface": "see",
+      "senseId": "mw:see:verb:8",
+      "definition": "To think of (someone or something) in a certain way",
+      "inventory": "c751a7f7"
+    },
+    {
+      "sentence": "A review of the research found that most studies see charges as unfair to people on low incomes, who are hit harder by the extra cost. ",
+      "wordIndex": 10,
+      "surface": "charges",
+      "senseId": "mw:charge:noun:4",
+      "definition": "An amount of money that someone asks for in return for providing or doing something: the price charged for something",
+      "inventory": "a8c6ec09"
+    },
+    {
+      "sentence": "A review of the research found that most studies see charges as unfair to people on low incomes, who are hit harder by the extra cost. ",
+      "wordIndex": 11,
+      "surface": "as",
+      "senseId": "mw:as:preposition:1",
+      "definition": "Used to indicate how a person or thing appears, is thought of, etc.",
+      "inventory": "3e339050"
+    },
+    {
+      "sentence": "A review of the research found that most studies see charges as unfair to people on low incomes, who are hit harder by the extra cost. ",
+      "wordIndex": 15,
+      "surface": "on",
+      "senseId": "mw:on:preposition:n12",
+      "definition": "Used to indicate a source of something (such as money, food, information, or energy)",
+      "inventory": "6de2a41e"
+    },
+    {
+      "sentence": "A review of the research found that most studies see charges as unfair to people on low incomes, who are hit harder by the extra cost. ",
+      "wordIndex": 18,
+      "surface": "who",
+      "senseId": "mw:who:pronoun:n4",
+      "definition": "Used to introduce an additional statement about someone who has already been mentioned",
+      "inventory": "e2b76408"
+    },
+    {
+      "sentence": "A review of the research found that most studies see charges as unfair to people on low incomes, who are hit harder by the extra cost. ",
+      "wordIndex": 20,
+      "surface": "hit",
+      "senseId": "mw:hit:verb:6",
+      "definition": "To affect (something or someone) in a harmful or damaging way",
+      "inventory": "8b62bbc3"
+    },
+    {
+      "sentence": "A review of the research found that most studies see charges as unfair to people on low incomes, who are hit harder by the extra cost. ",
+      "wordIndex": 19,
+      "surface": "are",
+      "senseId": "mw:be:verb:n10",
+      "definition": "Used with the past participle of a verb to form passive constructions",
+      "inventory": "bd79b0ac"
+    },
+    {
+      "sentence": "A review of the research found that most studies see charges as unfair to people on low incomes, who are hit harder by the extra cost. ",
+      "wordIndex": 24,
+      "surface": "extra",
+      "senseId": "mw:extra:adjective:1",
+      "definition": "More than is usual or necessary: additional",
+      "inventory": "1950a2cc"
+    },
+    {
+      "sentence": "A review of the research found that most studies see charges as unfair to people on low incomes, who are hit harder by the extra cost. ",
+      "wordIndex": 25,
+      "surface": "cost",
+      "senseId": "mw:cost:noun:1",
+      "definition": "The price of something: the amount of money that is needed to pay for or buy something",
+      "inventory": "235348bb"
+    },
+    {
+      "sentence": "The picture is not the same everywhere, though. ",
+      "wordIndex": 0,
+      "surface": "the",
+      "senseId": "mw:the:definite article:1",
+      "definition": "Used to indicate a person or thing that has already been mentioned or seen or is clearly understood from the situation",
+      "inventory": "6b91baf4"
+    },
+    {
+      "sentence": "The picture is not the same everywhere, though. ",
+      "wordIndex": 1,
+      "surface": "picture",
+      "senseId": "mw:picture:noun:3",
+      "definition": "A general situation",
+      "inventory": "5ca6927c"
+    },
+    {
+      "sentence": "The picture is not the same everywhere, though. ",
+      "wordIndex": 2,
+      "surface": "is",
+      "senseId": "mw:be:verb:n2",
+      "definition": "Used to describe the qualities of a person or thing",
+      "inventory": "b4a85bf7"
+    },
+    {
+      "sentence": "The picture is not the same everywhere, though. ",
+      "wordIndex": 3,
+      "surface": "not",
+      "senseId": "mw:not:adverb:n1",
+      "definition": "Used to form the negative of modal verbs (such as “should” and “could”) and auxiliary verbs (such as “do” and “have”)",
+      "inventory": "6cacf501"
+    },
+    {
+      "sentence": "The picture is not the same everywhere, though. ",
+      "wordIndex": 7,
+      "surface": "though",
+      "senseId": "mw:though:adverb:1",
+      "definition": "Used when you are saying something that is different from or contrasts with a previous statement",
+      "inventory": "f0d653c6"
+    },
+    {
+      "sentence": "If wealthier households live in the suburbs and drive into the centre, they pay most of the charge, and the scheme can work in favour of poorer residents. ",
+      "wordIndex": 0,
+      "surface": "if",
+      "senseId": "mw:if:conjunction:n1",
+      "definition": "Used to talk about the result or effect of something that may happen or be true",
+      "inventory": "fbd8834e"
+    },
+    {
+      "sentence": "If wealthier households live in the suburbs and drive into the centre, they pay most of the charge, and the scheme can work in favour of poorer residents. ",
+      "wordIndex": 3,
+      "surface": "live",
+      "senseId": "mw:live:verb:3",
+      "definition": "To have a home in a specified place",
+      "inventory": "71a39971"
+    },
+    {
+      "sentence": "If wealthier households live in the suburbs and drive into the centre, they pay most of the charge, and the scheme can work in favour of poorer residents. ",
+      "wordIndex": 8,
+      "surface": "drive",
+      "senseId": "mw:drive:verb:3",
+      "definition": "To travel in a car",
+      "inventory": "65e1a1fd"
+    },
+    {
+      "sentence": "If wealthier households live in the suburbs and drive into the centre, they pay most of the charge, and the scheme can work in favour of poorer residents. ",
+      "wordIndex": 9,
+      "surface": "into",
+      "senseId": "mw:into:preposition:1",
+      "definition": "To or toward the inside of (something)",
+      "inventory": "39f0a752"
+    },
+    {
+      "sentence": "If wealthier households live in the suburbs and drive into the centre, they pay most of the charge, and the scheme can work in favour of poorer residents. ",
+      "wordIndex": 12,
+      "surface": "they",
+      "senseId": "mw:they:pronoun:1",
+      "definition": "Those people, animals, or things",
+      "inventory": "6297128a"
+    },
+    {
+      "sentence": "If wealthier households live in the suburbs and drive into the centre, they pay most of the charge, and the scheme can work in favour of poorer residents. ",
+      "wordIndex": 17,
+      "surface": "charge",
+      "senseId": "mw:charge:noun:4",
+      "definition": "An amount of money that someone asks for in return for providing or doing something: the price charged for something",
+      "inventory": "a8c6ec09"
+    },
+    {
+      "sentence": "If wealthier households live in the suburbs and drive into the centre, they pay most of the charge, and the scheme can work in favour of poorer residents. ",
+      "wordIndex": 20,
+      "surface": "scheme",
+      "senseId": "mw:scheme:noun:2",
+      "definition": "An official plan or program of action",
+      "inventory": "e0f43c16"
+    },
+    {
+      "sentence": "If wealthier households live in the suburbs and drive into the centre, they pay most of the charge, and the scheme can work in favour of poorer residents. ",
+      "wordIndex": 21,
+      "surface": "can",
+      "senseId": "mw:can:verb:n2",
+      "definition": "Used to say that something is or is not possible",
+      "inventory": "8be5880c"
+    },
+    {
+      "sentence": "If wealthier households live in the suburbs and drive into the centre, they pay most of the charge, and the scheme can work in favour of poorer residents. ",
+      "wordIndex": 22,
+      "surface": "work",
+      "senseId": "mw:work:verb:9",
+      "definition": "To have a particular effect or result",
+      "inventory": "1df5c28e"
+    },
+    {
+      "sentence": "If wealthier households live in the suburbs and drive into the centre, they pay most of the charge, and the scheme can work in favour of poorer residents. ",
+      "wordIndex": 26,
+      "surface": "poorer",
+      "senseId": "mw:poor:adjective:1",
+      "definition": "Having little money or few possessions: not having enough money for the basic things that people need to live properly opposite rich",
+      "inventory": "31713c71"
+    },
+    {
+      "sentence": "If wealthier households live in the suburbs and drive into the centre, they pay most of the charge, and the scheme can work in favour of poorer residents. ",
+      "wordIndex": 27,
+      "surface": "residents",
+      "senseId": "mw:resident:noun:1",
+      "definition": "Someone who lives in a particular place",
+      "inventory": "533de248"
+    },
+    {
+      "sentence": "What counts is where different groups live, whether they own cars, and whether they have a good bus or train service to switch to.",
+      "wordIndex": 1,
+      "surface": "counts",
+      "senseId": "mw:count:verb:7",
+      "definition": "To have value or importance",
+      "inventory": "da7914d7"
+    },
+    {
+      "sentence": "What counts is where different groups live, whether they own cars, and whether they have a good bus or train service to switch to.",
+      "wordIndex": 3,
+      "surface": "where",
+      "senseId": "mw:where:conjunction:3",
+      "definition": "The place that",
+      "inventory": "c218a7d4"
+    },
+    {
+      "sentence": "What counts is where different groups live, whether they own cars, and whether they have a good bus or train service to switch to.",
+      "wordIndex": 4,
+      "surface": "different",
+      "senseId": "mw:different:adjective:2",
+      "definition": "Not the same",
+      "inventory": "5c33da52"
+    },
+    {
+      "sentence": "What counts is where different groups live, whether they own cars, and whether they have a good bus or train service to switch to.",
+      "wordIndex": 5,
+      "surface": "groups",
+      "senseId": "mw:group:noun:2",
+      "definition": "A number of people who are connected by some shared activity, interest, or quality",
+      "inventory": "688b3d9f"
+    },
+    {
+      "sentence": "What counts is where different groups live, whether they own cars, and whether they have a good bus or train service to switch to.",
+      "wordIndex": 6,
+      "surface": "live",
+      "senseId": "mw:live:verb:3",
+      "definition": "To have a home in a specified place",
+      "inventory": "71a39971"
+    },
+    {
+      "sentence": "What counts is where different groups live, whether they own cars, and whether they have a good bus or train service to switch to.",
+      "wordIndex": 8,
+      "surface": "they",
+      "senseId": "mw:they:pronoun:1",
+      "definition": "Those people, animals, or things",
+      "inventory": "6297128a"
+    },
+    {
+      "sentence": "What counts is where different groups live, whether they own cars, and whether they have a good bus or train service to switch to.",
+      "wordIndex": 9,
+      "surface": "own",
+      "senseId": "mw:own:verb:1",
+      "definition": "To have (something) as property: to legally possess (something)",
+      "inventory": "297783f1"
+    },
+    {
+      "sentence": "What counts is where different groups live, whether they own cars, and whether they have a good bus or train service to switch to.",
+      "wordIndex": 10,
+      "surface": "cars",
+      "senseId": "mw:car:noun:1",
+      "definition": "A vehicle that has four wheels and an engine and that is used for carrying passengers on roads",
+      "inventory": "bbaed86a"
+    },
+    {
+      "sentence": "What counts is where different groups live, whether they own cars, and whether they have a good bus or train service to switch to.",
+      "wordIndex": 13,
+      "surface": "they",
+      "senseId": "mw:they:pronoun:1",
+      "definition": "Those people, animals, or things",
+      "inventory": "6297128a"
+    },
+    {
+      "sentence": "What counts is where different groups live, whether they own cars, and whether they have a good bus or train service to switch to.",
+      "wordIndex": 17,
+      "surface": "bus",
+      "senseId": "mw:bus:noun:1",
+      "definition": "A large vehicle that is used for carrying passengers especially along a particular route at particular times",
+      "inventory": "9f75fb65"
+    },
+    {
+      "sentence": "What counts is where different groups live, whether they own cars, and whether they have a good bus or train service to switch to.",
+      "wordIndex": 19,
+      "surface": "train",
+      "senseId": "mw:train:noun:1",
+      "definition": "A group of vehicles that travel on a track and are connected to each other and usually to an engine: a connected group of railroad cars",
+      "inventory": "aba8fd5e"
+    },
+    {
+      "sentence": "What counts is where different groups live, whether they own cars, and whether they have a good bus or train service to switch to.",
+      "wordIndex": 22,
+      "surface": "switch",
+      "senseId": "mw:switch:verb:1",
+      "definition": "To make a change from one thing to another: to start doing or using something that is different",
+      "inventory": "85353392"
+    },
+    {
+      "sentence": "Planners therefore have several ways to soften the burden. ",
+      "wordIndex": 0,
+      "surface": "planners",
+      "senseId": "mw:planner:noun:2",
+      "definition": "A person whose job is to plan the growth and development of a town or city",
+      "inventory": "f7fdb715"
+    },
+    {
+      "sentence": "Planners therefore have several ways to soften the burden. ",
+      "wordIndex": 3,
+      "surface": "several",
+      "senseId": "mw:several:adjective:1",
+      "definition": "More than two but not very many",
+      "inventory": "361abed0"
+    },
+    {
+      "sentence": "Planners therefore have several ways to soften the burden. ",
+      "wordIndex": 2,
+      "surface": "have",
+      "senseId": "mw:have:verb:n1",
+      "definition": "Also have got",
+      "inventory": "fb0637d8"
+    },
+    {
+      "sentence": "Planners therefore have several ways to soften the burden. ",
+      "wordIndex": 4,
+      "surface": "ways",
+      "senseId": "mw:way:noun:2",
+      "definition": "A method or system that can be used to do something",
+      "inventory": "c1e7501c"
+    },
+    {
+      "sentence": "Planners therefore have several ways to soften the burden. ",
+      "wordIndex": 5,
+      "surface": "to",
+      "senseId": "mw:to:preposition:n1",
+      "definition": "Used to indicate that the following verb is in the infinitive form",
+      "inventory": "43734f3e"
+    },
+    {
+      "sentence": "Planners therefore have several ways to soften the burden. ",
+      "wordIndex": 6,
+      "surface": "soften",
+      "senseId": "mw:soften:verb:5",
+      "definition": "To make (something) less painful, forceful, or harmful",
+      "inventory": "9b2aae71"
+    },
+    {
+      "sentence": "Planners therefore have several ways to soften the burden. ",
+      "wordIndex": 7,
+      "surface": "the",
+      "senseId": "mw:the:definite article:1",
+      "definition": "Used to indicate a person or thing that has already been mentioned or seen or is clearly understood from the situation",
+      "inventory": "6b91baf4"
+    },
+    {
+      "sentence": "Planners therefore have several ways to soften the burden. ",
+      "wordIndex": 8,
+      "surface": "burden",
+      "senseId": "mw:burden:noun:2",
+      "definition": "Someone or something that is very difficult to accept, do, or deal with",
+      "inventory": "14d43167"
+    },
+    {
+      "sentence": "They can use the income to improve public transport, offer discounts to the people most affected, and explain clearly what the scheme is for. ",
+      "wordIndex": 0,
+      "surface": "they",
+      "senseId": "mw:they:pronoun:1",
+      "definition": "Those people, animals, or things",
+      "inventory": "6297128a"
+    },
+    {
+      "sentence": "They can use the income to improve public transport, offer discounts to the people most affected, and explain clearly what the scheme is for. ",
+      "wordIndex": 2,
+      "surface": "use",
+      "senseId": "mw:use:verb:1",
+      "definition": "To do something with (an object, machine, person, method, etc.) in order to accomplish a task, do an activity, etc.",
+      "inventory": "b5fe62c8"
+    },
+    {
+      "sentence": "They can use the income to improve public transport, offer discounts to the people most affected, and explain clearly what the scheme is for. ",
+      "wordIndex": 3,
+      "surface": "the",
+      "senseId": "mw:the:definite article:1",
+      "definition": "Used to indicate a person or thing that has already been mentioned or seen or is clearly understood from the situation",
+      "inventory": "6b91baf4"
+    },
+    {
+      "sentence": "They can use the income to improve public transport, offer discounts to the people most affected, and explain clearly what the scheme is for. ",
+      "wordIndex": 6,
+      "surface": "improve",
+      "senseId": "mw:improve:verb:1",
+      "definition": "To make (something) better",
+      "inventory": "15be3e56"
+    },
+    {
+      "sentence": "They can use the income to improve public transport, offer discounts to the people most affected, and explain clearly what the scheme is for. ",
+      "wordIndex": 7,
+      "surface": "public",
+      "senseId": "mw:public:adjective:4",
+      "definition": "Able to be used by anyone: open or available to people in general rather than to just a few people",
+      "inventory": "a7270e0f"
+    },
+    {
+      "sentence": "They can use the income to improve public transport, offer discounts to the people most affected, and explain clearly what the scheme is for. ",
+      "wordIndex": 8,
+      "surface": "transport",
+      "senseId": "mw:transport:noun:4",
+      "definition": "Transportation",
+      "inventory": "ae62f112"
+    },
+    {
+      "sentence": "They can use the income to improve public transport, offer discounts to the people most affected, and explain clearly what the scheme is for. ",
+      "wordIndex": 9,
+      "surface": "offer",
+      "senseId": "mw:offer:verb:3",
+      "definition": "To make (something) available: to provide or supply (something)",
+      "inventory": "3013a2f2"
+    },
+    {
+      "sentence": "They can use the income to improve public transport, offer discounts to the people most affected, and explain clearly what the scheme is for. ",
+      "wordIndex": 10,
+      "surface": "discounts",
+      "senseId": "mw:discount:noun:1",
+      "definition": "An amount taken off a regular price: a price reduction",
+      "inventory": "44f7fba0"
+    },
+    {
+      "sentence": "They can use the income to improve public transport, offer discounts to the people most affected, and explain clearly what the scheme is for. ",
+      "wordIndex": 13,
+      "surface": "people",
+      "senseId": "mw:people:noun:1",
+      "definition": "Individual human beings",
+      "inventory": "df31c14f"
+    },
+    {
+      "sentence": "They can use the income to improve public transport, offer discounts to the people most affected, and explain clearly what the scheme is for. ",
+      "wordIndex": 15,
+      "surface": "affected",
+      "senseId": "mw:affect:verb:2",
+      "definition": "To act on (someone or something) and cause a change",
+      "inventory": "f99155f8"
+    },
+    {
+      "sentence": "They can use the income to improve public transport, offer discounts to the people most affected, and explain clearly what the scheme is for. ",
+      "wordIndex": 16,
+      "surface": "and",
+      "senseId": "mw:and:conjunction:n1",
+      "definition": "Used to join words or groups of words",
+      "inventory": "a43ac462"
+    },
+    {
+      "sentence": "They can use the income to improve public transport, offer discounts to the people most affected, and explain clearly what the scheme is for. ",
+      "wordIndex": 17,
+      "surface": "explain",
+      "senseId": "mw:explain:verb:1",
+      "definition": "To make (something) clear or easy to understand",
+      "inventory": "e14f26ab"
+    },
+    {
+      "sentence": "They can use the income to improve public transport, offer discounts to the people most affected, and explain clearly what the scheme is for. ",
+      "wordIndex": 18,
+      "surface": "clearly",
+      "senseId": "mw:clearly:adverb:1",
+      "definition": "In a clear manner: in a way that is easy to see, hear, or understand",
+      "inventory": "64451eb7"
+    },
+    {
+      "sentence": "They can use the income to improve public transport, offer discounts to the people most affected, and explain clearly what the scheme is for. ",
+      "wordIndex": 19,
+      "surface": "what",
+      "senseId": "mw:what:pronoun:n2",
+      "definition": "Used to describe a question",
+      "inventory": "805721c7"
+    },
+    {
+      "sentence": "They can use the income to improve public transport, offer discounts to the people most affected, and explain clearly what the scheme is for. ",
+      "wordIndex": 21,
+      "surface": "scheme",
+      "senseId": "mw:scheme:noun:2",
+      "definition": "An official plan or program of action",
+      "inventory": "e0f43c16"
+    },
+    {
+      "sentence": "Support for new charges is often low at first, but it tends to grow when people understand the purpose and see the money spent on transport. ",
+      "wordIndex": 0,
+      "surface": "support",
+      "senseId": "mw:support:noun:1",
+      "definition": "The act of showing that you believe that someone or something is good or acceptable: approval of someone or something",
+      "inventory": "2e11a704"
+    },
+    {
+      "sentence": "Support for new charges is often low at first, but it tends to grow when people understand the purpose and see the money spent on transport. ",
+      "wordIndex": 3,
+      "surface": "charges",
+      "senseId": "mw:charge:noun:4",
+      "definition": "An amount of money that someone asks for in return for providing or doing something: the price charged for something",
+      "inventory": "a8c6ec09"
+    },
+    {
+      "sentence": "Support for new charges is often low at first, but it tends to grow when people understand the purpose and see the money spent on transport. ",
+      "wordIndex": 6,
+      "surface": "low",
+      "senseId": "mw:low:adjective:6",
+      "definition": "Less than usual in amount, number, or degree opposite high",
+      "inventory": "27b8a21b"
+    },
+    {
+      "sentence": "Support for new charges is often low at first, but it tends to grow when people understand the purpose and see the money spent on transport. ",
+      "wordIndex": 9,
+      "surface": "but",
+      "senseId": "mw:but:conjunction:n1",
+      "definition": "Used to introduce a statement that adds something to a previous statement and usually contrasts with it in some way",
+      "inventory": "75345ac7"
+    },
+    {
+      "sentence": "Support for new charges is often low at first, but it tends to grow when people understand the purpose and see the money spent on transport. ",
+      "wordIndex": 10,
+      "surface": "it",
+      "senseId": "mw:it:pronoun:1",
+      "definition": "That one just mentioned",
+      "inventory": "6d17662a"
+    },
+    {
+      "sentence": "Support for new charges is often low at first, but it tends to grow when people understand the purpose and see the money spent on transport. ",
+      "wordIndex": 11,
+      "surface": "tends",
+      "senseId": "mw:tend:verb:n1",
+      "definition": "Used to describe what often happens or what someone often does or is likely to do",
+      "inventory": "125a998c"
+    },
+    {
+      "sentence": "Support for new charges is often low at first, but it tends to grow when people understand the purpose and see the money spent on transport. ",
+      "wordIndex": 14,
+      "surface": "when",
+      "senseId": "mw:when:conjunction:n1",
+      "definition": "Used to say what happens, is true, or can be done in a particular situation",
+      "inventory": "3c58c8dd"
+    },
+    {
+      "sentence": "Support for new charges is often low at first, but it tends to grow when people understand the purpose and see the money spent on transport. ",
+      "wordIndex": 13,
+      "surface": "grow",
+      "senseId": "mw:grow:verb:1",
+      "definition": "To become larger: to increase in size, amount, etc.",
+      "inventory": "88ab736e"
+    },
+    {
+      "sentence": "Support for new charges is often low at first, but it tends to grow when people understand the purpose and see the money spent on transport. ",
+      "wordIndex": 15,
+      "surface": "people",
+      "senseId": "mw:people:noun:2",
+      "definition": "Human beings as a group: all or most people",
+      "inventory": "df31c14f"
+    },
+    {
+      "sentence": "Support for new charges is often low at first, but it tends to grow when people understand the purpose and see the money spent on transport. ",
+      "wordIndex": 16,
+      "surface": "understand",
+      "senseId": "mw:understand:verb:2",
+      "definition": "To know how (something) works or happens",
+      "inventory": "daf45df8"
+    },
+    {
+      "sentence": "Support for new charges is often low at first, but it tends to grow when people understand the purpose and see the money spent on transport. ",
+      "wordIndex": 18,
+      "surface": "purpose",
+      "senseId": "mw:purpose:noun:1",
+      "definition": "The reason why something is done or used: the aim or intention of something",
+      "inventory": "15316795"
+    },
+    {
+      "sentence": "Support for new charges is often low at first, but it tends to grow when people understand the purpose and see the money spent on transport. ",
+      "wordIndex": 22,
+      "surface": "money",
+      "senseId": "mw:money:noun:1",
+      "definition": "Something (such as coins or bills) used as a way to pay for goods and services and to pay people for their work",
+      "inventory": "c0aa1afb"
+    },
+    {
+      "sentence": "Support for new charges is often low at first, but it tends to grow when people understand the purpose and see the money spent on transport. ",
+      "wordIndex": 23,
+      "surface": "spent",
+      "senseId": "mw:spend:verb:1",
+      "definition": "To use (money) to pay for something",
+      "inventory": "b64b51b2"
+    },
+    {
+      "sentence": "Support for new charges is often low at first, but it tends to grow when people understand the purpose and see the money spent on transport. ",
+      "wordIndex": 25,
+      "surface": "transport",
+      "senseId": "mw:transport:noun:4",
+      "definition": "Transportation",
+      "inventory": "ae62f112"
+    },
+    {
+      "sentence": "Support for new charges is often low at first, but it tends to grow when people understand the purpose and see the money spent on transport. ",
+      "wordIndex": 24,
+      "surface": "on",
+      "senseId": "mw:on:preposition:n19",
+      "definition": "Used to indicate the person or thing that something is directed toward",
+      "inventory": "6de2a41e"
+    },
+    {
+      "sentence": "No single measure works in every city. ",
+      "wordIndex": 0,
+      "surface": "no",
+      "senseId": "mw:no:adjective:1",
+      "definition": "Not any",
+      "inventory": "9d38db38"
+    },
+    {
+      "sentence": "No single measure works in every city. ",
+      "wordIndex": 1,
+      "surface": "single",
+      "senseId": "mw:single:adjective:1",
+      "definition": "Not having or including another: only one",
+      "inventory": "614d0bcb"
+    },
+    {
+      "sentence": "No single measure works in every city. ",
+      "wordIndex": 2,
+      "surface": "measure",
+      "senseId": "mw:measure:noun:4",
+      "definition": "An action planned or taken to achieve a desired result",
+      "inventory": "e01efbd3"
+    },
+    {
+      "sentence": "No single measure works in every city. ",
+      "wordIndex": 5,
+      "surface": "every",
+      "senseId": "mw:every:adjective:1",
+      "definition": "Including each person or thing in a group or series",
+      "inventory": "07c985a3"
+    },
+    {
+      "sentence": "No single measure works in every city. ",
+      "wordIndex": 6,
+      "surface": "city",
+      "senseId": "mw:city:noun:1",
+      "definition": "A place where people live that is larger or more important than a town: an area where many people live and work",
+      "inventory": "c8c7f96d"
+    },
+    {
+      "sentence": "The most promising approach is a combination of limits on driving and good alternatives, shaped to local conditions.",
+      "wordIndex": 0,
+      "surface": "the",
+      "senseId": "mw:the:definite article:1",
+      "definition": "Used to indicate a person or thing that has already been mentioned or seen or is clearly understood from the situation",
+      "inventory": "6b91baf4"
+    },
+    {
+      "sentence": "The most promising approach is a combination of limits on driving and good alternatives, shaped to local conditions.",
+      "wordIndex": 2,
+      "surface": "promising",
+      "senseId": "mw:promising:adjective:1",
+      "definition": "Likely to succeed or to be good: full of promise",
+      "inventory": "07e7c00a"
+    },
+    {
+      "sentence": "The most promising approach is a combination of limits on driving and good alternatives, shaped to local conditions.",
+      "wordIndex": 3,
+      "surface": "approach",
+      "senseId": "mw:approach:noun:1",
+      "definition": "A way of dealing with something: a way of doing or thinking about something",
+      "inventory": "97643a7e"
+    },
+    {
+      "sentence": "The most promising approach is a combination of limits on driving and good alternatives, shaped to local conditions.",
+      "wordIndex": 4,
+      "surface": "is",
+      "senseId": "mw:be:verb:n1",
+      "definition": "Used to indicate the identity of a person or thing",
+      "inventory": "b4a85bf7"
+    },
+    {
+      "sentence": "The most promising approach is a combination of limits on driving and good alternatives, shaped to local conditions.",
+      "wordIndex": 6,
+      "surface": "combination",
+      "senseId": "mw:combination:noun:1",
+      "definition": "A result or product of combining two or more things or people",
+      "inventory": "0b55484e"
+    },
+    {
+      "sentence": "The most promising approach is a combination of limits on driving and good alternatives, shaped to local conditions.",
+      "wordIndex": 8,
+      "surface": "limits",
+      "senseId": "mw:limit:noun:2",
+      "definition": "A point beyond which someone is not allowed to go",
+      "inventory": "cc4e637e"
+    },
+    {
+      "sentence": "The most promising approach is a combination of limits on driving and good alternatives, shaped to local conditions.",
+      "wordIndex": 10,
+      "surface": "driving",
+      "senseId": "mw:driving:noun:1",
+      "definition": "The act of operating a vehicle",
+      "inventory": "d30c06d0"
+    },
+    {
+      "sentence": "The most promising approach is a combination of limits on driving and good alternatives, shaped to local conditions.",
+      "wordIndex": 11,
+      "surface": "and",
+      "senseId": "mw:and:conjunction:n1",
+      "definition": "Used to join words or groups of words",
+      "inventory": "a43ac462"
+    },
+    {
+      "sentence": "The most promising approach is a combination of limits on driving and good alternatives, shaped to local conditions.",
+      "wordIndex": 12,
+      "surface": "good",
+      "senseId": "mw:good:adjective:1",
+      "definition": "Of high quality",
+      "inventory": "7f41cf4a"
+    },
+    {
+      "sentence": "The most promising approach is a combination of limits on driving and good alternatives, shaped to local conditions.",
+      "wordIndex": 17,
+      "surface": "conditions",
+      "senseId": "mw:condition:noun:6",
+      "definition": "The things that affect the way something is or happens: the characteristics of a situation",
+      "inventory": "2cb4f641"
+    },
+    {
+      "sentence": "The most promising approach is a combination of limits on driving and good alternatives, shaped to local conditions.",
+      "wordIndex": 16,
+      "surface": "local",
+      "senseId": "mw:local:adjective:1",
+      "definition": "Relating to or occurring in a particular area, city, or town",
+      "inventory": "3d40c530"
+    }
+  ]
+}

@@ -653,7 +653,7 @@ async function definedRunOnEntries(data: unknown, query: string): Promise<Dictio
 }
 
 /** Entries for the lemma(s) a form belongs to, each tagged with `formMatch`. */
-async function entriesForForm(data: unknown, form: string): Promise<DictionaryEntry[]> {
+async function entriesForForm(data: unknown, form: string, enrich = true): Promise<DictionaryEntry[]> {
   const entries: DictionaryEntry[] = [];
   for (const lemma of inflectedHeadwords(data, form)) {
     const lemmaData = headwordKey(lemma) === headwordKey(form) ? data : await fetchLearnersData(lemma);
@@ -666,7 +666,7 @@ async function entriesForForm(data: unknown, form: string): Promise<DictionaryEn
       ? lemmaEntries.map((entry) => ({ ...entry, formMatch: entryListsForm(entry, form) }))
       : lemmaEntries;
     // Enrichment never rejects; it falls back to the MW entries on any failure.
-    entries.push(...(await enrichDictionaryEntries(tagged)));
+    entries.push(...(enrich ? await enrichDictionaryEntries(tagged) : tagged));
   }
   return entries;
 }
@@ -684,7 +684,8 @@ async function entriesForForm(data: unknown, form: string): Promise<DictionaryEn
  * set: the dictionary knows the word but gives it no meaning of its own.
  */
 export async function lookupDictionaryForm(
-  surface: string
+  surface: string,
+  options: { enrich?: boolean } = {}
 ): Promise<DictionaryLookupResult> {
   const original = stripPossessive(surface.trim().toLowerCase());
   const forms = [original, ...americanSpellingVariants(original)];
@@ -696,14 +697,14 @@ export async function lookupDictionaryForm(
       if (index === 0) suggestions = data;
       continue;
     }
-    const entries = await entriesForForm(data, form);
+    const entries = await entriesForForm(data, form, options.enrich !== false);
     if (entries.length > 0) {
       // Hyphen and space are the same headword key, so a spaced unit ("catch up") exactly matches a hyphenated compound
       // ("catch-up", a noun) and used to return ONLY that, losing the unit's own senses (the phrasal verb defined under
       // "catch"). MW states both, so both are returned: the unit's senses first, the compound after them.
       if (form.includes(" ") && entries.every((entry) => entry.word.includes("-"))) {
         const runOns = await definedRunOnEntries(data, form);
-        if (runOns.length > 0) return { entries: [...(await enrichDictionaryEntries(runOns)), ...entries], collocations: [] };
+        if (runOns.length > 0) return { entries: [...(options.enrich !== false ? await enrichDictionaryEntries(runOns) : runOns), ...entries], collocations: [] };
       }
       return { entries, collocations: [] };
     }
@@ -711,7 +712,7 @@ export async function lookupDictionaryForm(
     const runOns = await definedRunOnEntries(data, form);
     // Defined run-ons are exact senses too: they take the same exact-sense Vietnamese path as ordinary senses
     // (enrichment keeps each sense's id and English definition; a failure leaves them without Vietnamese).
-    if (runOns.length > 0) return { entries: await enrichDictionaryEntries(runOns), collocations: [] };
+    if (runOns.length > 0) return { entries: options.enrich !== false ? await enrichDictionaryEntries(runOns) : runOns, collocations: [] };
     const derived = findDerivedForm(data, form);
     if (derived) return { notFound: true, word: surface, suggestions: [], derived };
   }

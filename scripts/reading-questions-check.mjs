@@ -110,7 +110,8 @@ const logic = src("src/lib/reading/questions.ts"), panel = src("src/components/p
 check("7 questions never create saved vocabulary: neither the logic nor the questions UI can save, and neither imports storage or sessions", !/guest-storage|saveWord|savedItemFor|sessionMeaningFor/.test(logic + panel));
 check("7 questions never create Practice items: neither imports Practice planning", !/planPractice|planDay2|lib\/reading\/practice/.test(logic + panel));
 check("7 the session saves only through the existing lookup path (addMeaning); the question handlers never call it", (session.match(/saveWord\(/g) ?? []).length === 1 && /const addMeaning = /.test(session) && !/(onAnswer|setAnswer|checkAnswers|markReviewed|reviewInReading|backToQuestions)[^;\n]*(addMeaning|saveWord|setSavedItems)/.test(session));
-check("7 'Practice N meanings' enters Day 0 Practice directly through beginPractice (selection hop removed; every saved meaning is active)", /onPractice=\{beginPractice\}/.test(session) && session.replace(/\s+/g, " ").includes('const beginPractice = () => { setActive(savedIds); setStep("practice");'));
+const beginPracticeBody = session.match(/const beginPractice = \(\) => \{([\s\S]*?)\n  \};/)?.[1] ?? "";
+check("7 'Practice N meanings' enters Day 0 Practice directly through beginPractice (selection hop removed; every saved meaning is active)", /onPractice=\{beginPractice\}/.test(session) && /setActive\(savedIds\);\s*setStep\("practice"\);/.test(beginPracticeBody) && !/setStep\("selection"\)/.test(beginPracticeBody));
 check("7 no automatic vocabulary diagnosis: no copy tells the learner which word they missed", !/probably|don't understand|do not understand|you missed|unknown word/i.test(panel + session));
 
 // ---- 8. Vietnamese support is the same question object --------------------------------------------------------------------

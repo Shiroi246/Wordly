@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { asReadingPassage, MAX_PASSAGE_LENGTH, MAX_PERSONAL_PASSAGES, PERSONAL_PASSAGES_KEY, parsePersonalPassages, validatePassage, type PersonalPassage } from "@/lib/reading/personal-passages";
@@ -89,8 +89,24 @@ export function PassageImport() {
 
 export function PersonalReading({ id }: { id: string }) {
   const { items, loaded, error } = usePersonalPassages();
+  const [available, setAvailable] = useState(false);
+  const [writeError, setWriteError] = useState("");
+  useEffect(() => { let current = true; fetch("/api/passage-sense").then(r => r.json()).then(v => { if (current) setAvailable(v.enabled === true); }).catch(() => {}); return () => { current = false; }; }, []);
   if (!loaded) return <p className="p-6" role="status">Loading your reading…</p>;
   const item = items.find(item => item.id === id);
   if (!item) return <main className="mx-auto max-w-3xl space-y-4 p-6"><h1 className="text-2xl font-semibold">Reading unavailable</h1><p>{error || "This passage is not saved in this browser."}</p><Link href="/reading" className="text-primary underline">Back to Reading</Link></main>;
-  return <ReadingSession key={item.id} passage={asReadingPassage(item)} />;
+  return <>
+    <div className="mx-auto max-w-6xl px-4 pt-4 text-support sm:px-6">
+      <label className="flex min-h-11 items-center gap-3"><input type="checkbox" checked={Boolean(item.suggestMeanings)} disabled={!available && !item.suggestMeanings} onChange={event => {
+        try {
+          const current = parsePersonalPassages(readLearningStorage(PERSONAL_PASSAGES_KEY));
+          writeLearningStorage(PERSONAL_PASSAGES_KEY, JSON.stringify(current.map(p => p.id === id ? { ...p, suggestMeanings: event.target.checked } : p)));
+          window.dispatchEvent(new Event("wordly_personal_readings_changed")); setWriteError("");
+        } catch { setWriteError("Could not save this preference. Try again."); }
+      }} />Suggest meanings in context</label>
+      <p className="text-metadata text-muted-foreground">{available ? "When needed, the word and surrounding paragraph are sent to our AI provider once. Results stay with this reading and sync with your account. Online AI checks require sign-in and have a daily allowance." : "New AI meaning checks are unavailable here. Previously prepared meanings and dictionary lookup still work."}</p>
+      {writeError && <p role="alert">{writeError}</p>}
+    </div>
+    <ReadingSession key={item.id} passage={asReadingPassage(item)} />
+  </>;
 }

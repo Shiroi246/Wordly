@@ -1,0 +1,1462 @@
+{
+  "passage": "0fe627f8",
+  "model": "claude-sonnet-5-5",
+  "selections": [
+    {
+      "sentence": "Generative artificial intelligence has quickly become part of student life. ",
+      "wordIndex": 2,
+      "surface": "intelligence",
+      "senseId": "mw:intelligence:noun:1",
+      "definition": "The ability to learn or understand things or to deal with new or difficult situations",
+      "inventory": "1f13325f"
+    },
+    {
+      "sentence": "Generative artificial intelligence has quickly become part of student life. ",
+      "wordIndex": 3,
+      "surface": "has",
+      "senseId": "mw:have:verb:n10",
+      "definition": "Used with the past participle to form the perfect tenses of verbs",
+      "inventory": "c7d56178"
+    },
+    {
+      "sentence": "Generative artificial intelligence has quickly become part of student life. ",
+      "wordIndex": 1,
+      "surface": "artificial",
+      "senseId": "mw:artificial:adjective:1",
+      "definition": "Not natural or real: made, produced, or done to seem like something natural",
+      "inventory": "bfa63973"
+    },
+    {
+      "sentence": "Generative artificial intelligence has quickly become part of student life. ",
+      "wordIndex": 5,
+      "surface": "become",
+      "senseId": "mw:become:verb:1",
+      "definition": "To begin to be or come to be something specified: to begin to have a specified quality",
+      "inventory": "748c4ef1"
+    },
+    {
+      "sentence": "Generative artificial intelligence has quickly become part of student life. ",
+      "wordIndex": 8,
+      "surface": "student",
+      "senseId": "mw:student:noun:1",
+      "definition": "A person who attends a school, college, or university",
+      "inventory": "7c979e8f"
+    },
+    {
+      "sentence": "A learner can now ask a chatbot to explain a difficult idea, generate examples, summarize a text, or suggest improvements to a piece of writing. ",
+      "wordIndex": 1,
+      "surface": "learner",
+      "senseId": "mw:learner:noun:1",
+      "definition": "A person who learns: a person who is trying to gain knowledge or skill in something by studying, practicing, or being taught",
+      "inventory": "ae48227d"
+    },
+    {
+      "sentence": "A learner can now ask a chatbot to explain a difficult idea, generate examples, summarize a text, or suggest improvements to a piece of writing. ",
+      "wordIndex": 2,
+      "surface": "can",
+      "senseId": "mw:can:verb:1",
+      "definition": "To be able to (do something): to know how to (do something): to have the power or skill to (do something): to be designed to (do something)",
+      "inventory": "8be5880c"
+    },
+    {
+      "sentence": "A learner can now ask a chatbot to explain a difficult idea, generate examples, summarize a text, or suggest improvements to a piece of writing. ",
+      "wordIndex": 3,
+      "surface": "now",
+      "senseId": "mw:now:adverb:3",
+      "definition": "In the present situation",
+      "inventory": "6c9feb62"
+    },
+    {
+      "sentence": "A learner can now ask a chatbot to explain a difficult idea, generate examples, summarize a text, or suggest improvements to a piece of writing. ",
+      "wordIndex": 4,
+      "surface": "ask",
+      "senseId": "mw:ask:verb:2",
+      "definition": "To tell someone in the form of a question that you want to be given something or that you want something to happen: to request something",
+      "inventory": "0c51b754"
+    },
+    {
+      "sentence": "A learner can now ask a chatbot to explain a difficult idea, generate examples, summarize a text, or suggest improvements to a piece of writing. ",
+      "wordIndex": 8,
+      "surface": "explain",
+      "senseId": "mw:explain:verb:1",
+      "definition": "To make (something) clear or easy to understand",
+      "inventory": "e14f26ab"
+    },
+    {
+      "sentence": "A learner can now ask a chatbot to explain a difficult idea, generate examples, summarize a text, or suggest improvements to a piece of writing. ",
+      "wordIndex": 10,
+      "surface": "difficult",
+      "senseId": "mw:difficult:adjective:1",
+      "definition": "Not easy: requiring much work or skill to do or make",
+      "inventory": "3ddd5dbc"
+    },
+    {
+      "sentence": "A learner can now ask a chatbot to explain a difficult idea, generate examples, summarize a text, or suggest improvements to a piece of writing. ",
+      "wordIndex": 13,
+      "surface": "examples",
+      "senseId": "mw:example:noun:2",
+      "definition": "Someone or something that is mentioned to help explain what you are saying or to show that a general statement is true",
+      "inventory": "0b3c21a7"
+    },
+    {
+      "sentence": "A learner can now ask a chatbot to explain a difficult idea, generate examples, summarize a text, or suggest improvements to a piece of writing. ",
+      "wordIndex": 12,
+      "surface": "generate",
+      "senseId": "mw:generate:verb:1",
+      "definition": "To produce (something) or cause (something) to be produced",
+      "inventory": "71a0e011"
+    },
+    {
+      "sentence": "A learner can now ask a chatbot to explain a difficult idea, generate examples, summarize a text, or suggest improvements to a piece of writing. ",
+      "wordIndex": 16,
+      "surface": "text",
+      "senseId": "mw:text:noun:3",
+      "definition": "A book or other piece of writing",
+      "inventory": "a0a6a685"
+    },
+    {
+      "sentence": "A learner can now ask a chatbot to explain a difficult idea, generate examples, summarize a text, or suggest improvements to a piece of writing. ",
+      "wordIndex": 18,
+      "surface": "suggest",
+      "senseId": "mw:suggest:verb:1",
+      "definition": "To mention (something) as a possible thing to be done, used, thought about, etc.",
+      "inventory": "eb9a4520"
+    },
+    {
+      "sentence": "A learner can now ask a chatbot to explain a difficult idea, generate examples, summarize a text, or suggest improvements to a piece of writing. ",
+      "wordIndex": 19,
+      "surface": "improvements",
+      "senseId": "mw:improvement:noun:3",
+      "definition": "An addition or change that makes something better or more valuable",
+      "inventory": "1c38733e"
+    },
+    {
+      "sentence": "A learner can now ask a chatbot to explain a difficult idea, generate examples, summarize a text, or suggest improvements to a piece of writing. ",
+      "wordIndex": 24,
+      "surface": "writing",
+      "senseId": "mw:writing:noun:2",
+      "definition": "The way that you use written words to express your ideas or opinions",
+      "inventory": "ee61d376"
+    },
+    {
+      "sentence": "These tools can provide support within seconds, which makes them attractive to students who are studying independently.",
+      "wordIndex": 0,
+      "surface": "these",
+      "senseId": "mw:this:adjective:n1",
+      "definition": "Used to indicate the person, thing, or idea that is present or near in place, time, or thought or that has just been mentioned",
+      "inventory": "d716e2d3"
+    },
+    {
+      "sentence": "These tools can provide support within seconds, which makes them attractive to students who are studying independently.",
+      "wordIndex": 2,
+      "surface": "can",
+      "senseId": "mw:can:verb:1",
+      "definition": "To be able to (do something): to know how to (do something): to have the power or skill to (do something): to be designed to (do something)",
+      "inventory": "8be5880c"
+    },
+    {
+      "sentence": "These tools can provide support within seconds, which makes them attractive to students who are studying independently.",
+      "wordIndex": 1,
+      "surface": "tools",
+      "senseId": "mw:tool:noun:3",
+      "definition": "Something that helps to get or achieve something",
+      "inventory": "6d96efd7"
+    },
+    {
+      "sentence": "These tools can provide support within seconds, which makes them attractive to students who are studying independently.",
+      "wordIndex": 3,
+      "surface": "provide",
+      "senseId": "mw:provide:verb:1",
+      "definition": "To make (something) available: to supply (something that is wanted or needed)",
+      "inventory": "33a550b4"
+    },
+    {
+      "sentence": "These tools can provide support within seconds, which makes them attractive to students who are studying independently.",
+      "wordIndex": 4,
+      "surface": "support",
+      "senseId": "mw:support:noun:4",
+      "definition": "The act of helping someone by giving information or services",
+      "inventory": "2e11a704"
+    },
+    {
+      "sentence": "These tools can provide support within seconds, which makes them attractive to students who are studying independently.",
+      "wordIndex": 5,
+      "surface": "within",
+      "senseId": "mw:within:preposition:3",
+      "definition": "Before the end of (a particular period of time)",
+      "inventory": "30cf0341"
+    },
+    {
+      "sentence": "These tools can provide support within seconds, which makes them attractive to students who are studying independently.",
+      "wordIndex": 6,
+      "surface": "seconds",
+      "senseId": "mw:second:noun:9",
+      "definition": "A unit of time that is equal to ¹/₆₀ of a minute",
+      "inventory": "0fdd13a0"
+    },
+    {
+      "sentence": "These tools can provide support within seconds, which makes them attractive to students who are studying independently.",
+      "wordIndex": 7,
+      "surface": "which",
+      "senseId": "mw:which:pronoun:n1",
+      "definition": "Used to introduce an additional statement about something that has already been mentioned",
+      "inventory": "0c995e20"
+    },
+    {
+      "sentence": "These tools can provide support within seconds, which makes them attractive to students who are studying independently.",
+      "wordIndex": 8,
+      "surface": "makes",
+      "senseId": "mw:make:verb:7",
+      "definition": "To cause (something or someone) to have a specified quality, feeling, etc.",
+      "inventory": "f0dd4ce1"
+    },
+    {
+      "sentence": "These tools can provide support within seconds, which makes them attractive to students who are studying independently.",
+      "wordIndex": 9,
+      "surface": "them",
+      "senseId": "mw:them:pronoun:n1",
+      "definition": "Used to refer to certain people, animals, or things as the objects of a verb or preposition",
+      "inventory": "0fe16a21"
+    },
+    {
+      "sentence": "These tools can provide support within seconds, which makes them attractive to students who are studying independently.",
+      "wordIndex": 10,
+      "surface": "attractive",
+      "senseId": "mw:attractive:adjective:2",
+      "definition": "Having a feature or quality that people like",
+      "inventory": "fd5b336e"
+    },
+    {
+      "sentence": "These tools can provide support within seconds, which makes them attractive to students who are studying independently.",
+      "wordIndex": 13,
+      "surface": "who",
+      "senseId": "mw:who:pronoun:n3",
+      "definition": "Used after a noun or pronoun to show which group of people you are talking about",
+      "inventory": "e2b76408"
+    },
+    {
+      "sentence": "These tools can provide support within seconds, which makes them attractive to students who are studying independently.",
+      "wordIndex": 12,
+      "surface": "students",
+      "senseId": "mw:student:noun:1",
+      "definition": "A person who attends a school, college, or university",
+      "inventory": "7c979e8f"
+    },
+    {
+      "sentence": "These tools can provide support within seconds, which makes them attractive to students who are studying independently.",
+      "wordIndex": 14,
+      "surface": "are",
+      "senseId": "mw:be:verb:n11",
+      "definition": "Used with the present participle of a verb to express continuous action",
+      "inventory": "bd79b0ac"
+    },
+    {
+      "sentence": "These tools can provide support within seconds, which makes them attractive to students who are studying independently.",
+      "wordIndex": 15,
+      "surface": "studying",
+      "senseId": "mw:study:verb:1",
+      "definition": "To read, memorize facts, attend school, etc., in order to learn about a subject",
+      "inventory": "32ccce78"
+    },
+    {
+      "sentence": "However, completing a task more efficiently does not necessarily mean that more learning has taken place. ",
+      "wordIndex": 0,
+      "surface": "however",
+      "senseId": "mw:however:adverb:n1",
+      "definition": "Used when you are saying something that is different from or contrasts with a previous statement",
+      "inventory": "15e53edd"
+    },
+    {
+      "sentence": "However, completing a task more efficiently does not necessarily mean that more learning has taken place. ",
+      "wordIndex": 1,
+      "surface": "completing",
+      "senseId": "mw:complete:verb:1",
+      "definition": "To finish making or doing (something): to bring (something) to an end or to a finished state",
+      "inventory": "594dd04e"
+    },
+    {
+      "sentence": "However, completing a task more efficiently does not necessarily mean that more learning has taken place. ",
+      "wordIndex": 3,
+      "surface": "task",
+      "senseId": "mw:task:noun:1",
+      "definition": "A piece of work that has been given to someone: a job for someone to do",
+      "inventory": "83690a5e"
+    },
+    {
+      "sentence": "However, completing a task more efficiently does not necessarily mean that more learning has taken place. ",
+      "wordIndex": 4,
+      "surface": "more",
+      "senseId": "mw:more:adverb:1",
+      "definition": "To a greater degree or extent",
+      "inventory": "1d0262c0"
+    },
+    {
+      "sentence": "However, completing a task more efficiently does not necessarily mean that more learning has taken place. ",
+      "wordIndex": 6,
+      "surface": "does",
+      "senseId": "mw:do:verb:47",
+      "definition": "Used with not to form negative statements",
+      "inventory": "82e97172"
+    },
+    {
+      "sentence": "However, completing a task more efficiently does not necessarily mean that more learning has taken place. ",
+      "wordIndex": 7,
+      "surface": "not",
+      "senseId": "mw:not:adverb:n1",
+      "definition": "Used to form the negative of modal verbs (such as “should” and “could”) and auxiliary verbs (such as “do” and “have”)",
+      "inventory": "6cacf501"
+    },
+    {
+      "sentence": "However, completing a task more efficiently does not necessarily mean that more learning has taken place. ",
+      "wordIndex": 10,
+      "surface": "that",
+      "senseId": "mw:that:conjunction:1",
+      "definition": "Used to introduce a clause that is the subject or object of a verb",
+      "inventory": "bf802aad"
+    },
+    {
+      "sentence": "However, completing a task more efficiently does not necessarily mean that more learning has taken place. ",
+      "wordIndex": 12,
+      "surface": "learning",
+      "senseId": "mw:learning:noun:1",
+      "definition": "The activity or process of gaining knowledge or skill by studying, practicing, being taught, or experiencing something: the activity of someone who learns",
+      "inventory": "9f8b02f7"
+    },
+    {
+      "sentence": "However, completing a task more efficiently does not necessarily mean that more learning has taken place. ",
+      "wordIndex": 13,
+      "surface": "has",
+      "senseId": "mw:have:verb:n10",
+      "definition": "Used with the past participle to form the perfect tenses of verbs",
+      "inventory": "c7d56178"
+    },
+    {
+      "sentence": "If a student asks an AI system to produce an answer and accepts it without thinking, the final work may improve while the student's own understanding remains limited. ",
+      "wordIndex": 0,
+      "surface": "if",
+      "senseId": "mw:if:conjunction:n1",
+      "definition": "Used to talk about the result or effect of something that may happen or be true",
+      "inventory": "fbd8834e"
+    },
+    {
+      "sentence": "If a student asks an AI system to produce an answer and accepts it without thinking, the final work may improve while the student's own understanding remains limited. ",
+      "wordIndex": 2,
+      "surface": "student",
+      "senseId": "mw:student:noun:1",
+      "definition": "A person who attends a school, college, or university",
+      "inventory": "7c979e8f"
+    },
+    {
+      "sentence": "If a student asks an AI system to produce an answer and accepts it without thinking, the final work may improve while the student's own understanding remains limited. ",
+      "wordIndex": 3,
+      "surface": "asks",
+      "senseId": "mw:ask:verb:2",
+      "definition": "To tell someone in the form of a question that you want to be given something or that you want something to happen: to request something",
+      "inventory": "0c51b754"
+    },
+    {
+      "sentence": "If a student asks an AI system to produce an answer and accepts it without thinking, the final work may improve while the student's own understanding remains limited. ",
+      "wordIndex": 6,
+      "surface": "system",
+      "senseId": "mw:system:noun:1",
+      "definition": "A group of related parts that move or work together",
+      "inventory": "a6f2a2e4"
+    },
+    {
+      "sentence": "If a student asks an AI system to produce an answer and accepts it without thinking, the final work may improve while the student's own understanding remains limited. ",
+      "wordIndex": 11,
+      "surface": "and",
+      "senseId": "mw:and:conjunction:n5",
+      "definition": "Used to describe an action that occurs after another action",
+      "inventory": "a43ac462"
+    },
+    {
+      "sentence": "If a student asks an AI system to produce an answer and accepts it without thinking, the final work may improve while the student's own understanding remains limited. ",
+      "wordIndex": 13,
+      "surface": "it",
+      "senseId": "mw:it:pronoun:1",
+      "definition": "That one just mentioned",
+      "inventory": "6d17662a"
+    },
+    {
+      "sentence": "If a student asks an AI system to produce an answer and accepts it without thinking, the final work may improve while the student's own understanding remains limited. ",
+      "wordIndex": 14,
+      "surface": "without",
+      "senseId": "mw:without:preposition:3",
+      "definition": "Not doing something specified",
+      "inventory": "4b20b7ae"
+    },
+    {
+      "sentence": "If a student asks an AI system to produce an answer and accepts it without thinking, the final work may improve while the student's own understanding remains limited. ",
+      "wordIndex": 17,
+      "surface": "final",
+      "senseId": "mw:final:adjective:2",
+      "definition": "Happening as a result: happening at the end of a process",
+      "inventory": "e0e2e80b"
+    },
+    {
+      "sentence": "If a student asks an AI system to produce an answer and accepts it without thinking, the final work may improve while the student's own understanding remains limited. ",
+      "wordIndex": 18,
+      "surface": "work",
+      "senseId": "mw:work:noun:7",
+      "definition": "Something that is produced or done by someone",
+      "inventory": "1df5c28e"
+    },
+    {
+      "sentence": "If a student asks an AI system to produce an answer and accepts it without thinking, the final work may improve while the student's own understanding remains limited. ",
+      "wordIndex": 20,
+      "surface": "improve",
+      "senseId": "mw:improve:verb:2",
+      "definition": "To become better",
+      "inventory": "15be3e56"
+    },
+    {
+      "sentence": "If a student asks an AI system to produce an answer and accepts it without thinking, the final work may improve while the student's own understanding remains limited. ",
+      "wordIndex": 19,
+      "surface": "may",
+      "senseId": "mw:may:verb:n1",
+      "definition": "Used to indicate that something is possible or probable",
+      "inventory": "b0e0523f"
+    },
+    {
+      "sentence": "If a student asks an AI system to produce an answer and accepts it without thinking, the final work may improve while the student's own understanding remains limited. ",
+      "wordIndex": 21,
+      "surface": "while",
+      "senseId": "mw:while:conjunction:n1",
+      "definition": "Used to make a statement that describes how two people, groups, etc., are different",
+      "inventory": "3c38a64f"
+    },
+    {
+      "sentence": "If a student asks an AI system to produce an answer and accepts it without thinking, the final work may improve while the student's own understanding remains limited. ",
+      "wordIndex": 23,
+      "surface": "student's",
+      "senseId": "mw:student:noun:1",
+      "definition": "A person who attends a school, college, or university",
+      "inventory": "7c979e8f"
+    },
+    {
+      "sentence": "If a student asks an AI system to produce an answer and accepts it without thinking, the final work may improve while the student's own understanding remains limited. ",
+      "wordIndex": 25,
+      "surface": "understanding",
+      "senseId": "mw:understanding:noun:1",
+      "definition": "The knowledge and ability to judge a particular situation or subject",
+      "inventory": "00fcda20"
+    },
+    {
+      "sentence": "If a student asks an AI system to produce an answer and accepts it without thinking, the final work may improve while the student's own understanding remains limited. ",
+      "wordIndex": 24,
+      "surface": "own",
+      "senseId": "mw:own:adjective:1",
+      "definition": "Used to say that something belongs or relates to a particular person or thing and to no other always used after a possessive (such as “my,” “your,” or “their”)",
+      "inventory": "297783f1"
+    },
+    {
+      "sentence": "If a student asks an AI system to produce an answer and accepts it without thinking, the final work may improve while the student's own understanding remains limited. ",
+      "wordIndex": 26,
+      "surface": "remains",
+      "senseId": "mw:remain:verb:4",
+      "definition": "To continue in a specified state, condition, or position: to continue to be something specified",
+      "inventory": "7fc8e063"
+    },
+    {
+      "sentence": "If a student asks an AI system to produce an answer and accepts it without thinking, the final work may improve while the student's own understanding remains limited. ",
+      "wordIndex": 27,
+      "surface": "limited",
+      "senseId": "mw:limited:adjective:1",
+      "definition": "Not high or great in number, amount, etc.",
+      "inventory": "2a1c393a"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 0,
+      "surface": "this",
+      "senseId": "mw:this:pronoun:1",
+      "definition": "The person, thing, or idea that is present or near in place, time, or thought or that has just been mentioned",
+      "inventory": "d716e2d3"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 1,
+      "surface": "creates",
+      "senseId": "mw:create:verb:2",
+      "definition": "To cause (a particular situation) to exist",
+      "inventory": "58cf8c9f"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 3,
+      "surface": "difficult",
+      "senseId": "mw:difficult:adjective:1",
+      "definition": "Not easy: requiring much work or skill to do or make",
+      "inventory": "3ddd5dbc"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 4,
+      "surface": "question",
+      "senseId": "mw:question:noun:2",
+      "definition": "A matter or problem that is being discussed: a subject or topic",
+      "inventory": "c035be3a"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 7,
+      "surface": "how",
+      "senseId": "mw:how:adverb:1",
+      "definition": "In what manner or way: by what means",
+      "inventory": "38d4257f"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 6,
+      "surface": "schools",
+      "senseId": "mw:school:noun:1",
+      "definition": "A place where children go to learn",
+      "inventory": "7d1eacdf"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 8,
+      "surface": "can",
+      "senseId": "mw:can:verb:1",
+      "definition": "To be able to (do something): to know how to (do something): to have the power or skill to (do something): to be designed to (do something)",
+      "inventory": "8be5880c"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 9,
+      "surface": "they",
+      "senseId": "mw:they:pronoun:1",
+      "definition": "Those people, animals, or things",
+      "inventory": "6297128a"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 10,
+      "surface": "use",
+      "senseId": "mw:use:verb:1",
+      "definition": "To do something with (an object, machine, person, method, etc.) in order to accomplish a task, do an activity, etc.",
+      "inventory": "b5fe62c8"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 12,
+      "surface": "technology",
+      "senseId": "mw:technology:noun:2",
+      "definition": "A machine, piece of equipment, method, etc., that is created by technology",
+      "inventory": "726d1604"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 13,
+      "surface": "without",
+      "senseId": "mw:without:preposition:3",
+      "definition": "Not doing something specified",
+      "inventory": "4b20b7ae"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 14,
+      "surface": "encouraging",
+      "senseId": "mw:encourage:verb:3",
+      "definition": "To make (someone) more likely to do something: to tell or advise (someone) to do something opposite discourage",
+      "inventory": "432d4680"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 15,
+      "surface": "learners",
+      "senseId": "mw:learner:noun:1",
+      "definition": "A person who learns: a person who is trying to gain knowledge or skill in something by studying, practicing, or being taught",
+      "inventory": "ae48227d"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 17,
+      "surface": "avoid",
+      "senseId": "mw:avoid:verb:3",
+      "definition": "To keep yourself from doing (something) or participating in (something)",
+      "inventory": "cdd30a66"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 19,
+      "surface": "mental",
+      "senseId": "mw:mental:adjective:1",
+      "definition": "Of or relating to the mind",
+      "inventory": "ae6c0625"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 20,
+      "surface": "effort",
+      "senseId": "mw:effort:noun:1",
+      "definition": "Work done by the mind or body: energy used to do something",
+      "inventory": "e3e20a9a"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 22,
+      "surface": "learning",
+      "senseId": "mw:learning:noun:1",
+      "definition": "The activity or process of gaining knowledge or skill by studying, practicing, being taught, or experiencing something: the activity of someone who learns",
+      "inventory": "9f8b02f7"
+    },
+    {
+      "sentence": "This creates a difficult question for schools: how can they use useful technology without encouraging learners to avoid the mental effort that learning requires?",
+      "wordIndex": 23,
+      "surface": "requires",
+      "senseId": "mw:require:verb:1",
+      "definition": "To need (something)",
+      "inventory": "5d2a53dc"
+    },
+    {
+      "sentence": "One approach is to use AI as a guide rather than a replacement for the learner. ",
+      "wordIndex": 1,
+      "surface": "approach",
+      "senseId": "mw:approach:noun:1",
+      "definition": "A way of dealing with something: a way of doing or thinking about something",
+      "inventory": "97643a7e"
+    },
+    {
+      "sentence": "One approach is to use AI as a guide rather than a replacement for the learner. ",
+      "wordIndex": 3,
+      "surface": "to",
+      "senseId": "mw:to:preposition:n1",
+      "definition": "Used to indicate that the following verb is in the infinitive form",
+      "inventory": "43734f3e"
+    },
+    {
+      "sentence": "One approach is to use AI as a guide rather than a replacement for the learner. ",
+      "wordIndex": 4,
+      "surface": "use",
+      "senseId": "mw:use:verb:1",
+      "definition": "To do something with (an object, machine, person, method, etc.) in order to accomplish a task, do an activity, etc.",
+      "inventory": "b5fe62c8"
+    },
+    {
+      "sentence": "One approach is to use AI as a guide rather than a replacement for the learner. ",
+      "wordIndex": 6,
+      "surface": "as",
+      "senseId": "mw:as:preposition:2",
+      "definition": "Used to indicate the condition, role, job, etc., of someone or something",
+      "inventory": "3e339050"
+    },
+    {
+      "sentence": "One approach is to use AI as a guide rather than a replacement for the learner. ",
+      "wordIndex": 12,
+      "surface": "replacement",
+      "senseId": "mw:replacement:noun:2",
+      "definition": "A person or thing that replaces someone or something else",
+      "inventory": "fb20e189"
+    },
+    {
+      "sentence": "One approach is to use AI as a guide rather than a replacement for the learner. ",
+      "wordIndex": 15,
+      "surface": "learner",
+      "senseId": "mw:learner:noun:1",
+      "definition": "A person who learns: a person who is trying to gain knowledge or skill in something by studying, practicing, or being taught",
+      "inventory": "ae48227d"
+    },
+    {
+      "sentence": "For example, a chatbot might provide a hint, ask the student to explain a choice, or generate a new example after the student has attempted a problem. ",
+      "wordIndex": 4,
+      "surface": "might",
+      "senseId": "mw:might:verb:1",
+      "definition": "Used to say that something is possible",
+      "inventory": "2cb6fbb5"
+    },
+    {
+      "sentence": "For example, a chatbot might provide a hint, ask the student to explain a choice, or generate a new example after the student has attempted a problem. ",
+      "wordIndex": 5,
+      "surface": "provide",
+      "senseId": "mw:provide:verb:1",
+      "definition": "To make (something) available: to supply (something that is wanted or needed)",
+      "inventory": "33a550b4"
+    },
+    {
+      "sentence": "For example, a chatbot might provide a hint, ask the student to explain a choice, or generate a new example after the student has attempted a problem. ",
+      "wordIndex": 7,
+      "surface": "hint",
+      "senseId": "mw:hint:noun:1",
+      "definition": "A small piece of information that helps you guess an answer or do something more easily",
+      "inventory": "2649c168"
+    },
+    {
+      "sentence": "For example, a chatbot might provide a hint, ask the student to explain a choice, or generate a new example after the student has attempted a problem. ",
+      "wordIndex": 8,
+      "surface": "ask",
+      "senseId": "mw:ask:verb:2",
+      "definition": "To tell someone in the form of a question that you want to be given something or that you want something to happen: to request something",
+      "inventory": "0c51b754"
+    },
+    {
+      "sentence": "For example, a chatbot might provide a hint, ask the student to explain a choice, or generate a new example after the student has attempted a problem. ",
+      "wordIndex": 9,
+      "surface": "the",
+      "senseId": "mw:the:definite article:1",
+      "definition": "Used to indicate a person or thing that has already been mentioned or seen or is clearly understood from the situation",
+      "inventory": "6b91baf4"
+    },
+    {
+      "sentence": "For example, a chatbot might provide a hint, ask the student to explain a choice, or generate a new example after the student has attempted a problem. ",
+      "wordIndex": 10,
+      "surface": "student",
+      "senseId": "mw:student:noun:1",
+      "definition": "A person who attends a school, college, or university",
+      "inventory": "7c979e8f"
+    },
+    {
+      "sentence": "For example, a chatbot might provide a hint, ask the student to explain a choice, or generate a new example after the student has attempted a problem. ",
+      "wordIndex": 14,
+      "surface": "choice",
+      "senseId": "mw:choice:noun:5",
+      "definition": "The person or thing that someone chooses",
+      "inventory": "2a8ea5de"
+    },
+    {
+      "sentence": "For example, a chatbot might provide a hint, ask the student to explain a choice, or generate a new example after the student has attempted a problem. ",
+      "wordIndex": 16,
+      "surface": "generate",
+      "senseId": "mw:generate:verb:1",
+      "definition": "To produce (something) or cause (something) to be produced",
+      "inventory": "71a0e011"
+    },
+    {
+      "sentence": "For example, a chatbot might provide a hint, ask the student to explain a choice, or generate a new example after the student has attempted a problem. ",
+      "wordIndex": 18,
+      "surface": "new",
+      "senseId": "mw:new:adjective:1",
+      "definition": "Not old: recently born, built, or created",
+      "inventory": "382f4e68"
+    },
+    {
+      "sentence": "For example, a chatbot might provide a hint, ask the student to explain a choice, or generate a new example after the student has attempted a problem. ",
+      "wordIndex": 20,
+      "surface": "after",
+      "senseId": "mw:after:conjunction:1",
+      "definition": "Later than the time that: later than when",
+      "inventory": "8b9c30e9"
+    },
+    {
+      "sentence": "For example, a chatbot might provide a hint, ask the student to explain a choice, or generate a new example after the student has attempted a problem. ",
+      "wordIndex": 19,
+      "surface": "example",
+      "senseId": "mw:example:noun:5",
+      "definition": "Something (such as a problem that a student has to solve) that is used to teach how a rule or process works",
+      "inventory": "0b3c21a7"
+    },
+    {
+      "sentence": "For example, a chatbot might provide a hint, ask the student to explain a choice, or generate a new example after the student has attempted a problem. ",
+      "wordIndex": 21,
+      "surface": "the",
+      "senseId": "mw:the:definite article:1",
+      "definition": "Used to indicate a person or thing that has already been mentioned or seen or is clearly understood from the situation",
+      "inventory": "6b91baf4"
+    },
+    {
+      "sentence": "For example, a chatbot might provide a hint, ask the student to explain a choice, or generate a new example after the student has attempted a problem. ",
+      "wordIndex": 23,
+      "surface": "has",
+      "senseId": "mw:have:verb:n10",
+      "definition": "Used with the past participle to form the perfect tenses of verbs",
+      "inventory": "c7d56178"
+    },
+    {
+      "sentence": "For example, a chatbot might provide a hint, ask the student to explain a choice, or generate a new example after the student has attempted a problem. ",
+      "wordIndex": 22,
+      "surface": "student",
+      "senseId": "mw:student:noun:1",
+      "definition": "A person who attends a school, college, or university",
+      "inventory": "7c979e8f"
+    },
+    {
+      "sentence": "In this role, AI can support practice while leaving important decisions to the learner.",
+      "wordIndex": 1,
+      "surface": "this",
+      "senseId": "mw:this:adjective:n1",
+      "definition": "Used to indicate the person, thing, or idea that is present or near in place, time, or thought or that has just been mentioned",
+      "inventory": "d716e2d3"
+    },
+    {
+      "sentence": "In this role, AI can support practice while leaving important decisions to the learner.",
+      "wordIndex": 2,
+      "surface": "role",
+      "senseId": "mw:role:noun:2",
+      "definition": "A part that someone or something has in a particular activity or situation",
+      "inventory": "88d9bfa2"
+    },
+    {
+      "sentence": "In this role, AI can support practice while leaving important decisions to the learner.",
+      "wordIndex": 4,
+      "surface": "can",
+      "senseId": "mw:can:verb:1",
+      "definition": "To be able to (do something): to know how to (do something): to have the power or skill to (do something): to be designed to (do something)",
+      "inventory": "8be5880c"
+    },
+    {
+      "sentence": "In this role, AI can support practice while leaving important decisions to the learner.",
+      "wordIndex": 5,
+      "surface": "support",
+      "senseId": "mw:support:verb:3",
+      "definition": "To give help or assistance to (someone or something)",
+      "inventory": "2e11a704"
+    },
+    {
+      "sentence": "In this role, AI can support practice while leaving important decisions to the learner.",
+      "wordIndex": 6,
+      "surface": "practice",
+      "senseId": "mw:practice:noun:1",
+      "definition": "The activity of doing something again and again in order to become better at it",
+      "inventory": "6b6ccd0c"
+    },
+    {
+      "sentence": "In this role, AI can support practice while leaving important decisions to the learner.",
+      "wordIndex": 7,
+      "surface": "while",
+      "senseId": "mw:while:conjunction:1",
+      "definition": "During the time that",
+      "inventory": "3c38a64f"
+    },
+    {
+      "sentence": "In this role, AI can support practice while leaving important decisions to the learner.",
+      "wordIndex": 8,
+      "surface": "leaving",
+      "senseId": "mw:leave:verb:12",
+      "definition": "To allow someone else to deal with or do (something)",
+      "inventory": "609a6e13"
+    },
+    {
+      "sentence": "In this role, AI can support practice while leaving important decisions to the learner.",
+      "wordIndex": 9,
+      "surface": "important",
+      "senseId": "mw:important:adjective:1",
+      "definition": "Having serious meaning or worth: deserving or requiring serious attention",
+      "inventory": "1b0ff457"
+    },
+    {
+      "sentence": "In this role, AI can support practice while leaving important decisions to the learner.",
+      "wordIndex": 10,
+      "surface": "decisions",
+      "senseId": "mw:decision:noun:1",
+      "definition": "A choice that you make about something after thinking about it: the result of deciding",
+      "inventory": "8d1a20de"
+    },
+    {
+      "sentence": "In this role, AI can support practice while leaving important decisions to the learner.",
+      "wordIndex": 12,
+      "surface": "the",
+      "senseId": "mw:the:definite article:1",
+      "definition": "Used to indicate a person or thing that has already been mentioned or seen or is clearly understood from the situation",
+      "inventory": "6b91baf4"
+    },
+    {
+      "sentence": "In this role, AI can support practice while leaving important decisions to the learner.",
+      "wordIndex": 13,
+      "surface": "learner",
+      "senseId": "mw:learner:noun:1",
+      "definition": "A person who learns: a person who is trying to gain knowledge or skill in something by studying, practicing, or being taught",
+      "inventory": "ae48227d"
+    },
+    {
+      "sentence": "Reliability is another concern. ",
+      "wordIndex": 2,
+      "surface": "another",
+      "senseId": "mw:another:adjective:1",
+      "definition": "One more in addition",
+      "inventory": "11991f41"
+    },
+    {
+      "sentence": "Reliability is another concern. ",
+      "wordIndex": 1,
+      "surface": "is",
+      "senseId": "mw:be:verb:n1",
+      "definition": "Used to indicate the identity of a person or thing",
+      "inventory": "b4a85bf7"
+    },
+    {
+      "sentence": "Reliability is another concern. ",
+      "wordIndex": 3,
+      "surface": "concern",
+      "senseId": "mw:concern:noun:2",
+      "definition": "Something that causes people to worry",
+      "inventory": "bdf82346"
+    },
+    {
+      "sentence": "AI-generated information can sound confident even when it is inaccurate or incomplete. ",
+      "wordIndex": 1,
+      "surface": "information",
+      "senseId": "mw:information:noun:1",
+      "definition": "Knowledge that you get about someone or something: facts or details about a subject",
+      "inventory": "27722642"
+    },
+    {
+      "sentence": "AI-generated information can sound confident even when it is inaccurate or incomplete. ",
+      "wordIndex": 2,
+      "surface": "can",
+      "senseId": "mw:can:verb:n7",
+      "definition": "Used to describe something that sometimes or often happens",
+      "inventory": "8be5880c"
+    },
+    {
+      "sentence": "AI-generated information can sound confident even when it is inaccurate or incomplete. ",
+      "wordIndex": 3,
+      "surface": "sound",
+      "senseId": "mw:sound:verb:4",
+      "definition": "To seem to be something when heard: to seem to be something when heard about",
+      "inventory": "42c7f3ad"
+    },
+    {
+      "sentence": "AI-generated information can sound confident even when it is inaccurate or incomplete. ",
+      "wordIndex": 4,
+      "surface": "confident",
+      "senseId": "mw:confident:adjective:2",
+      "definition": "Showing that you have confidence",
+      "inventory": "72f2ae4f"
+    },
+    {
+      "sentence": "AI-generated information can sound confident even when it is inaccurate or incomplete. ",
+      "wordIndex": 5,
+      "surface": "even",
+      "senseId": "mw:even:adverb:1",
+      "definition": "Used to stress something that is surprising or unlikely",
+      "inventory": "55f2234f"
+    },
+    {
+      "sentence": "AI-generated information can sound confident even when it is inaccurate or incomplete. ",
+      "wordIndex": 7,
+      "surface": "it",
+      "senseId": "mw:it:pronoun:1",
+      "definition": "That one just mentioned",
+      "inventory": "6d17662a"
+    },
+    {
+      "sentence": "AI-generated information can sound confident even when it is inaccurate or incomplete. ",
+      "wordIndex": 6,
+      "surface": "when",
+      "senseId": "mw:when:conjunction:4",
+      "definition": "In spite of the fact that: although",
+      "inventory": "3c58c8dd"
+    },
+    {
+      "sentence": "AI-generated information can sound confident even when it is inaccurate or incomplete. ",
+      "wordIndex": 8,
+      "surface": "is",
+      "senseId": "mw:be:verb:n2",
+      "definition": "Used to describe the qualities of a person or thing",
+      "inventory": "b4a85bf7"
+    },
+    {
+      "sentence": "AI-generated information can sound confident even when it is inaccurate or incomplete. ",
+      "wordIndex": 11,
+      "surface": "incomplete",
+      "senseId": "mw:incomplete:adjective:1",
+      "definition": "Lacking some part: not finished: not complete",
+      "inventory": "f847f68d"
+    },
+    {
+      "sentence": "Students therefore need to compare information, check evidence, and recognize when a source may not be trustworthy. ",
+      "wordIndex": 2,
+      "surface": "need",
+      "senseId": "mw:need:verb:n1",
+      "definition": "Used to say that some action is necessary",
+      "inventory": "7ea009a5"
+    },
+    {
+      "sentence": "Students therefore need to compare information, check evidence, and recognize when a source may not be trustworthy. ",
+      "wordIndex": 0,
+      "surface": "students",
+      "senseId": "mw:student:noun:1",
+      "definition": "A person who attends a school, college, or university",
+      "inventory": "7c979e8f"
+    },
+    {
+      "sentence": "Students therefore need to compare information, check evidence, and recognize when a source may not be trustworthy. ",
+      "wordIndex": 3,
+      "surface": "to",
+      "senseId": "mw:to:preposition:n1",
+      "definition": "Used to indicate that the following verb is in the infinitive form",
+      "inventory": "43734f3e"
+    },
+    {
+      "sentence": "Students therefore need to compare information, check evidence, and recognize when a source may not be trustworthy. ",
+      "wordIndex": 5,
+      "surface": "information",
+      "senseId": "mw:information:noun:1",
+      "definition": "Knowledge that you get about someone or something: facts or details about a subject",
+      "inventory": "27722642"
+    },
+    {
+      "sentence": "Students therefore need to compare information, check evidence, and recognize when a source may not be trustworthy. ",
+      "wordIndex": 4,
+      "surface": "compare",
+      "senseId": "mw:compare:verb:2",
+      "definition": "To look at (two or more things) closely in order to see what is similar or different about them or in order to decide which one is better",
+      "inventory": "3883c503"
+    },
+    {
+      "sentence": "Students therefore need to compare information, check evidence, and recognize when a source may not be trustworthy. ",
+      "wordIndex": 6,
+      "surface": "check",
+      "senseId": "mw:check:verb:1",
+      "definition": "To look at (something) carefully to find mistakes, problems, etc., or to make sure there is nothing wrong with it",
+      "inventory": "a58051d8"
+    },
+    {
+      "sentence": "Students therefore need to compare information, check evidence, and recognize when a source may not be trustworthy. ",
+      "wordIndex": 7,
+      "surface": "evidence",
+      "senseId": "mw:evidence:noun:1",
+      "definition": "Something which shows that something else exists or is true",
+      "inventory": "4f22d532"
+    },
+    {
+      "sentence": "Students therefore need to compare information, check evidence, and recognize when a source may not be trustworthy. ",
+      "wordIndex": 8,
+      "surface": "and",
+      "senseId": "mw:and:conjunction:n1",
+      "definition": "Used to join words or groups of words",
+      "inventory": "a43ac462"
+    },
+    {
+      "sentence": "Students therefore need to compare information, check evidence, and recognize when a source may not be trustworthy. ",
+      "wordIndex": 9,
+      "surface": "recognize",
+      "senseId": "mw:recognize:verb:2",
+      "definition": "To accept or be aware that (something) is true or exists",
+      "inventory": "5dd3e511"
+    },
+    {
+      "sentence": "Students therefore need to compare information, check evidence, and recognize when a source may not be trustworthy. ",
+      "wordIndex": 10,
+      "surface": "when",
+      "senseId": "mw:when:conjunction:n1",
+      "definition": "Used to say what happens, is true, or can be done in a particular situation",
+      "inventory": "3c58c8dd"
+    },
+    {
+      "sentence": "Students therefore need to compare information, check evidence, and recognize when a source may not be trustworthy. ",
+      "wordIndex": 12,
+      "surface": "source",
+      "senseId": "mw:source:noun:3",
+      "definition": "A person, book, etc., that gives information",
+      "inventory": "4182c7c8"
+    },
+    {
+      "sentence": "Students therefore need to compare information, check evidence, and recognize when a source may not be trustworthy. ",
+      "wordIndex": 13,
+      "surface": "may",
+      "senseId": "mw:may:verb:n1",
+      "definition": "Used to indicate that something is possible or probable",
+      "inventory": "b0e0523f"
+    },
+    {
+      "sentence": "Students therefore need to compare information, check evidence, and recognize when a source may not be trustworthy. ",
+      "wordIndex": 14,
+      "surface": "not",
+      "senseId": "mw:not:adverb:n1",
+      "definition": "Used to form the negative of modal verbs (such as “should” and “could”) and auxiliary verbs (such as “do” and “have”)",
+      "inventory": "6cacf501"
+    },
+    {
+      "sentence": "These skills are becoming more important as AI tools become easier to access.",
+      "wordIndex": 0,
+      "surface": "these",
+      "senseId": "mw:this:adjective:n1",
+      "definition": "Used to indicate the person, thing, or idea that is present or near in place, time, or thought or that has just been mentioned",
+      "inventory": "d716e2d3"
+    },
+    {
+      "sentence": "These skills are becoming more important as AI tools become easier to access.",
+      "wordIndex": 2,
+      "surface": "are",
+      "senseId": "mw:be:verb:n11",
+      "definition": "Used with the present participle of a verb to express continuous action",
+      "inventory": "bd79b0ac"
+    },
+    {
+      "sentence": "These skills are becoming more important as AI tools become easier to access.",
+      "wordIndex": 3,
+      "surface": "becoming",
+      "senseId": "mw:become:verb:1",
+      "definition": "To begin to be or come to be something specified: to begin to have a specified quality",
+      "inventory": "f05b2c6d"
+    },
+    {
+      "sentence": "These skills are becoming more important as AI tools become easier to access.",
+      "wordIndex": 4,
+      "surface": "more",
+      "senseId": "mw:more:adverb:1",
+      "definition": "To a greater degree or extent",
+      "inventory": "1d0262c0"
+    },
+    {
+      "sentence": "These skills are becoming more important as AI tools become easier to access.",
+      "wordIndex": 5,
+      "surface": "important",
+      "senseId": "mw:important:adjective:1",
+      "definition": "Having serious meaning or worth: deserving or requiring serious attention",
+      "inventory": "1b0ff457"
+    },
+    {
+      "sentence": "These skills are becoming more important as AI tools become easier to access.",
+      "wordIndex": 6,
+      "surface": "as",
+      "senseId": "mw:as:conjunction:2",
+      "definition": "While or when",
+      "inventory": "3e339050"
+    },
+    {
+      "sentence": "These skills are becoming more important as AI tools become easier to access.",
+      "wordIndex": 10,
+      "surface": "easier",
+      "senseId": "mw:easy:adjective:1",
+      "definition": "Not hard to do: not difficult",
+      "inventory": "4e6c217e"
+    },
+    {
+      "sentence": "These skills are becoming more important as AI tools become easier to access.",
+      "wordIndex": 12,
+      "surface": "access",
+      "senseId": "mw:access:verb:2",
+      "definition": "To be able to use, enter, or get near (something)",
+      "inventory": "1bd73d3b"
+    },
+    {
+      "sentence": "The debate is therefore not simply about whether students should use AI. ",
+      "wordIndex": 0,
+      "surface": "the",
+      "senseId": "mw:the:definite article:1",
+      "definition": "Used to indicate a person or thing that has already been mentioned or seen or is clearly understood from the situation",
+      "inventory": "6b91baf4"
+    },
+    {
+      "sentence": "The debate is therefore not simply about whether students should use AI. ",
+      "wordIndex": 1,
+      "surface": "debate",
+      "senseId": "mw:debate:noun:1",
+      "definition": "A discussion between people in which they express different opinions about something",
+      "inventory": "fe202153"
+    },
+    {
+      "sentence": "The debate is therefore not simply about whether students should use AI. ",
+      "wordIndex": 2,
+      "surface": "is",
+      "senseId": "mw:be:verb:n1",
+      "definition": "Used to indicate the identity of a person or thing",
+      "inventory": "b4a85bf7"
+    },
+    {
+      "sentence": "The debate is therefore not simply about whether students should use AI. ",
+      "wordIndex": 4,
+      "surface": "not",
+      "senseId": "mw:not:adverb:n1",
+      "definition": "Used to form the negative of modal verbs (such as “should” and “could”) and auxiliary verbs (such as “do” and “have”)",
+      "inventory": "6cacf501"
+    },
+    {
+      "sentence": "The debate is therefore not simply about whether students should use AI. ",
+      "wordIndex": 5,
+      "surface": "simply",
+      "senseId": "mw:simply:adverb:1",
+      "definition": "Nothing more than: only, merely, or just",
+      "inventory": "fc5aca2f"
+    },
+    {
+      "sentence": "The debate is therefore not simply about whether students should use AI. ",
+      "wordIndex": 7,
+      "surface": "whether",
+      "senseId": "mw:whether:conjunction:2",
+      "definition": "If it is or was better",
+      "inventory": "80931fdd"
+    },
+    {
+      "sentence": "The debate is therefore not simply about whether students should use AI. ",
+      "wordIndex": 8,
+      "surface": "students",
+      "senseId": "mw:student:noun:1",
+      "definition": "A person who attends a school, college, or university",
+      "inventory": "7c979e8f"
+    },
+    {
+      "sentence": "The debate is therefore not simply about whether students should use AI. ",
+      "wordIndex": 9,
+      "surface": "should",
+      "senseId": "mw:should:verb:1",
+      "definition": "Used to say or suggest that something is the proper, reasonable, or best thing to do",
+      "inventory": "e0477516"
+    },
+    {
+      "sentence": "The debate is therefore not simply about whether students should use AI. ",
+      "wordIndex": 10,
+      "surface": "use",
+      "senseId": "mw:use:verb:1",
+      "definition": "To do something with (an object, machine, person, method, etc.) in order to accomplish a task, do an activity, etc.",
+      "inventory": "b5fe62c8"
+    },
+    {
+      "sentence": "The more useful question may be how they use it. ",
+      "wordIndex": 1,
+      "surface": "more",
+      "senseId": "mw:more:adverb:1",
+      "definition": "To a greater degree or extent",
+      "inventory": "1d0262c0"
+    },
+    {
+      "sentence": "The more useful question may be how they use it. ",
+      "wordIndex": 4,
+      "surface": "may",
+      "senseId": "mw:may:verb:n1",
+      "definition": "Used to indicate that something is possible or probable",
+      "inventory": "b0e0523f"
+    },
+    {
+      "sentence": "The more useful question may be how they use it. ",
+      "wordIndex": 6,
+      "surface": "how",
+      "senseId": "mw:how:conjunction:1",
+      "definition": "In what manner or way",
+      "inventory": "38d4257f"
+    },
+    {
+      "sentence": "The more useful question may be how they use it. ",
+      "wordIndex": 7,
+      "surface": "they",
+      "senseId": "mw:they:pronoun:1",
+      "definition": "Those people, animals, or things",
+      "inventory": "6297128a"
+    },
+    {
+      "sentence": "The more useful question may be how they use it. ",
+      "wordIndex": 8,
+      "surface": "use",
+      "senseId": "mw:use:verb:1",
+      "definition": "To do something with (an object, machine, person, method, etc.) in order to accomplish a task, do an activity, etc.",
+      "inventory": "b5fe62c8"
+    },
+    {
+      "sentence": "If schools design activities that preserve thinking, feedback, and independent judgement, AI may become a valuable learning tool. ",
+      "wordIndex": 0,
+      "surface": "if",
+      "senseId": "mw:if:conjunction:n1",
+      "definition": "Used to talk about the result or effect of something that may happen or be true",
+      "inventory": "fbd8834e"
+    },
+    {
+      "sentence": "If schools design activities that preserve thinking, feedback, and independent judgement, AI may become a valuable learning tool. ",
+      "wordIndex": 1,
+      "surface": "schools",
+      "senseId": "mw:school:noun:1",
+      "definition": "A place where children go to learn",
+      "inventory": "7d1eacdf"
+    },
+    {
+      "sentence": "If schools design activities that preserve thinking, feedback, and independent judgement, AI may become a valuable learning tool. ",
+      "wordIndex": 3,
+      "surface": "activities",
+      "senseId": "mw:activity:noun:2",
+      "definition": "Something that is done as work or for a particular purpose",
+      "inventory": "cc5b67b7"
+    },
+    {
+      "sentence": "If schools design activities that preserve thinking, feedback, and independent judgement, AI may become a valuable learning tool. ",
+      "wordIndex": 4,
+      "surface": "that",
+      "senseId": "mw:that:pronoun:5",
+      "definition": "Used to introduce a group of words that limits the meaning of a noun especially to a specific person, place, or thing",
+      "inventory": "bf802aad"
+    },
+    {
+      "sentence": "If schools design activities that preserve thinking, feedback, and independent judgement, AI may become a valuable learning tool. ",
+      "wordIndex": 5,
+      "surface": "preserve",
+      "senseId": "mw:preserve:verb:2",
+      "definition": "To keep (something) safe from harm or loss: protect",
+      "inventory": "b075a34f"
+    },
+    {
+      "sentence": "If schools design activities that preserve thinking, feedback, and independent judgement, AI may become a valuable learning tool. ",
+      "wordIndex": 6,
+      "surface": "thinking",
+      "senseId": "mw:thinking:noun:1",
+      "definition": "The action of using your mind to produce ideas, decisions, memories, etc.: the activity of thinking about something",
+      "inventory": "5f923ecd"
+    },
+    {
+      "sentence": "If schools design activities that preserve thinking, feedback, and independent judgement, AI may become a valuable learning tool. ",
+      "wordIndex": 7,
+      "surface": "feedback",
+      "senseId": "mw:feedback:noun:1",
+      "definition": "Helpful information or criticism that is given to someone to say what can be done to improve a performance, product, etc.",
+      "inventory": "799ed108"
+    },
+    {
+      "sentence": "If schools design activities that preserve thinking, feedback, and independent judgement, AI may become a valuable learning tool. ",
+      "wordIndex": 9,
+      "surface": "independent",
+      "senseId": "mw:independent:adjective:7",
+      "definition": "Acting or thinking freely instead of being guided by other people",
+      "inventory": "daa2e0df"
+    },
+    {
+      "sentence": "If schools design activities that preserve thinking, feedback, and independent judgement, AI may become a valuable learning tool. ",
+      "wordIndex": 10,
+      "surface": "judgement",
+      "senseId": "mw:judgment:noun:3",
+      "definition": "The ability to make good decisions about what should be done",
+      "inventory": "544e0501"
+    },
+    {
+      "sentence": "If schools design activities that preserve thinking, feedback, and independent judgement, AI may become a valuable learning tool. ",
+      "wordIndex": 12,
+      "surface": "may",
+      "senseId": "mw:may:verb:n1",
+      "definition": "Used to indicate that something is possible or probable",
+      "inventory": "b0e0523f"
+    },
+    {
+      "sentence": "If schools design activities that preserve thinking, feedback, and independent judgement, AI may become a valuable learning tool. ",
+      "wordIndex": 13,
+      "surface": "become",
+      "senseId": "mw:become:verb:1",
+      "definition": "To begin to be or come to be something specified: to begin to have a specified quality",
+      "inventory": "748c4ef1"
+    },
+    {
+      "sentence": "If schools design activities that preserve thinking, feedback, and independent judgement, AI may become a valuable learning tool. ",
+      "wordIndex": 15,
+      "surface": "valuable",
+      "senseId": "mw:valuable:adjective:2",
+      "definition": "Very useful or helpful",
+      "inventory": "a19b3c5b"
+    },
+    {
+      "sentence": "If schools design activities that preserve thinking, feedback, and independent judgement, AI may become a valuable learning tool. ",
+      "wordIndex": 16,
+      "surface": "learning",
+      "senseId": "mw:learning:noun:1",
+      "definition": "The activity or process of gaining knowledge or skill by studying, practicing, being taught, or experiencing something: the activity of someone who learns",
+      "inventory": "9f8b02f7"
+    },
+    {
+      "sentence": "If schools design activities that preserve thinking, feedback, and independent judgement, AI may become a valuable learning tool. ",
+      "wordIndex": 17,
+      "surface": "tool",
+      "senseId": "mw:tool:noun:3",
+      "definition": "Something that helps to get or achieve something",
+      "inventory": "6d96efd7"
+    },
+    {
+      "sentence": "If it does most of the thinking instead, students may complete more work without developing the knowledge they need.",
+      "wordIndex": 0,
+      "surface": "if",
+      "senseId": "mw:if:conjunction:n1",
+      "definition": "Used to talk about the result or effect of something that may happen or be true",
+      "inventory": "fbd8834e"
+    },
+    {
+      "sentence": "If it does most of the thinking instead, students may complete more work without developing the knowledge they need.",
+      "wordIndex": 1,
+      "surface": "it",
+      "senseId": "mw:it:pronoun:1",
+      "definition": "That one just mentioned",
+      "inventory": "6d17662a"
+    },
+    {
+      "sentence": "If it does most of the thinking instead, students may complete more work without developing the knowledge they need.",
+      "wordIndex": 2,
+      "surface": "does",
+      "senseId": "mw:do:verb:1",
+      "definition": "To perform (an action or activity)",
+      "inventory": "82e97172"
+    },
+    {
+      "sentence": "If it does most of the thinking instead, students may complete more work without developing the knowledge they need.",
+      "wordIndex": 6,
+      "surface": "thinking",
+      "senseId": "mw:thinking:noun:1",
+      "definition": "The action of using your mind to produce ideas, decisions, memories, etc.: the activity of thinking about something",
+      "inventory": "5f923ecd"
+    },
+    {
+      "sentence": "If it does most of the thinking instead, students may complete more work without developing the knowledge they need.",
+      "wordIndex": 8,
+      "surface": "students",
+      "senseId": "mw:student:noun:1",
+      "definition": "A person who attends a school, college, or university",
+      "inventory": "7c979e8f"
+    },
+    {
+      "sentence": "If it does most of the thinking instead, students may complete more work without developing the knowledge they need.",
+      "wordIndex": 9,
+      "surface": "may",
+      "senseId": "mw:may:verb:n1",
+      "definition": "Used to indicate that something is possible or probable",
+      "inventory": "b0e0523f"
+    },
+    {
+      "sentence": "If it does most of the thinking instead, students may complete more work without developing the knowledge they need.",
+      "wordIndex": 10,
+      "surface": "complete",
+      "senseId": "mw:complete:verb:1",
+      "definition": "To finish making or doing (something): to bring (something) to an end or to a finished state",
+      "inventory": "594dd04e"
+    },
+    {
+      "sentence": "If it does most of the thinking instead, students may complete more work without developing the knowledge they need.",
+      "wordIndex": 11,
+      "surface": "more",
+      "senseId": "mw:more:adjective:1",
+      "definition": "Greater in amount, number, or size",
+      "inventory": "1d0262c0"
+    },
+    {
+      "sentence": "If it does most of the thinking instead, students may complete more work without developing the knowledge they need.",
+      "wordIndex": 12,
+      "surface": "work",
+      "senseId": "mw:work:noun:4",
+      "definition": "Things (such as papers, files, etc.) that you use to do your job",
+      "inventory": "1df5c28e"
+    },
+    {
+      "sentence": "If it does most of the thinking instead, students may complete more work without developing the knowledge they need.",
+      "wordIndex": 13,
+      "surface": "without",
+      "senseId": "mw:without:preposition:3",
+      "definition": "Not doing something specified",
+      "inventory": "4b20b7ae"
+    },
+    {
+      "sentence": "If it does most of the thinking instead, students may complete more work without developing the knowledge they need.",
+      "wordIndex": 14,
+      "surface": "developing",
+      "senseId": "mw:develop:verb:1",
+      "definition": "To cause (something) to grow or become bigger or more advanced",
+      "inventory": "1e342d1b"
+    },
+    {
+      "sentence": "If it does most of the thinking instead, students may complete more work without developing the knowledge they need.",
+      "wordIndex": 16,
+      "surface": "knowledge",
+      "senseId": "mw:knowledge:noun:1",
+      "definition": "Information, understanding, or skill that you get from experience or education",
+      "inventory": "d2c1186f"
+    },
+    {
+      "sentence": "If it does most of the thinking instead, students may complete more work without developing the knowledge they need.",
+      "wordIndex": 17,
+      "surface": "they",
+      "senseId": "mw:they:pronoun:1",
+      "definition": "Those people, animals, or things",
+      "inventory": "6297128a"
+    },
+    {
+      "sentence": "If it does most of the thinking instead, students may complete more work without developing the knowledge they need.",
+      "wordIndex": 18,
+      "surface": "need",
+      "senseId": "mw:need:verb:1",
+      "definition": "To be in a condition or situation in which you must have (something): to require (something)",
+      "inventory": "7ea009a5"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ export function readMeaning(value: unknown): SavedWordItem | null {
   // Do not send account data, translations, or learning history to the provider.
   return { id: m.id, word: m.word, partOfSpeech: m.partOfSpeech, definition: m.definition, dateAdded: "",
     ...(bounded(m.example, 2500) ? { example: m.example } : {}),
-    ...(m.senseOrigin === "authored" || m.senseOrigin === "context-resolved" || m.senseOrigin === "learner-selected" ? { senseOrigin: m.senseOrigin } : {}) };
+    ...(m.senseOrigin === "authored" || m.senseOrigin === "context-resolved" || m.senseOrigin === "learner-selected" || m.senseOrigin === "ai-selected" ? { senseOrigin: m.senseOrigin } : {}) };
 }
 export function parseQuestion(raw: string, meaning: SavedWordItem, position: number): QuizItem | null {
   try {

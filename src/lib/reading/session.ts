@@ -33,7 +33,8 @@ export function senseOriginOf(item: { origin?: SenseOrigin; senseOrigin?: SenseO
  * sense: it asks about the meaning the learner SAVED. Exact-sense learning itself is unchanged.
  */
 export function isLearnerSelected(item: { origin?: SenseOrigin; senseOrigin?: SenseOrigin }): boolean {
-  return senseOriginOf(item) === "learner-selected";
+  // AI suggestions also need the conservative "meaning you saved" wording downstream.
+  return senseOriginOf(item) === "learner-selected" || senseOriginOf(item) === "ai-selected";
 }
 
 export interface SessionMeaning {

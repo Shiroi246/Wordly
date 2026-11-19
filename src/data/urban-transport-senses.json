@@ -1,0 +1,1054 @@
+{
+  "passage": "711d8549",
+  "model": "claude-sonnet-5-5",
+  "selections": [
+    {
+      "sentence": "As cities continue to grow, transport systems are under increasing pressure. ",
+      "wordIndex": 2,
+      "surface": "continue",
+      "senseId": "mw:continue:verb:1",
+      "definition": "To do something without stopping: to keep doing something in the same way as before",
+      "inventory": "fb25d4c2"
+    },
+    {
+      "sentence": "As cities continue to grow, transport systems are under increasing pressure. ",
+      "wordIndex": 1,
+      "surface": "cities",
+      "senseId": "mw:city:noun:1",
+      "definition": "A place where people live that is larger or more important than a town: an area where many people live and work",
+      "inventory": "c8c7f96d"
+    },
+    {
+      "sentence": "As cities continue to grow, transport systems are under increasing pressure. ",
+      "wordIndex": 0,
+      "surface": "as",
+      "senseId": "mw:as:conjunction:2",
+      "definition": "While or when",
+      "inventory": "3e339050"
+    },
+    {
+      "sentence": "As cities continue to grow, transport systems are under increasing pressure. ",
+      "wordIndex": 4,
+      "surface": "grow",
+      "senseId": "mw:grow:verb:1",
+      "definition": "To become larger: to increase in size, amount, etc.",
+      "inventory": "88ab736e"
+    },
+    {
+      "sentence": "As cities continue to grow, transport systems are under increasing pressure. ",
+      "wordIndex": 3,
+      "surface": "to",
+      "senseId": "mw:to:preposition:n1",
+      "definition": "Used to indicate that the following verb is in the infinitive form",
+      "inventory": "43734f3e"
+    },
+    {
+      "sentence": "As cities continue to grow, transport systems are under increasing pressure. ",
+      "wordIndex": 5,
+      "surface": "transport",
+      "senseId": "mw:transport:noun:4",
+      "definition": "Transportation",
+      "inventory": "ae62f112"
+    },
+    {
+      "sentence": "As cities continue to grow, transport systems are under increasing pressure. ",
+      "wordIndex": 6,
+      "surface": "systems",
+      "senseId": "mw:system:noun:1",
+      "definition": "A group of related parts that move or work together",
+      "inventory": "a6f2a2e4"
+    },
+    {
+      "sentence": "As cities continue to grow, transport systems are under increasing pressure. ",
+      "wordIndex": 7,
+      "surface": "are",
+      "senseId": "mw:be:verb:n5",
+      "definition": "Used to indicate the place, situation, or position of a person or thing",
+      "inventory": "bd79b0ac"
+    },
+    {
+      "sentence": "As cities continue to grow, transport systems are under increasing pressure. ",
+      "wordIndex": 9,
+      "surface": "increasing",
+      "senseId": "mw:increase:verb:1",
+      "definition": "To become larger or greater in size, amount, number, etc.",
+      "inventory": "89a55942"
+    },
+    {
+      "sentence": "Heavy traffic not only increases journey times but also contributes to air pollution and reduces the quality of life in urban areas.",
+      "wordIndex": 0,
+      "surface": "heavy",
+      "senseId": "mw:heavy:adjective:4",
+      "definition": "Greater in amount or degree than usual",
+      "inventory": "96808ebc"
+    },
+    {
+      "sentence": "Heavy traffic not only increases journey times but also contributes to air pollution and reduces the quality of life in urban areas.",
+      "wordIndex": 1,
+      "surface": "traffic",
+      "senseId": "mw:traffic:noun:1",
+      "definition": "All the vehicles driving along a certain road or in a certain area",
+      "inventory": "1fa0f567"
+    },
+    {
+      "sentence": "Heavy traffic not only increases journey times but also contributes to air pollution and reduces the quality of life in urban areas.",
+      "wordIndex": 4,
+      "surface": "increases",
+      "senseId": "mw:increase:verb:2",
+      "definition": "To make (something) larger or greater in size, amount, number, etc. opposite decrease",
+      "inventory": "89a55942"
+    },
+    {
+      "sentence": "Heavy traffic not only increases journey times but also contributes to air pollution and reduces the quality of life in urban areas.",
+      "wordIndex": 6,
+      "surface": "times",
+      "senseId": "mw:time:noun:23",
+      "definition": "The seconds, minutes, etc., it takes to do something (such as finish a race)",
+      "inventory": "7c4d3ee5"
+    },
+    {
+      "sentence": "Heavy traffic not only increases journey times but also contributes to air pollution and reduces the quality of life in urban areas.",
+      "wordIndex": 5,
+      "surface": "journey",
+      "senseId": "mw:journey:noun:1",
+      "definition": "An act of traveling from one place to another: trip",
+      "inventory": "3c3d9417"
+    },
+    {
+      "sentence": "Heavy traffic not only increases journey times but also contributes to air pollution and reduces the quality of life in urban areas.",
+      "wordIndex": 8,
+      "surface": "also",
+      "senseId": "mw:also:adverb:1",
+      "definition": "In addition",
+      "inventory": "f1550f39"
+    },
+    {
+      "sentence": "Heavy traffic not only increases journey times but also contributes to air pollution and reduces the quality of life in urban areas.",
+      "wordIndex": 9,
+      "surface": "contributes",
+      "senseId": "mw:contribute:verb:2",
+      "definition": "To help to cause something to happen",
+      "inventory": "99600e9e"
+    },
+    {
+      "sentence": "Heavy traffic not only increases journey times but also contributes to air pollution and reduces the quality of life in urban areas.",
+      "wordIndex": 11,
+      "surface": "air",
+      "senseId": "mw:air:noun:1",
+      "definition": "The invisible mixture of gases (such as nitrogen and oxygen) that surrounds the Earth and that people and animals breathe",
+      "inventory": "03b0528b"
+    },
+    {
+      "sentence": "Heavy traffic not only increases journey times but also contributes to air pollution and reduces the quality of life in urban areas.",
+      "wordIndex": 14,
+      "surface": "reduces",
+      "senseId": "mw:reduce:verb:1",
+      "definition": "To make (something) smaller in size, amount, number, etc.: decrease",
+      "inventory": "d6656f43"
+    },
+    {
+      "sentence": "Heavy traffic not only increases journey times but also contributes to air pollution and reduces the quality of life in urban areas.",
+      "wordIndex": 16,
+      "surface": "quality",
+      "senseId": "mw:quality:noun:1",
+      "definition": "How good or bad something is",
+      "inventory": "59d70005"
+    },
+    {
+      "sentence": "Heavy traffic not only increases journey times but also contributes to air pollution and reduces the quality of life in urban areas.",
+      "wordIndex": 18,
+      "surface": "life",
+      "senseId": "mw:life:noun:3",
+      "definition": "The experience of being alive",
+      "inventory": "6ca652a0"
+    },
+    {
+      "sentence": "Heavy traffic not only increases journey times but also contributes to air pollution and reduces the quality of life in urban areas.",
+      "wordIndex": 21,
+      "surface": "areas",
+      "senseId": "mw:area:noun:1",
+      "definition": "A part or section within a larger place: region",
+      "inventory": "61bfd69f"
+    },
+    {
+      "sentence": "One solution adopted by many cities is to improve public transport. ",
+      "wordIndex": 0,
+      "surface": "one",
+      "senseId": "mw:one:adjective:n2",
+      "definition": "Used before a noun to indicate that someone or something is part of a group of similar people or things",
+      "inventory": "7a70256d"
+    },
+    {
+      "sentence": "One solution adopted by many cities is to improve public transport. ",
+      "wordIndex": 1,
+      "surface": "solution",
+      "senseId": "mw:solution:noun:1",
+      "definition": "Something that is used or done to deal with and end a problem: something that solves a problem",
+      "inventory": "080354e0"
+    },
+    {
+      "sentence": "One solution adopted by many cities is to improve public transport. ",
+      "wordIndex": 4,
+      "surface": "many",
+      "senseId": "mw:many:adjective:1",
+      "definition": "Used to refer to a large number of things or people often used in negative statements",
+      "inventory": "54108545"
+    },
+    {
+      "sentence": "One solution adopted by many cities is to improve public transport. ",
+      "wordIndex": 2,
+      "surface": "adopted",
+      "senseId": "mw:adopt:verb:2",
+      "definition": "To begin to use or have (a different manner, method, etc.)",
+      "inventory": "38e48888"
+    },
+    {
+      "sentence": "One solution adopted by many cities is to improve public transport. ",
+      "wordIndex": 7,
+      "surface": "to",
+      "senseId": "mw:to:preposition:n1",
+      "definition": "Used to indicate that the following verb is in the infinitive form",
+      "inventory": "43734f3e"
+    },
+    {
+      "sentence": "One solution adopted by many cities is to improve public transport. ",
+      "wordIndex": 6,
+      "surface": "is",
+      "senseId": "mw:be:verb:n1",
+      "definition": "Used to indicate the identity of a person or thing",
+      "inventory": "b4a85bf7"
+    },
+    {
+      "sentence": "One solution adopted by many cities is to improve public transport. ",
+      "wordIndex": 8,
+      "surface": "improve",
+      "senseId": "mw:improve:verb:1",
+      "definition": "To make (something) better",
+      "inventory": "15be3e56"
+    },
+    {
+      "sentence": "Reliable bus and rail networks can encourage commuters to leave their cars at home. ",
+      "wordIndex": 1,
+      "surface": "bus",
+      "senseId": "mw:bus:noun:1",
+      "definition": "A large vehicle that is used for carrying passengers especially along a particular route at particular times",
+      "inventory": "9f75fb65"
+    },
+    {
+      "sentence": "Reliable bus and rail networks can encourage commuters to leave their cars at home. ",
+      "wordIndex": 2,
+      "surface": "and",
+      "senseId": "mw:and:conjunction:n1",
+      "definition": "Used to join words or groups of words",
+      "inventory": "a43ac462"
+    },
+    {
+      "sentence": "Reliable bus and rail networks can encourage commuters to leave their cars at home. ",
+      "wordIndex": 5,
+      "surface": "can",
+      "senseId": "mw:can:verb:n2",
+      "definition": "Used to say that something is or is not possible",
+      "inventory": "8be5880c"
+    },
+    {
+      "sentence": "Reliable bus and rail networks can encourage commuters to leave their cars at home. ",
+      "wordIndex": 8,
+      "surface": "to",
+      "senseId": "mw:to:preposition:n1",
+      "definition": "Used to indicate that the following verb is in the infinitive form",
+      "inventory": "43734f3e"
+    },
+    {
+      "sentence": "Reliable bus and rail networks can encourage commuters to leave their cars at home. ",
+      "wordIndex": 6,
+      "surface": "encourage",
+      "senseId": "mw:encourage:verb:3",
+      "definition": "To make (someone) more likely to do something: to tell or advise (someone) to do something opposite discourage",
+      "inventory": "f5f3118b"
+    },
+    {
+      "sentence": "Reliable bus and rail networks can encourage commuters to leave their cars at home. ",
+      "wordIndex": 9,
+      "surface": "leave",
+      "senseId": "mw:leave:verb:8",
+      "definition": "To go away and allow or cause (something or someone) to remain: to put or bring (something or someone) somewhere and go away",
+      "inventory": "609a6e13"
+    },
+    {
+      "sentence": "However, simply expanding public transport may not be enough. ",
+      "wordIndex": 1,
+      "surface": "simply",
+      "senseId": "mw:simply:adverb:1",
+      "definition": "Nothing more than: only, merely, or just",
+      "inventory": "fc5aca2f"
+    },
+    {
+      "sentence": "However, simply expanding public transport may not be enough. ",
+      "wordIndex": 6,
+      "surface": "not",
+      "senseId": "mw:not:adverb:n1",
+      "definition": "Used to form the negative of modal verbs (such as “should” and “could”) and auxiliary verbs (such as “do” and “have”)",
+      "inventory": "6cacf501"
+    },
+    {
+      "sentence": "However, simply expanding public transport may not be enough. ",
+      "wordIndex": 8,
+      "surface": "enough",
+      "senseId": "mw:enough:adjective:1",
+      "definition": "Equal to what is needed",
+      "inventory": "8cf332ec"
+    },
+    {
+      "sentence": "If services are expensive, inconvenient, or poorly connected, residents may remain reluctant to change their travel habits.",
+      "wordIndex": 0,
+      "surface": "if",
+      "senseId": "mw:if:conjunction:n1",
+      "definition": "Used to talk about the result or effect of something that may happen or be true",
+      "inventory": "fbd8834e"
+    },
+    {
+      "sentence": "If services are expensive, inconvenient, or poorly connected, residents may remain reluctant to change their travel habits.",
+      "wordIndex": 6,
+      "surface": "poorly",
+      "senseId": "mw:poorly:adverb:1",
+      "definition": "In a poor or bad manner: in a way that is not good or satisfactory",
+      "inventory": "abc6c889"
+    },
+    {
+      "sentence": "If services are expensive, inconvenient, or poorly connected, residents may remain reluctant to change their travel habits.",
+      "wordIndex": 8,
+      "surface": "residents",
+      "senseId": "mw:resident:noun:1",
+      "definition": "Someone who lives in a particular place",
+      "inventory": "533de248"
+    },
+    {
+      "sentence": "If services are expensive, inconvenient, or poorly connected, residents may remain reluctant to change their travel habits.",
+      "wordIndex": 10,
+      "surface": "remain",
+      "senseId": "mw:remain:verb:4",
+      "definition": "To continue in a specified state, condition, or position: to continue to be something specified",
+      "inventory": "43fdca51"
+    },
+    {
+      "sentence": "If services are expensive, inconvenient, or poorly connected, residents may remain reluctant to change their travel habits.",
+      "wordIndex": 13,
+      "surface": "change",
+      "senseId": "mw:change:verb:2",
+      "definition": "To make (someone or something) different",
+      "inventory": "8444d789"
+    },
+    {
+      "sentence": "If services are expensive, inconvenient, or poorly connected, residents may remain reluctant to change their travel habits.",
+      "wordIndex": 15,
+      "surface": "travel",
+      "senseId": "mw:travel:noun:1",
+      "definition": "The act or activity of traveling",
+      "inventory": "f9f46ddf"
+    },
+    {
+      "sentence": "Some governments have therefore introduced measures to discourage private car use. ",
+      "wordIndex": 4,
+      "surface": "introduced",
+      "senseId": "mw:introduce:verb:2",
+      "definition": "To cause (something) to begin to be used for the first time",
+      "inventory": "7f25ba36"
+    },
+    {
+      "sentence": "Some governments have therefore introduced measures to discourage private car use. ",
+      "wordIndex": 6,
+      "surface": "to",
+      "senseId": "mw:to:preposition:n1",
+      "definition": "Used to indicate that the following verb is in the infinitive form",
+      "inventory": "43734f3e"
+    },
+    {
+      "sentence": "Some governments have therefore introduced measures to discourage private car use. ",
+      "wordIndex": 7,
+      "surface": "discourage",
+      "senseId": "mw:discourage:verb:3",
+      "definition": "To try to make people not want to do (something) opposite encourage",
+      "inventory": "d1095eff"
+    },
+    {
+      "sentence": "Some governments have therefore introduced measures to discourage private car use. ",
+      "wordIndex": 8,
+      "surface": "private",
+      "senseId": "mw:private:adjective:1",
+      "definition": "For the use of a single person or group: belonging to one person or group: not public",
+      "inventory": "d5239ed2"
+    },
+    {
+      "sentence": "Congestion charges, for example, require drivers to pay when entering busy parts of a city. ",
+      "wordIndex": 1,
+      "surface": "charges",
+      "senseId": "mw:charge:noun:4",
+      "definition": "An amount of money that someone asks for in return for providing or doing something: the price charged for something",
+      "inventory": "a8c6ec09"
+    },
+    {
+      "sentence": "Congestion charges, for example, require drivers to pay when entering busy parts of a city. ",
+      "wordIndex": 3,
+      "surface": "example",
+      "senseId": "mw:example:noun:2",
+      "definition": "Someone or something that is mentioned to help explain what you are saying or to show that a general statement is true",
+      "inventory": "0b3c21a7"
+    },
+    {
+      "sentence": "Congestion charges, for example, require drivers to pay when entering busy parts of a city. ",
+      "wordIndex": 6,
+      "surface": "to",
+      "senseId": "mw:to:preposition:n1",
+      "definition": "Used to indicate that the following verb is in the infinitive form",
+      "inventory": "43734f3e"
+    },
+    {
+      "sentence": "Congestion charges, for example, require drivers to pay when entering busy parts of a city. ",
+      "wordIndex": 7,
+      "surface": "pay",
+      "senseId": "mw:pay:verb:1",
+      "definition": "To give money for goods or services",
+      "inventory": "f4acd939"
+    },
+    {
+      "sentence": "Congestion charges, for example, require drivers to pay when entering busy parts of a city. ",
+      "wordIndex": 9,
+      "surface": "entering",
+      "senseId": "mw:enter:verb:1",
+      "definition": "To go or come into (something) opposite exit",
+      "inventory": "092a6dda"
+    },
+    {
+      "sentence": "Congestion charges, for example, require drivers to pay when entering busy parts of a city. ",
+      "wordIndex": 10,
+      "surface": "busy",
+      "senseId": "mw:busy:adjective:3",
+      "definition": "Full of people or things",
+      "inventory": "d3050f1c"
+    },
+    {
+      "sentence": "Congestion charges, for example, require drivers to pay when entering busy parts of a city. ",
+      "wordIndex": 14,
+      "surface": "city",
+      "senseId": "mw:city:noun:1",
+      "definition": "A place where people live that is larger or more important than a town: an area where many people live and work",
+      "inventory": "c8c7f96d"
+    },
+    {
+      "sentence": "Supporters argue that these policies can reduce traffic and generate revenue for public transport. ",
+      "wordIndex": 0,
+      "surface": "supporters",
+      "senseId": "mw:supporter:noun:1",
+      "definition": "A person who supports an idea, a politician, a cause, etc.",
+      "inventory": "356be722"
+    },
+    {
+      "sentence": "Supporters argue that these policies can reduce traffic and generate revenue for public transport. ",
+      "wordIndex": 1,
+      "surface": "argue",
+      "senseId": "mw:argue:verb:1",
+      "definition": "To give reasons for or against something: to say or write things in order to change someone's opinion about what is true, what should be done, etc.",
+      "inventory": "094fcc15"
+    },
+    {
+      "sentence": "Supporters argue that these policies can reduce traffic and generate revenue for public transport. ",
+      "wordIndex": 3,
+      "surface": "these",
+      "senseId": "mw:this:adjective:n1",
+      "definition": "Used to indicate the person, thing, or idea that is present or near in place, time, or thought or that has just been mentioned",
+      "inventory": "d716e2d3"
+    },
+    {
+      "sentence": "Supporters argue that these policies can reduce traffic and generate revenue for public transport. ",
+      "wordIndex": 5,
+      "surface": "can",
+      "senseId": "mw:can:verb:n2",
+      "definition": "Used to say that something is or is not possible",
+      "inventory": "8be5880c"
+    },
+    {
+      "sentence": "Supporters argue that these policies can reduce traffic and generate revenue for public transport. ",
+      "wordIndex": 4,
+      "surface": "policies",
+      "senseId": "mw:policy:noun:1",
+      "definition": "An officially accepted set of rules or ideas about what should be done",
+      "inventory": "54384a1d"
+    },
+    {
+      "sentence": "Supporters argue that these policies can reduce traffic and generate revenue for public transport. ",
+      "wordIndex": 6,
+      "surface": "reduce",
+      "senseId": "mw:reduce:verb:1",
+      "definition": "To make (something) smaller in size, amount, number, etc.: decrease",
+      "inventory": "d6656f43"
+    },
+    {
+      "sentence": "Supporters argue that these policies can reduce traffic and generate revenue for public transport. ",
+      "wordIndex": 2,
+      "surface": "that",
+      "senseId": "mw:that:conjunction:1",
+      "definition": "Used to introduce a clause that is the subject or object of a verb",
+      "inventory": "bf802aad"
+    },
+    {
+      "sentence": "Supporters argue that these policies can reduce traffic and generate revenue for public transport. ",
+      "wordIndex": 9,
+      "surface": "generate",
+      "senseId": "mw:generate:verb:1",
+      "definition": "To produce (something) or cause (something) to be produced",
+      "inventory": "71a0e011"
+    },
+    {
+      "sentence": "Supporters argue that these policies can reduce traffic and generate revenue for public transport. ",
+      "wordIndex": 7,
+      "surface": "traffic",
+      "senseId": "mw:traffic:noun:1",
+      "definition": "All the vehicles driving along a certain road or in a certain area",
+      "inventory": "1fa0f567"
+    },
+    {
+      "sentence": "Supporters argue that these policies can reduce traffic and generate revenue for public transport. ",
+      "wordIndex": 8,
+      "surface": "and",
+      "senseId": "mw:and:conjunction:n1",
+      "definition": "Used to join words or groups of words",
+      "inventory": "a43ac462"
+    },
+    {
+      "sentence": "Supporters argue that these policies can reduce traffic and generate revenue for public transport. ",
+      "wordIndex": 11,
+      "surface": "for",
+      "senseId": "mw:for:preposition:7",
+      "definition": "In order to help or serve (someone or something)",
+      "inventory": "a053111d"
+    },
+    {
+      "sentence": "Supporters argue that these policies can reduce traffic and generate revenue for public transport. ",
+      "wordIndex": 13,
+      "surface": "transport",
+      "senseId": "mw:transport:noun:4",
+      "definition": "Transportation",
+      "inventory": "ae62f112"
+    },
+    {
+      "sentence": "Supporters argue that these policies can reduce traffic and generate revenue for public transport. ",
+      "wordIndex": 12,
+      "surface": "public",
+      "senseId": "mw:public:adjective:4",
+      "definition": "Able to be used by anyone: open or available to people in general rather than to just a few people",
+      "inventory": "a7270e0f"
+    },
+    {
+      "sentence": "Critics, however, point out that such charges may disproportionately affect lower-income workers who have few alternatives.",
+      "wordIndex": 0,
+      "surface": "critics",
+      "senseId": "mw:critic:noun:2",
+      "definition": "A person who disapproves of someone or something: a person who criticizes someone or something",
+      "inventory": "1007aa1b"
+    },
+    {
+      "sentence": "Critics, however, point out that such charges may disproportionately affect lower-income workers who have few alternatives.",
+      "wordIndex": 1,
+      "surface": "however",
+      "senseId": "mw:however:adverb:n1",
+      "definition": "Used when you are saying something that is different from or contrasts with a previous statement",
+      "inventory": "15e53edd"
+    },
+    {
+      "sentence": "Critics, however, point out that such charges may disproportionately affect lower-income workers who have few alternatives.",
+      "wordIndex": 5,
+      "surface": "such",
+      "senseId": "mw:such:adjective:1",
+      "definition": "Of the kind specified",
+      "inventory": "6d17879f"
+    },
+    {
+      "sentence": "Critics, however, point out that such charges may disproportionately affect lower-income workers who have few alternatives.",
+      "wordIndex": 7,
+      "surface": "may",
+      "senseId": "mw:may:verb:n1",
+      "definition": "Used to indicate that something is possible or probable",
+      "inventory": "b0e0523f"
+    },
+    {
+      "sentence": "Critics, however, point out that such charges may disproportionately affect lower-income workers who have few alternatives.",
+      "wordIndex": 6,
+      "surface": "charges",
+      "senseId": "mw:charge:noun:4",
+      "definition": "An amount of money that someone asks for in return for providing or doing something: the price charged for something",
+      "inventory": "a8c6ec09"
+    },
+    {
+      "sentence": "Critics, however, point out that such charges may disproportionately affect lower-income workers who have few alternatives.",
+      "wordIndex": 9,
+      "surface": "affect",
+      "senseId": "mw:affect:verb:2",
+      "definition": "To act on (someone or something) and cause a change",
+      "inventory": "61ef63d0"
+    },
+    {
+      "sentence": "Critics, however, point out that such charges may disproportionately affect lower-income workers who have few alternatives.",
+      "wordIndex": 11,
+      "surface": "workers",
+      "senseId": "mw:worker:noun:1",
+      "definition": "A person who does a particular job to earn money",
+      "inventory": "757dbf62"
+    },
+    {
+      "sentence": "Critics, however, point out that such charges may disproportionately affect lower-income workers who have few alternatives.",
+      "wordIndex": 12,
+      "surface": "who",
+      "senseId": "mw:who:pronoun:n3",
+      "definition": "Used after a noun or pronoun to show which group of people you are talking about",
+      "inventory": "e2b76408"
+    },
+    {
+      "sentence": "Critics, however, point out that such charges may disproportionately affect lower-income workers who have few alternatives.",
+      "wordIndex": 14,
+      "surface": "few",
+      "senseId": "mw:few:adjective:1",
+      "definition": "Not many",
+      "inventory": "34322f88"
+    },
+    {
+      "sentence": "Urban planners are also paying greater attention to cycling and walking. ",
+      "wordIndex": 2,
+      "surface": "are",
+      "senseId": "mw:be:verb:n11",
+      "definition": "Used with the present participle of a verb to express continuous action",
+      "inventory": "bd79b0ac"
+    },
+    {
+      "sentence": "Urban planners are also paying greater attention to cycling and walking. ",
+      "wordIndex": 1,
+      "surface": "planners",
+      "senseId": "mw:planner:noun:2",
+      "definition": "A person whose job is to plan the growth and development of a town or city",
+      "inventory": "f7fdb715"
+    },
+    {
+      "sentence": "Urban planners are also paying greater attention to cycling and walking. ",
+      "wordIndex": 3,
+      "surface": "also",
+      "senseId": "mw:also:adverb:1",
+      "definition": "In addition",
+      "inventory": "f1550f39"
+    },
+    {
+      "sentence": "Urban planners are also paying greater attention to cycling and walking. ",
+      "wordIndex": 4,
+      "surface": "paying",
+      "senseId": "mw:pay:verb:n2",
+      "definition": "Used in various phrases that describe giving your attention to what is being done or said",
+      "inventory": "f4acd939"
+    },
+    {
+      "sentence": "Urban planners are also paying greater attention to cycling and walking. ",
+      "wordIndex": 6,
+      "surface": "attention",
+      "senseId": "mw:attention:noun:1",
+      "definition": "The act or power of carefully thinking about, listening to, or watching someone or something",
+      "inventory": "945b6fb0"
+    },
+    {
+      "sentence": "Dedicated cycle lanes and pedestrian-friendly streets can provide affordable alternatives for short journeys. ",
+      "wordIndex": 0,
+      "surface": "dedicated",
+      "senseId": "mw:dedicated:adjective:2",
+      "definition": "Used only for one particular purpose",
+      "inventory": "d36991fe"
+    },
+    {
+      "sentence": "Dedicated cycle lanes and pedestrian-friendly streets can provide affordable alternatives for short journeys. ",
+      "wordIndex": 1,
+      "surface": "cycle",
+      "senseId": "mw:cycle:noun:3",
+      "definition": "A bicycle or motorcycle",
+      "inventory": "75784ee0"
+    },
+    {
+      "sentence": "Dedicated cycle lanes and pedestrian-friendly streets can provide affordable alternatives for short journeys. ",
+      "wordIndex": 2,
+      "surface": "lanes",
+      "senseId": "mw:lane:noun:2",
+      "definition": "A part of road that is marked by painted lines and that is for a single line of vehicles",
+      "inventory": "5ee1a267"
+    },
+    {
+      "sentence": "Dedicated cycle lanes and pedestrian-friendly streets can provide affordable alternatives for short journeys. ",
+      "wordIndex": 5,
+      "surface": "streets",
+      "senseId": "mw:street:noun:1",
+      "definition": "A road in a city or town that has houses or other buildings on one or both sides",
+      "inventory": "7d6abc9a"
+    },
+    {
+      "sentence": "Dedicated cycle lanes and pedestrian-friendly streets can provide affordable alternatives for short journeys. ",
+      "wordIndex": 3,
+      "surface": "and",
+      "senseId": "mw:and:conjunction:n1",
+      "definition": "Used to join words or groups of words",
+      "inventory": "a43ac462"
+    },
+    {
+      "sentence": "Dedicated cycle lanes and pedestrian-friendly streets can provide affordable alternatives for short journeys. ",
+      "wordIndex": 6,
+      "surface": "can",
+      "senseId": "mw:can:verb:n2",
+      "definition": "Used to say that something is or is not possible",
+      "inventory": "8be5880c"
+    },
+    {
+      "sentence": "Dedicated cycle lanes and pedestrian-friendly streets can provide affordable alternatives for short journeys. ",
+      "wordIndex": 11,
+      "surface": "short",
+      "senseId": "mw:short:adjective:2",
+      "definition": "Not great in distance",
+      "inventory": "6c13a442"
+    },
+    {
+      "sentence": "Dedicated cycle lanes and pedestrian-friendly streets can provide affordable alternatives for short journeys. ",
+      "wordIndex": 7,
+      "surface": "provide",
+      "senseId": "mw:provide:verb:1",
+      "definition": "To make (something) available: to supply (something that is wanted or needed)",
+      "inventory": "33a550b4"
+    },
+    {
+      "sentence": "The long-term challenge is therefore not simply to build more roads, but to create an integrated transport system that allows people to move around cities efficiently.",
+      "wordIndex": 0,
+      "surface": "the",
+      "senseId": "mw:the:definite article:1",
+      "definition": "Used to indicate a person or thing that has already been mentioned or seen or is clearly understood from the situation",
+      "inventory": "6b91baf4"
+    },
+    {
+      "sentence": "Dedicated cycle lanes and pedestrian-friendly streets can provide affordable alternatives for short journeys. ",
+      "wordIndex": 12,
+      "surface": "journeys",
+      "senseId": "mw:journey:noun:1",
+      "definition": "An act of traveling from one place to another: trip",
+      "inventory": "3c3d9417"
+    },
+    {
+      "sentence": "The long-term challenge is therefore not simply to build more roads, but to create an integrated transport system that allows people to move around cities efficiently.",
+      "wordIndex": 2,
+      "surface": "challenge",
+      "senseId": "mw:challenge:noun:1",
+      "definition": "A difficult task or problem: something that is hard to do",
+      "inventory": "36d7db4d"
+    },
+    {
+      "sentence": "The long-term challenge is therefore not simply to build more roads, but to create an integrated transport system that allows people to move around cities efficiently.",
+      "wordIndex": 6,
+      "surface": "simply",
+      "senseId": "mw:simply:adverb:1",
+      "definition": "Nothing more than: only, merely, or just",
+      "inventory": "fc5aca2f"
+    },
+    {
+      "sentence": "The long-term challenge is therefore not simply to build more roads, but to create an integrated transport system that allows people to move around cities efficiently.",
+      "wordIndex": 8,
+      "surface": "build",
+      "senseId": "mw:build:verb:1",
+      "definition": "To make (something) by putting together parts or materials",
+      "inventory": "0dadff3d"
+    },
+    {
+      "sentence": "The long-term challenge is therefore not simply to build more roads, but to create an integrated transport system that allows people to move around cities efficiently.",
+      "wordIndex": 10,
+      "surface": "roads",
+      "senseId": "mw:road:noun:1",
+      "definition": "A hard flat surface for vehicles, people, and animals to travel on",
+      "inventory": "91a00e00"
+    },
+    {
+      "sentence": "The long-term challenge is therefore not simply to build more roads, but to create an integrated transport system that allows people to move around cities efficiently.",
+      "wordIndex": 11,
+      "surface": "but",
+      "senseId": "mw:but:conjunction:n1",
+      "definition": "Used to introduce a statement that adds something to a previous statement and usually contrasts with it in some way",
+      "inventory": "75345ac7"
+    },
+    {
+      "sentence": "The long-term challenge is therefore not simply to build more roads, but to create an integrated transport system that allows people to move around cities efficiently.",
+      "wordIndex": 13,
+      "surface": "create",
+      "senseId": "mw:create:verb:1",
+      "definition": "To make or produce (something): to cause (something new) to exist",
+      "inventory": "58cf8c9f"
+    },
+    {
+      "sentence": "The long-term challenge is therefore not simply to build more roads, but to create an integrated transport system that allows people to move around cities efficiently.",
+      "wordIndex": 16,
+      "surface": "transport",
+      "senseId": "mw:transport:noun:4",
+      "definition": "Transportation",
+      "inventory": "ae62f112"
+    },
+    {
+      "sentence": "The long-term challenge is therefore not simply to build more roads, but to create an integrated transport system that allows people to move around cities efficiently.",
+      "wordIndex": 17,
+      "surface": "system",
+      "senseId": "mw:system:noun:1",
+      "definition": "A group of related parts that move or work together",
+      "inventory": "a6f2a2e4"
+    },
+    {
+      "sentence": "The long-term challenge is therefore not simply to build more roads, but to create an integrated transport system that allows people to move around cities efficiently.",
+      "wordIndex": 18,
+      "surface": "that",
+      "senseId": "mw:that:pronoun:5",
+      "definition": "Used to introduce a group of words that limits the meaning of a noun especially to a specific person, place, or thing",
+      "inventory": "bf802aad"
+    },
+    {
+      "sentence": "The long-term challenge is therefore not simply to build more roads, but to create an integrated transport system that allows people to move around cities efficiently.",
+      "wordIndex": 20,
+      "surface": "people",
+      "senseId": "mw:people:noun:2",
+      "definition": "Human beings as a group: all or most people",
+      "inventory": "df31c14f"
+    },
+    {
+      "sentence": "The long-term challenge is therefore not simply to build more roads, but to create an integrated transport system that allows people to move around cities efficiently.",
+      "wordIndex": 19,
+      "surface": "allows",
+      "senseId": "mw:allow:verb:4",
+      "definition": "To make it possible for someone or something to have or do something",
+      "inventory": "522f7765"
+    },
+    {
+      "sentence": "The long-term challenge is therefore not simply to build more roads, but to create an integrated transport system that allows people to move around cities efficiently.",
+      "wordIndex": 23,
+      "surface": "around",
+      "senseId": "mw:around:preposition:3",
+      "definition": "Over or in different parts of (a place)",
+      "inventory": "959fe9eb"
+    },
+    {
+      "sentence": "The long-term challenge is therefore not simply to build more roads, but to create an integrated transport system that allows people to move around cities efficiently.",
+      "wordIndex": 22,
+      "surface": "move",
+      "senseId": "mw:move:verb:4",
+      "definition": "To go or walk from one place to another",
+      "inventory": "cd63a645"
+    },
+    {
+      "sentence": "The long-term challenge is therefore not simply to build more roads, but to create an integrated transport system that allows people to move around cities efficiently.",
+      "wordIndex": 24,
+      "surface": "cities",
+      "senseId": "mw:city:noun:1",
+      "definition": "A place where people live that is larger or more important than a town: an area where many people live and work",
+      "inventory": "c8c7f96d"
+    },
+    {
+      "sentence": "One solution adopted by many cities is to improve public transport. ",
+      "wordIndex": 3,
+      "surface": "by",
+      "senseId": "mw:by:preposition:n1",
+      "definition": "Used following a passive verb to indicate the person or thing that does something",
+      "inventory": "a21861bf"
+    },
+    {
+      "sentence": "One solution adopted by many cities is to improve public transport. ",
+      "wordIndex": 9,
+      "surface": "public",
+      "senseId": "mw:public:adjective:4",
+      "definition": "Able to be used by anyone: open or available to people in general rather than to just a few people",
+      "inventory": "a7270e0f"
+    },
+    {
+      "sentence": "One solution adopted by many cities is to improve public transport. ",
+      "wordIndex": 10,
+      "surface": "transport",
+      "senseId": "mw:transport:noun:4",
+      "definition": "Transportation",
+      "inventory": "ae62f112"
+    },
+    {
+      "sentence": "Reliable bus and rail networks can encourage commuters to leave their cars at home. ",
+      "wordIndex": 10,
+      "surface": "their",
+      "senseId": "mw:their:adjective:1",
+      "definition": "Relating to or belonging to certain people, animals, or things: made or done by certain people, animals, or things",
+      "inventory": "817009e2"
+    },
+    {
+      "sentence": "Reliable bus and rail networks can encourage commuters to leave their cars at home. ",
+      "wordIndex": 4,
+      "surface": "networks",
+      "senseId": "mw:network:noun:1",
+      "definition": "A system of lines, wires, etc., that are connected to each other",
+      "inventory": "f9e70283"
+    },
+    {
+      "sentence": "Reliable bus and rail networks can encourage commuters to leave their cars at home. ",
+      "wordIndex": 0,
+      "surface": "reliable",
+      "senseId": "mw:reliable:adjective:1",
+      "definition": "Able to be trusted to do or provide what is needed: able to be relied on",
+      "inventory": "ca70fa2f"
+    },
+    {
+      "sentence": "Reliable bus and rail networks can encourage commuters to leave their cars at home. ",
+      "wordIndex": 12,
+      "surface": "at",
+      "senseId": "mw:at:preposition:n1",
+      "definition": "Used to indicate the place where someone or something is",
+      "inventory": "34b640c8"
+    },
+    {
+      "sentence": "Reliable bus and rail networks can encourage commuters to leave their cars at home. ",
+      "wordIndex": 11,
+      "surface": "cars",
+      "senseId": "mw:car:noun:1",
+      "definition": "A vehicle that has four wheels and an engine and that is used for carrying passengers on roads",
+      "inventory": "bbaed86a"
+    },
+    {
+      "sentence": "However, simply expanding public transport may not be enough. ",
+      "wordIndex": 0,
+      "surface": "however",
+      "senseId": "mw:however:adverb:n1",
+      "definition": "Used when you are saying something that is different from or contrasts with a previous statement",
+      "inventory": "15e53edd"
+    },
+    {
+      "sentence": "However, simply expanding public transport may not be enough. ",
+      "wordIndex": 3,
+      "surface": "public",
+      "senseId": "mw:public:adjective:4",
+      "definition": "Able to be used by anyone: open or available to people in general rather than to just a few people",
+      "inventory": "a7270e0f"
+    },
+    {
+      "sentence": "However, simply expanding public transport may not be enough. ",
+      "wordIndex": 2,
+      "surface": "expanding",
+      "senseId": "mw:expand:verb:2",
+      "definition": "To cause (something) to increase in size, range, or amount: to make (something) bigger",
+      "inventory": "eed827c6"
+    },
+    {
+      "sentence": "However, simply expanding public transport may not be enough. ",
+      "wordIndex": 4,
+      "surface": "transport",
+      "senseId": "mw:transport:noun:4",
+      "definition": "Transportation",
+      "inventory": "ae62f112"
+    },
+    {
+      "sentence": "However, simply expanding public transport may not be enough. ",
+      "wordIndex": 5,
+      "surface": "may",
+      "senseId": "mw:may:verb:n1",
+      "definition": "Used to indicate that something is possible or probable",
+      "inventory": "b0e0523f"
+    },
+    {
+      "sentence": "If services are expensive, inconvenient, or poorly connected, residents may remain reluctant to change their travel habits.",
+      "wordIndex": 2,
+      "surface": "are",
+      "senseId": "mw:be:verb:n2",
+      "definition": "Used to describe the qualities of a person or thing",
+      "inventory": "bd79b0ac"
+    },
+    {
+      "sentence": "If services are expensive, inconvenient, or poorly connected, residents may remain reluctant to change their travel habits.",
+      "wordIndex": 9,
+      "surface": "may",
+      "senseId": "mw:may:verb:n1",
+      "definition": "Used to indicate that something is possible or probable",
+      "inventory": "b0e0523f"
+    },
+    {
+      "sentence": "If services are expensive, inconvenient, or poorly connected, residents may remain reluctant to change their travel habits.",
+      "wordIndex": 14,
+      "surface": "their",
+      "senseId": "mw:their:adjective:1",
+      "definition": "Relating to or belonging to certain people, animals, or things: made or done by certain people, animals, or things",
+      "inventory": "817009e2"
+    },
+    {
+      "sentence": "If services are expensive, inconvenient, or poorly connected, residents may remain reluctant to change their travel habits.",
+      "wordIndex": 16,
+      "surface": "habits",
+      "senseId": "mw:habit:noun:1",
+      "definition": "A usual way of behaving: something that a person does often in a regular and repeated way",
+      "inventory": "8a1ca6bd"
+    },
+    {
+      "sentence": "Some governments have therefore introduced measures to discourage private car use. ",
+      "wordIndex": 1,
+      "surface": "governments",
+      "senseId": "mw:government:noun:1",
+      "definition": "The group of people who control and make decisions for a country, state, etc.",
+      "inventory": "f1483932"
+    },
+    {
+      "sentence": "Some governments have therefore introduced measures to discourage private car use. ",
+      "wordIndex": 2,
+      "surface": "have",
+      "senseId": "mw:have:verb:n10",
+      "definition": "Used with the past participle to form the perfect tenses of verbs",
+      "inventory": "fb0637d8"
+    },
+    {
+      "sentence": "Some governments have therefore introduced measures to discourage private car use. ",
+      "wordIndex": 5,
+      "surface": "measures",
+      "senseId": "mw:measure:noun:4",
+      "definition": "An action planned or taken to achieve a desired result",
+      "inventory": "e01efbd3"
+    },
+    {
+      "sentence": "Some governments have therefore introduced measures to discourage private car use. ",
+      "wordIndex": 9,
+      "surface": "car",
+      "senseId": "mw:car:noun:1",
+      "definition": "A vehicle that has four wheels and an engine and that is used for carrying passengers on roads",
+      "inventory": "bbaed86a"
+    },
+    {
+      "sentence": "Some governments have therefore introduced measures to discourage private car use. ",
+      "wordIndex": 10,
+      "surface": "use",
+      "senseId": "mw:use:noun:1",
+      "definition": "The act of using something",
+      "inventory": "b5fe62c8"
+    },
+    {
+      "sentence": "Congestion charges, for example, require drivers to pay when entering busy parts of a city. ",
+      "wordIndex": 5,
+      "surface": "drivers",
+      "senseId": "mw:driver:noun:1",
+      "definition": "A person who drives a car, truck, etc.",
+      "inventory": "f35528d3"
+    },
+    {
+      "sentence": "Congestion charges, for example, require drivers to pay when entering busy parts of a city. ",
+      "wordIndex": 8,
+      "surface": "when",
+      "senseId": "mw:when:conjunction:n1",
+      "definition": "Used to say what happens, is true, or can be done in a particular situation",
+      "inventory": "3c58c8dd"
+    },
+    {
+      "sentence": "Urban planners are also paying greater attention to cycling and walking. ",
+      "wordIndex": 8,
+      "surface": "cycling",
+      "senseId": "mw:cycling:noun:1",
+      "definition": "The sport or activity of riding a bicycle",
+      "inventory": "25896d4c"
+    },
+    {
+      "sentence": "Urban planners are also paying greater attention to cycling and walking. ",
+      "wordIndex": 9,
+      "surface": "and",
+      "senseId": "mw:and:conjunction:n1",
+      "definition": "Used to join words or groups of words",
+      "inventory": "a43ac462"
+    }
+  ]
+}

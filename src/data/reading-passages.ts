@@ -4,6 +4,11 @@ import type { ContextSupport } from "@/lib/reading/context-support";
 import type { ReadingQuestion } from "@/lib/reading/questions";
 
 import { urbanTransportContext } from "@/data/urban-transport-context";
+import urbanTransportSenses from "@/data/urban-transport-senses.json";
+import urbanHeatSenses from "@/data/urban-heat-senses.json";
+import aiLearningSenses from "@/data/ai-and-learning-senses.json";
+import congestionSenses from "@/data/cities-congestion-senses.json";
+import type { PassageSenses } from "@/lib/reading/passage-senses";
 
 export interface ReadingPassage {
   slug: string;
@@ -18,6 +23,9 @@ export interface ReadingPassage {
   questions?: ReadingQuestion[];
   /** Optional authored exact-sense validations for a few encounters (selective Context Support POC). */
   contextSupport?: ContextSupport[];
+  contextSuggestions?: PassageSenses;
+  personal?: boolean;
+  suggestMeanings?: boolean;
 }
 
 export const readingPassages: ReadingPassage[] = [
@@ -30,10 +38,12 @@ export const readingPassages: ReadingPassage[] = [
     paragraphs: urbanParagraphs,
     curatedWords: urbanWords,
     contextSupport: urbanTransportContext,
+    contextSuggestions: urbanTransportSenses,
     sourceNotes: ["Existing Wordly prototype passage."],
   },
   {
     slug: "urban-heat",
+    contextSuggestions: urbanHeatSenses,
     title: "Can cities stay cool?",
     topic: "Environment",
     type: "IELTS Reading",
@@ -50,6 +60,7 @@ export const readingPassages: ReadingPassage[] = [
   },
   {
     slug: "ai-and-learning",
+    contextSuggestions: aiLearningSenses,
     title: "Can AI help students learn?",
     topic: "Technology & Education",
     type: "IELTS Reading",
@@ -66,6 +77,7 @@ export const readingPassages: ReadingPassage[] = [
   },
   {
     slug: citiesCongestion.slug,
+    contextSuggestions: congestionSenses,
     title: citiesCongestion.title,
     topic: "Urban Transport",
     type: "IELTS Reading",

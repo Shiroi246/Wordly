@@ -1,0 +1,1390 @@
+{
+  "passage": "cb808992",
+  "model": "claude-sonnet-5-5",
+  "selections": [
+    {
+      "sentence": "As cities grow, keeping urban areas comfortable during hot weather is becoming a greater challenge. ",
+      "wordIndex": 2,
+      "surface": "grow",
+      "senseId": "mw:grow:verb:1",
+      "definition": "To become larger: to increase in size, amount, etc.",
+      "inventory": "88ab736e"
+    },
+    {
+      "sentence": "As cities grow, keeping urban areas comfortable during hot weather is becoming a greater challenge. ",
+      "wordIndex": 1,
+      "surface": "cities",
+      "senseId": "mw:city:noun:1",
+      "definition": "A place where people live that is larger or more important than a town: an area where many people live and work",
+      "inventory": "c8c7f96d"
+    },
+    {
+      "sentence": "As cities grow, keeping urban areas comfortable during hot weather is becoming a greater challenge. ",
+      "wordIndex": 0,
+      "surface": "as",
+      "senseId": "mw:as:conjunction:2",
+      "definition": "While or when",
+      "inventory": "3e339050"
+    },
+    {
+      "sentence": "As cities grow, keeping urban areas comfortable during hot weather is becoming a greater challenge. ",
+      "wordIndex": 3,
+      "surface": "keeping",
+      "senseId": "mw:keep:verb:3",
+      "definition": "To cause (someone or something) to continue in a specified state, condition, or position",
+      "inventory": "396e7d2e"
+    },
+    {
+      "sentence": "As cities grow, keeping urban areas comfortable during hot weather is becoming a greater challenge. ",
+      "wordIndex": 5,
+      "surface": "areas",
+      "senseId": "mw:area:noun:1",
+      "definition": "A part or section within a larger place: region",
+      "inventory": "61bfd69f"
+    },
+    {
+      "sentence": "As cities grow, keeping urban areas comfortable during hot weather is becoming a greater challenge. ",
+      "wordIndex": 6,
+      "surface": "comfortable",
+      "senseId": "mw:comfortable:adjective:2",
+      "definition": "Not having any physically unpleasant feelings: experiencing physical comfort",
+      "inventory": "b0ec088a"
+    },
+    {
+      "sentence": "As cities grow, keeping urban areas comfortable during hot weather is becoming a greater challenge. ",
+      "wordIndex": 7,
+      "surface": "during",
+      "senseId": "mw:during:preposition:1",
+      "definition": "Throughout the entire time of (an event, period, occurrence, etc.)",
+      "inventory": "eb654e88"
+    },
+    {
+      "sentence": "As cities grow, keeping urban areas comfortable during hot weather is becoming a greater challenge. ",
+      "wordIndex": 8,
+      "surface": "hot",
+      "senseId": "mw:hot:adjective:1",
+      "definition": "Having a high temperature",
+      "inventory": "cfcd4a8d"
+    },
+    {
+      "sentence": "As cities grow, keeping urban areas comfortable during hot weather is becoming a greater challenge. ",
+      "wordIndex": 9,
+      "surface": "weather",
+      "senseId": "mw:weather:noun:1",
+      "definition": "The state of the air and atmosphere at a particular time and place: the temperature and other outside conditions (such as rain, cloudiness, etc.) at a particular time and place",
+      "inventory": "1763c229"
+    },
+    {
+      "sentence": "As cities grow, keeping urban areas comfortable during hot weather is becoming a greater challenge. ",
+      "wordIndex": 11,
+      "surface": "becoming",
+      "senseId": "mw:become:verb:1",
+      "definition": "To begin to be or come to be something specified: to begin to have a specified quality",
+      "inventory": "f05b2c6d"
+    },
+    {
+      "sentence": "As cities grow, keeping urban areas comfortable during hot weather is becoming a greater challenge. ",
+      "wordIndex": 14,
+      "surface": "challenge",
+      "senseId": "mw:challenge:noun:1",
+      "definition": "A difficult task or problem: something that is hard to do",
+      "inventory": "36d7db4d"
+    },
+    {
+      "sentence": "Buildings, roads, and pavements absorb heat from the sun, while densely developed areas often contain fewer trees and other natural surfaces. ",
+      "wordIndex": 1,
+      "surface": "roads",
+      "senseId": "mw:road:noun:1",
+      "definition": "A hard flat surface for vehicles, people, and animals to travel on",
+      "inventory": "91a00e00"
+    },
+    {
+      "sentence": "Buildings, roads, and pavements absorb heat from the sun, while densely developed areas often contain fewer trees and other natural surfaces. ",
+      "wordIndex": 0,
+      "surface": "buildings",
+      "senseId": "mw:building:noun:1",
+      "definition": "A structure (such as a house, hospital, school, etc.) with a roof and walls that is used as a place for people to live, work, do activities, store things, etc.",
+      "inventory": "10b86689"
+    },
+    {
+      "sentence": "Buildings, roads, and pavements absorb heat from the sun, while densely developed areas often contain fewer trees and other natural surfaces. ",
+      "wordIndex": 2,
+      "surface": "and",
+      "senseId": "mw:and:conjunction:n1",
+      "definition": "Used to join words or groups of words",
+      "inventory": "a43ac462"
+    },
+    {
+      "sentence": "Buildings, roads, and pavements absorb heat from the sun, while densely developed areas often contain fewer trees and other natural surfaces. ",
+      "wordIndex": 4,
+      "surface": "absorb",
+      "senseId": "mw:absorb:verb:2",
+      "definition": "To draw in (heat, light, energy, etc.)",
+      "inventory": "530d6641"
+    },
+    {
+      "sentence": "Buildings, roads, and pavements absorb heat from the sun, while densely developed areas often contain fewer trees and other natural surfaces. ",
+      "wordIndex": 5,
+      "surface": "heat",
+      "senseId": "mw:heat:noun:1",
+      "definition": "Energy that causes things to become warmer",
+      "inventory": "b48200bf"
+    },
+    {
+      "sentence": "Buildings, roads, and pavements absorb heat from the sun, while densely developed areas often contain fewer trees and other natural surfaces. ",
+      "wordIndex": 6,
+      "surface": "from",
+      "senseId": "mw:from:preposition:2",
+      "definition": "Used to indicate the place that something comes out of",
+      "inventory": "e1913772"
+    },
+    {
+      "sentence": "Buildings, roads, and pavements absorb heat from the sun, while densely developed areas often contain fewer trees and other natural surfaces. ",
+      "wordIndex": 8,
+      "surface": "sun",
+      "senseId": "mw:sun:noun:1",
+      "definition": "The star that the Earth moves around and that gives the Earth heat and light",
+      "inventory": "ad3ce2dd"
+    },
+    {
+      "sentence": "Buildings, roads, and pavements absorb heat from the sun, while densely developed areas often contain fewer trees and other natural surfaces. ",
+      "wordIndex": 9,
+      "surface": "while",
+      "senseId": "mw:while:conjunction:n1",
+      "definition": "Used to make a statement that describes how two people, groups, etc., are different",
+      "inventory": "3c38a64f"
+    },
+    {
+      "sentence": "Buildings, roads, and pavements absorb heat from the sun, while densely developed areas often contain fewer trees and other natural surfaces. ",
+      "wordIndex": 12,
+      "surface": "areas",
+      "senseId": "mw:area:noun:1",
+      "definition": "A part or section within a larger place: region",
+      "inventory": "61bfd69f"
+    },
+    {
+      "sentence": "Buildings, roads, and pavements absorb heat from the sun, while densely developed areas often contain fewer trees and other natural surfaces. ",
+      "wordIndex": 11,
+      "surface": "developed",
+      "senseId": "mw:develop:verb:9",
+      "definition": "To build houses or other buildings on (land)",
+      "inventory": "41d0255f"
+    },
+    {
+      "sentence": "Buildings, roads, and pavements absorb heat from the sun, while densely developed areas often contain fewer trees and other natural surfaces. ",
+      "wordIndex": 14,
+      "surface": "contain",
+      "senseId": "mw:contain:verb:2",
+      "definition": "To have or include (something)",
+      "inventory": "67239ac2"
+    },
+    {
+      "sentence": "Buildings, roads, and pavements absorb heat from the sun, while densely developed areas often contain fewer trees and other natural surfaces. ",
+      "wordIndex": 15,
+      "surface": "fewer",
+      "senseId": "mw:fewer:adjective:1",
+      "definition": "Not so many: a smaller number of",
+      "inventory": "df558405"
+    },
+    {
+      "sentence": "Buildings, roads, and pavements absorb heat from the sun, while densely developed areas often contain fewer trees and other natural surfaces. ",
+      "wordIndex": 16,
+      "surface": "trees",
+      "senseId": "mw:tree:noun:1",
+      "definition": "A usually tall plant that has a thick, wooden stem and many large branches",
+      "inventory": "e0125cd9"
+    },
+    {
+      "sentence": "Buildings, roads, and pavements absorb heat from the sun, while densely developed areas often contain fewer trees and other natural surfaces. ",
+      "wordIndex": 19,
+      "surface": "natural",
+      "senseId": "mw:natural:adjective:1",
+      "definition": "Existing in nature and not made or caused by people: coming from nature",
+      "inventory": "9c615f53"
+    },
+    {
+      "sentence": "Buildings, roads, and pavements absorb heat from the sun, while densely developed areas often contain fewer trees and other natural surfaces. ",
+      "wordIndex": 18,
+      "surface": "other",
+      "senseId": "mw:other:adjective:2",
+      "definition": "In addition to the person or thing that has already been mentioned",
+      "inventory": "627ead55"
+    },
+    {
+      "sentence": "As a result, cities can become warmer than the surrounding countryside, an effect commonly known as the urban heat island.",
+      "wordIndex": 2,
+      "surface": "result",
+      "senseId": "mw:result:noun:1",
+      "definition": "Something that is caused by something else that happened or was done before",
+      "inventory": "b8bfed1d"
+    },
+    {
+      "sentence": "As a result, cities can become warmer than the surrounding countryside, an effect commonly known as the urban heat island.",
+      "wordIndex": 3,
+      "surface": "cities",
+      "senseId": "mw:city:noun:1",
+      "definition": "A place where people live that is larger or more important than a town: an area where many people live and work",
+      "inventory": "c8c7f96d"
+    },
+    {
+      "sentence": "As a result, cities can become warmer than the surrounding countryside, an effect commonly known as the urban heat island.",
+      "wordIndex": 4,
+      "surface": "can",
+      "senseId": "mw:can:verb:n7",
+      "definition": "Used to describe something that sometimes or often happens",
+      "inventory": "8be5880c"
+    },
+    {
+      "sentence": "As a result, cities can become warmer than the surrounding countryside, an effect commonly known as the urban heat island.",
+      "wordIndex": 5,
+      "surface": "become",
+      "senseId": "mw:become:verb:1",
+      "definition": "To begin to be or come to be something specified: to begin to have a specified quality",
+      "inventory": "748c4ef1"
+    },
+    {
+      "sentence": "As a result, cities can become warmer than the surrounding countryside, an effect commonly known as the urban heat island.",
+      "wordIndex": 6,
+      "surface": "warmer",
+      "senseId": "mw:warm:adjective:1",
+      "definition": "Somewhat hot: not cool or cold",
+      "inventory": "c4d94c23"
+    },
+    {
+      "sentence": "As a result, cities can become warmer than the surrounding countryside, an effect commonly known as the urban heat island.",
+      "wordIndex": 9,
+      "surface": "surrounding",
+      "senseId": "mw:surrounding:adjective:1",
+      "definition": "Near or around someone or something",
+      "inventory": "1a1c62a0"
+    },
+    {
+      "sentence": "As a result, cities can become warmer than the surrounding countryside, an effect commonly known as the urban heat island.",
+      "wordIndex": 12,
+      "surface": "effect",
+      "senseId": "mw:effect:noun:1",
+      "definition": "A change that results when something is done or happens: an event, condition, or state of affairs that is produced by a cause",
+      "inventory": "ef405d27"
+    },
+    {
+      "sentence": "As a result, cities can become warmer than the surrounding countryside, an effect commonly known as the urban heat island.",
+      "wordIndex": 14,
+      "surface": "known",
+      "senseId": "mw:know:verb:n1",
+      "definition": "Used to indicate the name that people know or use for someone or something",
+      "inventory": "59e10af8"
+    },
+    {
+      "sentence": "High temperatures do more than make daily life uncomfortable. ",
+      "wordIndex": 0,
+      "surface": "high",
+      "senseId": "mw:high:adjective:6",
+      "definition": "Greater than usual in amount, number, or degree opposite low",
+      "inventory": "cbab4413"
+    },
+    {
+      "sentence": "High temperatures do more than make daily life uncomfortable. ",
+      "wordIndex": 1,
+      "surface": "temperatures",
+      "senseId": "mw:temperature:noun:1",
+      "definition": "A measurement that indicates how hot or cold something is: a measurement in degrees showing the heat of something (such as air or water)",
+      "inventory": "be32c404"
+    },
+    {
+      "sentence": "High temperatures do more than make daily life uncomfortable. ",
+      "wordIndex": 3,
+      "surface": "more",
+      "senseId": "mw:more:pronoun:1",
+      "definition": "A greater number or amount",
+      "inventory": "1d0262c0"
+    },
+    {
+      "sentence": "High temperatures do more than make daily life uncomfortable. ",
+      "wordIndex": 5,
+      "surface": "make",
+      "senseId": "mw:make:verb:7",
+      "definition": "To cause (something or someone) to have a specified quality, feeling, etc.",
+      "inventory": "f0dd4ce1"
+    },
+    {
+      "sentence": "High temperatures do more than make daily life uncomfortable. ",
+      "wordIndex": 6,
+      "surface": "daily",
+      "senseId": "mw:daily:adjective:1",
+      "definition": "Happening, done, made, used, or existing every day",
+      "inventory": "ef732363"
+    },
+    {
+      "sentence": "High temperatures do more than make daily life uncomfortable. ",
+      "wordIndex": 8,
+      "surface": "uncomfortable",
+      "senseId": "mw:uncomfortable:adjective:1",
+      "definition": "Causing a feeling of physical discomfort",
+      "inventory": "2dd584d2"
+    },
+    {
+      "sentence": "High temperatures do more than make daily life uncomfortable. ",
+      "wordIndex": 7,
+      "surface": "life",
+      "senseId": "mw:life:noun:3",
+      "definition": "The experience of being alive",
+      "inventory": "6ca652a0"
+    },
+    {
+      "sentence": "Extreme heat can increase health risks, especially for older people, outdoor workers, and residents with existing health conditions. ",
+      "wordIndex": 0,
+      "surface": "extreme",
+      "senseId": "mw:extreme:adjective:1",
+      "definition": "Very great in degree",
+      "inventory": "6e5eb685"
+    },
+    {
+      "sentence": "Extreme heat can increase health risks, especially for older people, outdoor workers, and residents with existing health conditions. ",
+      "wordIndex": 2,
+      "surface": "can",
+      "senseId": "mw:can:verb:n2",
+      "definition": "Used to say that something is or is not possible",
+      "inventory": "8be5880c"
+    },
+    {
+      "sentence": "Extreme heat can increase health risks, especially for older people, outdoor workers, and residents with existing health conditions. ",
+      "wordIndex": 1,
+      "surface": "heat",
+      "senseId": "mw:heat:noun:2",
+      "definition": "Hot weather or temperatures",
+      "inventory": "b48200bf"
+    },
+    {
+      "sentence": "Extreme heat can increase health risks, especially for older people, outdoor workers, and residents with existing health conditions. ",
+      "wordIndex": 5,
+      "surface": "risks",
+      "senseId": "mw:risk:noun:1",
+      "definition": "The possibility that something bad or unpleasant (such as an injury or a loss) will happen",
+      "inventory": "aab623e8"
+    },
+    {
+      "sentence": "Extreme heat can increase health risks, especially for older people, outdoor workers, and residents with existing health conditions. ",
+      "wordIndex": 3,
+      "surface": "increase",
+      "senseId": "mw:increase:verb:2",
+      "definition": "To make (something) larger or greater in size, amount, number, etc. opposite decrease",
+      "inventory": "89a55942"
+    },
+    {
+      "sentence": "Extreme heat can increase health risks, especially for older people, outdoor workers, and residents with existing health conditions. ",
+      "wordIndex": 8,
+      "surface": "older",
+      "senseId": "mw:old:adjective:1",
+      "definition": "Having lived for many years: not young",
+      "inventory": "13dea996"
+    },
+    {
+      "sentence": "Extreme heat can increase health risks, especially for older people, outdoor workers, and residents with existing health conditions. ",
+      "wordIndex": 6,
+      "surface": "especially",
+      "senseId": "mw:especially:adverb:n1",
+      "definition": "Used to indicate something that deserves special mention",
+      "inventory": "bc721149"
+    },
+    {
+      "sentence": "Extreme heat can increase health risks, especially for older people, outdoor workers, and residents with existing health conditions. ",
+      "wordIndex": 11,
+      "surface": "workers",
+      "senseId": "mw:worker:noun:1",
+      "definition": "A person who does a particular job to earn money",
+      "inventory": "757dbf62"
+    },
+    {
+      "sentence": "Extreme heat can increase health risks, especially for older people, outdoor workers, and residents with existing health conditions. ",
+      "wordIndex": 12,
+      "surface": "and",
+      "senseId": "mw:and:conjunction:n1",
+      "definition": "Used to join words or groups of words",
+      "inventory": "a43ac462"
+    },
+    {
+      "sentence": "Extreme heat can increase health risks, especially for older people, outdoor workers, and residents with existing health conditions. ",
+      "wordIndex": 14,
+      "surface": "with",
+      "senseId": "mw:with:preposition:1",
+      "definition": "Having (a particular characteristic, possession, etc.)",
+      "inventory": "73e0cc2f"
+    },
+    {
+      "sentence": "Extreme heat can increase health risks, especially for older people, outdoor workers, and residents with existing health conditions. ",
+      "wordIndex": 13,
+      "surface": "residents",
+      "senseId": "mw:resident:noun:1",
+      "definition": "Someone who lives in a particular place",
+      "inventory": "533de248"
+    },
+    {
+      "sentence": "Extreme heat can increase health risks, especially for older people, outdoor workers, and residents with existing health conditions. ",
+      "wordIndex": 15,
+      "surface": "existing",
+      "senseId": "mw:exist:verb:2",
+      "definition": "To continue to be or to live",
+      "inventory": "dbd3555f"
+    },
+    {
+      "sentence": "Extreme heat can increase health risks, especially for older people, outdoor workers, and residents with existing health conditions. ",
+      "wordIndex": 17,
+      "surface": "conditions",
+      "senseId": "mw:condition:noun:4",
+      "definition": "A sickness or disease that a person has for a long time",
+      "inventory": "2cb4f641"
+    },
+    {
+      "sentence": "It can also raise demand for air conditioning and place additional pressure on electricity systems. ",
+      "wordIndex": 2,
+      "surface": "also",
+      "senseId": "mw:also:adverb:1",
+      "definition": "In addition",
+      "inventory": "f1550f39"
+    },
+    {
+      "sentence": "It can also raise demand for air conditioning and place additional pressure on electricity systems. ",
+      "wordIndex": 3,
+      "surface": "raise",
+      "senseId": "mw:raise:verb:3",
+      "definition": "To increase the amount or level of (something)",
+      "inventory": "a9bf8ca8"
+    },
+    {
+      "sentence": "It can also raise demand for air conditioning and place additional pressure on electricity systems. ",
+      "wordIndex": 8,
+      "surface": "and",
+      "senseId": "mw:and:conjunction:n1",
+      "definition": "Used to join words or groups of words",
+      "inventory": "a43ac462"
+    },
+    {
+      "sentence": "It can also raise demand for air conditioning and place additional pressure on electricity systems. ",
+      "wordIndex": 14,
+      "surface": "systems",
+      "senseId": "mw:system:noun:1",
+      "definition": "A group of related parts that move or work together",
+      "inventory": "a6f2a2e4"
+    },
+    {
+      "sentence": "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.",
+      "wordIndex": 1,
+      "surface": "neighbourhoods",
+      "senseId": "mw:neighborhood:noun:1",
+      "definition": "A section of a town or city",
+      "inventory": "c7b7e9d5"
+    },
+    {
+      "sentence": "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.",
+      "wordIndex": 2,
+      "surface": "with",
+      "senseId": "mw:with:preposition:1",
+      "definition": "Having (a particular characteristic, possession, etc.)",
+      "inventory": "73e0cc2f"
+    },
+    {
+      "sentence": "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.",
+      "wordIndex": 3,
+      "surface": "limited",
+      "senseId": "mw:limited:adjective:1",
+      "definition": "Not high or great in number, amount, etc.",
+      "inventory": "2a1c393a"
+    },
+    {
+      "sentence": "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.",
+      "wordIndex": 4,
+      "surface": "green",
+      "senseId": "mw:green:adjective:2",
+      "definition": "Covered by green grass or other plants",
+      "inventory": "ba1ab61b"
+    },
+    {
+      "sentence": "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.",
+      "wordIndex": 5,
+      "surface": "space",
+      "senseId": "mw:space:noun:4",
+      "definition": "An area of land with no buildings on it",
+      "inventory": "b6b52420"
+    },
+    {
+      "sentence": "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.",
+      "wordIndex": 9,
+      "surface": "housing",
+      "senseId": "mw:housing:noun:1",
+      "definition": "The houses, apartments, etc., in which people live",
+      "inventory": "ac6afdbd"
+    },
+    {
+      "sentence": "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.",
+      "wordIndex": 7,
+      "surface": "poorly",
+      "senseId": "mw:poorly:adverb:1",
+      "definition": "In a poor or bad manner: in a way that is not good or satisfactory",
+      "inventory": "abc6c889"
+    },
+    {
+      "sentence": "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.",
+      "wordIndex": 8,
+      "surface": "designed",
+      "senseId": "mw:design:verb:1",
+      "definition": "To plan and make decisions about (something that is being built or created): to create the plans, drawings, etc., that show how (something) will be made",
+      "inventory": "537aea68"
+    },
+    {
+      "sentence": "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.",
+      "wordIndex": 10,
+      "surface": "the",
+      "senseId": "mw:the:definite article:1",
+      "definition": "Used to indicate a person or thing that has already been mentioned or seen or is clearly understood from the situation",
+      "inventory": "6b91baf4"
+    },
+    {
+      "sentence": "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.",
+      "wordIndex": 11,
+      "surface": "effects",
+      "senseId": "mw:effect:noun:1",
+      "definition": "A change that results when something is done or happens: an event, condition, or state of affairs that is produced by a cause",
+      "inventory": "ef405d27"
+    },
+    {
+      "sentence": "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.",
+      "wordIndex": 12,
+      "surface": "may",
+      "senseId": "mw:may:verb:n1",
+      "definition": "Used to indicate that something is possible or probable",
+      "inventory": "b0e0523f"
+    },
+    {
+      "sentence": "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.",
+      "wordIndex": 15,
+      "surface": "more",
+      "senseId": "mw:more:adverb:1",
+      "definition": "To a greater degree or extent",
+      "inventory": "1d0262c0"
+    },
+    {
+      "sentence": "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.",
+      "wordIndex": 13,
+      "surface": "be",
+      "senseId": "mw:be:verb:n19",
+      "definition": "Used to describe the qualities of a person or thing",
+      "inventory": "8a8e38e0"
+    },
+    {
+      "sentence": "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.",
+      "wordIndex": 14,
+      "surface": "even",
+      "senseId": "mw:even:adverb:2",
+      "definition": "Used to stress the difference between two things that are being compared",
+      "inventory": "55f2234f"
+    },
+    {
+      "sentence": "In neighbourhoods with limited green space or poorly designed housing, the effects may be even more severe.",
+      "wordIndex": 16,
+      "surface": "severe",
+      "senseId": "mw:severe:adjective:1",
+      "definition": "Very bad, serious, or unpleasant",
+      "inventory": "56b5fc8b"
+    },
+    {
+      "sentence": "Urban planners are therefore exploring ways to reduce heat without relying only on air conditioning. ",
+      "wordIndex": 1,
+      "surface": "planners",
+      "senseId": "mw:planner:noun:2",
+      "definition": "A person whose job is to plan the growth and development of a town or city",
+      "inventory": "f7fdb715"
+    },
+    {
+      "sentence": "Urban planners are therefore exploring ways to reduce heat without relying only on air conditioning. ",
+      "wordIndex": 2,
+      "surface": "are",
+      "senseId": "mw:be:verb:n11",
+      "definition": "Used with the present participle of a verb to express continuous action",
+      "inventory": "bd79b0ac"
+    },
+    {
+      "sentence": "Urban planners are therefore exploring ways to reduce heat without relying only on air conditioning. ",
+      "wordIndex": 5,
+      "surface": "ways",
+      "senseId": "mw:way:noun:2",
+      "definition": "A method or system that can be used to do something",
+      "inventory": "c1e7501c"
+    },
+    {
+      "sentence": "Urban planners are therefore exploring ways to reduce heat without relying only on air conditioning. ",
+      "wordIndex": 4,
+      "surface": "exploring",
+      "senseId": "mw:explore:verb:2",
+      "definition": "To talk or think about (something) in a thoughtful and detailed way",
+      "inventory": "c708b693"
+    },
+    {
+      "sentence": "Urban planners are therefore exploring ways to reduce heat without relying only on air conditioning. ",
+      "wordIndex": 6,
+      "surface": "to",
+      "senseId": "mw:to:preposition:n1",
+      "definition": "Used to indicate that the following verb is in the infinitive form",
+      "inventory": "43734f3e"
+    },
+    {
+      "sentence": "Urban planners are therefore exploring ways to reduce heat without relying only on air conditioning. ",
+      "wordIndex": 7,
+      "surface": "reduce",
+      "senseId": "mw:reduce:verb:1",
+      "definition": "To make (something) smaller in size, amount, number, etc.: decrease",
+      "inventory": "d6656f43"
+    },
+    {
+      "sentence": "Urban planners are therefore exploring ways to reduce heat without relying only on air conditioning. ",
+      "wordIndex": 9,
+      "surface": "without",
+      "senseId": "mw:without:preposition:3",
+      "definition": "Not doing something specified",
+      "inventory": "4b20b7ae"
+    },
+    {
+      "sentence": "Urban planners are therefore exploring ways to reduce heat without relying only on air conditioning. ",
+      "wordIndex": 8,
+      "surface": "heat",
+      "senseId": "mw:heat:noun:2",
+      "definition": "Hot weather or temperatures",
+      "inventory": "b48200bf"
+    },
+    {
+      "sentence": "Trees can provide shade and release moisture into the air, while parks and other planted areas can replace surfaces that absorb large amounts of heat. ",
+      "wordIndex": 0,
+      "surface": "trees",
+      "senseId": "mw:tree:noun:1",
+      "definition": "A usually tall plant that has a thick, wooden stem and many large branches",
+      "inventory": "e0125cd9"
+    },
+    {
+      "sentence": "Trees can provide shade and release moisture into the air, while parks and other planted areas can replace surfaces that absorb large amounts of heat. ",
+      "wordIndex": 2,
+      "surface": "provide",
+      "senseId": "mw:provide:verb:1",
+      "definition": "To make (something) available: to supply (something that is wanted or needed)",
+      "inventory": "33a550b4"
+    },
+    {
+      "sentence": "Trees can provide shade and release moisture into the air, while parks and other planted areas can replace surfaces that absorb large amounts of heat. ",
+      "wordIndex": 3,
+      "surface": "shade",
+      "senseId": "mw:shade:noun:1",
+      "definition": "An area of slight darkness that is produced when something blocks the light of the sun",
+      "inventory": "6e88916e"
+    },
+    {
+      "sentence": "Trees can provide shade and release moisture into the air, while parks and other planted areas can replace surfaces that absorb large amounts of heat. ",
+      "wordIndex": 5,
+      "surface": "release",
+      "senseId": "mw:release:verb:3",
+      "definition": "To allow (a substance) to enter the air, water, soil, etc.",
+      "inventory": "93624d6d"
+    },
+    {
+      "sentence": "Trees can provide shade and release moisture into the air, while parks and other planted areas can replace surfaces that absorb large amounts of heat. ",
+      "wordIndex": 7,
+      "surface": "into",
+      "senseId": "mw:into:preposition:1",
+      "definition": "To or toward the inside of (something)",
+      "inventory": "39f0a752"
+    },
+    {
+      "sentence": "Trees can provide shade and release moisture into the air, while parks and other planted areas can replace surfaces that absorb large amounts of heat. ",
+      "wordIndex": 9,
+      "surface": "air",
+      "senseId": "mw:air:noun:1",
+      "definition": "The invisible mixture of gases (such as nitrogen and oxygen) that surrounds the Earth and that people and animals breathe",
+      "inventory": "03b0528b"
+    },
+    {
+      "sentence": "Trees can provide shade and release moisture into the air, while parks and other planted areas can replace surfaces that absorb large amounts of heat. ",
+      "wordIndex": 10,
+      "surface": "while",
+      "senseId": "mw:while:conjunction:n1",
+      "definition": "Used to make a statement that describes how two people, groups, etc., are different",
+      "inventory": "3c38a64f"
+    },
+    {
+      "sentence": "Trees can provide shade and release moisture into the air, while parks and other planted areas can replace surfaces that absorb large amounts of heat. ",
+      "wordIndex": 11,
+      "surface": "parks",
+      "senseId": "mw:park:noun:1",
+      "definition": "A piece of public land in or near a city that is kept free of houses and other buildings and can be used for pleasure and exercise",
+      "inventory": "35ff9601"
+    },
+    {
+      "sentence": "Trees can provide shade and release moisture into the air, while parks and other planted areas can replace surfaces that absorb large amounts of heat. ",
+      "wordIndex": 13,
+      "surface": "other",
+      "senseId": "mw:other:adjective:2",
+      "definition": "In addition to the person or thing that has already been mentioned",
+      "inventory": "627ead55"
+    },
+    {
+      "sentence": "Trees can provide shade and release moisture into the air, while parks and other planted areas can replace surfaces that absorb large amounts of heat. ",
+      "wordIndex": 14,
+      "surface": "planted",
+      "senseId": "mw:plant:verb:2",
+      "definition": "To fill (an area) with seeds, flowers, or plants",
+      "inventory": "b9e9c8f3"
+    },
+    {
+      "sentence": "Trees can provide shade and release moisture into the air, while parks and other planted areas can replace surfaces that absorb large amounts of heat. ",
+      "wordIndex": 15,
+      "surface": "areas",
+      "senseId": "mw:area:noun:1",
+      "definition": "A part or section within a larger place: region",
+      "inventory": "61bfd69f"
+    },
+    {
+      "sentence": "Trees can provide shade and release moisture into the air, while parks and other planted areas can replace surfaces that absorb large amounts of heat. ",
+      "wordIndex": 18,
+      "surface": "surfaces",
+      "senseId": "mw:surface:noun:1",
+      "definition": "An outside part or layer of something",
+      "inventory": "4f8321ab"
+    },
+    {
+      "sentence": "Trees can provide shade and release moisture into the air, while parks and other planted areas can replace surfaces that absorb large amounts of heat. ",
+      "wordIndex": 19,
+      "surface": "that",
+      "senseId": "mw:that:pronoun:5",
+      "definition": "Used to introduce a group of words that limits the meaning of a noun especially to a specific person, place, or thing",
+      "inventory": "bf802aad"
+    },
+    {
+      "sentence": "Trees can provide shade and release moisture into the air, while parks and other planted areas can replace surfaces that absorb large amounts of heat. ",
+      "wordIndex": 20,
+      "surface": "absorb",
+      "senseId": "mw:absorb:verb:2",
+      "definition": "To draw in (heat, light, energy, etc.)",
+      "inventory": "530d6641"
+    },
+    {
+      "sentence": "Trees can provide shade and release moisture into the air, while parks and other planted areas can replace surfaces that absorb large amounts of heat. ",
+      "wordIndex": 21,
+      "surface": "large",
+      "senseId": "mw:large:adjective:1",
+      "definition": "Great in size or amount: big",
+      "inventory": "53caef2f"
+    },
+    {
+      "sentence": "Trees can provide shade and release moisture into the air, while parks and other planted areas can replace surfaces that absorb large amounts of heat. ",
+      "wordIndex": 22,
+      "surface": "amounts",
+      "senseId": "mw:amount:noun:1",
+      "definition": "A quantity of something",
+      "inventory": "ac884c0b"
+    },
+    {
+      "sentence": "Trees can provide shade and release moisture into the air, while parks and other planted areas can replace surfaces that absorb large amounts of heat. ",
+      "wordIndex": 24,
+      "surface": "heat",
+      "senseId": "mw:heat:noun:1",
+      "definition": "Energy that causes things to become warmer",
+      "inventory": "b48200bf"
+    },
+    {
+      "sentence": "Green roofs may also help cool buildings and provide additional environmental benefits where ground-level space is limited.",
+      "wordIndex": 0,
+      "surface": "green",
+      "senseId": "mw:green:adjective:2",
+      "definition": "Covered by green grass or other plants",
+      "inventory": "ba1ab61b"
+    },
+    {
+      "sentence": "Green roofs may also help cool buildings and provide additional environmental benefits where ground-level space is limited.",
+      "wordIndex": 1,
+      "surface": "roofs",
+      "senseId": "mw:roof:noun:1",
+      "definition": "The cover or top of a building, vehicle, etc.",
+      "inventory": "6c47377b"
+    },
+    {
+      "sentence": "Green roofs may also help cool buildings and provide additional environmental benefits where ground-level space is limited.",
+      "wordIndex": 3,
+      "surface": "also",
+      "senseId": "mw:also:adverb:1",
+      "definition": "In addition",
+      "inventory": "f1550f39"
+    },
+    {
+      "sentence": "Green roofs may also help cool buildings and provide additional environmental benefits where ground-level space is limited.",
+      "wordIndex": 2,
+      "surface": "may",
+      "senseId": "mw:may:verb:n1",
+      "definition": "Used to indicate that something is possible or probable",
+      "inventory": "b0e0523f"
+    },
+    {
+      "sentence": "Green roofs may also help cool buildings and provide additional environmental benefits where ground-level space is limited.",
+      "wordIndex": 5,
+      "surface": "cool",
+      "senseId": "mw:cool:verb:1",
+      "definition": "To make (someone or something) cool",
+      "inventory": "f4ec4fab"
+    },
+    {
+      "sentence": "Green roofs may also help cool buildings and provide additional environmental benefits where ground-level space is limited.",
+      "wordIndex": 6,
+      "surface": "buildings",
+      "senseId": "mw:building:noun:1",
+      "definition": "A structure (such as a house, hospital, school, etc.) with a roof and walls that is used as a place for people to live, work, do activities, store things, etc.",
+      "inventory": "10b86689"
+    },
+    {
+      "sentence": "Green roofs may also help cool buildings and provide additional environmental benefits where ground-level space is limited.",
+      "wordIndex": 8,
+      "surface": "provide",
+      "senseId": "mw:provide:verb:1",
+      "definition": "To make (something) available: to supply (something that is wanted or needed)",
+      "inventory": "33a550b4"
+    },
+    {
+      "sentence": "Green roofs may also help cool buildings and provide additional environmental benefits where ground-level space is limited.",
+      "wordIndex": 7,
+      "surface": "and",
+      "senseId": "mw:and:conjunction:n1",
+      "definition": "Used to join words or groups of words",
+      "inventory": "a43ac462"
+    },
+    {
+      "sentence": "Green roofs may also help cool buildings and provide additional environmental benefits where ground-level space is limited.",
+      "wordIndex": 11,
+      "surface": "benefits",
+      "senseId": "mw:benefit:noun:1",
+      "definition": "A good or helpful result or effect",
+      "inventory": "904c8ccc"
+    },
+    {
+      "sentence": "Green roofs may also help cool buildings and provide additional environmental benefits where ground-level space is limited.",
+      "wordIndex": 12,
+      "surface": "where",
+      "senseId": "mw:where:conjunction:6",
+      "definition": "In a situation in which",
+      "inventory": "c218a7d4"
+    },
+    {
+      "sentence": "Green roofs may also help cool buildings and provide additional environmental benefits where ground-level space is limited.",
+      "wordIndex": 14,
+      "surface": "space",
+      "senseId": "mw:space:noun:1",
+      "definition": "The amount of an area, room, surface, etc., that is empty or available for use",
+      "inventory": "b6b52420"
+    },
+    {
+      "sentence": "Green roofs may also help cool buildings and provide additional environmental benefits where ground-level space is limited.",
+      "wordIndex": 16,
+      "surface": "limited",
+      "senseId": "mw:limited:adjective:1",
+      "definition": "Not high or great in number, amount, etc.",
+      "inventory": "2a1c393a"
+    },
+    {
+      "sentence": "However, adding greenery is not simply a matter of planting as many trees as possible. ",
+      "wordIndex": 0,
+      "surface": "however",
+      "senseId": "mw:however:adverb:n1",
+      "definition": "Used when you are saying something that is different from or contrasts with a previous statement",
+      "inventory": "15e53edd"
+    },
+    {
+      "sentence": "However, adding greenery is not simply a matter of planting as many trees as possible. ",
+      "wordIndex": 1,
+      "surface": "adding",
+      "senseId": "mw:add:verb:1",
+      "definition": "To put (something) with another thing or group of things",
+      "inventory": "44fcc041"
+    },
+    {
+      "sentence": "However, adding greenery is not simply a matter of planting as many trees as possible. ",
+      "wordIndex": 5,
+      "surface": "simply",
+      "senseId": "mw:simply:adverb:1",
+      "definition": "Nothing more than: only, merely, or just",
+      "inventory": "fc5aca2f"
+    },
+    {
+      "sentence": "However, adding greenery is not simply a matter of planting as many trees as possible. ",
+      "wordIndex": 4,
+      "surface": "not",
+      "senseId": "mw:not:adverb:n1",
+      "definition": "Used to form the negative of modal verbs (such as “should” and “could”) and auxiliary verbs (such as “do” and “have”)",
+      "inventory": "6cacf501"
+    },
+    {
+      "sentence": "However, adding greenery is not simply a matter of planting as many trees as possible. ",
+      "wordIndex": 3,
+      "surface": "is",
+      "senseId": "mw:be:verb:n1",
+      "definition": "Used to indicate the identity of a person or thing",
+      "inventory": "b4a85bf7"
+    },
+    {
+      "sentence": "However, adding greenery is not simply a matter of planting as many trees as possible. ",
+      "wordIndex": 9,
+      "surface": "planting",
+      "senseId": "mw:plant:verb:1",
+      "definition": "To put (a seed, flower, or plant) in the ground to grow",
+      "inventory": "b9e9c8f3"
+    },
+    {
+      "sentence": "However, adding greenery is not simply a matter of planting as many trees as possible. ",
+      "wordIndex": 12,
+      "surface": "trees",
+      "senseId": "mw:tree:noun:1",
+      "definition": "A usually tall plant that has a thick, wooden stem and many large branches",
+      "inventory": "e0125cd9"
+    },
+    {
+      "sentence": "However, adding greenery is not simply a matter of planting as many trees as possible. ",
+      "wordIndex": 14,
+      "surface": "possible",
+      "senseId": "mw:possible:adjective:1",
+      "definition": "Able to be done opposite impossible",
+      "inventory": "466692b4"
+    },
+    {
+      "sentence": "Cities must consider local climate, water availability, maintenance costs, and where cooling is needed most. ",
+      "wordIndex": 0,
+      "surface": "cities",
+      "senseId": "mw:city:noun:3",
+      "definition": "The government of a city",
+      "inventory": "c8c7f96d"
+    },
+    {
+      "sentence": "Cities must consider local climate, water availability, maintenance costs, and where cooling is needed most. ",
+      "wordIndex": 1,
+      "surface": "must",
+      "senseId": "mw:must:verb:3",
+      "definition": "Somewhat formal in US English used to say that someone should do something",
+      "inventory": "0a8673b6"
+    },
+    {
+      "sentence": "Cities must consider local climate, water availability, maintenance costs, and where cooling is needed most. ",
+      "wordIndex": 2,
+      "surface": "consider",
+      "senseId": "mw:consider:verb:2",
+      "definition": "To think about (something that is important in understanding something or in making a decision or judgment)",
+      "inventory": "5150c5df"
+    },
+    {
+      "sentence": "Cities must consider local climate, water availability, maintenance costs, and where cooling is needed most. ",
+      "wordIndex": 4,
+      "surface": "climate",
+      "senseId": "mw:climate:noun:2",
+      "definition": "The usual weather conditions in a particular place or region",
+      "inventory": "736f8a96"
+    },
+    {
+      "sentence": "Cities must consider local climate, water availability, maintenance costs, and where cooling is needed most. ",
+      "wordIndex": 3,
+      "surface": "local",
+      "senseId": "mw:local:adjective:1",
+      "definition": "Relating to or occurring in a particular area, city, or town",
+      "inventory": "3d40c530"
+    },
+    {
+      "sentence": "Cities must consider local climate, water availability, maintenance costs, and where cooling is needed most. ",
+      "wordIndex": 7,
+      "surface": "maintenance",
+      "senseId": "mw:maintenance:noun:2",
+      "definition": "The act of keeping property or equipment in good condition by making repairs, correcting problems, etc.",
+      "inventory": "265a0a2c"
+    },
+    {
+      "sentence": "Cities must consider local climate, water availability, maintenance costs, and where cooling is needed most. ",
+      "wordIndex": 5,
+      "surface": "water",
+      "senseId": "mw:water:noun:1",
+      "definition": "The clear liquid that has no color, taste, or smell, that falls from clouds as rain, that forms streams, lakes, and seas, and that is used for drinking, washing, etc.",
+      "inventory": "d09994b8"
+    },
+    {
+      "sentence": "Cities must consider local climate, water availability, maintenance costs, and where cooling is needed most. ",
+      "wordIndex": 8,
+      "surface": "costs",
+      "senseId": "mw:cost:noun:2",
+      "definition": "An amount of money that must be spent regularly to pay for something (such as running a business or raising a family)",
+      "inventory": "235348bb"
+    },
+    {
+      "sentence": "Cities must consider local climate, water availability, maintenance costs, and where cooling is needed most. ",
+      "wordIndex": 9,
+      "surface": "and",
+      "senseId": "mw:and:conjunction:n1",
+      "definition": "Used to join words or groups of words",
+      "inventory": "a43ac462"
+    },
+    {
+      "sentence": "Cities must consider local climate, water availability, maintenance costs, and where cooling is needed most. ",
+      "wordIndex": 11,
+      "surface": "cooling",
+      "senseId": "mw:cool:verb:1",
+      "definition": "To make (someone or something) cool",
+      "inventory": "f4ec4fab"
+    },
+    {
+      "sentence": "Cities must consider local climate, water availability, maintenance costs, and where cooling is needed most. ",
+      "wordIndex": 10,
+      "surface": "where",
+      "senseId": "mw:where:conjunction:3",
+      "definition": "The place that",
+      "inventory": "c218a7d4"
+    },
+    {
+      "sentence": "Cities must consider local climate, water availability, maintenance costs, and where cooling is needed most. ",
+      "wordIndex": 13,
+      "surface": "needed",
+      "senseId": "mw:need:verb:1",
+      "definition": "To be in a condition or situation in which you must have (something): to require (something)",
+      "inventory": "7ea009a5"
+    },
+    {
+      "sentence": "A new park may improve conditions in one area while residents elsewhere remain exposed to high temperatures.",
+      "wordIndex": 1,
+      "surface": "new",
+      "senseId": "mw:new:adjective:1",
+      "definition": "Not old: recently born, built, or created",
+      "inventory": "382f4e68"
+    },
+    {
+      "sentence": "A new park may improve conditions in one area while residents elsewhere remain exposed to high temperatures.",
+      "wordIndex": 2,
+      "surface": "park",
+      "senseId": "mw:park:noun:1",
+      "definition": "A piece of public land in or near a city that is kept free of houses and other buildings and can be used for pleasure and exercise",
+      "inventory": "35ff9601"
+    },
+    {
+      "sentence": "A new park may improve conditions in one area while residents elsewhere remain exposed to high temperatures.",
+      "wordIndex": 3,
+      "surface": "may",
+      "senseId": "mw:may:verb:n1",
+      "definition": "Used to indicate that something is possible or probable",
+      "inventory": "b0e0523f"
+    },
+    {
+      "sentence": "A new park may improve conditions in one area while residents elsewhere remain exposed to high temperatures.",
+      "wordIndex": 4,
+      "surface": "improve",
+      "senseId": "mw:improve:verb:1",
+      "definition": "To make (something) better",
+      "inventory": "15be3e56"
+    },
+    {
+      "sentence": "A new park may improve conditions in one area while residents elsewhere remain exposed to high temperatures.",
+      "wordIndex": 5,
+      "surface": "conditions",
+      "senseId": "mw:condition:noun:5",
+      "definition": "The situation in which someone or something lives, works, etc.",
+      "inventory": "2cb4f641"
+    },
+    {
+      "sentence": "A new park may improve conditions in one area while residents elsewhere remain exposed to high temperatures.",
+      "wordIndex": 8,
+      "surface": "area",
+      "senseId": "mw:area:noun:1",
+      "definition": "A part or section within a larger place: region",
+      "inventory": "61bfd69f"
+    },
+    {
+      "sentence": "A new park may improve conditions in one area while residents elsewhere remain exposed to high temperatures.",
+      "wordIndex": 9,
+      "surface": "while",
+      "senseId": "mw:while:conjunction:n1",
+      "definition": "Used to make a statement that describes how two people, groups, etc., are different",
+      "inventory": "3c38a64f"
+    },
+    {
+      "sentence": "A new park may improve conditions in one area while residents elsewhere remain exposed to high temperatures.",
+      "wordIndex": 12,
+      "surface": "remain",
+      "senseId": "mw:remain:verb:4",
+      "definition": "To continue in a specified state, condition, or position: to continue to be something specified",
+      "inventory": "43fdca51"
+    },
+    {
+      "sentence": "A new park may improve conditions in one area while residents elsewhere remain exposed to high temperatures.",
+      "wordIndex": 10,
+      "surface": "residents",
+      "senseId": "mw:resident:noun:1",
+      "definition": "Someone who lives in a particular place",
+      "inventory": "533de248"
+    },
+    {
+      "sentence": "A new park may improve conditions in one area while residents elsewhere remain exposed to high temperatures.",
+      "wordIndex": 13,
+      "surface": "exposed",
+      "senseId": "mw:expose:verb:2",
+      "definition": "To cause (someone) to experience something or to be influenced or affected by something",
+      "inventory": "4d81fea3"
+    },
+    {
+      "sentence": "A new park may improve conditions in one area while residents elsewhere remain exposed to high temperatures.",
+      "wordIndex": 15,
+      "surface": "high",
+      "senseId": "mw:high:adjective:6",
+      "definition": "Greater than usual in amount, number, or degree opposite low",
+      "inventory": "cbab4413"
+    },
+    {
+      "sentence": "A new park may improve conditions in one area while residents elsewhere remain exposed to high temperatures.",
+      "wordIndex": 16,
+      "surface": "temperatures",
+      "senseId": "mw:temperature:noun:1",
+      "definition": "A measurement that indicates how hot or cold something is: a measurement in degrees showing the heat of something (such as air or water)",
+      "inventory": "be32c404"
+    },
+    {
+      "sentence": "For this reason, many experts argue that heat should be treated as a planning issue rather than only a weather problem. ",
+      "wordIndex": 1,
+      "surface": "this",
+      "senseId": "mw:this:adjective:n1",
+      "definition": "Used to indicate the person, thing, or idea that is present or near in place, time, or thought or that has just been mentioned",
+      "inventory": "d716e2d3"
+    },
+    {
+      "sentence": "For this reason, many experts argue that heat should be treated as a planning issue rather than only a weather problem. ",
+      "wordIndex": 3,
+      "surface": "many",
+      "senseId": "mw:many:adjective:1",
+      "definition": "Used to refer to a large number of things or people often used in negative statements",
+      "inventory": "54108545"
+    },
+    {
+      "sentence": "For this reason, many experts argue that heat should be treated as a planning issue rather than only a weather problem. ",
+      "wordIndex": 2,
+      "surface": "reason",
+      "senseId": "mw:reason:noun:1",
+      "definition": "A statement or fact that explains why something is the way it is, why someone does, thinks, or says something, or why someone behaves a certain way",
+      "inventory": "66134c9a"
+    },
+    {
+      "sentence": "For this reason, many experts argue that heat should be treated as a planning issue rather than only a weather problem. ",
+      "wordIndex": 6,
+      "surface": "that",
+      "senseId": "mw:that:conjunction:1",
+      "definition": "Used to introduce a clause that is the subject or object of a verb",
+      "inventory": "bf802aad"
+    },
+    {
+      "sentence": "For this reason, many experts argue that heat should be treated as a planning issue rather than only a weather problem. ",
+      "wordIndex": 7,
+      "surface": "heat",
+      "senseId": "mw:heat:noun:2",
+      "definition": "Hot weather or temperatures",
+      "inventory": "b48200bf"
+    },
+    {
+      "sentence": "For this reason, many experts argue that heat should be treated as a planning issue rather than only a weather problem. ",
+      "wordIndex": 8,
+      "surface": "should",
+      "senseId": "mw:should:verb:1",
+      "definition": "Used to say or suggest that something is the proper, reasonable, or best thing to do",
+      "inventory": "e0477516"
+    },
+    {
+      "sentence": "For this reason, many experts argue that heat should be treated as a planning issue rather than only a weather problem. ",
+      "wordIndex": 10,
+      "surface": "treated",
+      "senseId": "mw:treat:verb:1",
+      "definition": "To deal with or think about (something) especially in a particular way",
+      "inventory": "10e397cb"
+    },
+    {
+      "sentence": "For this reason, many experts argue that heat should be treated as a planning issue rather than only a weather problem. ",
+      "wordIndex": 11,
+      "surface": "as",
+      "senseId": "mw:as:preposition:1",
+      "definition": "Used to indicate how a person or thing appears, is thought of, etc.",
+      "inventory": "3e339050"
+    },
+    {
+      "sentence": "For this reason, many experts argue that heat should be treated as a planning issue rather than only a weather problem. ",
+      "wordIndex": 13,
+      "surface": "planning",
+      "senseId": "mw:planning:noun:1",
+      "definition": "The act or process of making a plan to achieve or do something",
+      "inventory": "7ab29eca"
+    },
+    {
+      "sentence": "For this reason, many experts argue that heat should be treated as a planning issue rather than only a weather problem. ",
+      "wordIndex": 14,
+      "surface": "issue",
+      "senseId": "mw:issue:noun:1",
+      "definition": "Something that people are talking about, thinking about, etc.: an important subject or topic",
+      "inventory": "9314dc30"
+    },
+    {
+      "sentence": "For this reason, many experts argue that heat should be treated as a planning issue rather than only a weather problem. ",
+      "wordIndex": 17,
+      "surface": "only",
+      "senseId": "mw:only:adverb:2",
+      "definition": "Nothing other than",
+      "inventory": "b89b013f"
+    },
+    {
+      "sentence": "For this reason, many experts argue that heat should be treated as a planning issue rather than only a weather problem. ",
+      "wordIndex": 19,
+      "surface": "weather",
+      "senseId": "mw:weather:noun:1",
+      "definition": "The state of the air and atmosphere at a particular time and place: the temperature and other outside conditions (such as rain, cloudiness, etc.) at a particular time and place",
+      "inventory": "1763c229"
+    },
+    {
+      "sentence": "For this reason, many experts argue that heat should be treated as a planning issue rather than only a weather problem. ",
+      "wordIndex": 20,
+      "surface": "problem",
+      "senseId": "mw:problem:noun:1",
+      "definition": "Something that is difficult to deal with: something that is a source of trouble, worry, etc.",
+      "inventory": "6a7b86f3"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 0,
+      "surface": "the",
+      "senseId": "mw:the:definite article:1",
+      "definition": "Used to indicate a person or thing that has already been mentioned or seen or is clearly understood from the situation",
+      "inventory": "6b91baf4"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 2,
+      "surface": "challenge",
+      "senseId": "mw:challenge:noun:1",
+      "definition": "A difficult task or problem: something that is hard to do",
+      "inventory": "36d7db4d"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 4,
+      "surface": "to",
+      "senseId": "mw:to:preposition:n1",
+      "definition": "Used to indicate that the following verb is in the infinitive form",
+      "inventory": "43734f3e"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 5,
+      "surface": "design",
+      "senseId": "mw:design:verb:1",
+      "definition": "To plan and make decisions about (something that is being built or created): to create the plans, drawings, etc., that show how (something) will be made",
+      "inventory": "537aea68"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 7,
+      "surface": "that",
+      "senseId": "mw:that:pronoun:5",
+      "definition": "Used to introduce a group of words that limits the meaning of a noun especially to a specific person, place, or thing",
+      "inventory": "bf802aad"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 6,
+      "surface": "neighbourhoods",
+      "senseId": "mw:neighborhood:noun:1",
+      "definition": "A section of a town or city",
+      "inventory": "c7b7e9d5"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 8,
+      "surface": "combine",
+      "senseId": "mw:combine:verb:4",
+      "definition": "To have (two or more different things) at the same time",
+      "inventory": "d35dd3c4"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 9,
+      "surface": "housing",
+      "senseId": "mw:housing:noun:1",
+      "definition": "The houses, apartments, etc., in which people live",
+      "inventory": "ac6afdbd"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 10,
+      "surface": "transport",
+      "senseId": "mw:transport:noun:4",
+      "definition": "Transportation",
+      "inventory": "ae62f112"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 11,
+      "surface": "public",
+      "senseId": "mw:public:adjective:4",
+      "definition": "Able to be used by anyone: open or available to people in general rather than to just a few people",
+      "inventory": "a7270e0f"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 12,
+      "surface": "space",
+      "senseId": "mw:space:noun:2",
+      "definition": "An area that is used or available for a specific purpose",
+      "inventory": "b6b52420"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 16,
+      "surface": "ways",
+      "senseId": "mw:way:noun:2",
+      "definition": "A method or system that can be used to do something",
+      "inventory": "c1e7501c"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 19,
+      "surface": "cities",
+      "senseId": "mw:city:noun:1",
+      "definition": "A place where people live that is larger or more important than a town: an area where many people live and work",
+      "inventory": "c8c7f96d"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 18,
+      "surface": "make",
+      "senseId": "mw:make:verb:7",
+      "definition": "To cause (something or someone) to have a specified quality, feeling, etc.",
+      "inventory": "f0dd4ce1"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 20,
+      "surface": "safer",
+      "senseId": "mw:safe:adjective:3",
+      "definition": "Not involving or likely to involve danger, harm, or loss",
+      "inventory": "fca9b06d"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 24,
+      "surface": "as",
+      "senseId": "mw:as:conjunction:2",
+      "definition": "While or when",
+      "inventory": "3e339050"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 25,
+      "surface": "temperatures",
+      "senseId": "mw:temperature:noun:1",
+      "definition": "A measurement that indicates how hot or cold something is: a measurement in degrees showing the heat of something (such as air or water)",
+      "inventory": "be32c404"
+    },
+    {
+      "sentence": "The long-term challenge is to design neighbourhoods that combine housing, transport, public space, and vegetation in ways that make cities safer and more comfortable as temperatures rise.",
+      "wordIndex": 26,
+      "surface": "rise",
+      "senseId": "mw:rise:verb:5",
+      "definition": "To increase in amount, number, level, etc.: to become more",
+      "inventory": "a0c53595"
+    }
+  ]
+}

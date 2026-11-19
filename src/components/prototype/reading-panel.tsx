@@ -57,6 +57,7 @@ function DictionaryMeaning({ sense, selection, compact, showIdentity, saved, lan
 
 /** What the Reading resolved a click to: the one meaning met here, plus reference-only others. */
 export interface LookupUnit {
+  aiSelected?: boolean;
   sense: ReadingSense;
   alternatives: ReadingSense[];
   usage?: string;
@@ -65,6 +66,7 @@ export interface LookupUnit {
 }
 
 type PanelProps = {
+  meaningCheck?: { pending: boolean; error: string; retry: () => void };
   selection: WordSelection;
   unit: LookupUnit | null;
   uncertainCandidates?: ReadingSense[];
@@ -116,11 +118,12 @@ function JustOneWord({ selection, onPickWord }: { selection: WordSelection; onPi
   );
 }
 
-export function ContextPanel({ selection, unit, uncertainCandidates = [], uncertainIdiom, derived = null, phraseSuggestions = [], loading, error = false, onRetry, savedIds, language, onAdd, onPickSpan = () => {}, onPickWord, onClose }: PanelProps) {
+export function ContextPanel({ selection, unit, uncertainCandidates = [], uncertainIdiom, derived = null, phraseSuggestions = [], loading, error = false, onRetry, savedIds, language, onAdd, onPickSpan = () => {}, onPickWord, onClose, meaningCheck }: PanelProps) {
   const [inspecting, setInspecting] = useState<string | null>(null);
   const closeButton = <button onClick={onClose} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-subtle" aria-label="Close meaning"><X size={18} /></button>;
 
   if (!unit && uncertainCandidates.length > 0) return (
+    <>
     <UncertainSenseChooser
       selection={selection}
       candidates={uncertainCandidates}
@@ -133,6 +136,9 @@ export function ContextPanel({ selection, unit, uncertainCandidates = [], uncert
       onPickWord={onPickWord}
       onClose={onClose}
     />
+    {meaningCheck?.pending && <p role="status" className="mt-3 text-support text-muted-foreground">Checking this meaning once. The result will be kept with your reading.</p>}
+    {meaningCheck?.error && <p role="alert" className="mt-3 text-support text-muted-foreground">{meaningCheck.error} <button className="min-h-11 text-primary underline" onClick={meaningCheck.retry}>Retry meaning check</button></p>}
+    </>
   );
 
   if (!unit && derived && inspecting) return <FamilyEntryView word={inspecting} language={language} onBack={() => setInspecting(null)} onClose={onClose} />;
@@ -175,9 +181,10 @@ export function ContextPanel({ selection, unit, uncertainCandidates = [], uncert
         {closeButton}
       </div>
       <div className="mt-5 rounded-lg bg-primary-subtle p-4">
-        <p className="text-metadata font-semibold text-primary">Meaning here</p>
+        <p className="text-metadata font-semibold text-primary">{unit.aiSelected ? "Suggested meaning here" : "Meaning here"}</p>
         <div className="mt-2"><MeaningLines definition={sense.definition} definitionVi={sense.definitionVi} gloss={gloss.text} language={language} size="panel" /></div>
         <ReadingSource source={sense.source} />
+        {unit.aiSelected && <p className="mt-2 text-metadata text-muted-foreground">AI-selected dictionary meaning</p>}
       </div>
       <ReadingExample selection={selection} sense={sense} />
       <AddButton saved={savedIds.includes(sense.id)} label="Add this meaning" onClick={() => onAdd()} className="mt-6 w-full" />

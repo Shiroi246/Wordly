@@ -3,6 +3,8 @@ import { emptyData, mergeGuest, parseLearningData, parseLocalAccount, type Local
 export const WORDS_KEY = "wordly_saved_words";
 export const READINGS_KEY = "wordly_personal_passages";
 let owner: string | null = null;
+let ownerEpoch = 0;
+export const getStorageEpoch = () => ownerEpoch;
 export const accountKey = (id: string) => `wordly_account:${id}`;
 export const getStorageOwner = () => owner;
 export function notifyLearningStorage() {
@@ -10,7 +12,7 @@ export function notifyLearningStorage() {
   window.dispatchEvent(new Event("wordly_personal_readings_changed"));
   window.dispatchEvent(new Event("wordly_account_changed"));
 }
-export function setStorageOwner(id: string | null) { owner = id; notifyLearningStorage(); }
+export function setStorageOwner(id: string | null) { if (owner !== id) ownerEpoch++; owner = id; notifyLearningStorage(); }
 export function readAccount(id: string): LocalAccount { return parseLocalAccount(localStorage.getItem(accountKey(id))); }
 export function writeAccount(id: string, value: LocalAccount) {
   parseLearningData(value.data);

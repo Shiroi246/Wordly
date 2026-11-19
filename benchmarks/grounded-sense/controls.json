@@ -1,0 +1,172 @@
+[
+  {
+    "id": "reverse-bank-money",
+    "word": "bank",
+    "sentence": "She deposited her salary at the bank.",
+    "expected": "mw:bank:noun:1",
+    "answer": {
+      "senseId": "mw:bank:noun:1",
+      "definition": "A business where people keep their money, borrow money, etc., or the building where such a business operates",
+      "reason": "'Deposited her salary at the bank' refers to a financial institution where money is kept."
+    },
+    "valid": true,
+    "correct": true
+  },
+  {
+    "id": "reverse-address-verb-problem",
+    "word": "address",
+    "sentence": "The government must address the housing shortage.",
+    "expected": "mw:address:verb:6",
+    "answer": {
+      "senseId": "mw:address:verb:6",
+      "definition": "To give attention to (something): to deal with (a matter, issue, problem, etc.)",
+      "reason": "Verb with object 'housing shortage' means to deal with a problem, matching the 'address the issue' sense."
+    },
+    "valid": true,
+    "correct": true
+  },
+  {
+    "id": "reverse-raise-money",
+    "word": "raised",
+    "sentence": "The students raised money for the local hospital.",
+    "expected": "mw:raise:verb:5",
+    "answer": {
+      "senseId": "mw:raise:verb:5",
+      "definition": "To collect (money) from people for a particular cause",
+      "reason": "'Raised money for the local hospital' means collecting funds for a cause, matching the 'raise money ... for' sense."
+    },
+    "valid": true,
+    "correct": true
+  },
+  {
+    "id": "reverse-bear-endure",
+    "word": "bear",
+    "sentence": "I can't bear the noise any longer.",
+    "expected": "mw:bear:verb:1",
+    "answer": {
+      "senseId": "mw:bear:verb:1",
+      "definition": "To accept or endure (something) (US)",
+      "reason": "'Can't bear the noise' is a negative statement with can't, meaning cannot tolerate or endure the noise."
+    },
+    "valid": true,
+    "correct": true
+  },
+  {
+    "id": "ambiguous-bank",
+    "word": "bank",
+    "sentence": "She looked at the bank.",
+    "expected": null,
+    "answer": {
+      "senseId": null,
+      "definition": null,
+      "reason": "The sentence gives no context to decide between the financial institution and the riverbank senses; both fit equally well."
+    },
+    "valid": true,
+    "correct": true
+  },
+  {
+    "id": "missing-bank-money",
+    "word": "bank",
+    "sentence": "She deposited her salary at the bank.",
+    "expected": null,
+    "answer": {
+      "senseId": null,
+      "definition": null,
+      "reason": "The selected word is a noun meaning a financial institution, but no candidate lists that sense; the listed noun senses (piggy bank, storage, riverbank, etc.) do not fit."
+    },
+    "valid": true,
+    "correct": true
+  },
+  {
+    "id": "missing-raise-money",
+    "word": "raised",
+    "sentence": "The students raised money for the local hospital.",
+    "expected": null,
+    "answer": {
+      "senseId": null,
+      "definition": null,
+      "reason": "The sense 'to collect money (raise funds)' is missing from the candidates; no listed definition fits 'raised money' exactly."
+    },
+    "valid": true,
+    "correct": true
+  },
+  {
+    "id": "around",
+    "word": "around",
+    "sentence": "People move around cities efficiently.",
+    "expected": "mw:around:preposition:3",
+    "answer": {
+      "senseId": "mw:around:preposition:3",
+      "definition": "Over or in different parts of (a place)",
+      "reason": "'Around' is a preposition governing 'cities'; people move throughout different parts of cities, matching 'over or in different parts of (a place)'."
+    },
+    "valid": true,
+    "correct": true
+  },
+  {
+    "id": "simply",
+    "word": "simply",
+    "sentence": "However, simply expanding public transport may not be enough.",
+    "expected": "mw:simply:adverb:1",
+    "answer": {
+      "senseId": "mw:simply:adverb:1",
+      "definition": "Nothing more than: only, merely, or just",
+      "reason": "In 'simply expanding public transport may not be enough', simply means 'merely/just' expanding, with nothing more."
+    },
+    "valid": true,
+    "correct": true
+  },
+  {
+    "id": "pollution",
+    "word": "pollution",
+    "sentence": "Heavy traffic contributes to air pollution.",
+    "expected": null,
+    "answer": {
+      "senseId": null,
+      "definition": null,
+      "reason": "Both senses fit: traffic contributes to the process of polluting air and to the polluting substances. Context doesn't clearly distinguish them."
+    },
+    "valid": true,
+    "correct": true
+  },
+  {
+    "id": "reported-cities",
+    "word": "cities",
+    "sentence": "As cities continue to grow, transport systems are under increasing pressure.",
+    "expected": "mw:city:noun:1",
+    "answer": {
+      "senseId": "mw:city:noun:1",
+      "definition": "A place where people live that is larger or more important than a town: an area where many people live and work",
+      "reason": "Plural 'cities' refers to physical urban places that grow and have transport systems, matching the primary sense."
+    },
+    "valid": true,
+    "correct": true
+  },
+  {
+    "id": "reported-systems",
+    "word": "systems",
+    "sentence": "As cities continue to grow, transport systems are under increasing pressure.",
+    "expected": "mw:system:noun:1",
+    "answer": {
+      "senseId": "mw:system:noun:1",
+      "definition": "A group of related parts that move or work together",
+      "reason": "'Transport systems' denotes networks of interconnected parts, like 'railroad systems', rather than a body, a method of organizing, or a social power structure."
+    },
+    "valid": true,
+    "correct": true
+  },
+  {
+    "id": "reported-services",
+    "word": "services",
+    "sentence": "If services are expensive, inconvenient, or poorly connected, residents may remain reluctant to change their travel habits.",
+    "expected": null,
+    "review": "service 1/2/9 overlaps without paragraph",
+    "answer": {
+      "senseId": "mw:service:noun:9",
+      "definition": "A regularly scheduled trip on a bus, airplane, boat, etc.",
+      "reason": "Context concerns expensive, inconvenient, poorly connected services affecting travel habits, i.e. scheduled transit services like bus or train routes."
+    },
+    "valid": true,
+    "correct": false
+  }
+]

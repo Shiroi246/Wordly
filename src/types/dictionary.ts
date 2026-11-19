@@ -50,10 +50,11 @@ export interface SenseSource {
  *   context-resolved   the resolver had positive contextual evidence for this exact sense
  *   authored           a human editor validated this exact sense for this encounter (Context Support)
  *   learner-selected   the learner chose it from candidates Wordly could not decide between
+ *   ai-selected        a persisted model suggestion, not a human-validated contextual meaning
  * Absence means UNKNOWN, not any of these: items saved before provenance was recorded, and Dictionary saves, carry no
  * origin and must never be treated as context-resolved (see `senseOriginOf`).
  */
-export type SenseOrigin = "context-resolved" | "authored" | "learner-selected";
+export type SenseOrigin = "context-resolved" | "authored" | "learner-selected" | "ai-selected";
 
 export interface SavedWordItem {
   id: string;

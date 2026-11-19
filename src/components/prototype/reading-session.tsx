@@ -21,9 +21,11 @@ import { PracticeComplete, PracticeStep, ReadingFinished, UnderstandStep } from 
 import { PrimaryButton, PrototypeHeader } from "./prototype-ui";
 import { ContextPanel, type LookupUnit } from "./reading-panel";
 import { validatedContextSense } from "@/lib/reading/context-support";
+import { validatedPassageSense } from "@/lib/reading/passage-senses";
 import { QuestionsPanel } from "./reading-questions";
 import { useContextualSense, type WordSelection } from "./use-contextual-sense";
 import { useLexicalUnits } from "./use-lexical-units";
+import { usePersonalSense } from "./use-personal-sense";
 
 type Step = "read" | "questions" | "finished" | "select" | "understand" | "practice" | "done" | "day2" | "day2-done";
 
@@ -142,10 +144,14 @@ function ReadingSessionContent({ passage }: { passage: ReadingPassage }) {
     // otherwise (no mapping, stale mapping, a larger unit) the normal resolver flow below is unchanged.
     // Authored evidence validates against the full current source inventory, before resolver POS ranking.
     const supported = validatedContextSense(passage.contextSupport, target, lookup.senses);
+    const suggested = outcome.status === "uncertain" && !outcome.idiom
+      ? validatedPassageSense(passage.contextSuggestions, passage.paragraphs, target, lookup.senses) : null;
     if (supported) unit = { sense: supported.sense, alternatives: supported.others, origin: "authored" };
     else if (outcome.status === "resolved") unit = { sense: outcome.primary, alternatives: outcome.alternatives, origin: "context-resolved" };
+    else if (suggested) unit = { sense: suggested.sense, alternatives: suggested.others, origin: "ai-selected", aiSelected: true };
   }
   const uncertainCandidates = showDictionary && outcome?.status === "uncertain" ? outcome.candidates : [];
+  const meaningCheck = usePersonalSense(passage, target, lookup.senses, !unit && !resolving && outcome?.status === "uncertain" && !outcome.idiom);
 
   const addMeaning = (chosenSense?: ReadingSense, chosenAlternatives?: ReadingSense[], chosenOrigin?: SenseOrigin) => {
     if (!target) return;
@@ -447,7 +453,7 @@ function ReadingSessionContent({ passage }: { passage: ReadingPassage }) {
             )}
           </article>
           <aside ref={asideRef} className={`lg:sticky lg:top-8 lg:self-start ${target ? "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-30 max-lg:max-h-[65vh] max-lg:overflow-y-auto max-lg:border-t max-lg:border-border max-lg:bg-background max-lg:p-3 max-lg:shadow-[0_-4px_12px_rgba(0,0,0,0.08)]" : ""} ${inQuestions ? `lg:overflow-y-auto ${reviewingQuestion ? "lg:max-h-[calc(100vh-14rem)]" : "lg:max-h-[calc(100vh-8rem)]"}` : ""}`}>
-            {target ? <ContextPanel key={`${target.surface}|${target.wordIndex}|${target.sentence}`} selection={target} unit={unit} uncertainCandidates={uncertainCandidates} uncertainIdiom={showDictionary && outcome?.status === "uncertain" ? outcome.idiom : undefined} derived={showDictionary ? lookup.derived : null} phraseSuggestions={suggestions} loading={resolving} error={lookup.error} onRetry={lookup.retry} savedIds={savedIds} language={language} onAdd={addMeaning} onPickSpan={pickSpan} onPickWord={pickWord} onClose={closeLookup} /> : (
+            {target ? <ContextPanel key={`${target.surface}|${target.wordIndex}|${target.sentence}`} selection={target} unit={unit} meaningCheck={meaningCheck} uncertainCandidates={uncertainCandidates} uncertainIdiom={showDictionary && outcome?.status === "uncertain" ? outcome.idiom : undefined} derived={showDictionary ? lookup.derived : null} phraseSuggestions={suggestions} loading={resolving} error={lookup.error} onRetry={lookup.retry} savedIds={savedIds} language={language} onAdd={addMeaning} onPickSpan={pickSpan} onPickWord={pickWord} onClose={closeLookup} /> : (
               inQuestions ? null : <p className="text-support text-muted-foreground">Tap a word, or select a phrase, to check its meaning.</p>
             )}
             {inQuestions && (

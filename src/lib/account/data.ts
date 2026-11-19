@@ -17,7 +17,7 @@ export function parseLearningData(value: unknown): LearningData {
     }
     if (w.reviewStep !== undefined && (!Number.isInteger(w.reviewStep) || w.reviewStep < 0 || w.reviewStep > 5)) throw new Error("Invalid review step");
     if ([w.hasPracticed, w.needsAnotherLook].some(b => b !== undefined && typeof b !== "boolean")) throw new Error("Invalid learning flag");
-    if (w.senseOrigin !== undefined && !["authored", "context-resolved", "learner-selected"].includes(w.senseOrigin)) throw new Error("Invalid sense provenance");
+    if (w.senseOrigin !== undefined && !["authored", "context-resolved", "learner-selected", "ai-selected"].includes(w.senseOrigin)) throw new Error("Invalid sense provenance");
     if (w.source && (w.source.provider !== "wiktionary" || [w.source.entry, w.source.url, w.source.license, w.source.licenseUrl].some(s => typeof s !== "string"))) throw new Error("Invalid source");
   }
   parsePersonalPassages(JSON.stringify(v.passages));
