@@ -40,7 +40,7 @@ export function Choice({ text, state, onClick }: { text: string; state: "idle" |
 }
 
 export function AddButton({ saved, label, onClick, className }: { saved: boolean; label: string; onClick: () => void; className: string }) {
-  return <button onClick={onClick} disabled={saved} className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-primary px-4 text-control font-semibold text-primary hover:bg-primary-subtle disabled:border-border disabled:bg-surface-subtle disabled:text-muted-foreground ${className}`}>{saved ? <><Check size={17} /> Saved</> : <><Plus size={17} /> {label}</>}</button>;
+  return <button data-guide-add onClick={onClick} disabled={saved} className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-primary px-4 text-control font-semibold text-primary hover:bg-primary-subtle disabled:border-border disabled:bg-surface-subtle disabled:text-muted-foreground ${className}`}>{saved ? <><Check size={17} /> Saved</> : <><Plus size={17} /> {label}</>}</button>;
 }
 
 /** A Reading sentence with the clicked word or phrase made clear. */

@@ -8,6 +8,7 @@ import { AccountProvider } from "@/components/account-provider";
 import { ReadingSessionMemory } from "@/components/reading-session-memory";
 import { SiteFooter } from "@/components/site-footer";
 import { PublicBetaProvider } from "@/components/public-beta-provider";
+import { GettingStartedGuide, GettingStartedVisit } from "@/components/getting-started-guide";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -29,6 +30,8 @@ export default async function RootLayout({
           <BillingDemoProvider enabled={demoEnabled}>
           <PublicBetaProvider enabled={process.env.WORDLY_PUBLIC_BETA === "1"}>
           <AccountProvider>
+          <GettingStartedVisit />
+          <GettingStartedGuide />
           <ReadingSessionMemory>
           <StorageNotice />
           {children}
